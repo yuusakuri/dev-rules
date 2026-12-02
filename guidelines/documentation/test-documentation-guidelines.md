@@ -98,8 +98,8 @@ Test Map、Functional Behavior Checklist及びTest Detailは、Test Design Speci
 
 記載する識別子は、テストレベルが確認する内容を記述した文書から取る。
 
-- 受入テストでは、[製品要求仕様書](../../templates/documentation/product-requirements-document.md)など、ステークホルダーの要求を記述した文書の識別子を記載する。
-- システムテストでは、[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の要求事項の識別子を記載する。
+- 受入テストでは、[製品要求仕様書](../../templates/documentation/product-requirements-document.md)など、ステークホルダーの要求を記述した文書の識別子（`PRD-FUNC-001` など）を記載する。
+- システムテストでは、[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の要求事項の識別子（`REQ-FUNC-001` など）を記載する。
 - 結合テスト及び単体テストでは、[ソフトウェア設計記述書](../../templates/documentation/software-design-description.md)、API仕様書、画面設計書など、設計を記述した文書の識別子を記載する。
 
 設計を記述した文書に、対応する要求事項の識別子が記載されている場合は、結合テスト及び単体テストからも要求事項まで追跡できる。要求事項をテストで検証した結果は、ソフトウェア要求仕様書の検証の表に、テストケースの識別子とともに記載する。これによって、要求事項からテストケースへも、テストケースから要求事項へも追跡できる。
