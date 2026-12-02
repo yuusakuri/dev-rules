@@ -137,8 +137,8 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 | パス | 用途 |
 | --- | --- |
-| `tests/unit/` | Unit Test。 |
-| `tests/integration/` | OS や外部コンポーネントとの Integration Test。 |
+| `tests/unit/` | コンポーネントテスト。 |
+| `tests/integration/` | OS や外部コンポーネントとのコンポーネント統合テスト。 |
 | `tests/contract/` | ビルド済みマニフェストと公開関数の Help の Contract Test。 |
 | `tests/<ModuleName>.<Purpose>/` | Pesterテストから読み込むテスト専用C#プロジェクト。Pesterの `Mock` やPowerShellコードだけでは適切に表現できないテスト用実装がある場合だけ配置する。 |
 
@@ -938,7 +938,7 @@ if (-not [MyModule.NativeMethods]::CloseHandle($Handle)) {
 
 ハンドルとアンマネージドメモリは `try/finally` で解放し、秘密値を含むメモリはゼロクリアしてから解放する。PowerShell 側は C#アセンブリが公開する型を呼び出し、メモリ確保、ポインター操作、構造体変換などの低レベル処理は可能な限り C# 側へ閉じ込める。
 
-状態変更関数では `ShouldProcess()` の承認後に Windows API 呼び出しを行う。Unit Test では呼び出し境界を `Mock` し、`-WhatIf` を指定した呼び出しで Windows API が呼び出されていないことを確認する。
+状態変更関数では `ShouldProcess()` の承認後に Windows API 呼び出しを行う。コンポーネントテストでは呼び出し境界を `Mock` し、`-WhatIf` を指定した呼び出しで Windows API が呼び出されていないことを確認する。
 
 ### 13.8 関数の責務
 
@@ -1330,9 +1330,9 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 ### 21.1 テストの要点
 
-テストには Pester を使用する。Unit Test、Integration Test、Contract Test は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
+テストには Pester を使用する。コンポーネントテスト、コンポーネント統合テスト、Contract Test は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
 
-状態変更を行う公開関数では、Unit Test 又は Integration Test の該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
+状態変更を行う公開関数では、コンポーネントテスト又はコンポーネント統合テストの該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
 
 ### 21.2 テスト専用C#プロジェクト
 
@@ -1340,15 +1340,15 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 `run.ps1 test <TestType>` は、対象テストが必要とするC#プロジェクトをテスト実行前にビルドする。テストを実行する各PowerShellプロセスが読み込めるターゲットフレームワークを指定し、DLLを `artifacts/bin/<ProjectName>/<TargetFramework>/` から読み込む。
 
-### 21.3 Unit Test
+### 21.3 コンポーネントテスト
 
 入力、出力、分岐、検証、パラメーターセット、パイプライン、エラー経路、内部ロジックを検証する。外部依存は `Mock` などで分離する。
 
 内部関数を検証する場合は、`InModuleScope` などを使用してビルド済みモジュールのスコープ内から検証する。
 
-### 21.4 Integration Test
+### 21.4 コンポーネント統合テスト
 
-ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、Integration Test で検証する。
+ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、コンポーネント統合テストで検証する。
 
 ### 21.5 Contract Test
 
@@ -1395,10 +1395,10 @@ CIは、[表36](#table-36)による。
 | `.\run.ps1 format` | `Invoke-Formatter` と `PSScriptFormatterSettings.psd1` を使用してソースを整形する。 |
 | `.\run.ps1 analyze` | `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1` を使用して静的解析する。 |
 | `.\run.ps1 build` | `src/<ModuleName>/build.psd1` を使用して ModuleBuilder の `Build-Module` を実行し、配布モジュールと実行時C#アセンブリを生成する。 |
-| `.\run.ps1 test unit` | Unit Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test integration` | Integration Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test unit` | コンポーネントテストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test integration` | コンポーネント統合テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 test contract` | Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test all` | Unit Test、Integration Test、Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test all` | コンポーネントテスト、コンポーネント統合テスト、Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 ci` | CI の一連の検証を実行する。 |
 
 `.\run.ps1 ci` では次の順に検証する。

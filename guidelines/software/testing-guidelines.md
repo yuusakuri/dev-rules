@@ -47,19 +47,19 @@
 
 自分たちが書いた処理と組み合わせて初めて成立する振る舞いは、その組み合わせを対象として検証する。
 
-## 3 テストの種別
+## 3 テストレベル
 
-テストは次の種別に分け、同じ振る舞いは確認できる最も下位の種別で検証する。上位の種別ほど実行に時間がかかって結果が返るまで待たされ、変更で壊れやすく、失敗しても原因の箇所を絞り込みにくい。
+テストは次のテストレベルに分け、同じ振る舞いは確認できる最も下位のテストレベルで検証する。上位のテストレベルほど実行に時間がかかって結果が返るまで待たされ、変更で壊れやすく、失敗しても原因の箇所を絞り込みにくい。
 
-テストの種別は、[表2](#table-2)による。
+テストレベルは、[表2](#table-2)による。テストレベルの名称は、JSTQB Foundation Levelシラバスによる。
 
-<a id="table-2"></a>表2−テストの種別
+<a id="table-2"></a>表2−テストレベル
 
-| 種別 | 担当する範囲 |
+| テストレベル | 担当する範囲 |
 | --- | --- |
-| 単体テスト | 外部I/Oを持たない計算、変換、業務上の制約、状態遷移。複数の処理を組み合わせる対象では、組み合わせた結果として現れる値と状態。 |
-| 結合テスト | データベース、HTTP、OSの機能、ミドルウェアなど、外部と接続する処理と内部処理のつながり。 |
-| E2Eテスト | 利用者の主要な操作と、停止するとサービスの提供に重大な影響を与える処理経路。 |
+| コンポーネントテスト | 外部I/Oを持たない計算、変換、業務上の制約、状態遷移。複数の処理を組み合わせる対象では、組み合わせた結果として現れる値と状態。 |
+| コンポーネント統合テスト | データベース、HTTP、OSの機能、ミドルウェアなど、外部と接続する処理と内部処理のつながり。 |
+| システムテスト | 利用者の主要な操作と、停止するとサービスの提供に重大な影響を与える処理経路。 |
 
 ## 4 テストケースの設計
 
@@ -118,7 +118,7 @@ MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わ
 
 分岐や条件のカバレッジは、要求された振る舞いから作ったテストで届いていない箇所を探すために使う。カバレッジ率は実行された箇所を示すだけで、期待する振る舞いを確認したことは示さないため、テストが十分であることの根拠にしない。
 
-単体テストでは分岐に加えて、複合条件を含む判定でMC/DCを、結合テストでは関数とその呼び出しが実行されたかを測ることが望ましい。分岐だけを測ると、判定の中の一部の条件や、組み合わせた処理の間の呼び出しが検証されていないことに気づけない。
+コンポーネントテストでは分岐に加えて、複合条件を含む判定でMC/DCを、コンポーネント統合テストでは関数とその呼び出しが実行されたかを測ることが望ましい。分岐だけを測ると、判定の中の一部の条件や、組み合わせた処理の間の呼び出しが検証されていないことに気づけない。
 
 命令や分岐がテストで実行されない箇所を見つけた場合は、ケースを加えるだけでなく、仕様にない不要なコードではないかも確かめることが望ましい。仕様に対応しないコードは、テストされないまま意図しない振る舞いを生む。
 
@@ -201,16 +201,16 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 2章 | [ISO/IEC 25010:2023 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model](https://www.iso.org/standard/78176.html) | 製品が満たす品質特性を定義する。 |
-| 3章 | [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html) | 上位の種別のテストほど壊れやすく、実行に時間がかかることを説明する。 |
-| 4章 | [ISO/IEC/IEEE 29119-4:2021 - Software and systems engineering — Software testing — Part 4: Test techniques](https://www.iso.org/standard/79430.html) | テスト設計技法を定義する。 |
+| 2章 | [ISO/IEC 25010 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model](https://www.iso.org/standard/78176.html) | 製品が満たす品質特性を定義する。 |
+| 3章 | [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html) | 上位のテストレベルのテストほど壊れやすく、実行に時間がかかることを説明する。 |
+| 4章 | [ISO/IEC/IEEE 29119-4 - Software and systems engineering — Software testing — Part 4: Test techniques](https://www.iso.org/standard/79430.html) | テスト設計技法を定義する。 |
 | 2章<br>4章 | [Certified Tester Foundation Level (CTFL) v4.0 Overview](https://www.istqb.org/certifications/certified-tester-foundation-level/) | テスト技術者の基礎知識を示すシラバスを公開している。 |
 | 5章<br>6章 | [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) | 状態検証と振る舞い検証との違いを説明する。 |
 | 5章 | [Google Testing Blog: Testing on the Toilet: Testing State vs. Testing Interactions](https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html) | 状態の検証を既定とする理由を示す。 |
 | 2章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
 | 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
 | 2章<br>6章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
-| 4章<br>5章 | [ISO 26262-6:2018 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアの単体、結合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、故障注入テスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
+| 4章<br>5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアの単体、結合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、故障注入テスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
 | 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
