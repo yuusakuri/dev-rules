@@ -51,7 +51,7 @@
 
 テストは次のテストレベルに分け、同じ振る舞いは確認できる最も下位のテストレベルで検証する。上位のテストレベルほど実行に時間がかかって結果が返るまで待たされ、変更で壊れやすく、失敗しても原因の箇所を絞り込みにくい。
 
-テストレベルは、[表2](#table-2)による。テストレベルの名称は、JSTQB Foundation Levelシラバス及びISTQB用語集による。ユニットテストはコンポーネントテストの別名であり、統合テストはコンポーネント統合テスト及びシステム統合テストの総称である。
+テストレベルは、[表2](#table-2)による。テストレベルの名称は、JSTQB Foundation Levelシラバス及びISTQB用語集による。<!-- EV-001、EV-002、EV-003、EV-004 -->ユニットテストはコンポーネントテストの別名であり、統合テストはコンポーネント統合テスト及びシステム統合テストの総称である。<!-- EV-001、EV-005 -->
 
 <a id="table-2"></a>表2−テストレベル
 
@@ -100,7 +100,7 @@ MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わ
 
 ### 4.6 フォールトインジェクションテストで異常時の振る舞いを確かめる
 
-依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。
+依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。<!-- EV-006 -->正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。
 
 ### 4.7 処理の間で受け渡す値を検証する
 
@@ -214,3 +214,21 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
+| 3章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストレベルの名称及び焦点を説明したJSTQBのシラバス。 |
+| 3章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
+| 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | フォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末に記載したIDに対応する。根拠IDを付けた文は、本書のうちテストレベルの名称及びフォールトインジェクションテストの用語に関する文である。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネントテスト（ユニットテストとも呼ばれる）は、コンポーネントを単独でテストすることに焦点を当てる。 |
+| EV-002 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネント統合テスト（ユニット統合テストとも呼ばれる）は、コンポーネント間のインターフェース、および相互処理に焦点を当てる。 |
+| EV-003 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システムテストは、多くの場合、エンドツーエンドのタスクに対する機能テストや品質特性に対する非機能テストといったシステムやプロダクト全体の振る舞いや能力の全般に焦点を当てる。 |
+| EV-004 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システム統合テストは、テスト対象システムと他のシステム、外部サービスとのインターフェースのテストに焦点を当てる。 |
+| EV-005 | [ISTQB Glossary（日本語） “統合テスト”](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%B1%E5%90%88%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | 統合テスト（integration testing）：コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。／コンポーネント統合テスト：複数コンポーネントの統合テスト。／システム統合テスト：複数システムの統合テスト。 |
+| EV-006 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.4 | フォールトインジェクションテストは、システムの環境における欠陥（例えば、電源の故障、形式が正しくない入力メッセージ、プロセスやサービスが利用できない、ファイルが見つからない、メモリが利用できない）、及び、システム自体の欠陥（例えば、宇宙線によるビットの反転、設計不良、コーディング不良）が存在する場合のシステムの堅牢性をテストするものである。 |
+-->
