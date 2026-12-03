@@ -87,7 +87,7 @@
 | EV-002 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
 | EV-003 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
 | EV-004 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-005 | [技術文書作成ガイドライン](technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-005 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
 | EV-006 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
 | EV-007 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
 -->

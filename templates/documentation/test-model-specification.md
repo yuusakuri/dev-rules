@@ -152,7 +152,7 @@
 | EV-003 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 1 | テストマップとは、テスト設計仕様書でまとめた、機能一覧と観点一覧を組み合わせて表にしたものです。ただし、単に組み合わせるだけではなく、各組み合わせに対してテストの重要度を定めていく必要があります。 |
 | EV-004 | [機能動作確認一覧の作成方法とは？重要性・書き方4ステップとコツ \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00011/) 1 | 機能動作確認一覧とは、テスト観点「機能動作」について、実際のテスト対象でどのようにテストするのかを一覧にしたものです。 |
 | EV-005 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-006 | [技術文書作成ガイドライン](technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-006 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
 | EV-007 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説 \| Qbook](https://www.qbook.jp/column/1677.html) 冒頭 | そのテスト対象の全体を見据え、上記を明確化し、テストの指針や骨格を定めることにあります。 |
 | EV-008 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説 \| Qbook](https://www.qbook.jp/column/1677.html) 3 | 「適切に」というのは「テストが設計、実施しやすいように」という意味です。 |
 | EV-009 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説 \| Qbook](https://www.qbook.jp/column/1677.html) 3 | 開発資料で定義された分類や定義があるのであれば、それをもとに考えるようにするといいでしょう。 |
