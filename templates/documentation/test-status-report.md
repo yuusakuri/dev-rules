@@ -121,14 +121,14 @@
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
-| EV-002 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
-| EV-003 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
-| EV-004 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
+| EV-001 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
+| EV-002 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
+| EV-003 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
+| EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
 | EV-005 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
-| EV-006 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
-| EV-007 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
-| EV-008 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
+| EV-006 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
+| EV-008 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
 -->
 
 ## 変更履歴

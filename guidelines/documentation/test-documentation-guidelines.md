@@ -22,29 +22,29 @@
 
 | 用語 | 定義 |
 | --- | --- |
-| テストベース | テスト分析とテスト設計のベースとして使用するあらゆる情報。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-015 --> |
-| テスト対象 | テストすべき作業成果物。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-016 --> |
-| テストアイテム | テストプロセスで使用するテスト対象の一部分。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-017 --> |
-| テストモデル | テスト対象のコンポーネントまたはシステムをテストするために使用するテストウェアを規定するモデル。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-018 --> |
-| カバレッジアイテム | テスト技法を使用して、1つ以上のテスト条件から導出される属性または属性の組み合わせ。テスト実行の完全性を測定するために使用する。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-019 --> |
-| テストケース | 実行事前条件、入力値、アクション（適用可能な場合）、期待結果、および実行事後条件のセットであり、テスト条件に基づいて開発されたもの。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-020 --> |
-| テストプロシジャー | 複数のテストケースの実行順序。最初の事前条件や実行後の終了活動をセットアップするために必要な関連するアクションも含む。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-021 --> |
-| 期待結果 | 特定の条件下で、仕様や他の情報から期待できるコンポーネントやシステムの観測可能な振る舞い。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-022 --> |
-| 実際の結果 | コンポーネントやシステムをテストしたときに、生じた／観察された振る舞い。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-023 --> |
-| テスト結果記録 | テスト実行の詳細を時系列的に記録したもの。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-024 --> |
-| テスト環境 | テストの実行に必要なハードウェア、インスツルメンテーション、シミュレータ、ソフトウェアツール、その他の支援要素を含む環境。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-025 --> |
-| 開始基準 | 定義したタスクを公的に開始するための基準となる条件のセット。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-026 --> |
-| 終了基準 | 定義したタスクを公式に終了するための基準となる条件のセット。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-027 --> |
-| テスト完了 | テストウェアを後続のテストで使用できるようにし、テスト環境を十分に満足できる状態にし、テスト結果を関連するステークホルダーに伝える活動。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-028 --> |
-| 不正 | 期待から逸脱した状態。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-029 --> |
-| 欠陥 | 作業成果物に存在する、要件または仕様を満たさない、または意図した使用を妨げる不備または欠点。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-030 --> |
-| 欠陥レポート | 欠陥の発生、特性、およびステータスを報告するドキュメント。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-031 --> |
-| 重要度 | コンポーネントやシステムの開発、また運用に対し欠陥が与える影響の度合。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-032 --> |
-| 優先度 | あるアイテム（たとえば、欠陥）に割り当てた（ビジネス上の）重要さのレベル。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-033 --> |
-| リスクレベル | 影響度と可能性に基づいて定義したリスクの尺度。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-034 --> |
-| 確認テスト | 変更関連テストの一種。欠陥を修正した後に実行し、それらの欠陥により引き起こされていた故障が発生しなくなっていることを確認する。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-035 --> |
-| リグレッションテスト | ソフトウェアの変更されていない領域で欠陥が混入している、もしくは露呈していることを検出するための、変更関連のテストの一種。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-036 --> |
-| テストチャーター | テストセッションのゴールや目的を記述したドキュメント。<br>（出典：[ISTQB用語集](https://glossary.istqb.org/ja_JP/search)）<!-- EV-037 --> |
+| テストベース | テスト分析とテスト設計のベースとして使用するあらゆる情報。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-015 --> |
+| テスト対象 | テストすべき作業成果物。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-016 --> |
+| テストアイテム | テストプロセスで使用するテスト対象の一部分。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-017 --> |
+| テストモデル | テスト対象のコンポーネントまたはシステムをテストするために使用するテストウェアを規定するモデル。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-018 --> |
+| カバレッジアイテム | テスト技法を使用して、1つ以上のテスト条件から導出される属性または属性の組み合わせ。テスト実行の完全性を測定するために使用する。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-019 --> |
+| テストケース | 実行事前条件、入力値、アクション（適用可能な場合）、期待結果、および実行事後条件のセットであり、テスト条件に基づいて開発されたもの。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-020 --> |
+| テストプロシジャー | 複数のテストケースの実行順序。最初の事前条件や実行後の終了活動をセットアップするために必要な関連するアクションも含む。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-021 --> |
+| 期待結果 | 特定の条件下で、仕様や他の情報から期待できるコンポーネントやシステムの観測可能な振る舞い。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-022 --> |
+| 実際の結果 | コンポーネントやシステムをテストしたときに、生じた／観察された振る舞い。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-023 --> |
+| テスト結果記録 | テスト実行の詳細を時系列的に記録したもの。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-024 --> |
+| テスト環境 | テストの実行に必要なハードウェア、インスツルメンテーション、シミュレータ、ソフトウェアツール、その他の支援要素を含む環境。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-025 --> |
+| 開始基準 | 定義したタスクを公的に開始するための基準となる条件のセット。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-026 --> |
+| 終了基準 | 定義したタスクを公式に終了するための基準となる条件のセット。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-027 --> |
+| テスト完了 | テストウェアを後続のテストで使用できるようにし、テスト環境を十分に満足できる状態にし、テスト結果を関連するステークホルダーに伝える活動。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-028 --> |
+| 不正 | 期待から逸脱した状態。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-029 --> |
+| 欠陥 | 作業成果物に存在する、要件または仕様を満たさない、または意図した使用を妨げる不備または欠点。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-030 --> |
+| 欠陥レポート | 欠陥の発生、特性、およびステータスを報告するドキュメント。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-031 --> |
+| 重要度 | コンポーネントやシステムの開発、また運用に対し欠陥が与える影響の度合。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-032 --> |
+| 優先度 | あるアイテム（たとえば、欠陥）に割り当てた（ビジネス上の）重要さのレベル。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-033 --> |
+| リスクレベル | 影響度と可能性に基づいて定義したリスクの尺度。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-034 --> |
+| 確認テスト | 変更関連テストの一種。欠陥を修正した後に実行し、それらの欠陥により引き起こされていた故障が発生しなくなっていることを確認する。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-035 --> |
+| リグレッションテスト | ソフトウェアの変更されていない領域で欠陥が混入している、もしくは露呈していることを検出するための、変更関連のテストの一種。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-036 --> |
+| テストチャーター | テストセッションのゴールや目的を記述したドキュメント。<br>（出典：[ISTQB Glossary](https://glossary.istqb.org/ja_JP/search)）<!-- EV-037 --> |
 | テスト観点 | どのような内容のテストを実施するのかを表した、テストの切り口。<br>（出典：[テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html)を変更）<!-- EV-038 --> |
 | テストマップ | 機能一覧と観点一覧とを組み合わせて表にし、各組合せに対してテストの重要度を定めたもの。<br>（出典：[テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/)を変更）<!-- EV-013 --> |
 | 機能動作確認一覧 | テスト観点“機能動作”について、実際のテスト対象でどのようにテストするのかを一覧にしたもの。<br>（出典：[機能動作確認一覧の作成方法とは？重要性・書き方4ステップとコツ\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00011/)を変更）<!-- EV-014 --> |
@@ -347,7 +347,7 @@ flowchart TD
 | 計算 | 計算の結果が正しいこと。<!-- EV-097 --> |
 | インタフェース | パラメーターが一致し、型の互換性があること。<!-- EV-097 --> |
 | 排他制御 | 同じデータを同時に扱う処理が仕様どおりに排他されること。<!-- EV-158 --> |
-| 日またぎ | 処理の途中で日付が変更されても、仕様どおりに動作すること。<!-- EV-158 --> |
+| 日またぎ | 処理の途中で日付をまたいでも、仕様どおりに動作すること。<!-- EV-158 --> |
 
 #### 5.4.4 観点の見直し
 
@@ -414,7 +414,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 境界値分析は、順序性のある同値パーティションの境界を対象にする。<!-- EV-111 --> 一つのパーティションの最小値と最大値とが、その境界値となる。<!-- EV-180 -->
 
-“以上”“以下”“未満”“を超え”の用法は、[技術文書作成ガイドライン](technical-document-guidelines.md#432-以上以下を超え及び未満)の4.3.2による。テストベースの表現から境界値を判断できない場合は、テストベースの欠陥として開発者に確認する。<!-- EV-168 -->
+“以上”“以下”“未満”“を超え”の使用方法は、[技術文書作成ガイドライン](technical-document-guidelines.md#432-以上以下を超え及び未満)の4.3.2による。テストベースの表現から境界値を判断できない場合は、テストベースの欠陥として開発者に確認する。<!-- EV-168 -->
 
 境界値分析には、2値BVAと3値BVAとがある。2値BVAでは、境界値と、隣接するパーティションに属する最も近い隣接値との二つをカバレッジアイテムとする。<!-- EV-181 --> 3値BVAでは、境界値とその両方の隣接値との三つをカバレッジアイテムとする。<!-- EV-182 --> どちらを使用するかは、テスト計画書のテスト技法及びカバレッジ基準に記載する。
 
@@ -769,7 +769,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | テスト対象のバージョン及びテスト環境 | 開始前 | 実行するテスト対象のバージョン及びテスト環境<!-- EV-280 --> |
 | 目的の達成度 | 終了後 | 目的に対する結果<!-- EV-279 --> |
 | 検出した欠陥 | 終了後 | 欠陥レポートの欠陥ID及びタイトル<!-- EV-281 --> |
-| 申し送り | 終了後 | 追加でテストすべき機能又は観点、及び新しく識別した観点<!-- EV-282 --> |
+| 申し送り | 終了後 | 追加でテストすべき機能又は観点、及び新しく発見した観点<!-- EV-282 --> |
 
 テストチャーターには、具体的な入力値及び手順を記載しない。<!-- EV-283 --> 実行した手順及び発見した事象は、必要に応じてテストセッションシートに記録する。<!-- EV-281 -->
 
@@ -833,11 +833,11 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 1章<br>2章<br>3章<br>4章<br>5章<br>6章<br>8章<br>9章<br>10章<br>11章<br>12章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストの基礎、ソフトウェア開発ライフサイクル全体を通してのテスト、静的テスト、テスト分析と設計、テスト活動のマネジメント及びテストツールを扱う、JSTQBのシラバス。<!-- EV-291 --> |
-| 4章<br>5章<br>6章<br>7章 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-115、EV-204、EV-117 --> |
-| 1章<br>4章<br>6章<br>8章<br>9章<br>11章<br>12章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
-| 1章<br>2章<br>3章<br>4章<br>5章<br>8章<br>9章<br>10章<br>12章 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) | あらゆる組織、プロジェクト又はテスト活動に使用できる、ソフトウェアテスト文書のテンプレートを規定する国際規格。<!-- EV-010 --> |
-| 3章 | [令和5年度 秋期 応用情報技術者試験 午前 問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_qs.pdf) | JIS X 0166:2021が挙げる検証手法を示した、IPAの試験問題。<!-- EV-083 --> |
+| 1章<br>2章<br>3章<br>4章<br>5章<br>6章<br>8章<br>9章<br>10章<br>11章<br>12章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストの基礎、ソフトウェア開発ライフサイクル全体を通してのテスト、静的テスト、テスト分析と設計、テスト活動のマネジメント及びテストツールを扱う、JSTQBのシラバス。<!-- EV-291 --> |
+| 4章<br>5章<br>6章<br>7章 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-115、EV-204、EV-117 --> |
+| 1章<br>4章<br>6章<br>8章<br>9章<br>11章<br>12章 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
+| 1章<br>2章<br>3章<br>4章<br>5章<br>8章<br>9章<br>10章<br>12章 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) | あらゆる組織、プロジェクト又はテスト活動に使用できる、ソフトウェアテスト文書のテンプレートを規定する国際規格。<!-- EV-010 --> |
+| 3章 | [令和5年度　秋期　応用情報技術者試験　午前　問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_qs.pdf) | JIS X 0166:2021が挙げる検証手法を示した、IPAの試験問題。<!-- EV-083 --> |
 | 1章<br>5章<br>12章 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) | テスト設計仕様書の各項目、作成の流れ、注意点及び使い方を説明する、バルテスの記事。<!-- EV-143 --> |
 | 5章 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう\| Qbook](https://www.qbook.jp/column/744.html) | テストマップの用途及び適用できない交点の記載方法を説明する、バルテスの記事。 |
 | 1章<br>5章 | [テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) | テストマップの目的及び作成方法を説明する、バルテスの記事。<!-- EV-013 --> |
@@ -850,11 +850,11 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | 4章<br>6章 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) | 組合せテストの技法、手順及び使いこなすポイントを説明する、バルテスの記事。<!-- EV-116 --> |
 | 3章<br>7章<br>8章 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) | ユースケースの記載項目を説明する、バルテスの記事。 |
 | 7章 | [シナリオテストとは？実施の目的やシナリオ作成の流れ・ポイントを解説\| Qbook](https://www.qbook.jp/column/1643.html) | シナリオテストの目的及びシナリオの作成手順を説明する、バルテスの記事。 |
-| 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | フォールトインジェクションテスト、回復性テスト、負荷テスト及びストレステストを扱う、JSTQBのシラバス。<!-- EV-294、EV-295、EV-296 --> |
+| 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | フォールトインジェクションテスト、回復性テスト、負荷テスト及びストレステストを扱う、JSTQBのシラバス。<!-- EV-294、EV-295、EV-296 --> |
 | 4章 | [テスト計画書とは？テンプレート(29119規格対応)の書き方11ステップを解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0002/lessons/6664-2/) | ISO/IEC/IEEE 29119に対応したテスト計画書の書き方を説明する、バルテスの記事。 |
-| 3章 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) | システム及びソフトウェアの全ライフサイクルの中で、要求エンジニアリングに関連するプロセス及び製品を扱う日本産業規格。最新は2021年版であり、本文を参照できた2014年版を根拠とした。<!-- EV-297 --> |
-| 3章 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) | システムのライフサイクルを記述するためのプロセス記述の枠組みを規定する日本産業規格。<!-- EV-298 --> |
-| 1章<br>2章<br>3章<br>4章 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) | システム及びソフトウェアのライフサイクルにおける情報項目（文書類）の目的及び内容を規定する日本産業規格。<!-- EV-299 --> |
+| 3章 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) | システム及びソフトウェアの全ライフサイクルの中で、要求エンジニアリングに関連するプロセス及び製品を扱う日本産業規格。最新は2021年版であり、本文を参照できた2014年版を根拠とした。<!-- EV-297 --> |
+| 3章 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) | システムのライフサイクルを記述するためのプロセス記述の枠組みを規定する日本産業規格。最新は2025年版であり、本文を参照できた2020年版を根拠とした。<!-- EV-298 --> |
+| 1章<br>2章<br>3章<br>4章 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) | システム及びソフトウェアのライフサイクルにおける情報項目（文書類）の目的及び内容を規定する日本産業規格。<!-- EV-299 --> |
 | 6章 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) | デシジョンテーブルの目的、作り方及び簡略化の方法を説明する、バルテスの記事。 |
 | 6章 | [テスト技法「境界値分析」とは？境界値テスト3つの手順と注意点を解説\| Qbook](https://www.qbook.jp/column/646.html) | 境界値分析の手順と注意点を説明する、バルテスの記事。 |
 | 6章 | [「状態遷移図」と「状態遷移表」とは？書き方やテストのポイントを解説\| Qbook](https://www.qbook.jp/column/629.html) | 状態遷移図及び状態遷移表の書き方と状態遷移テストのポイントを説明する、バルテスの記事。 |
@@ -867,146 +867,146 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストベースの各要素と関連するテストウェア（例えば、テスト条件、リスク、テストケース）、テスト結果、検出した欠陥との間のトレーサビリティを、テストプロセス全体を通して確立、および維持することが重要である。 |
-| EV-002 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストケースと要件のトレーサビリティにより、要件がテストケースでカバーされていることを検証することができる。 |
-| EV-003 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | カバレッジの評価に加えて、優れたトレーサビリティは、変更の影響を判断することができ、テストの監査を容易にし、IT ガバナンスの基準を満たすのに役立つ。 |
-| EV-004 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト計画の作業成果物には、テスト計画書、テストスケジュール、リスクレジスター、開始基準と終了基準が含まれる。 |
-| EV-005 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト分析の作業成果物には、（優先順位を付けた）テスト条件（例えば、受け入れ基準など、4.5.2 項参照）、およびテストベース内の欠陥についての（直接修正しない場合の）欠陥レポートが含まれる。 |
-| EV-006 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト設計の作業成果物には、（優先順位を付けた）テストケース、テストチャーター、カバレッジアイテム、テストデータ要件とテスト環境要件が含まれる。 |
-| EV-007 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト実装の作業成果物には、テストプロシジャー、自動テストスクリプト、テストスイート、テストデータ、テスト実行スケジュール、およびテスト環境が含まれる。 |
-| EV-008 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト実行の作業成果物には、テスト結果記録および欠陥レポートがある（5.5 節参照）。 |
-| EV-009 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト完了の作業成果物には、テスト完了レポート（5.3.2 項参照）、後続するプロジェクトまたはイテレーションを改善するためのアクションアイテム、得られた教訓をドキュメントにしたもの、変更要求（例えば、プロダクトバックログアイテムとして）が含まれる。 |
-| EV-010 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 1 | This document specifies software test documentation templates that can be used for any organization, project or testing activity.／This document is applicable to testing in all software development lifecycle models. |
-| EV-011 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 10.90、10.93 | 注記 ISO/IEC/IEEE 29119-3:2013 ， Software and systems engineering−Software testing−Part 3: Test documentationは，追加の詳細を提供する。 |
+| EV-001 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストベースの各要素と関連するテストウェア（例えば、テスト条件、リスク、テストケース）、テスト結果、検出した欠陥との間のトレーサビリティを、テストプロセス全体を通して確立、および維持することが重要である。 |
+| EV-002 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストケースと要件のトレーサビリティにより、要件がテストケースでカバーされていることを検証することができる。 |
+| EV-003 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | カバレッジの評価に加えて、優れたトレーサビリティは、変更の影響を判断することができ、テストの監査を容易にし、IT ガバナンスの基準を満たすのに役立つ。 |
+| EV-004 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト計画の作業成果物には、テスト計画書、テストスケジュール、リスクレジスター、開始基準と終了基準が含まれる。 |
+| EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト分析の作業成果物には、（優先順位を付けた）テスト条件（例えば、受け入れ基準など、4.5.2 項参照）、およびテストベース内の欠陥についての（直接修正しない場合の）欠陥レポートが含まれる。 |
+| EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト設計の作業成果物には、（優先順位を付けた）テストケース、テストチャーター、カバレッジアイテム、テストデータ要件とテスト環境要件が含まれる。 |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト実装の作業成果物には、テストプロシジャー、自動テストスクリプト、テストスイート、テストデータ、テスト実行スケジュール、およびテスト環境が含まれる。 |
+| EV-008 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト実行の作業成果物には、テスト結果記録および欠陥レポートがある（5.5 節参照）。 |
+| EV-009 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト完了の作業成果物には、テスト完了レポート（5.3.2 項参照）、後続するプロジェクトまたはイテレーションを改善するためのアクションアイテム、得られた教訓をドキュメントにしたもの、変更要求（例えば、プロダクトバックログアイテムとして）が含まれる。 |
+| EV-010 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 1 | This document specifies software test documentation templates that can be used for any organization, project or testing activity.／This document is applicable to testing in all software development lifecycle models. |
+| EV-011 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 10.90、10.93 | 注記 ISO/IEC/IEEE 29119-3:2013 ， Software and systems engineering−Software testing−Part 3: Test documentationは，追加の詳細を提供する。 |
 | EV-012 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 1 | テストアプローチ（テスト対象機能一覧、テスト観点一覧） |
 | EV-013 | [テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 1 | テストマップとは、テスト設計仕様書でまとめた、機能一覧と観点一覧を組み合わせて表にしたものです。ただし、単に組み合わせるだけではなく、各組み合わせに対してテストの重要度を定めていく必要があります。 |
 | EV-014 | [機能動作確認一覧の作成方法とは？重要性・書き方4ステップとコツ\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00011/) 1 | 機能動作確認一覧とは、テスト観点「機能動作」について、実際のテスト対象でどのようにテストするのかを一覧にしたものです。 |
-| EV-015 | [ISTQB Glossary（日本語） “テストベース”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%99%E3%83%BC%E3%82%B9&exact_matches_first=true) | テスト分析とテスト設計のベースとして使用するあらゆる情報。 |
-| EV-016 | [ISTQB Glossary（日本語） “テスト対象”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E5%AF%BE%E8%B1%A1&exact_matches_first=true) | テストすべき作業成果物。 |
-| EV-017 | [ISTQB Glossary（日本語） “テストアイテム”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0&exact_matches_first=true) | テストプロセスで使用するテスト対象の一部分。 |
-| EV-018 | [ISTQB Glossary（日本語） “テストモデル”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%A2%E3%83%87%E3%83%AB&exact_matches_first=true) | テスト対象のコンポーネントまたはシステムをテストするために使用するテストウェアを規定するモデル。 |
-| EV-019 | [ISTQB Glossary（日本語） “カバレッジアイテム”](https://glossary.istqb.org/ja_JP/search?term=%E3%82%AB%E3%83%90%E3%83%AC%E3%83%83%E3%82%B8%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0&exact_matches_first=true) | テスト技法を使用して、1つ以上のテスト条件から導出される属性または属性の組み合わせ。テスト実行の完全性を測定するために使用する。 |
-| EV-020 | [ISTQB Glossary（日本語） “テストケース”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%82%B1%E3%83%BC%E3%82%B9&exact_matches_first=true) | 実行事前条件、入力値、アクション（適用可能な場合）、期待結果、および実行事後条件のセットであり、テスト条件に基づいて開発されたもの。 |
-| EV-021 | [ISTQB Glossary（日本語） “テストプロシジャー”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%97%E3%83%AD%E3%82%B7%E3%82%B8%E3%83%A3%E3%83%BC&exact_matches_first=true) | 複数のテストケースの実行順序。最初の事前条件や実行後の終了活動をセットアップするために必要な関連するアクションも含む。 |
-| EV-022 | [ISTQB Glossary（日本語） “期待結果”](https://glossary.istqb.org/ja_JP/search?term=%E6%9C%9F%E5%BE%85%E7%B5%90%E6%9E%9C&exact_matches_first=true) | 特定の条件下で、仕様や他の情報から期待できるコンポーネントやシステムの観測可能な振る舞い。 |
-| EV-023 | [ISTQB Glossary（日本語） “実際の結果”](https://glossary.istqb.org/ja_JP/search?term=%E5%AE%9F%E9%9A%9B%E3%81%AE%E7%B5%90%E6%9E%9C&exact_matches_first=true) | コンポーネントやシステムをテストしたときに、生じた／観察された振る舞い。 |
-| EV-024 | [ISTQB Glossary（日本語） “テスト結果記録”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%B5%90%E6%9E%9C%E8%A8%98%E9%8C%B2&exact_matches_first=true) | テスト実行の詳細を時系列的に記録したもの。 |
-| EV-025 | [ISTQB Glossary（日本語） “テスト環境”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%92%B0%E5%A2%83&exact_matches_first=true) | テストの実行に必要なハードウェア、インスツルメンテーション、シミュレータ、ソフトウェアツール、その他の支援要素を含む環境。 |
-| EV-026 | [ISTQB Glossary（日本語） “開始基準”](https://glossary.istqb.org/ja_JP/search?term=%E9%96%8B%E5%A7%8B%E5%9F%BA%E6%BA%96&exact_matches_first=true) | 定義したタスクを公的に開始するための基準となる条件のセット。 |
-| EV-027 | [ISTQB Glossary（日本語） “終了基準”](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%82%E4%BA%86%E5%9F%BA%E6%BA%96&exact_matches_first=true) | 定義したタスクを公式に終了するための基準となる条件のセット。 |
-| EV-028 | [ISTQB Glossary（日本語） “テスト完了”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E5%AE%8C%E4%BA%86&exact_matches_first=true) | テストウェアを後続のテストで使用できるようにし、テスト環境を十分に満足できる状態にし、テスト結果を関連するステークホルダーに伝える活動。 |
-| EV-029 | [ISTQB Glossary（日本語） “不正”](https://glossary.istqb.org/ja_JP/search?term=%E4%B8%8D%E6%AD%A3&exact_matches_first=true) | 期待から逸脱した状態。 |
-| EV-030 | [ISTQB Glossary（日本語） “欠陥”](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5&exact_matches_first=true) | 作業成果物に存在する、要件または仕様を満たさない、または意図した使用を妨げる不備または欠点。 |
-| EV-031 | [ISTQB Glossary（日本語） “欠陥レポート”](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88&exact_matches_first=true) | 欠陥の発生、特性、およびステータスを報告するドキュメント。 |
-| EV-032 | [ISTQB Glossary（日本語） “重要度”](https://glossary.istqb.org/ja_JP/search?term=%E9%87%8D%E8%A6%81%E5%BA%A6&exact_matches_first=true) | コンポーネントやシステムの開発、また運用に対し欠陥が与える影響の度合。 |
-| EV-033 | [ISTQB Glossary（日本語） “優先度”](https://glossary.istqb.org/ja_JP/search?term=%E5%84%AA%E5%85%88%E5%BA%A6&exact_matches_first=true) | あるアイテム（たとえば、欠陥）に割り当てた（ビジネス上の）重要さのレベル。 |
-| EV-034 | [ISTQB Glossary（日本語） “リスクレベル”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%AA%E3%82%B9%E3%82%AF%E3%83%AC%E3%83%99%E3%83%AB&exact_matches_first=true) | 影響度と可能性に基づいて定義したリスクの尺度。 |
-| EV-035 | [ISTQB Glossary（日本語） “確認テスト”](https://glossary.istqb.org/ja_JP/search?term=%E7%A2%BA%E8%AA%8D%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | 変更関連テストの一種。欠陥を修正した後に実行し、それらの欠陥により引き起こされていた故障が発生しなくなっていることを確認する。 |
-| EV-036 | [ISTQB Glossary（日本語） “リグレッションテスト”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%AA%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | ソフトウェアの変更されていない領域で欠陥が混入している、もしくは露呈していることを検出するための、変更関連のテストの一種。 |
-| EV-037 | [ISTQB Glossary（日本語） “テストチャーター”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) | テストセッションのゴールや目的を記述したドキュメント。 |
+| EV-015 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%99%E3%83%BC%E3%82%B9&exact_matches_first=true) “テストベース” | テスト分析とテスト設計のベースとして使用するあらゆる情報。 |
+| EV-016 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E5%AF%BE%E8%B1%A1&exact_matches_first=true) “テスト対象” | テストすべき作業成果物。 |
+| EV-017 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0&exact_matches_first=true) “テストアイテム” | テストプロセスで使用するテスト対象の一部分。 |
+| EV-018 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%A2%E3%83%87%E3%83%AB&exact_matches_first=true) “テストモデル” | テスト対象のコンポーネントまたはシステムをテストするために使用するテストウェアを規定するモデル。 |
+| EV-019 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%82%AB%E3%83%90%E3%83%AC%E3%83%83%E3%82%B8%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0&exact_matches_first=true) “カバレッジアイテム” | テスト技法を使用して、1つ以上のテスト条件から導出される属性または属性の組み合わせ。テスト実行の完全性を測定するために使用する。 |
+| EV-020 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%82%B1%E3%83%BC%E3%82%B9&exact_matches_first=true) “テストケース” | 実行事前条件、入力値、アクション（適用可能な場合）、期待結果、および実行事後条件のセットであり、テスト条件に基づいて開発されたもの。 |
+| EV-021 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%97%E3%83%AD%E3%82%B7%E3%82%B8%E3%83%A3%E3%83%BC&exact_matches_first=true) “テストプロシジャー” | 複数のテストケースの実行順序。最初の事前条件や実行後の終了活動をセットアップするために必要な関連するアクションも含む。 |
+| EV-022 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%9C%9F%E5%BE%85%E7%B5%90%E6%9E%9C&exact_matches_first=true) “期待結果” | 特定の条件下で、仕様や他の情報から期待できるコンポーネントやシステムの観測可能な振る舞い。 |
+| EV-023 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%AE%9F%E9%9A%9B%E3%81%AE%E7%B5%90%E6%9E%9C&exact_matches_first=true) “実際の結果” | コンポーネントやシステムをテストしたときに、生じた／観察された振る舞い。 |
+| EV-024 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%B5%90%E6%9E%9C%E8%A8%98%E9%8C%B2&exact_matches_first=true) “テスト結果記録” | テスト実行の詳細を時系列的に記録したもの。 |
+| EV-025 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%92%B0%E5%A2%83&exact_matches_first=true) “テスト環境” | テストの実行に必要なハードウェア、インスツルメンテーション、シミュレータ、ソフトウェアツール、その他の支援要素を含む環境。 |
+| EV-026 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E9%96%8B%E5%A7%8B%E5%9F%BA%E6%BA%96&exact_matches_first=true) “開始基準” | 定義したタスクを公的に開始するための基準となる条件のセット。 |
+| EV-027 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%82%E4%BA%86%E5%9F%BA%E6%BA%96&exact_matches_first=true) “終了基準” | 定義したタスクを公式に終了するための基準となる条件のセット。 |
+| EV-028 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E5%AE%8C%E4%BA%86&exact_matches_first=true) “テスト完了” | テストウェアを後続のテストで使用できるようにし、テスト環境を十分に満足できる状態にし、テスト結果を関連するステークホルダーに伝える活動。 |
+| EV-029 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E4%B8%8D%E6%AD%A3&exact_matches_first=true) “不正” | 期待から逸脱した状態。 |
+| EV-030 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5&exact_matches_first=true) “欠陥” | 作業成果物に存在する、要件または仕様を満たさない、または意図した使用を妨げる不備または欠点。 |
+| EV-031 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88&exact_matches_first=true) “欠陥レポート” | 欠陥の発生、特性、およびステータスを報告するドキュメント。 |
+| EV-032 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E9%87%8D%E8%A6%81%E5%BA%A6&exact_matches_first=true) “重要度” | コンポーネントやシステムの開発、また運用に対し欠陥が与える影響の度合。 |
+| EV-033 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%84%AA%E5%85%88%E5%BA%A6&exact_matches_first=true) “優先度” | あるアイテム（たとえば、欠陥）に割り当てた（ビジネス上の）重要さのレベル。 |
+| EV-034 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%AA%E3%82%B9%E3%82%AF%E3%83%AC%E3%83%99%E3%83%AB&exact_matches_first=true) “リスクレベル” | 影響度と可能性に基づいて定義したリスクの尺度。 |
+| EV-035 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E7%A2%BA%E8%AA%8D%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “確認テスト” | 変更関連テストの一種。欠陥を修正した後に実行し、それらの欠陥により引き起こされていた故障が発生しなくなっていることを確認する。 |
+| EV-036 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%AA%E3%82%B0%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “リグレッションテスト” | ソフトウェアの変更されていない領域で欠陥が混入している、もしくは露呈していることを検出するための、変更関連のテストの一種。 |
+| EV-037 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) “テストチャーター” | テストセッションのゴールや目的を記述したドキュメント。 |
 | EV-038 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 3 | テスト観点とは、「どのような内容のテストを実施するのか」というものを表した、いわば「テストの切り口」のようなものです。 |
-| EV-039 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を検出したステップ、および/または関連するテスト結果記録、データベースダンプ、スクリーンショット、録画を含む、再現および解決を可能にする故障の説明 |
-| EV-040 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書とその内容の詳細については、ISO/IEC/IEEE 29119-3 標準で確認できる。 |
-| EV-041 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.2 | 7.2 Test plan／7.2.2 Context of testing／7.2.3 Assumptions and constraints／7.2.4 Stakeholders／7.2.5 Testing communication／7.2.6 Risk register／7.2.7 Test strategy／7.2.8 Testing activities and estimates／7.2.9 Staffing／7.2.10 Schedule |
-| EV-042 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.5、8.6 | 8.5 Test data requirements／8.5.3 Description／8.5.4 Responsibility／8.5.5 Period needed／8.5.6 Resetting needs／8.5.7 Archiving or disposal／8.6 Test environment requirements／8.6.3 Test environment item／8.6.4 Description／8.6.5 Responsibility／8.6.6 Period needed |
-| EV-043 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.2 | 8.2 Test model specification／8.2.2 Unique identifier／8.2.3 Objective／8.2.4 Priority／8.2.5 Test strategy extract／8.2.6 Test model／8.2.7 Traceability |
-| EV-044 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト分析は、テストベースを分析して、テスト可能なフィーチャーを識別し、関連するテスト条件を定義して優先順位を付けるとともに、関連するリスクとリスクレベルを分析することを含む |
-| EV-045 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | この活動には、多くの場合、テストケースの入力を指定するためのガイドとして機能するカバレッジアイテムの識別が含まれる。 |
-| EV-046 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
-| EV-047 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
-| EV-048 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.9 | 8.9 Actual results and test result／8.9.2 Actual results／8.9.3 Test result |
-| EV-049 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.10 | 8.10 Test execution log／8.10.2 Unique identifier／8.10.3 Date/time／8.10.4 Description／8.10.5 Impact |
-| EV-050 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.11 | 8.11 Test incident report／8.11.2 Timing information／8.11.3 Originator／8.11.4 Context／8.11.5 Description of the incident／8.11.6 Originator’s assessment of severity／8.11.7 Originator’s assessment of priority／8.11.8 Risk／8.11.9 Status of the incident |
-| EV-051 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥レポートのドキュメントテンプレートと欠陥レポートの例は、ISO/IEC/IEEE 29119-3 標準で確認できる。この標準では、欠陥レポートはインシデントレポートと呼ぶ。 |
-| EV-052 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
-| EV-053 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
-| EV-054 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | ISO/IEC/IEEE 29119-3 標準には、テスト進捗レポート（テストステータスレポートと呼ばれる）とテスト完了レポートのテンプレートと例が含まれる。 |
-| EV-055 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テストのモニタリングとコントロールの作業成果物には、テスト進捗レポート(5.3.2 項参照)、コントロールのための指示の文書化（5.3 節参照）、リスク情報（5.2 節参照）が含まれる。 |
-| EV-056 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.4 | 7.4 Test completion report／7.4.2 Summary of testing performed／7.4.3 Deviations from planned testing／7.4.4 Test completion evaluation／7.4.5 Factors that blocked progress／7.4.6 Test measures／7.4.7 Residual risks／7.4.8 Test deliverables／7.4.9 Reusable test assets／7.4.10 Lessons learned |
-| EV-057 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストでは、活動を体系的にするためにセッションベースドテストを使用する場合がある。セッションベースドアプローチでは、探索的テストをあらかじめ決められた時間枠内で行う。テスト担当者はテスト目的を含むテストチャーターに従ってテスト実行をする。 |
-| EV-058 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 4.1.1 | Test documentation shall be considered as conforming if it is available in an electronic format (e.g. records in a test management tool or spreadsheet), divided into separate documents, or combined with other documents into one document. |
-| EV-059 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 5.1 | 情報項目は，それが発行されてはいないけれども参照のためのリポジトリの中で利用できる場合，別々の文書若しくは巻号に分割されている場合，又は他の情報項目と結合されて一つの文書となっている場合には，適合性を主張できると考えなければならない。 |
-| EV-060 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 5.1 | 修整の場合には，この規格で与えた情報項目は，修正（追加，結合又は名称変更）してもよい。 |
-| EV-061 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト設計は、テスト条件をテストケースやその他のテストウェア（テストチャーターなど）に落とし込む作業を含む。 |
+| EV-039 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を検出したステップ、および/または関連するテスト結果記録、データベースダンプ、スクリーンショット、録画を含む、再現および解決を可能にする故障の説明 |
+| EV-040 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書とその内容の詳細については、ISO/IEC/IEEE 29119-3 標準で確認できる。 |
+| EV-041 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.2 | 7.2 Test plan／7.2.2 Context of testing／7.2.3 Assumptions and constraints／7.2.4 Stakeholders／7.2.5 Testing communication／7.2.6 Risk register／7.2.7 Test strategy／7.2.8 Testing activities and estimates／7.2.9 Staffing／7.2.10 Schedule |
+| EV-042 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.5、8.6 | 8.5 Test data requirements／8.5.3 Description／8.5.4 Responsibility／8.5.5 Period needed／8.5.6 Resetting needs／8.5.7 Archiving or disposal／8.6 Test environment requirements／8.6.3 Test environment item／8.6.4 Description／8.6.5 Responsibility／8.6.6 Period needed |
+| EV-043 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.2 | 8.2 Test model specification／8.2.2 Unique identifier／8.2.3 Objective／8.2.4 Priority／8.2.5 Test strategy extract／8.2.6 Test model／8.2.7 Traceability |
+| EV-044 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト分析は、テストベースを分析して、テスト可能なフィーチャーを識別し、関連するテスト条件を定義して優先順位を付けるとともに、関連するリスクとリスクレベルを分析することを含む |
+| EV-045 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | この活動には、多くの場合、テストケースの入力を指定するためのガイドとして機能するカバレッジアイテムの識別が含まれる。 |
+| EV-046 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
+| EV-047 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
+| EV-048 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.9 | 8.9 Actual results and test result／8.9.2 Actual results／8.9.3 Test result |
+| EV-049 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.10 | 8.10 Test execution log／8.10.2 Unique identifier／8.10.3 Date/time／8.10.4 Description／8.10.5 Impact |
+| EV-050 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.11 | 8.11 Test incident report／8.11.2 Timing information／8.11.3 Originator／8.11.4 Context／8.11.5 Description of the incident／8.11.6 Originator’s assessment of severity／8.11.7 Originator’s assessment of priority／8.11.8 Risk／8.11.9 Status of the incident |
+| EV-051 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥レポートのドキュメントテンプレートと欠陥レポートの例は、ISO/IEC/IEEE 29119-3 標準で確認できる。この標準では、欠陥レポートはインシデントレポートと呼ぶ。 |
+| EV-052 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
+| EV-053 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
+| EV-054 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | ISO/IEC/IEEE 29119-3 標準には、テスト進捗レポート（テストステータスレポートと呼ばれる）とテスト完了レポートのテンプレートと例が含まれる。 |
+| EV-055 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テストのモニタリングとコントロールの作業成果物には、テスト進捗レポート(5.3.2 項参照)、コントロールのための指示の文書化（5.3 節参照）、リスク情報（5.2 節参照）が含まれる。 |
+| EV-056 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.4 | 7.4 Test completion report／7.4.2 Summary of testing performed／7.4.3 Deviations from planned testing／7.4.4 Test completion evaluation／7.4.5 Factors that blocked progress／7.4.6 Test measures／7.4.7 Residual risks／7.4.8 Test deliverables／7.4.9 Reusable test assets／7.4.10 Lessons learned |
+| EV-057 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストでは、活動を体系的にするためにセッションベースドテストを使用する場合がある。セッションベースドアプローチでは、探索的テストをあらかじめ決められた時間枠内で行う。テスト担当者はテスト目的を含むテストチャーターに従ってテスト実行をする。 |
+| EV-058 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 4.1.1 | Test documentation shall be considered as conforming if it is available in an electronic format (e.g. records in a test management tool or spreadsheet), divided into separate documents, or combined with other documents into one document. |
+| EV-059 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 5.1 | 情報項目は，それが発行されてはいないけれども参照のためのリポジトリの中で利用できる場合，別々の文書若しくは巻号に分割されている場合，又は他の情報項目と結合されて一つの文書となっている場合には，適合性を主張できると考えなければならない。 |
+| EV-060 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 5.1 | 修整の場合には，この規格で与えた情報項目は，修正（追加，結合又は名称変更）してもよい。 |
+| EV-061 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト設計は、テスト条件をテストケースやその他のテストウェア（テストチャーターなど）に落とし込む作業を含む。 |
 | EV-062 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 3-2 | そのテストケースをなぜ作成したのか、意図がわかる表現を心がけましょう。 |
 | EV-063 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 3-4 | 具体的には、各テストケースに関連する仕様書や設計書、エビデンスなどのパスやリンクを添えると良いでしょう。 |
-| EV-064 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.4 | テストアイテム（テスト対象の個々の部分）を含むすべての構成アイテムを一意に識別して、バージョンコントロール行い、変更の追跡を行い、他の構成アイテムと関連付けをして、テストプロセス全体を通してトレーサビリティを維持できる。 |
-| EV-065 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-066 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 7.3 | 計画は，次の要素を含まなければならない。／発行日及び状況／範囲／発行組織／参照（適用できる方針，法律，規格，契約，要求事項，並びに他の計画及び手順）／承認の権限／計画の目的，読者，及び範囲を含む序文／スケジュール／リスク並びにリスクの識別，リスクの査定及びリスクの軽減アクティビティ／用語集／変更手順及び履歴 |
-| EV-067 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 7.8 | 仕様は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／参照／承認の権限／本体／保証要求事項／状態，制約条件，及び特性／用語集／変更履歴 |
-| EV-068 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
+| EV-064 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.4 | テストアイテム（テスト対象の個々の部分）を含むすべての構成アイテムを一意に識別して、バージョンコントロール行い、変更の追跡を行い、他の構成アイテムと関連付けをして、テストプロセス全体を通してトレーサビリティを維持できる。 |
+| EV-065 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
+| EV-066 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.3 | 計画は，次の要素を含まなければならない。／発行日及び状況／範囲／発行組織／参照（適用できる方針，法律，規格，契約，要求事項，並びに他の計画及び手順）／承認の権限／計画の目的，読者，及び範囲を含む序文／スケジュール／リスク並びにリスクの識別，リスクの査定及びリスクの軽減アクティビティ／用語集／変更手順及び履歴 |
+| EV-067 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.8 | 仕様は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／参照／承認の権限／本体／保証要求事項／状態，制約条件，及び特性／用語集／変更履歴 |
+| EV-068 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
 | EV-069 | [技術文書作成ガイドライン](technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
-| EV-070 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 9.1 | 記録は，次の要素を含まなければならない。／記録の日付，記録された日付，及び状況／範囲／対象又はカテゴリ／発行組織／参照／本体／一意な記録識別名 |
-| EV-071 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 一意な識別子 |
-| EV-072 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を観測した日付、発行組織、起票者（役割を含む） |
-| EV-073 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 参考文献（テストケースへの言及など） |
-| EV-074 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 6.4.3.3 | ライフサイクルを通じて，システム要求事項と，利害関係者要求事項，アーキテクチャ要素，インタフェース定義，分析結果，検証手法又は技法，及び割り当てられ，分割され，導出された要求事項との間で，双方向のトレーサビリティが維持される。 |
+| EV-070 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 9.1 | 記録は，次の要素を含まなければならない。／記録の日付，記録された日付，及び状況／範囲／対象又はカテゴリ／発行組織／参照／本体／一意な記録識別名 |
+| EV-071 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 一意な識別子 |
+| EV-072 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を観測した日付、発行組織、起票者（役割を含む） |
+| EV-073 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 参考文献（テストケースへの言及など） |
+| EV-074 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) 6.4.3.3 | ライフサイクルを通じて，システム要求事項と，利害関係者要求事項，アーキテクチャ要素，インタフェース定義，分析結果，検証手法又は技法，及び割り当てられ，分割され，導出された要求事項との間で，双方向のトレーサビリティが維持される。 |
 | EV-075 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを一意に決められるIDを記載します。組織やプロジェクト等の規則に従い管理できるIDにします。 |
-| EV-076 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | テストレベルは、テスト活動の重複を避けるため、以下の代表的な属性のリストで区別する：テスト対象／テスト目的／テストベース／欠陥、および故障／アプローチと責務 |
-| EV-077 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | 受け入れテストは、妥当性確認と、デプロイの準備ができていることの実証に焦点を当てる。これは、システムがユーザーのビジネスニーズを満たしていることを意味する。 |
-| EV-078 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システムテストは、多くの場合、エンドツーエンドのタスクに対する機能テストや品質特性に対する非機能テストといったシステムやプロダクト全体の振る舞いや能力の全般に焦点を当てる。 |
-| EV-079 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システム統合テストは、テスト対象システムと他のシステム、外部サービスとのインターフェースのテストに焦点を当てる。 |
-| EV-080 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネント統合テスト（ユニット統合テストとも呼ばれる）は、コンポーネント間のインターフェース、および相互処理に焦点を当てる。 |
-| EV-081 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネントテスト（ユニットテストとも呼ばれる）は、コンポーネントを単独でテストすることに焦点を当てる。 |
-| EV-082 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 5.2.5 | 追跡可能である：要求事項は，利害関係者ニーズを表す特定の文書，上位層の要求事項，又は他の資料（例えば，商況調査又は設計検討），へ上方追跡可能である。 |
-| EV-083 | [令和5年度 秋期 応用情報技術者試験 午前 問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_qs.pdf) 問65 | システム開発の成果物が利害関係者の要件（要求事項）を満たしているという客観的な証拠を得るための検証手法として，JIS X 0166:2021（システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング）では，インスペクション，分析又はシミュレーション，デモンストレーション，テストを挙げている。 |
-| EV-084 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 6.4.2.1 | 要求事項が満たされたという客観的な証拠を得るために用いられる四つの標準的な検証手法がある。それらは，インスペクション，分析又はシミュレーション，デモンストレーション，及びテストである。 |
-| EV-085 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 6.4.2.1 | 検証手法は文書化することが望ましい。文書化には，要求事項検証・要求事項追跡可能性マトリクス，又は検証計画の中の検証記述が含まれる。 |
-| EV-086 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、テスト目的を達成するための手段やスケジュールを文書化する |
-| EV-087 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、実施したテスト活動が、確立した基準を満たすことを保証するのに役立つ |
-| EV-088 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、チームメンバーやステークホルダーとのコミュニケーション手段としての役割を担う |
-| EV-089 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | 典型的なテスト計画書の内容は以下の通りである：テストの概要（例えば、スコープ、テスト対象、制約、テストベース）／テストプロジェクトの前提と制約／ステークホルダー（例えば、役割、責務、テストとの関連性、採用、必要なトレーニング）／コミュニケーション（例えば、コミュニケーションの形態や頻度、ドキュメントのテンプレートなど）／リスクレジスター（プロダクトリスク、プロジェクトリスクなど）／テストアプローチ（例：テストレベル、テストタイプ、テスト技法、テスト成果物、開始基準と終了基準、テストの独立性、収集すべきメトリクス、テストデータ要件、テスト環境要件、組織のテストポリシーやテスト戦略からの逸脱など）／予算とスケジュール |
-| EV-090 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | これらのテスト活動は、通常、システムやプロジェクトに合わせて調整する必要がある。 |
-| EV-091 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | カバレッジ基準は、テスト目的がどの程度達成しているか示す活動を遂行するための KPI として機能する |
-| EV-092 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.3 | その結果は、以下のように使用する：実施するテスト範囲の決定／該当するテストレベルの決定と、実施するテストタイプの提案／採用するテスト技法と達成すべきカバレッジの決定／各タスクに必要なテスト工数の見積り／重要な欠陥をできるだけ早く発見するためのテストの優先順位づけ |
-| EV-093 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.2 | ソフトウェアテストでは、一般的にプロジェクトリスクとプロダクトリスクの2つのタイプのリスクに関心を持つことが多い。 |
-| EV-094 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.1 | リスクの可能性-リスクが顕在化する確率（0 より大きく 1 より小さい）／リスクの影響（損害）-この顕在化がもたらす結果／これら 2 つの要素は、リスクの尺度であるリスクレベルを表す。 |
-| EV-095 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.3 | リスク識別は、リスクの包括的なリストを作成することである。ステークホルダーは、ブレーンストーミング、ワークショップ、インタビュー、特性要因図など、さまざまな手法やツールを用いてリスクを識別することができる。 |
-| EV-096 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.1 | エラー推測は、エラー、欠陥、故障の発生をテスト担当者の以下の知識に基づいて予測する技法である。／アプリケーションの過去の動作状況／開発担当者が起こしやすいエラーの種類と、そのエラーに起因する欠陥の種類／他の類似アプリケーションで発生した故障の種類 |
-| EV-097 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.1 | 一般に、エラー、欠陥および故障は、入力（例えば、正しい入力が受け付けられない、パラメーターの誤りまたは不足）、出力（例えば、誤った形式、誤った結果）、論理（例えば、条件の不足、誤った演算子）、計算（例えば、誤ったオペランド、誤った計算）、インターフェース（例えば、パラメーターの不一致、互換性のない型）またはデータ（例えば、誤った初期化、誤った型）に関連することがある。 |
-| EV-098 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | BVA では、パーティションの境界値に着目する。これは、開発担当者が境界値に関するエラーを起こしやすいためである。 |
-| EV-099 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | まず、リグレッションテストの拡張を最適化するため、影響度分析を行うことが望ましい。影響度分析は、ソフトウェアのどの部分に影響が及ぶかを示す。 |
-| EV-100 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.4 | テストによるプロダクトリスクの軽減のために取り得る行動は、以下の通りである：リスクタイプに適した経験やスキルのレベルを持つテスト担当者を選ぶ／適切なレベルのテストの独立性を適用する／レビューの実施と静的解析の実施／適切なテスト技法とカバレッジレベルの適用／影響を受ける品質特性に対応した適切なテストタイプを適用する／リグレッションテストを含む動的テストの実施 |
-| EV-101 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.4 | 非形式的なレビューから形式的なレビューまで、さまざまなタイプのレビューが存在する。／非形式的レビュー／ウォークスルー／テクニカルレビュー／インスペクション |
-| EV-102 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.4 | 必要な形式的レベルは、従う SDLC、開発プロセスの成熟度、レビューされる作業成果物の重要性と複雑度、法的または規制上の要件、および監査証跡の必要性などの要因に依存する。 |
-| EV-103 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | どのホワイトボックステスト技法を使用するかの選択は、一般的にテスト対象の性質とその認識されるリスクに基づく。 |
-| EV-104 | [ISTQB Glossary（日本語） “統合テスト”](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%B1%E5%90%88%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | 統合テスト（integration testing）：コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。／コンポーネント統合テスト：複数コンポーネントの統合テスト。／システム統合テスト：複数システムの統合テスト。 |
-| EV-105 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.2 | 機能テストでは、コンポーネント、およびシステムが実行する機能を評価する。／非機能テストでは、コンポーネント、およびシステムが実行する機能特性以外の属性を評価する。 |
-| EV-106 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.2 | ISO/IEC 25010 標準では、非機能ソフトウェア品質特性について、以下のように分類している：性能効率性／互換性／使用性／信頼性／セキュリティ／保守性／移植性 |
-| EV-107 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | テストには確認テストやリグレッションテストも含めるべきである。 |
-| EV-108 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.1 | テストでは検証、つまり指定されている要件をシステムが満たすかどうかを確認することに加えて、妥当性確認も行う。妥当性確認では、ユーザーやその他のステークホルダーのニーズを運用環境でシステムが満たしていることを確認する。 |
-| EV-109 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 同値分割法(EP)は、ある特定のパーティションのすべての要素がテスト対象によって同等に処理されることを想定して、データをパーティション（これを同値パーティションと呼ぶ）に分割する。 |
-| EV-110 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 同値パーティションは、入力、出力、構成アイテム、内部値、時間関連の値、インターフェースパラメーターなど、テスト対象に関連するあらゆるデータ要素について識別できる。 |
-| EV-111 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 境界値分析（BVA）は、同値パーティションの境界を確認することに基づいた技法である。したがって、BVA は順序性のあるパーティションにのみ使用できる。 |
-| EV-112 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルは、条件のさまざまな組み合わせがどのようにさまざまな結果をもたらすかを仕様化しているシステム要件の実装をテストするために使用する。 |
-| EV-113 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図は、システムの取り得る状態と有効な遷移を示すことで、システムの振る舞いをモデル化する。 |
-| EV-114 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態表は、状態遷移図に相当するモデルである。行は状態を表し、列はイベント（存在する場合はガード条件）を表す。テーブルの項目（セル）は遷移を表し、ターゲット状態、ガード条件、および定義されている場合は結果のアクションを含む。 |
-| EV-115 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | ソフトウェアの故障の中には、パラメーター値の特定の組み合わせから発生するものがあり、相互作用の故障として知られている。 |
+| EV-076 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | テストレベルは、テスト活動の重複を避けるため、以下の代表的な属性のリストで区別する：テスト対象／テスト目的／テストベース／欠陥、および故障／アプローチと責務 |
+| EV-077 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | 受け入れテストは、妥当性確認と、デプロイの準備ができていることの実証に焦点を当てる。これは、システムがユーザーのビジネスニーズを満たしていることを意味する。 |
+| EV-078 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システムテストは、多くの場合、エンドツーエンドのタスクに対する機能テストや品質特性に対する非機能テストといったシステムやプロダクト全体の振る舞いや能力の全般に焦点を当てる。 |
+| EV-079 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システム統合テストは、テスト対象システムと他のシステム、外部サービスとのインターフェースのテストに焦点を当てる。 |
+| EV-080 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネント統合テスト（ユニット統合テストとも呼ばれる）は、コンポーネント間のインターフェース、および相互処理に焦点を当てる。 |
+| EV-081 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネントテスト（ユニットテストとも呼ばれる）は、コンポーネントを単独でテストすることに焦点を当てる。 |
+| EV-082 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 5.2.5 | 追跡可能である：要求事項は，利害関係者ニーズを表す特定の文書，上位層の要求事項，又は他の資料（例えば，商況調査又は設計検討），へ上方追跡可能である。 |
+| EV-083 | [令和5年度　秋期　応用情報技術者試験　午前　問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_qs.pdf) 問65 | システム開発の成果物が利害関係者の要件（要求事項）を満たしているという客観的な証拠を得るための検証手法として，JIS X 0166:2021（システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング）では，インスペクション，分析又はシミュレーション，デモンストレーション，テストを挙げている。 |
+| EV-084 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 6.4.2.1 | 要求事項が満たされたという客観的な証拠を得るために用いられる四つの標準的な検証手法がある。それらは，インスペクション，分析又はシミュレーション，デモンストレーション，及びテストである。 |
+| EV-085 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 6.4.2.1 | 検証手法は文書化することが望ましい。文書化には，要求事項検証・要求事項追跡可能性マトリクス，又は検証計画の中の検証記述が含まれる。 |
+| EV-086 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、テスト目的を達成するための手段やスケジュールを文書化する |
+| EV-087 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、実施したテスト活動が、確立した基準を満たすことを保証するのに役立つ |
+| EV-088 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、チームメンバーやステークホルダーとのコミュニケーション手段としての役割を担う |
+| EV-089 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | 典型的なテスト計画書の内容は以下の通りである：テストの概要（例えば、スコープ、テスト対象、制約、テストベース）／テストプロジェクトの前提と制約／ステークホルダー（例えば、役割、責務、テストとの関連性、採用、必要なトレーニング）／コミュニケーション（例えば、コミュニケーションの形態や頻度、ドキュメントのテンプレートなど）／リスクレジスター（プロダクトリスク、プロジェクトリスクなど）／テストアプローチ（例：テストレベル、テストタイプ、テスト技法、テスト成果物、開始基準と終了基準、テストの独立性、収集すべきメトリクス、テストデータ要件、テスト環境要件、組織のテストポリシーやテスト戦略からの逸脱など）／予算とスケジュール |
+| EV-090 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | これらのテスト活動は、通常、システムやプロジェクトに合わせて調整する必要がある。 |
+| EV-091 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | カバレッジ基準は、テスト目的がどの程度達成しているか示す活動を遂行するための KPI として機能する |
+| EV-092 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.3 | その結果は、以下のように使用する：実施するテスト範囲の決定／該当するテストレベルの決定と、実施するテストタイプの提案／採用するテスト技法と達成すべきカバレッジの決定／各タスクに必要なテスト工数の見積り／重要な欠陥をできるだけ早く発見するためのテストの優先順位づけ |
+| EV-093 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.2 | ソフトウェアテストでは、一般的にプロジェクトリスクとプロダクトリスクの2つのタイプのリスクに関心を持つことが多い。 |
+| EV-094 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.1 | リスクの可能性-リスクが顕在化する確率（0 より大きく 1 より小さい）／リスクの影響（損害）-この顕在化がもたらす結果／これら 2 つの要素は、リスクの尺度であるリスクレベルを表す。 |
+| EV-095 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.3 | リスク識別は、リスクの包括的なリストを作成することである。ステークホルダーは、ブレーンストーミング、ワークショップ、インタビュー、特性要因図など、さまざまな手法やツールを用いてリスクを識別することができる。 |
+| EV-096 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.1 | エラー推測は、エラー、欠陥、故障の発生をテスト担当者の以下の知識に基づいて予測する技法である。／アプリケーションの過去の動作状況／開発担当者が起こしやすいエラーの種類と、そのエラーに起因する欠陥の種類／他の類似アプリケーションで発生した故障の種類 |
+| EV-097 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.1 | 一般に、エラー、欠陥および故障は、入力（例えば、正しい入力が受け付けられない、パラメーターの誤りまたは不足）、出力（例えば、誤った形式、誤った結果）、論理（例えば、条件の不足、誤った演算子）、計算（例えば、誤ったオペランド、誤った計算）、インターフェース（例えば、パラメーターの不一致、互換性のない型）またはデータ（例えば、誤った初期化、誤った型）に関連することがある。 |
+| EV-098 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | BVA では、パーティションの境界値に着目する。これは、開発担当者が境界値に関するエラーを起こしやすいためである。 |
+| EV-099 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | まず、リグレッションテストの拡張を最適化するため、影響度分析を行うことが望ましい。影響度分析は、ソフトウェアのどの部分に影響が及ぶかを示す。 |
+| EV-100 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.4 | テストによるプロダクトリスクの軽減のために取り得る行動は、以下の通りである：リスクタイプに適した経験やスキルのレベルを持つテスト担当者を選ぶ／適切なレベルのテストの独立性を適用する／レビューの実施と静的解析の実施／適切なテスト技法とカバレッジレベルの適用／影響を受ける品質特性に対応した適切なテストタイプを適用する／リグレッションテストを含む動的テストの実施 |
+| EV-101 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.4 | 非形式的なレビューから形式的なレビューまで、さまざまなタイプのレビューが存在する。／非形式的レビュー／ウォークスルー／テクニカルレビュー／インスペクション |
+| EV-102 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.4 | 必要な形式的レベルは、従う SDLC、開発プロセスの成熟度、レビューされる作業成果物の重要性と複雑度、法的または規制上の要件、および監査証跡の必要性などの要因に依存する。 |
+| EV-103 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | どのホワイトボックステスト技法を使用するかの選択は、一般的にテスト対象の性質とその認識されるリスクに基づく。 |
+| EV-104 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%B1%E5%90%88%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “統合テスト” | 統合テスト（integration testing）：コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。／コンポーネント統合テスト：複数コンポーネントの統合テスト。／システム統合テスト：複数システムの統合テスト。 |
+| EV-105 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.2 | 機能テストでは、コンポーネント、およびシステムが実行する機能を評価する。／非機能テストでは、コンポーネント、およびシステムが実行する機能特性以外の属性を評価する。 |
+| EV-106 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.2 | ISO/IEC 25010 標準では、非機能ソフトウェア品質特性について、以下のように分類している：性能効率性／互換性／使用性／信頼性／セキュリティ／保守性／移植性 |
+| EV-107 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | テストには確認テストやリグレッションテストも含めるべきである。 |
+| EV-108 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.1 | テストでは検証、つまり指定されている要件をシステムが満たすかどうかを確認することに加えて、妥当性確認も行う。妥当性確認では、ユーザーやその他のステークホルダーのニーズを運用環境でシステムが満たしていることを確認する。 |
+| EV-109 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 同値分割法(EP)は、ある特定のパーティションのすべての要素がテスト対象によって同等に処理されることを想定して、データをパーティション（これを同値パーティションと呼ぶ）に分割する。 |
+| EV-110 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 同値パーティションは、入力、出力、構成アイテム、内部値、時間関連の値、インターフェースパラメーターなど、テスト対象に関連するあらゆるデータ要素について識別できる。 |
+| EV-111 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 境界値分析（BVA）は、同値パーティションの境界を確認することに基づいた技法である。したがって、BVA は順序性のあるパーティションにのみ使用できる。 |
+| EV-112 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルは、条件のさまざまな組み合わせがどのようにさまざまな結果をもたらすかを仕様化しているシステム要件の実装をテストするために使用する。 |
+| EV-113 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図は、システムの取り得る状態と有効な遷移を示すことで、システムの振る舞いをモデル化する。 |
+| EV-114 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態表は、状態遷移図に相当するモデルである。行は状態を表し、列はイベント（存在する場合はガード条件）を表す。テーブルの項目（セル）は遷移を表し、ターゲット状態、ガード条件、および定義されている場合は結果のアクションを含む。 |
+| EV-115 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | ソフトウェアの故障の中には、パラメーター値の特定の組み合わせから発生するものがあり、相互作用の故障として知られている。 |
 | EV-116 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 1 | 組合せテストでは、テスト対象における条件を「因子」、各条件が取りうるパターンを「水準」と呼びます。 |
-| EV-117 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストは、現実的なシナリオの中でテストアイテムの振る舞いを評価する。 |
-| EV-118 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 本シラバスでは、アクティビティ図とユースケースの2つのモデルについて説明する。 |
-| EV-119 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストは、仕様がほとんどなかったり、不十分であったり、テストのスケジュールに余裕がなかったりする場合に役立つ。 |
-| EV-120 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | テスト対象に対して要求されるホワイトボックスカバレッジを指定する場合、カバレッジ基準を 1 つだけ指定することが必要となる。（例えば、100%のステートメントカバレッジと 100%の MC/DC の両方を要求する必要はない）。 |
-| EV-121 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジを完全に達成すると、全状態カバレッジを完全に保証する。全遷移カバレッジを達成することは、全状態カバレッジと有効遷移カバレッジの両方を保証することになる。 |
-| EV-122 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 3 値 BVA は、2 値 BVA では見落とされた欠陥を検出する可能性があるため、2 値 BVA よりも厳密である。 |
-| EV-123 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | カバレッジは、少なくとも 1 つのテストケースによって通したパーティションの数を、識別されたパーティションの総数で割った値として測定し、パーセンテージで表す。 |
-| EV-124 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.1 | テスト技法は、比較的少ないながらも十分なテストケースのセットを体系的に開発するのに役立つ。また、テスト技法は、テスト担当者がテスト分析やテスト設計の際に、テスト条件を定義し、カバレッジアイテムを識別し、テストデータを識別するのに役立つ。 |
-| EV-125 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | システムに対して達成すべきホワイトボックスのカバレッジレベルを決める際は、システムのさまざまな部分に対してそれぞれ異なったレベルを定義するのがごく普通であることに留意する。これは、システムの異なる部分がリスクに与える影響が異なるためである。 |
-| EV-126 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | 契約 - 契約上、特定のレベルのカバレッジを達成することが要件となっている場合／顧客 - 例えばテスト計画の一部として、顧客が特定のカバレッジレベルを要求した場合／規制の標準 - 一部の産業分野（例えば、金融）では、要求されるホワイトボックスのカバレッジ基準を定義する規制の標準をミッションクリティカルシステムへ適用する。／テスト戦略 - 組織のテスト戦略にホワイトボックスコードカバレッジの要件が規定されている場合 |
-| EV-127 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | しかし、通常、ブラックボックステスト技法を、最初に適用し、その後、カバレッジを測定し、要求したホワイトボックスのカバレッジレベルを達成しなかった場合にのみ、ホワイトボックステスト技法を使用する。 |
-| EV-128 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.3.3 | 一方、弱点としては、ソフトウェアが 1 つまたは複数の要件を実装していない場合、ホワイトボックステストでは、結果として生じる欠落を欠陥として検出できない可能性がある（Watson 1996）。 |
-| EV-129 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | ホワイトボックスカバレッジの要求レベルを指定する場合は、100%で指定するのが良い。／ISO 29119-4 で規定されているものでは、実行不可能なカバレッジアイテムを計算から除外できるため、カバレッジ 100%を達成可能な目標にすることができる。 |
-| EV-130 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.2 | ステートメントカバレッジを完全に達成することは、テストされるすべてのコードに対して最低限考慮されるべきだが、実際には必ずしも可能ではない。 |
-| EV-131 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | このシラバスで扱うホワイトボックステスト技法では、ブランチカバレッジとデシジョンカバレッジはステートメントカバレッジを包含し、MC/DC はデシジョンカバレッジとブランチカバレッジを包含し、複合条件カバレッジは MC/DC を包含して |
-| EV-132 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.3 | このレベルのカバレッジは、テストされるコードが重要、あるいはクリティカルである場合に考慮されるべきである |
-| EV-133 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
-| EV-134 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
-| EV-135 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.5 | この技法は、リスクの高いソフトウェアや、長時間クラッシュすることなく確実に動作することが求められる組込みソフトウェアなどのテストに用いられる。 |
-| EV-136 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準では、ある活動を行うための事前条件を定義する。 |
-| EV-137 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 終了基準では、活動の完了を宣言するために何を達成しなければならないかを定義する。 |
-| EV-138 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 典型的な終了基準には、徹底度の測定（達成されたカバレッジレベル、未解決欠陥の数、欠陥密度、不合格になったテストケースの数など）、および完了基準（計画したテストが実行された、静的テストを実行した、発見したすべての欠陥がレポートされた、すべてのリグレッションテストが自動化されたなど）などがある。 |
+| EV-117 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストは、現実的なシナリオの中でテストアイテムの振る舞いを評価する。 |
+| EV-118 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 本シラバスでは、アクティビティ図とユースケースの2つのモデルについて説明する。 |
+| EV-119 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストは、仕様がほとんどなかったり、不十分であったり、テストのスケジュールに余裕がなかったりする場合に役立つ。 |
+| EV-120 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | テスト対象に対して要求されるホワイトボックスカバレッジを指定する場合、カバレッジ基準を 1 つだけ指定することが必要となる。（例えば、100%のステートメントカバレッジと 100%の MC/DC の両方を要求する必要はない）。 |
+| EV-121 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジを完全に達成すると、全状態カバレッジを完全に保証する。全遷移カバレッジを達成することは、全状態カバレッジと有効遷移カバレッジの両方を保証することになる。 |
+| EV-122 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 3 値 BVA は、2 値 BVA では見落とされた欠陥を検出する可能性があるため、2 値 BVA よりも厳密である。 |
+| EV-123 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | カバレッジは、少なくとも 1 つのテストケースによって通したパーティションの数を、識別されたパーティションの総数で割った値として測定し、パーセンテージで表す。 |
+| EV-124 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.1 | テスト技法は、比較的少ないながらも十分なテストケースのセットを体系的に開発するのに役立つ。また、テスト技法は、テスト担当者がテスト分析やテスト設計の際に、テスト条件を定義し、カバレッジアイテムを識別し、テストデータを識別するのに役立つ。 |
+| EV-125 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | システムに対して達成すべきホワイトボックスのカバレッジレベルを決める際は、システムのさまざまな部分に対してそれぞれ異なったレベルを定義するのがごく普通であることに留意する。これは、システムの異なる部分がリスクに与える影響が異なるためである。 |
+| EV-126 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | 契約 - 契約上、特定のレベルのカバレッジを達成することが要件となっている場合／顧客 - 例えばテスト計画の一部として、顧客が特定のカバレッジレベルを要求した場合／規制の標準 - 一部の産業分野（例えば、金融）では、要求されるホワイトボックスのカバレッジ基準を定義する規制の標準をミッションクリティカルシステムへ適用する。／テスト戦略 - 組織のテスト戦略にホワイトボックスコードカバレッジの要件が規定されている場合 |
+| EV-127 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | しかし、通常、ブラックボックステスト技法を、最初に適用し、その後、カバレッジを測定し、要求したホワイトボックスのカバレッジレベルを達成しなかった場合にのみ、ホワイトボックステスト技法を使用する。 |
+| EV-128 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.3.3 | 一方、弱点としては、ソフトウェアが 1 つまたは複数の要件を実装していない場合、ホワイトボックステストでは、結果として生じる欠落を欠陥として検出できない可能性がある（Watson 1996）。 |
+| EV-129 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | ホワイトボックスカバレッジの要求レベルを指定する場合は、100%で指定するのが良い。／ISO 29119-4 で規定されているものでは、実行不可能なカバレッジアイテムを計算から除外できるため、カバレッジ 100%を達成可能な目標にすることができる。 |
+| EV-130 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.2 | ステートメントカバレッジを完全に達成することは、テストされるすべてのコードに対して最低限考慮されるべきだが、実際には必ずしも可能ではない。 |
+| EV-131 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | このシラバスで扱うホワイトボックステスト技法では、ブランチカバレッジとデシジョンカバレッジはステートメントカバレッジを包含し、MC/DC はデシジョンカバレッジとブランチカバレッジを包含し、複合条件カバレッジは MC/DC を包含して |
+| EV-132 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.3 | このレベルのカバレッジは、テストされるコードが重要、あるいはクリティカルである場合に考慮されるべきである |
+| EV-133 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
+| EV-134 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
+| EV-135 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.5 | この技法は、リスクの高いソフトウェアや、長時間クラッシュすることなく確実に動作することが求められる組込みソフトウェアなどのテストに用いられる。 |
+| EV-136 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準では、ある活動を行うための事前条件を定義する。 |
+| EV-137 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 終了基準では、活動の完了を宣言するために何を達成しなければならないかを定義する。 |
+| EV-138 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 典型的な終了基準には、徹底度の測定（達成されたカバレッジレベル、未解決欠陥の数、欠陥密度、不合格になったテストケースの数など）、および完了基準（計画したテストが実行された、静的テストを実行した、発見したすべての欠陥がレポートされた、すべてのリグレッションテストが自動化されたなど）などがある。 |
 | EV-139 | [テスト計画書とは？テンプレート(29119規格対応)の書き方11ステップを解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0002/lessons/6664-2/) 3 | テスト中断/再開基準には、対象のテスト活動を中断、再開するための基準を指定します。／テスト活動を中断・再開する権限を誰が持っているのかを特定します。 |
-| EV-140 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テストメトリクスは、計画したスケジュールや予算に対する進捗状況、テスト対象の現在の品質、テスト目的やイテレーションゴールに対するテスト活動の有効性を示すために収集する。 |
+| EV-140 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テストメトリクスは、計画したスケジュールや予算に対する進捗状況、テスト対象の現在の品質、テスト目的やイテレーションゴールに対するテスト活動の有効性を示すために収集する。 |
 | EV-141 | [テスト計画書とは？テンプレート(29119規格対応)の書き方11ステップを解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0002/lessons/6664-2/) 3 | また、開発規模やコードステップ数など、開発からの情報提供が必要なものがある場合、事前に情報提供が可能か確認します。 |
 | EV-142 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 1 | テスト設計仕様書は、テスト計画書を基に作成します。 |
 | EV-143 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 冒頭 | そのテスト対象の全体を見据え、上記を明確化し、テストの指針や骨格を定めることにあります。 |
@@ -1033,72 +1033,72 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | EV-164 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう\| Qbook](https://www.qbook.jp/column/744.html) 本文 | 適用できない箇所には「－」などを記載し、テスト実施を行わないことが分かるようにします。 |
 | EV-165 | [テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 2 | その理由が「テストできない観点だから」だったのか、「観点を考えるのが抜けてしまっていた」からなのかがわかりません。 |
 | EV-166 | [機能動作確認一覧の作成方法とは？重要性・書き方4ステップとコツ\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00011/) 3 | 確認内容は、「～の時（場合）に、～すると（しても）、～すること（しないこと）」というように、「条件」と「入力」と「出力」の内容が分かるように記載してください。 |
-| EV-167 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.1 | ブラックボックステスト技法（仕様ベース技法とも呼ばれる）は、テスト対象の内部構造を参照することなく、仕様上の振る舞いの分析に基づくものである。 |
-| EV-168 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テストベースとテスト対象を評価し、それらに含まれている可能性のある欠陥を識別したり、試験性のアセスメントをしたりする。 |
-| EV-169 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | また、要件の相違点や矛盾を発見するのにも役立つ。 |
-| EV-170 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | ほとんどのブラックボックステスト技法と同様に、状態遷移テストは、モデリング中に仕様書の欠陥を検出することで、欠陥予防に貢献する。 |
+| EV-167 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.1 | ブラックボックステスト技法（仕様ベース技法とも呼ばれる）は、テスト対象の内部構造を参照することなく、仕様上の振る舞いの分析に基づくものである。 |
+| EV-168 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テストベースとテスト対象を評価し、それらに含まれている可能性のある欠陥を識別したり、試験性のアセスメントをしたりする。 |
+| EV-169 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | また、要件の相違点や矛盾を発見するのにも役立つ。 |
+| EV-170 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | ほとんどのブラックボックステスト技法と同様に、状態遷移テストは、モデリング中に仕様書の欠陥を検出することで、欠陥予防に貢献する。 |
 | EV-171 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 5 | ばらばらにテスト設計を進めていくと方針がずれてしまうことがあります。 |
 | EV-172 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 5 | テスト全体の方向性やテストの目的などを知ることにより、テストケースに書かれていることをただ確認するだけではなく、テストケースの作成意図を汲み取ったり |
 | EV-173 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 5 | リリース後の保守や派生開発を行うときには、作成したテストケースのどの部分を流用すればいいのかの取捨選択が必要となります。 |
-| EV-174 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | 正確なトレーサビリティはカバレッジの評価を支援する。 |
-| EV-175 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | パーティションは、重複してはならず、空でない集合でなければならない。 |
-| EV-176 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 有効な値を包含するパーティションを有効パーティションと呼ぶ。無効な値を包含するパーティションは、無効パーティションと呼ぶ。 |
-| EV-177 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 例えば、有効な値は、テスト対象が処理すべきもの、また仕様書に処理が定義されているものと解釈できる。無効な値は、テスト対象が無視または拒絶すべきもの、あるいはテスト対象の仕様書に処理が定義されていないものと解釈できる。 |
-| EV-178 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | EP では、カバレッジアイテムは同値パーティションである。カバレッジ 100％を達成するために、この技法では、テストケースは、識別されたすべてのパーティション（無効パーティションを含む）を、少なくとも 1 回はカバーするように通過しなければならない。 |
-| EV-179 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | イーチチョイスカバレッジは、テストケースが各パーティションセットから各パーティションを少なくとも 1 回は通すことを要件とする。 |
-| EV-180 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 1 つのパーティションの最小値と最大値はその境界値となる。 |
-| EV-181 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 2 値 BVA（Craig 2002、Myers 2011）では、境界値ごとに 2 つのカバレッジアイテムがある。2 つのカバレッジアイテムとは、この境界値と、隣接するパーティションに属するその最も近い隣接値である。 |
-| EV-182 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 3 値 BVA（Koomen 2006、O’Regan 2019）では、境界値ごとに 3 つのカバレッジアイテム（この境界値とその両方の隣接値）がある。 |
+| EV-174 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | 正確なトレーサビリティはカバレッジの評価を支援する。 |
+| EV-175 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | パーティションは、重複してはならず、空でない集合でなければならない。 |
+| EV-176 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 有効な値を包含するパーティションを有効パーティションと呼ぶ。無効な値を包含するパーティションは、無効パーティションと呼ぶ。 |
+| EV-177 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | 例えば、有効な値は、テスト対象が処理すべきもの、また仕様書に処理が定義されているものと解釈できる。無効な値は、テスト対象が無視または拒絶すべきもの、あるいはテスト対象の仕様書に処理が定義されていないものと解釈できる。 |
+| EV-178 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | EP では、カバレッジアイテムは同値パーティションである。カバレッジ 100％を達成するために、この技法では、テストケースは、識別されたすべてのパーティション（無効パーティションを含む）を、少なくとも 1 回はカバーするように通過しなければならない。 |
+| EV-179 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | イーチチョイスカバレッジは、テストケースが各パーティションセットから各パーティションを少なくとも 1 回は通すことを要件とする。 |
+| EV-180 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 1 つのパーティションの最小値と最大値はその境界値となる。 |
+| EV-181 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 2 値 BVA（Craig 2002、Myers 2011）では、境界値ごとに 2 つのカバレッジアイテムがある。2 つのカバレッジアイテムとは、この境界値と、隣接するパーティションに属するその最も近い隣接値である。 |
+| EV-182 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 3 値 BVA（Koomen 2006、O’Regan 2019）では、境界値ごとに 3 つのカバレッジアイテム（この境界値とその両方の隣接値）がある。 |
 | EV-183 | [テスト技法「境界値分析」とは？境界値テスト3つの手順と注意点を解説\| Qbook](https://www.qbook.jp/column/646.html) 2 | 例えば「パスワードの文字数は４文字以上、１５文字以下」といった仕様があった場合、その同値パーティションは以下の３つが抽出できます。／有効同値パーティション：４文字以上、１５文字以下／無効同値パーティション：０文字以上、 ３文字以下／無効同値パーティション：１６文字以上 |
-| EV-184 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 条件とアクションは表の行となる。各列は、条件の一意な組み合わせを定義する判定のルールと、関連するアクションに対応する。 |
-| EV-185 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "-"は、その条件の値がアクションの結果に無関係であることを意味する。 |
-| EV-186 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "N/A"は、その条件が与えられたルールに対して実行不可能であることを意味する。 |
-| EV-187 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 空白は、そのアクションが発生すべきではないことを意味する。 |
-| EV-188 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 拡張指定デシジョンテーブルでは、条件やアクションの一部または全部が複数の値（例えば、範囲のある数値、同値パーティション、離散値）を取ることもある。 |
+| EV-184 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 条件とアクションは表の行となる。各列は、条件の一意な組み合わせを定義する判定のルールと、関連するアクションに対応する。 |
+| EV-185 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "-"は、その条件の値がアクションの結果に無関係であることを意味する。 |
+| EV-186 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "N/A"は、その条件が与えられたルールに対して実行不可能であることを意味する。 |
+| EV-187 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 空白は、そのアクションが発生すべきではないことを意味する。 |
+| EV-188 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 拡張指定デシジョンテーブルでは、条件やアクションの一部または全部が複数の値（例えば、範囲のある数値、同値パーティション、離散値）を取ることもある。 |
 | EV-189 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) 2 | 例えば、タクシーの割増料金の仕様が、以下のように定義されていたとします。／月曜～金曜は通常料金、土日および祝祭日は割増料金／7:00～21:59は通常料金、それ以外（深夜・早朝）は割増 |
-| EV-190 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
-| EV-191 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
-| EV-192 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
-| EV-193 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 一般的な遷移の構文は次の通りラベル付けする：「イベント［ガード条件］／アクション」。 |
-| EV-194 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図とは対照的に、状態表は無効な遷移を明示的に示し、空のセルで表す。 |
+| EV-190 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
+| EV-191 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
+| EV-192 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
+| EV-193 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 一般的な遷移の構文は次の通りラベル付けする：「イベント［ガード条件］／アクション」。 |
+| EV-194 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図とは対照的に、状態表は無効な遷移を明示的に示し、空のセルで表す。 |
 | EV-195 | [「状態遷移図」と「状態遷移表」とは？書き方やテストのポイントを解説\| Qbook](https://www.qbook.jp/column/629.html) 5-2 | 状態遷移図や状態遷移表を作成する際は、人の操作以外のタイマーやセンサーなどのイベントも考慮すると、テストのヌケモレを防ぐことに繋がるでしょう。 |
 | EV-196 | [「状態遷移図」と「状態遷移表」とは？書き方やテストのポイントを解説\| Qbook](https://www.qbook.jp/column/629.html) 1、5-2 | 例えば、テレビの電源がOFFの状態でリモコンの電源ボタンを押すと電源がONになり、もう一度ボタンを押すと電源がOFFになる場合／一方で「一定時間が経つと電源がオフになる」「人やモノを検知するとランプが点く」などシステムの挙動がイベントになる場合もあります。 |
 | EV-197 | [「状態遷移図」と「状態遷移表」とは？書き方やテストのポイントを解説\| Qbook](https://www.qbook.jp/column/629.html) 5-3 | しかし、「状態が遷移するか」だけでなく「状態が遷移しない」ということにも注目してテストを実施するようにしましょう。 |
-| EV-198 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジでは、カバレッジアイテムは状態である。 |
-| EV-199 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジは、すべての遷移を通さなくても達成できることが一般的であるため、有効遷移カバレッジよりも弱い。 |
-| EV-200 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジ（0 スイッチカバレッジとも呼ばれる）では、カバレッジアイテムは単一の有効な遷移である。 |
-| EV-201 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジは、最も広く使われているカバレッジ基準である。 |
-| EV-202 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジでは、カバレッジアイテムは、状態表に示されるすべての遷移である。100%の全遷移カバレッジを達成するためには、テストケースはすべての有効な遷移を通過し、無効な遷移の実行を試みなければならない。 |
-| EV-203 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジは、ミッションクリティカルおよびセーフティクリティカルソフトウェアの最低要件とすべきである。 |
-| EV-204 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | 1スイッチとは、1つの状態における入出遷移のペアである。N-スイッチをその末端で有効な次の状態遷移に拡張すると、N+1スイッチとなる。0スイッチと1スイッチのカバレッジは、実際には頻繁に使用される。 |
-| EV-205 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | Nスイッチの数はNに比例して指数関数的に増加するため、2スイッチ以上での100%カバレッジは、イベントの予期しないシーケンスによって故障が起こるリスクが高い場合に限って適切である。 |
-| EV-206 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 1 つのテストケースで無効な遷移を 1 つだけテストすることで、欠陥のマスキング（ある欠陥が別の欠陥の検出を妨げてしまうこと）を避けることができる。 |
-| EV-207 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 通常、1 つのテストケースは、状態間のいくつかの遷移をカバーすることができる。 |
-| EV-208 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 組み合わせテストでは、テスト条件は通常、構成パラメーターまたは入力データを組み合わせる。 |
-| EV-209 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 多くの値を持つパラメーターについては、まずEPを適用して、その数と、結果として得られる組み合わせの集合を減らすことができる。 |
+| EV-198 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジでは、カバレッジアイテムは状態である。 |
+| EV-199 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジは、すべての遷移を通さなくても達成できることが一般的であるため、有効遷移カバレッジよりも弱い。 |
+| EV-200 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジ（0 スイッチカバレッジとも呼ばれる）では、カバレッジアイテムは単一の有効な遷移である。 |
+| EV-201 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジは、最も広く使われているカバレッジ基準である。 |
+| EV-202 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジでは、カバレッジアイテムは、状態表に示されるすべての遷移である。100%の全遷移カバレッジを達成するためには、テストケースはすべての有効な遷移を通過し、無効な遷移の実行を試みなければならない。 |
+| EV-203 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジは、ミッションクリティカルおよびセーフティクリティカルソフトウェアの最低要件とすべきである。 |
+| EV-204 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | 1スイッチとは、1つの状態における入出遷移のペアである。N-スイッチをその末端で有効な次の状態遷移に拡張すると、N+1スイッチとなる。0スイッチと1スイッチのカバレッジは、実際には頻繁に使用される。 |
+| EV-205 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | Nスイッチの数はNに比例して指数関数的に増加するため、2スイッチ以上での100%カバレッジは、イベントの予期しないシーケンスによって故障が起こるリスクが高い場合に限って適切である。 |
+| EV-206 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 1 つのテストケースで無効な遷移を 1 つだけテストすることで、欠陥のマスキング（ある欠陥が別の欠陥の検出を妨げてしまうこと）を避けることができる。 |
+| EV-207 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 通常、1 つのテストケースは、状態間のいくつかの遷移をカバーすることができる。 |
+| EV-208 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 組み合わせテストでは、テスト条件は通常、構成パラメーターまたは入力データを組み合わせる。 |
+| EV-209 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 多くの値を持つパラメーターについては、まずEPを適用して、その数と、結果として得られる組み合わせの集合を減らすことができる。 |
 | EV-210 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 3-2 | なお、水準の洗い出しにおいては「同値分割法」や「境界値分析」といった技法が有効です。 |
-| EV-211 | [ISTQB Glossary（日本語） “ペアワイズテスト”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%9A%E3%82%A2%E3%83%AF%E3%82%A4%E3%82%BA%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | ブラックボックステスト技法の一つ。パラメータと値のペアの組み合わせを使うためのテストケースを設計する。 |
-| EV-212 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | ペアワイズカバレッジでは、カバレッジアイテムは任意の2つのパラメーターに関するパラメーター - 値ペアの組み合わせである。 |
+| EV-211 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%9A%E3%82%A2%E3%83%AF%E3%82%A4%E3%82%BA%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “ペアワイズテスト” | ブラックボックステスト技法の一つ。パラメータと値のペアの組み合わせを使うためのテストケースを設計する。 |
+| EV-212 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | ペアワイズカバレッジでは、カバレッジアイテムは任意の2つのパラメーターに関するパラメーター - 値ペアの組み合わせである。 |
 | EV-213 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 4-1 | このとき考慮すべき因子は、「性別」「年齢」「曜日」「会員登録状態」の4つで、それぞれの水準は下記のようになります。／性別：男性、女性／年齢：中学生以下、大人（16歳以上）／曜日：レディースデー（水曜日）、レディースデー以外／会員登録：登録済、未登録 |
 | EV-214 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 2-2 | 直交表では8パターンでしたが、ペアワイズ法だと5パターンに抑えられました。 |
 | EV-215 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 2-2 | このように、オールペア法は直交表と比べるとテストケース数を圧縮しやすいのがメリットです。一方で、組み合わせによってバラつきがあり、3因子間以上の網羅度は直交表よりも低くなります。 |
 | EV-216 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 3-4 | どの手法を採用するかは、テストに使える工数や求められるテスト品質などにより選びましょう。 |
 | EV-217 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 2-1 | 直交表は、後述するオールペア法よりも網羅性を高めやすいといえます。その反面、テストケース数が増大しやすく、パターン作成の難易度が高いのがデメリットです。 |
 | EV-218 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) 3-3 | 禁則組合せとは、システムの仕様や論理上あり得ない組み合わせパターンのことです。／禁則組合せを除外する際には、ほかの組み合わせでn因子間網羅を達成できるかも考えて慎重に行うべきです。 |
-| EV-219 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 最終的なテストケースの数は、パラメーター-値ペア間の制約、問題のあることがわかっているため手動で追加した組み合わせ、あるいは無効な組み合わせや実行不可能な組み合わせによって影響を受ける場合がある。 |
+| EV-219 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 最終的なテストケースの数は、パラメーター-値ペア間の制約、問題のあることがわかっているため手動で追加した組み合わせ、あるいは無効な組み合わせや実行不可能な組み合わせによって影響を受ける場合がある。 |
 | EV-220 | [シナリオテストとは？実施の目的やシナリオ作成の流れ・ポイントを解説\| Qbook](https://www.qbook.jp/column/1643.html) 1-2 | また、シナリオテストはユーザーの実運用に近い環境で実施するため、前工程のテストでは発見が難しい不具合も検出できます。 |
-| EV-221 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストは、システムテストや受け入れテストで実施することが多い。 |
-| EV-222 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | ユースケースは、ユーザーとシステム、またはシステム間の相互作用を表す、アクションのテキストまたはグラフィカルな記述である。 |
+| EV-221 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストは、システムテストや受け入れテストで実施することが多い。 |
+| EV-222 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | ユースケースは、ユーザーとシステム、またはシステム間の相互作用を表す、アクションのテキストまたはグラフィカルな記述である。 |
 | EV-223 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) 1 | アクター（テスト対象のシステムとやりとりするユーザーあるいはシステム） |
 | EV-224 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを実行する前に満たしておくべき条件を記載します。 |
-| EV-225 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | メインシナリオ（いわゆる「ハッピーパス」） - ユーザーの視点から特定のゴール達成につながる、典型的で期待される一連のアクション。ユースケースは1つのメインシナリオしか持つことができない。 |
-| EV-226 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 拡張（または代替シナリオ）-メインシナリオ以外の一連のアクションで、最終的にメインシナリオのゴール達成につながる。 |
-| EV-227 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 例外 - 予期せぬアクション（異常な使用や無効な入力など）により、メインシナリオのゴールを達成できない一連のアクション。 |
+| EV-225 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | メインシナリオ（いわゆる「ハッピーパス」） - ユーザーの視点から特定のゴール達成につながる、典型的で期待される一連のアクション。ユースケースは1つのメインシナリオしか持つことができない。 |
+| EV-226 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 拡張（または代替シナリオ）-メインシナリオ以外の一連のアクションで、最終的にメインシナリオのゴール達成につながる。 |
+| EV-227 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 例外 - 予期せぬアクション（異常な使用や無効な入力など）により、メインシナリオのゴールを達成できない一連のアクション。 |
 | EV-228 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを実行した後に満たすべき条件を記載します。 |
 | EV-229 | [シナリオテストとは？実施の目的やシナリオ作成の流れ・ポイントを解説\| Qbook](https://www.qbook.jp/column/1643.html) ステップ1 | まずはフロー図などを用い、ソフトウェアの業務フローを可視化します。 |
 | EV-230 | [シナリオテストとは？実施の目的やシナリオ作成の流れ・ポイントを解説\| Qbook](https://www.qbook.jp/column/1643.html) ステップ2 | シナリオの洗い出しでは、時系列や条件にフォーカスして考えることがポイントです。 |
-| EV-231 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストでは、TAは、シナリオ（すなわち、カバレッジアイテム）をカバーするテストケースを、多くの場合、リスクベースの優先順位に従って設計する。 |
-| EV-232 | [JSTQB Advanced Levelシラバス テストアナリスト Version 4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースのカバレッジは、実行したシナリオ数を識別した全シナリオ数で割った数で測定できる。 |
+| EV-231 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストでは、TAは、シナリオ（すなわち、カバレッジアイテム）をカバーするテストケースを、多くの場合、リスクベースの優先順位に従って設計する。 |
+| EV-232 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースのカバレッジは、実行したシナリオ数を識別した全シナリオ数で割った数で測定できる。 |
 | EV-233 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
 | EV-234 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | テスト観点には、「そのテストケースで何を確認するのか」を記載します。テストケースの作成意図や、テスターが実行する際の着眼点を伝えるための項目です。 |
 | EV-235 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | 実行条件には、「そのテストケースを実行するために何が必要か」を記載します。たとえば、使用するテストデータやアカウント、デバイスといった事前準備が必要なものです。 |
@@ -1110,23 +1110,23 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | EV-241 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 3-1 | たとえば、期待結果に「正しいこと」と記載しても、具体的に何が正しいのか判断できません。 |
 | EV-242 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | 登録確認画面に遷移せず、アカウント登録画面が表示されたままであること |
 | EV-243 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | なお、期待結果が複数ある場合はセルを分割することが理想です。 |
-| EV-244 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 3.22 | test result: indication of whether or not a specific test case has passed or failed |
-| EV-245 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | テスト対象およびテスト環境の特定 |
+| EV-244 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 3.22 | test result: indication of whether or not a specific test case has passed or failed |
+| EV-245 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | テスト対象およびテスト環境の特定 |
 | EV-246 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストで使ったアカウント情報や申し送り事項、不具合票の番号など、テスト実行結果を後から確認する際に必要な情報を記載しましょう。 |
-| EV-247 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ワークフローは通常、報告された不正を記録し、解析し、分類し、修正または現状維持などの適切な対応を決定し、最後に欠陥レポートをクローズする活動で構成している。 |
-| EV-248 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト環境を構築し、正しく設定されていることを検証する。 |
-| EV-249 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | 実際のテスト結果は、期待結果と比較する。テスト結果を記録する。不正を分析して、考えられる原因を識別する。この分析により、観察された故障に基づいて不正を報告することができる |
-| EV-250 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
-| EV-251 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
-| EV-252 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 代表的な欠陥レポートは、次のような目的がある：報告された欠陥の処理および解決に責任を持つ者に、問題を解決するための十分な情報を提供する／作業成果物の品質を追跡する手段を提供する／開発・テストプロセス改善のためのアイデアを提供する |
-| EV-253 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥マネジメントツールを使用する場合、このデータの一部は自動的に含まれることがある（例えば、識別子、日付、起票者、初期状態など）。 |
-| EV-254 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 報告される不正の概要を簡潔にまとめたタイトル |
-| EV-255 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥のコンテキスト（例えば、実行中のテストケース、実行中のテスト活動、SDLC フェーズ、および使用中のテスト技法、チェックリスト、テストデータなどのその他の関連情報） |
-| EV-256 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 期待結果と実際の結果 |
+| EV-247 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ワークフローは通常、報告された不正を記録し、解析し、分類し、修正または現状維持などの適切な対応を決定し、最後に欠陥レポートをクローズする活動で構成している。 |
+| EV-248 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | テスト環境を構築し、正しく設定されていることを検証する。 |
+| EV-249 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | 実際のテスト結果は、期待結果と比較する。テスト結果を記録する。不正を分析して、考えられる原因を識別する。この分析により、観察された故障に基づいて不正を報告することができる |
+| EV-250 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
+| EV-251 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
+| EV-252 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 代表的な欠陥レポートは、次のような目的がある：報告された欠陥の処理および解決に責任を持つ者に、問題を解決するための十分な情報を提供する／作業成果物の品質を追跡する手段を提供する／開発・テストプロセス改善のためのアイデアを提供する |
+| EV-253 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥マネジメントツールを使用する場合、このデータの一部は自動的に含まれることがある（例えば、識別子、日付、起票者、初期状態など）。 |
+| EV-254 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 報告される不正の概要を簡潔にまとめたタイトル |
+| EV-255 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥のコンテキスト（例えば、実行中のテストケース、実行中のテスト活動、SDLC フェーズ、および使用中のテスト技法、チェックリスト、テストデータなどのその他の関連情報） |
+| EV-256 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 期待結果と実際の結果 |
 | EV-257 | [ソフトウェア開発におけるインシデントレポートとは？書き方や作成時の注意点\| Qbook](https://www.qbook.jp/column/1668.html) 書き方 | 「10回中3回発生」のように、パーセンテージよりも回数で表したほうが、試行回数も把握できるためおすすめです。 |
-| EV-258 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ステークホルダーの利益や要件に対する欠陥の重要度（影響の度合い） |
-| EV-259 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 修正する優先度 |
-| EV-260 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥の状態（例：オープン、延期、重複、修正待ち、確認テスト待ち、再オープン、クローズ、却下） |
+| EV-258 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ステークホルダーの利益や要件に対する欠陥の重要度（影響の度合い） |
+| EV-259 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 修正する優先度 |
+| EV-260 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥の状態（例：オープン、延期、重複、修正待ち、確認テスト待ち、再オープン、クローズ、却下） |
 | EV-261 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 目的 | 不具合情報を記録として残しておくことで、後からの確認や改善活動に活用しやすくなるのです。 |
 | EV-262 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 不具合内容がひと目で分かる簡潔なタイトルをつけましょう。 |
 | EV-263 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 不具合を再現できる操作手順を順序立てて記載しましょう。 |
@@ -1134,12 +1134,12 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | EV-265 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 作成のポイント | 推測の場合は「～の疑いがある」「～と推測される」など、推測であると明確に分かる表現を使用すべきです。 |
 | EV-266 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 判明した原因を根本的に解消する恒久対策と、問題を一時的に回避する暫定対策もあわせて記載しましょう。 |
 | EV-267 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストケースの結果を「OK」「NG」などと端的に記載します。実行手順を行った結果が、期待結果と完全に同じであれば「OK」、そうでなければ「NG」です。また、事情があって実行を見送る場合は「保留」や「NT（Not Tested）」などと記載します。ただし、記載方法はプロジェクトによってさまざまです。 |
-| EV-268 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | 欠陥のために不合格になったテストケースをすべて実行する |
-| EV-269 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | 確認テストでは、元の欠陥が正常に修正されたことを確認する。 |
-| EV-270 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | リグレッションテストでは、すでに確認テスト済みの修正を含め、変更によって悪影響が生じないことを確認する。 |
-| EV-271 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストは、テスト担当者がテスト対象について学習しながら、テストケースを同時に設計、実行、評価する。 |
+| EV-268 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | 欠陥のために不合格になったテストケースをすべて実行する |
+| EV-269 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | 確認テストでは、元の欠陥が正常に修正されたことを確認する。 |
+| EV-270 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | リグレッションテストでは、すでに確認テスト済みの修正を含め、変更によって悪影響が生じないことを確認する。 |
+| EV-271 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | 探索的テストは、テスト担当者がテスト対象について学習しながら、テストケースを同時に設計、実行、評価する。 |
 | EV-272 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 探索的テストがなぜ、担当者任せになってしまうかというと、テストの計画やテストケースを作成しないため、何のテストを実施しているか見えないからです。 |
-| EV-273 | [ISTQB Glossary（日本語） “セッションベースドテスト”](https://glossary.istqb.org/ja_JP/search?term=%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%99%E3%83%BC%E3%82%B9%E3%83%89%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | テスト活動をテストセッションとして計画するテストアプローチ。 |
+| EV-273 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%99%E3%83%BC%E3%82%B9%E3%83%89%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “セッションベースドテスト” | テスト活動をテストセッションとして計画するテストアプローチ。 |
 | EV-274 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 機能一覧を利用して、どの機能をテストしたか分かるようにします。 |
 | EV-275 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 記録のつけ方は、機能一覧の各機能の横にテスト実施した日付を書くのでも良いですし、後述するテストチャータを各機能分、先に作ってしまうのでも構いません。 |
 | EV-276 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 自社で行う場合は、まず、テストマネージャとテスト実施者が数分程度のミーティングを行います。 |
@@ -1147,23 +1147,23 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | EV-278 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 通常は、最も基本的な機能や、不具合が多そうな(リスクが高そうな)機能を最初に選びます。 |
 | EV-279 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 実行日／実行者／実行時間／担当者/打合せ参加者／テスト対象機能/画面／テスト観点／テストの目的/テスト内容のおさらい／目的の達成度合い |
 | EV-280 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | (複数環境でテストする場合は、テスト環境も記載します) |
-| EV-281 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | テスト担当者はテストセッションシートを使用して、実行した手順や発見した事象を文書化する場合がある。 |
+| EV-281 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | テスト担当者はテストセッションシートを使用して、実行した手順や発見した事象を文書化する場合がある。 |
 | EV-282 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | あらかじめ決められた時間が来たら、再度、打合せして、次のテスト内容を決めます。テストがセッション期間内に終わらなかった場合や不具合が多数見つかった場合は、追加のテストを実施するか検討します。 |
 | EV-283 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | テストケースに比べると抽象度が高く、具体的な値まで記述していません。 |
-| EV-284 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | テストセッションの後には、通常、テスト担当者とテストセッションのテスト結果に関心を持つステークホルダーとの間で議論を行うデブリーフィングを行う。 |
+| EV-284 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.4.2 | テストセッションの後には、通常、テスト担当者とテストセッションのテスト結果に関心を持つステークホルダーとの間で議論を行うデブリーフィングを行う。 |
 | EV-285 | [バルテス流「探索的テストのやり方」をお教えします ～テスト経験を最大限に活かす手法「探索的テスト」とは？～\| Qbook](https://www.qbook.jp/column/20210212_1109.html) 本文 | 逆に、品質が良さそうだと判断したら、さっさと次の機能や観点に進みます。 |
-| EV-286 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | 将来役立つ可能性のあるテストウェアをすべて識別し、保管するか、適切なチームへ引き渡す。テスト環境は合意した状態でシャットダウンする。将来のイテレーション、リリース、またはプロジェクトに向けて、教訓と改善点を識別するために、テスト活動を分析する（2.1.6 項を参照）。テスト完了レポートを作成して、ステークホルダーへ伝える。 |
-| EV-287 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | 典型的なテスト完了レポートには、以下のものがある：テスト概要／当初のテスト計画書に基づくテストとプロダクト品質の評価（すなわち、テスト目的と終了基準）／テスト計画書からの逸脱（例：テストスケジュール、期間、労力などの計画との差異）／テストの阻害要因および回避策／テスト進捗レポートに基づくテストメトリクス／未解決のリスク、修正されなかった欠陥／テストに関連する学習した教訓 |
+| EV-286 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | 将来役立つ可能性のあるテストウェアをすべて識別し、保管するか、適切なチームへ引き渡す。テスト環境は合意した状態でシャットダウンする。将来のイテレーション、リリース、またはプロジェクトに向けて、教訓と改善点を識別するために、テスト活動を分析する（2.1.6 項を参照）。テスト完了レポートを作成して、ステークホルダーへ伝える。 |
+| EV-287 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | 典型的なテスト完了レポートには、以下のものがある：テスト概要／当初のテスト計画書に基づくテストとプロダクト品質の評価（すなわち、テスト目的と終了基準）／テスト計画書からの逸脱（例：テストスケジュール、期間、労力などの計画との差異）／テストの阻害要因および回避策／テスト進捗レポートに基づくテストメトリクス／未解決のリスク、修正されなかった欠陥／テストに関連する学習した教訓 |
 | EV-288 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 目的 | 不具合分析では、機能別の発生件数や発生タイミングなどのデータを集め、傾向や問題点を多角的に分析します。 |
 | EV-289 | [ソフトウェアの不具合分析とは？目的から手法・進め方と効率的に行うポイント\| Qbook](https://www.qbook.jp/column/2105.html) 3-3 | たとえば、あるソフトウェアの不具合原因を分類し、分類ごとの発生件数が下表のとおりだったとしましょう。／この場合は「アルゴリズム」「入出力処理」「初期化・状態管理」の上位3分類で、全体の約80％の不具合を占めていることが分かります。 |
 | EV-290 | [ソフトウェアの不具合分析とは？目的から手法・進め方と効率的に行うポイント\| Qbook](https://www.qbook.jp/column/2105.html) 3-3 | 主に、原因や要素を発生頻度の多い順に並べ、どの要素が全体にどれほど影響しているかを可視化するために用いられます。 |
-| EV-291 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 学習の目的 | 第 1 章：テストの基礎／第 2 章：ソフトウェア開発ライフサイクル全体を通してのテスト／第 3 章：静的テスト／第 4 章：テスト分析と設計／第 5 章：テスト活動のマネジメント／第 6 章：テストツール |
+| EV-291 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 学習の目的 | 第 1 章：テストの基礎／第 2 章：ソフトウェア開発ライフサイクル全体を通してのテスト／第 3 章：静的テスト／第 4 章：テスト分析と設計／第 5 章：テスト活動のマネジメント／第 6 章：テストツール |
 | EV-292 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) まとめ | テストケースにはテスト対象やテスト観点、実行条件、実行手順、期待結果などを記載します。 |
 | EV-293 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 冒頭 | 不具合報告書とは、ソフトウェアの開発時や運用時に発生した不具合を記録し、関係者へ伝達するための文書です。 |
-| EV-294 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.4 | フォールトインジェクションテストは、システムの環境における欠陥（例えば、電源の故障、形式が正しくない入力メッセージ、プロセスやサービスが利用できない、ファイルが見つからない、メモリが利用できない）、及び、システム自体の欠陥（例えば、宇宙線によるビットの反転、設計不良、コーディング不良）が存在する場合のシステムの堅牢性をテストするものである。 |
-| EV-295 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.5 | 回復性テストのアプローチには、フェイルオーバーテストとバックアップ・リストアテストがある。 |
-| EV-296 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.5.6.1、4.5.6.2 | 負荷テストは、システムがさまざまな負荷を処理する能力に焦点を当てている。／ストレステストには 2 つの種類があり |
-| EV-297 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 序文 | この規格は，システム及びソフトウェアの全ライフサイクルの中で，要求エンジニアリングに関連するプロセス及び製品を統一的に扱う。 |
-| EV-298 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 1 | この規格は，人が作り出すシステムのライフサイクルを記述するためのプロセス記述の共通的な枠組みについて規定する。 |
-| EV-299 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 1 | この規格は，全ての対象となるシステムライフサイクル及びソフトウェアライフサイクル，並びにサービスマネジメントにおける情報項目（文書類）の目的及び内容について規定する。 |
+| EV-294 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.4 | フォールトインジェクションテストは、システムの環境における欠陥（例えば、電源の故障、形式が正しくない入力メッセージ、プロセスやサービスが利用できない、ファイルが見つからない、メモリが利用できない）、及び、システム自体の欠陥（例えば、宇宙線によるビットの反転、設計不良、コーディング不良）が存在する場合のシステムの堅牢性をテストするものである。 |
+| EV-295 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.5 | 回復性テストのアプローチには、フェイルオーバーテストとバックアップ・リストアテストがある。 |
+| EV-296 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.5.6.1、4.5.6.2 | 負荷テストは、システムがさまざまな負荷を処理する能力に焦点を当てている。／ストレステストには 2 つの種類があり |
+| EV-297 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 序文 | この規格は，システム及びソフトウェアの全ライフサイクルの中で，要求エンジニアリングに関連するプロセス及び製品を統一的に扱う。 |
+| EV-298 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) 1 | この規格は，人が作り出すシステムのライフサイクルを記述するためのプロセス記述の共通的な枠組みについて規定する。 |
+| EV-299 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 1 | この規格は，全ての対象となるシステムライフサイクル及びソフトウェアライフサイクル，並びにサービスマネジメントにおける情報項目（文書類）の目的及び内容について規定する。 |
 -->

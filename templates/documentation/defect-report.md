@@ -92,24 +92,24 @@
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.11 | 8.11 Test incident report／8.11.2 Timing information／8.11.3 Originator／8.11.4 Context／8.11.5 Description of the incident／8.11.6 Originator’s assessment of severity／8.11.7 Originator’s assessment of priority／8.11.8 Risk／8.11.9 Status of the incident |
-| EV-002 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥レポートのドキュメントテンプレートと欠陥レポートの例は、ISO/IEC/IEEE 29119-3 標準で確認できる。この標準では、欠陥レポートはインシデントレポートと呼ぶ。 |
-| EV-003 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 一意な識別子 |
-| EV-004 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 報告される不正の概要を簡潔にまとめたタイトル |
+| EV-001 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.11 | 8.11 Test incident report／8.11.2 Timing information／8.11.3 Originator／8.11.4 Context／8.11.5 Description of the incident／8.11.6 Originator’s assessment of severity／8.11.7 Originator’s assessment of priority／8.11.8 Risk／8.11.9 Status of the incident |
+| EV-002 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥レポートのドキュメントテンプレートと欠陥レポートの例は、ISO/IEC/IEEE 29119-3 標準で確認できる。この標準では、欠陥レポートはインシデントレポートと呼ぶ。 |
+| EV-003 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 一意な識別子 |
+| EV-004 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 報告される不正の概要を簡潔にまとめたタイトル |
 | EV-005 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 不具合内容がひと目で分かる簡潔なタイトルをつけましょう。 |
-| EV-006 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥の状態（例：オープン、延期、重複、修正待ち、確認テスト待ち、再オープン、クローズ、却下） |
-| EV-007 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を観測した日付、発行組織、起票者（役割を含む） |
-| EV-008 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ステークホルダーの利益や要件に対する欠陥の重要度（影響の度合い） |
-| EV-009 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 修正する優先度 |
-| EV-010 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | テスト対象およびテスト環境の特定 |
-| EV-011 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥のコンテキスト（例えば、実行中のテストケース、実行中のテスト活動、SDLC フェーズ、および使用中のテスト技法、チェックリスト、テストデータなどのその他の関連情報） |
+| EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥の状態（例：オープン、延期、重複、修正待ち、確認テスト待ち、再オープン、クローズ、却下） |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を観測した日付、発行組織、起票者（役割を含む） |
+| EV-008 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ステークホルダーの利益や要件に対する欠陥の重要度（影響の度合い） |
+| EV-009 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 修正する優先度 |
+| EV-010 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | テスト対象およびテスト環境の特定 |
+| EV-011 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 欠陥のコンテキスト（例えば、実行中のテストケース、実行中のテスト活動、SDLC フェーズ、および使用中のテスト技法、チェックリスト、テストデータなどのその他の関連情報） |
 | EV-012 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 不具合を再現できる操作手順を順序立てて記載しましょう。 |
-| EV-013 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 期待結果と実際の結果 |
+| EV-013 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 期待結果と実際の結果 |
 | EV-014 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 作成のポイント | たとえば、「正しく動作しない」といった抽象的な表現では、読み手が状況を正しく理解できません。 |
 | EV-015 | [ソフトウェア開発におけるインシデントレポートとは？書き方や作成時の注意点\| Qbook](https://www.qbook.jp/column/1668.html) 書き方 | 「10回中3回発生」のように、パーセンテージよりも回数で表したほうが、試行回数も把握できるためおすすめです。 |
-| EV-016 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を検出したステップ、および/または関連するテスト結果記録、データベースダンプ、スクリーンショット、録画を含む、再現および解決を可能にする故障の説明 |
+| EV-016 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 不正を検出したステップ、および/または関連するテスト結果記録、データベースダンプ、スクリーンショット、録画を含む、再現および解決を可能にする故障の説明 |
 | EV-017 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 記載項目 | 判明した原因を根本的に解消する恒久対策と、問題を一時的に回避する暫定対策もあわせて記載しましょう。 |
-| EV-018 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ワークフローは通常、報告された不正を記録し、解析し、分類し、修正または現状維持などの適切な対応を決定し、最後に欠陥レポートをクローズする活動で構成している。 |
+| EV-018 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ワークフローは通常、報告された不正を記録し、解析し、分類し、修正または現状維持などの適切な対応を決定し、最後に欠陥レポートをクローズする活動で構成している。 |
 | EV-019 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 目的 | 不具合情報を記録として残しておくことで、後からの確認や改善活動に活用しやすくなるのです。 |
-| EV-020 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 参考文献（テストケースへの言及など） |
+| EV-020 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 参考文献（テストケースへの言及など） |
 -->
