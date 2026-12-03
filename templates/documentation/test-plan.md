@@ -221,8 +221,7 @@
 | A | 重点的にテストする。<!-- EV-046 --> |
 | B | 標準の量でテストする。<!-- EV-046 --> |
 | C | 最低限テストする。<!-- EV-046 --> |
-| NT | テストしない。<!-- EV-047 --> |
-| − | 組合せとして成立しない。<!-- EV-048、EV-049 --> |
+| − | 適用できない。備考に理由を記載する。<!-- EV-047、EV-048、EV-049 --> |
 
 ### 5.4 テスト成果物
 
@@ -268,10 +267,8 @@
 | --- | --- | --- |
 | 合格 | 実際の結果が期待結果と一致した。 | <判定の例><!-- EV-059、EV-058 --> |
 | 不合格 | 実際の結果が期待結果と一致しなかった。 | <判定の例><!-- EV-059、EV-058 --> |
-| 質問中 | テストベースの内容を確認するため、質問している。 | <判定の例> |
 | 保留 | 事情があって実行を見送った。 | <判定の例><!-- EV-058 --> |
 | NT | テストしない（Not Tested）。 | <判定の例><!-- EV-058 --> |
-| N/A | 機能の削除などで、実行できない。 | <判定の例> |
 
 <!-- 欠陥の重要度は、ステークホルダーの利益又は要件に対する欠陥の影響の度合いで段階を定める。[根拠：EV-060、EV-061] -->
 
@@ -437,9 +434,9 @@
 | EV-044 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | EP では、カバレッジアイテムは同値パーティションである。カバレッジ 100％を達成するために、この技法では、テストケースは、識別されたすべてのパーティション（無効パーティションを含む）を、少なくとも 1 回はカバーするように通過しなければならない。 |
 | EV-045 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジ（0 スイッチカバレッジとも呼ばれる）では、カバレッジアイテムは単一の有効な遷移である。 |
 | EV-046 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 3 | 並べた機能と観点の交わる箇所に、「テストが実施できるか/実施できないか」、「テストが実施できるのであればテストの重要度はどのぐらいか」を記載していきます。 |
-| EV-047 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 2 | その理由が「テストできない観点だから」だったのか、「観点を考えるのが抜けてしまっていた」からなのかがわかりません。 |
-| EV-048 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | すべてのテスト観点がすべての設計単位に適用できるわけではありません。 |
-| EV-049 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | 適用できない箇所には「－」などを記載し、テスト実施を行わないことが分かるようにします。 |
+| EV-047 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | すべてのテスト観点がすべての設計単位に適用できるわけではありません。 |
+| EV-048 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | 適用できない箇所には「－」などを記載し、テスト実施を行わないことが分かるようにします。 |
+| EV-049 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 2 | その理由が「テストできない観点だから」だったのか、「観点を考えるのが抜けてしまっていた」からなのかがわかりません。 |
 | EV-050 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 4.1.3 | the subset of test documentation for which tailored conformance is claimed, shall be recorded. |
 | EV-051 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 4.1.3 | Where tailoring occurs, justification shall be provided (either directly or by reference) |
 | EV-052 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準と終了基準は、テストレベルごとに定義するべきであり、テスト対象によって異なる。 |
