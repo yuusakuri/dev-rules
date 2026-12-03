@@ -75,24 +75,20 @@
 
 仕様から導いたケースに加えて、空の値、null、重複した値、桁あふれする値、過去に欠陥が見つかった入力のように、誤りやすいと分かっている入力をケースへ加えることが望ましい。これらの入力は仕様に明記されないことが多く、仕様から導いたケースだけでは漏れやすい。
 
-### 4.4 条件の組み合わせを整理して選ぶ
+### 4.4 条件の組み合わせはデシジョンテーブルで整理する
 
-複数の条件によって結果が変わる場合は、条件と期待結果の対応を整理し、意味の異なる組み合わせを選ぶ。組み合わせを数えずに選ぶと、結果が変わる条件の抜けに気づけない。
+複数の条件の組み合わせによって結果が変わる場合は、条件とアクションとを行とし、各列に条件の一意な組み合わせと、そのときのアクションとを記載したデシジョンテーブルで整理する。<!-- EV-012、EV-013 --> 実行可能な条件の組み合わせを含む列を、全てテストケースで通す。<!-- EV-014 --> 結果に影響しない条件は“−”として列をまとめ、表を最小化する。条件が多い場合は、最小化したデシジョンテーブル又はリスクベースドアプローチで、確認する列の数を減らす。<!-- EV-015、EV-016 -->
 
-MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わせを選ぶことが望ましい。MC/DCでは、ほかの条件を変えずにその条件だけを変えると結果が変わるケースの組を、条件ごとに含める。n個の条件をおよそn+1件のケースで検証でき、どの条件の判定を誤っても結果の違いとして現れる。
+会員が5 000円以上を購入するか、クーポンを持っている場合に送料を無料にする仕様は、[表3](#table-3)のように整理し、4列をそれぞれテストケースにする。
 
-会員が5 000円以上を購入するか、クーポンを持っている場合に送料を無料にする仕様では、次の4件を選ぶ。
+<a id="table-3"></a>表3−送料無料のデシジョンテーブル
 
-条件の組み合わせを整理して選ぶは、[表3](#table-3)による。
-
-<a id="table-3"></a>表3−条件の組み合わせを整理して選ぶ
-
-| 会員 | 5 000円以上 | クーポン | 送料無料 | 結果を変える条件 |
-| --- | --- | --- | --- | --- |
-| はい | はい | いいえ | はい | 基準とするケース |
-| いいえ | はい | いいえ | いいえ | 会員（1行目と比べる） |
-| はい | いいえ | いいえ | いいえ | 5 000円以上（1行目と比べる） |
-| はい | いいえ | はい | はい | クーポン（3行目と比べる） |
+| 区分 | 条件又はアクション | 列1 | 列2 | 列3 | 列4 |
+| --- | --- | --- | --- | --- | --- |
+| 条件 | 会員である | T | T | T | F |
+| 条件 | 5 000円以上を購入する | T | F | F | − |
+| 条件 | クーポンを持っている | − | T | F | − |
+| アクション | 送料を無料にする | X | X |  |  |
 
 ### 4.5 状態遷移は禁止された遷移も検証する
 
@@ -211,17 +207,16 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
 | 2章<br>6章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
 | 5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | モデルとコードのバックツーバックテストを含むソフトウェアの検証方法を示す。 |
-| 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
-| 3章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストレベルの名称及び焦点を説明したJSTQBのシラバス。 |
+| 3章<br>4章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストレベルの名称及び焦点、並びにデシジョンテーブルテストを説明したJSTQBのシラバス。 |
 | 3章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
 | 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表
 
-根拠IDは、本文の文末に記載したIDに対応する。根拠IDを付けた文は、本書のうちテストレベルの名称、フォールトインジェクションテストの用語及びカバレッジ基準に関する文である。
+根拠IDは、本文の文末に記載したIDに対応する。根拠IDを付けた文は、本書のうちテストレベルの名称、フォールトインジェクションテストの用語、カバレッジ基準及びデシジョンテーブルに関する文である。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
@@ -236,4 +231,9 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | EV-009 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
 | EV-010 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
 | EV-011 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.7 | より徹底した API テストは、呼び出し可能なエンティティが少なくとも一度は確認できること、または可能なすべての関数を少なくとも一度は呼び出すことができることを確認する。 |
+| EV-012 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 条件とアクションは表の行となる。各列は、条件の一意な組み合わせを定義する判定のルールと、関連するアクションに対応する。 |
+| EV-013 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルは、条件のさまざまな組み合わせがどのようにさまざまな結果をもたらすかを仕様化しているシステム要件の実装をテストするために使用する。 |
+| EV-014 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
+| EV-015 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
+| EV-016 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
 -->
