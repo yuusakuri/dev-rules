@@ -871,7 +871,7 @@ c) カバレッジアイテムを網羅するように、テストケースの�
 | --- | --- | --- |
 | 2章<br>3章<br>4章<br>5章<br>8章<br>9章<br>10章<br>12章 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) | テスト計画、テストモデル仕様、テストケース仕様、テストプロシジャー仕様、テスト実行ログ、インシデントレポート、テストステータスレポート及びテスト完了レポートの構成と内容を定めた国際規格。 |
 | 6章<br>7章 | [ISO/IEC/IEEE 29119-4 - Software and systems engineering — Software testing — Part 4: Test techniques](https://www.iso.org/standard/79430.html) | 同値分割、境界値分析、デシジョンテーブルテスト、状態遷移テスト、組合せテスト、シナリオテストなどのテスト技法を定めた国際規格。 |
-| 1章<br>4章<br>6章<br>10章<br>11章<br>12章 | [JSTQB シラバス（学習事項）・用語集](https://www.jstqb.jp/syllabus) | テストレベル、テストタイプ、テスト技法、欠陥レポート、テスト計画書、テスト進捗レポート及びテスト完了レポートの内容を説明したFoundation Levelシラバスの日本語版。 |
+| 1章<br>4章<br>6章<br>10章<br>11章<br>12章 | [JSTQB シラバス（学習事項）・用語集](https://www.jstqb.jp/syllabus) | テストレベル、テストタイプ、テスト技法、欠陥レポート、テスト計画書、テスト進捗レポート及びテスト完了レポートの内容を説明したFoundation Levelシラバス、並びに信頼性テストなどの非機能テストを説明したAdvanced Levelテクニカルテストアナリストシラバスの日本語版。 |
 | 1章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
 | 5章 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説 \| Qbook](https://www.qbook.jp/column/1677.html) | テスト対象機能一覧、テスト観点一覧及びテストマップを使ったテスト設計の進め方を説明する記事。 |
 | 5.5 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) | テストマップの用途及び作成方法を説明する記事。 |

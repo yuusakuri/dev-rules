@@ -98,9 +98,9 @@ MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わ
 
 状態によって許可される操作や結果が変わる場合は、状態、操作、遷移先を基準にケースを選ぶ。許可された遷移が成立することに加えて、禁止された遷移が拒否されることも検証する。
 
-### 4.6 依存先の故障を注入して異常時の振る舞いを確かめる
+### 4.6 フォールトインジェクションテストで異常時の振る舞いを確かめる
 
-依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで注入し、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。
+依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。
 
 ### 4.7 処理の間で受け渡す値を検証する
 
@@ -210,7 +210,7 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 2章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
 | 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
 | 2章<br>6章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
-| 4章<br>5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアの単体、結合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、故障注入テスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
+| 4章<br>5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアのユニット、統合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、フォールトインジェクションテスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
 | 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
