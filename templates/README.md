@@ -1,6 +1,6 @@
 # テンプレート
 
-文書及びハーネスを作り始めるためのひな形である。`<>`又は`［］`で囲んだ箇所をプロジェクトの内容へ置き換えて使う。
+文書及びハーネスを作り始めるためのひな形である。`<>`又は`［］`で囲んだ箇所をプロジェクトの内容へ置き換えて使う。コメントで記載した執筆案内は、文書の完成時に取り除く。
 
 ## テンプレート一覧
 
@@ -10,7 +10,7 @@
 | 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
 | 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインタフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
-| 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。JIS Z 8301及びISO/IEC Directives, Part 2を参考に作成した。 |
+| 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。 |
 | テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-007、EV-008 --> |
 | テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-009、EV-010 --> |
 | テスト | [テストケース仕様書](documentation/test-case-specification.md) | カバレッジアイテム、テストケース及びテストプロシジャーを記載するテンプレート。<!-- EV-011、EV-012 --> |
