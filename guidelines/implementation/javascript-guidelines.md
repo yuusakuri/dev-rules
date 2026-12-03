@@ -66,7 +66,7 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 | `apps/<app-name>/src/<feature>/presentation/screens/` | [Blueskyの`src/screens/Login`](https://github.com/bluesky-social/social-app/tree/main/src/screens/Login) | ルーティングの遷移先となるScreen Componentを配置する。 |
 | `apps/<app-name>/src/<feature>/presentation/components/` | [Blueskyの`src/screens/Login/components`](https://github.com/bluesky-social/social-app/tree/main/src/screens/Login/components) | Featureが所有する表示で再利用するComponentを配置する。別Featureでも再利用するComponentは、`index.ts`から明示的にexportする。 |
 | `apps/<app-name>/src/<feature>/presentation/state/` | [Blueskyの`src/state/session`](https://github.com/bluesky-social/social-app/tree/main/src/state/session) | Signal、Store、Contextと表示状態の操作を配置する。 |
-| `<file>.test.ts`、`<component>.test.tsx` | [Blueskyの`bskylink/src/index.test.ts`](https://github.com/bluesky-social/social-app/blob/main/bskylink/src/index.test.ts) | コンポーネントテストを、実装ファイルと同じフォルダへ配置する。 |
+| `<file>.test.ts`、`<component>.test.tsx` | [Blueskyの`bskylink/src/index.test.ts`](https://github.com/bluesky-social/social-app/blob/main/bskylink/src/index.test.ts) | ユニットテストとComponentテストを、実装ファイルと同じフォルダへ配置する。 |
 | `apps/<app-name>/tests/integration/<feature>.test.ts` | [VS Codeの`test/integration/browser/src`](https://github.com/microsoft/vscode/tree/main/test/integration/browser/src) | Feature間又はFeatureと外部I/Oとの結合を検証するテストを配置する。 |
 | `apps/<app-name>/tests/e2e/<flow>.test.ts` | [Cal.comの`login.e2e.ts`](https://github.com/calcom/cal.com/blob/main/apps/web/playwright/login.e2e.ts) | システムテスト。 |
 
@@ -92,7 +92,7 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 | 型安全性とロジックの可読性を維持する。 | 危険な型操作、未処理Promise、複雑な条件式、追跡しにくいロジック。 | typescript-eslint strict-type-checked、SonarJS |
 | モジュール間の循環依存を防ぐ。 | TypeScriptとJavaScriptのimport。 | eslint-plugin-importの`import/no-cycle`ルールを`error`として設定する。 |
 | 不要なコードと依存関係の残存を防ぐ。 | 未使用export、未使用ファイル、未使用依存パッケージ、孤立したエントリーポイント。 | Knip |
-| 変更による振る舞いの破壊と未検証箇所を検出する。 | コンポーネントテスト、コンポーネント統合テストと、行、分岐、関数、文のカバレッジ。 | `vitest run --coverage` |
+| 変更による振る舞いの破壊と未検証箇所を検出する。 | ユニットテスト、統合テストと、行、分岐、関数、文のカバレッジ。 | `vitest run --coverage` |
 | 利用者の主要な操作と、停止時の影響が大きい処理経路の破壊を検出する。 | `tests/e2e/`に配置したシステムテスト。 | `package.json`の`test:e2e`スクリプト |
 | 依存関係に含まれる既知の脆弱性を検出する。 | リポジトリ内のすべてのJavaScript向けロックファイル。 | `osv-scanner scan source -r .` |
 

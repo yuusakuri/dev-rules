@@ -14,7 +14,7 @@
 
 ## 2. フォルダ構成
 
-ソースルートは`src/`とし、「アプリケーション設計ガイドライン」のフォルダ構成を`src/<package>/`の下へ置く。テストは、インストールしたパッケージを検証するため、ソースルートの外へ配置する。`tests/`以下の各フォルダには`__init__.py`を置き、コンポーネントテストとコンポーネント統合テストで同じファイル名を使用できるようにする。Python固有の配置を次に示す。
+ソースルートは`src/`とし、「アプリケーション設計ガイドライン」のフォルダ構成を`src/<package>/`の下へ置く。テストは、インストールしたパッケージを検証するため、ソースルートの外へ配置する。`tests/`以下の各フォルダには`__init__.py`を置き、ユニットテストと統合テストで同じファイル名を使用できるようにする。Python固有の配置を次に示す。
 
 | パス | 例 | 説明 |
 | --- | --- | --- |
@@ -23,7 +23,7 @@
 | `apps/<app-name>/src/<package>/__main__.py` | [Flaskの`src/flask/__main__.py`](https://github.com/pallets/flask/blob/main/src/flask/__main__.py) | `python -m <package>`で実行するエントリーポイント。 |
 | `apps/<app-name>/src/<package>/<feature>/__init__.py` | [Home Assistantの`components/light/__init__.py`](https://github.com/home-assistant/core/blob/dev/homeassistant/components/light/__init__.py) | Featureの公開境界。Feature外へ公開する型、関数、クラス、各実装の生成関数だけを公開する。 |
 | `apps/<app-name>/tests/conftest.py` | [Flaskの`tests/conftest.py`](https://github.com/pallets/flask/blob/main/tests/conftest.py) | 複数のテストで共有するfixtureを配置する。 |
-| `apps/<app-name>/tests/unit/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/unit`](https://github.com/apache/airflow/tree/main/airflow-core/tests/unit) | コンポーネントテスト。 |
+| `apps/<app-name>/tests/unit/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/unit`](https://github.com/apache/airflow/tree/main/airflow-core/tests/unit) | ユニットテスト。 |
 | `apps/<app-name>/tests/integration/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/integration`](https://github.com/apache/airflow/tree/main/airflow-core/tests/integration) | Feature間またはFeatureと外部I/Oとの結合を検証するテストを配置する。 |
 | `apps/<app-name>/tests/e2e/<flow>/test_<flow>.py` | [Saleorの`saleor/tests/e2e/checkout`](https://github.com/saleor/saleor/tree/main/saleor/tests/e2e/checkout) | システムテスト。 |
 
@@ -51,7 +51,7 @@ Pylintは`pylint --disable=all --enable=too-many-nested-blocks,cyclic-import --m
 | 型注釈の漏れを防ぎ、ロジックの可読性を維持する。 | 型注釈のない定義、誤りを招きやすい記述、複雑な条件式、追跡しにくいロジック。 | `ruff check .` |
 | モジュール間の循環依存を防ぐ。 | Pythonのimport。 | Pylintの`cyclic-import`ルール |
 | 不要なコードと依存関係の残存を防ぐ。 | 未使用の関数、クラス、変数、未使用依存パッケージ。 | `vulture src tests`、`deptry src` |
-| 変更による振る舞いの破壊と未検証箇所を検出する。 | コンポーネントテスト、コンポーネント統合テストと、行、分岐のカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration` |
+| 変更による振る舞いの破壊と未検証箇所を検出する。 | ユニットテスト、統合テストと、行、分岐のカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration` |
 | 利用者の主要な操作と、停止時の影響が大きい処理経路の破壊を検出する。 | `tests/e2e/`に配置したシステムテスト。 | `pytest tests/e2e` |
 | 依存関係に含まれる既知の脆弱性を検出する。 | リポジトリ内のすべてのPython向けロックファイル。 | `osv-scanner scan source -r .` |
 
