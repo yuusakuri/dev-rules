@@ -1,23 +1,23 @@
-<!-- テストケース仕様書のテンプレート。ISO/IEC/IEEE 29119-3のテストケース仕様（Test case specification）及びテストプロシジャー仕様（Test procedure specification）を参考に作成した。[根拠：EV-001、EV-002]用語はISTQB用語集の日本語版による。確定していない記載事項は推測で埋めず、依頼者に確認する。公開する本文からは、このコメントを含む全ての執筆案内及びプレースホルダーを取り除く。 -->
+<!-- テストケース仕様書のテンプレート。用語はISTQB用語集の日本語版による。確定していない記載事項は推測で埋めず、依頼者に確認する。公開する本文からは、このコメントを含む全ての執筆案内及びプレースホルダーを取り除く。 -->
 
 # テストケース仕様書 <テスト対象の名称>
 
 <!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#8-テストケース仕様書) -->
-<!-- 本書にはテストケースの仕様だけを記載し、テスト結果、実行日、実行者などの実行の結果はテスト結果記録に記録する。[根拠：EV-003] -->
+<!-- 本書にはテストケースの仕様だけを記載し、テスト結果、実行日、実行者などの実行の結果はテスト結果記録に記録する。 [根拠：EV-001] -->
 
 | 項目 | 内容 |
 | --- | --- |
-| 文書番号 | <文書番号><!-- EV-004 --> |
+| 文書番号 | <文書番号><!-- EV-002 --> |
 | 版 | <版> |
-| ステータス | <原案、承認済み、廃止などのステータス><!-- EV-004、EV-005 --> |
-| 発行者 | <文書を発行する組織><!-- EV-004 --> |
-| 責任者 | <内容の最終決定権をもつ人又は組織><!-- EV-004 --> |
+| ステータス | <原案、承認済み、廃止などのステータス><!-- EV-002、EV-003 --> |
+| 発行者 | <文書を発行する組織><!-- EV-002 --> |
+| 責任者 | <内容の最終決定権をもつ人又は組織><!-- EV-002 --> |
 
 ## 1 はじめに
 
 ### 1.1 目的
 
-本書は、<テスト対象>のテスト担当者に向けて、カバレッジアイテム、テストケース及びテストプロシジャーを示す。<!-- EV-001、EV-002 -->
+本書は、<テスト対象>のテスト担当者に向けて、カバレッジアイテム、テストケース及びテストプロシジャーを示す。<!-- EV-004、EV-005 -->
 
 ### 1.2 適用範囲
 
@@ -45,7 +45,7 @@
 
 ## 2 カバレッジアイテム
 
-<!-- テストモデルとカバレッジ基準とから、カバレッジアイテムを識別する。[根拠：EV-006] 例えば、同値パーティション、境界値、デシジョンテーブルの実行可能な列、有効な遷移など。[根拠：EV-007、EV-008、EV-009、EV-010] -->
+<!-- テストモデルとカバレッジ基準とから、カバレッジアイテムを識別する。例えば、同値パーティション、境界値、デシジョンテーブルの実行可能な列、有効な遷移など。 [根拠：EV-006、EV-007、EV-008、EV-009、EV-010] -->
 
 カバレッジアイテムは、[表3](#table-3)による。
 
@@ -53,11 +53,11 @@
 
 | カバレッジアイテムID | テストモデルID | カバレッジアイテム |
 | --- | --- | --- |
-| <カバレッジアイテムID> | <テストモデルID> | <境界値“1”など><!-- EV-001 --> |
+| <カバレッジアイテムID> | <テストモデルID> | <境界値“1”など><!-- EV-004 --> |
 
 ## 3 テストケース
 
-<!-- テストケースIDは、組織又はプロジェクトの規則に従って一意に付ける。[根拠：EV-004、EV-011]期待結果が複数ある場合は、期待結果ごとに分けて記載する。[根拠：EV-012] -->
+<!-- テストケースIDは、組織又はプロジェクトの規則に従って一意に付ける。期待結果が複数ある場合は、期待結果ごとに分けて記載する。 [根拠：EV-002、EV-011、EV-012] -->
 
 テストケースは、[表4](#table-4)による。
 
@@ -69,7 +69,7 @@
 
 ## 4 テストプロシジャー
 
-<!-- テストケースを実行する順序と、開始前の準備及び終了後の後始末を記載する。[根拠：EV-020]テストケースを単独で実行できる場合は、“各テストケースを単独で実行する。”と記載する。 -->
+<!-- テストケースを実行する順序と、開始前の準備及び終了後の後始末を記載する。テストケースを単独で実行できる場合は、“各テストケースを単独で実行する。”と記載する。 [根拠：EV-020] -->
 
 テストプロシジャーは、[表5](#table-5)による。
 
@@ -78,12 +78,12 @@
 | 項目 | 内容 |
 | --- | --- |
 | テストプロシジャーID | <テストプロシジャーID> |
-| 目的 | <このテストプロシジャーで確認すること><!-- EV-002 --> |
-| 優先度 | <A、B又はC><!-- EV-002 --> |
-| 開始の手順 | <テスト環境及びテストデータを準備する手順><!-- EV-002 --> |
-| 実行するテストケース | <実行する順のテストケースID><!-- EV-002 --> |
-| 他のテストプロシジャーとの関係 | <先に実行が必要なテストプロシジャーなど><!-- EV-002 --> |
-| 終了の手順 | <テスト環境及びテストデータを元に戻す手順><!-- EV-002 --> |
+| 目的 | <このテストプロシジャーで確認すること><!-- EV-005 --> |
+| 優先度 | <A、B又はC><!-- EV-005 --> |
+| 開始の手順 | <テスト環境及びテストデータを準備する手順><!-- EV-005 --> |
+| 実行するテストケース | <実行する順のテストケースID><!-- EV-005 --> |
+| 他のテストプロシジャーとの関係 | <先に実行が必要なテストプロシジャーなど><!-- EV-005 --> |
+| 終了の手順 | <テスト環境及びテストデータを元に戻す手順><!-- EV-005 --> |
 
 ## 参考文献
 
@@ -98,11 +98,11 @@
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
-| EV-002 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
-| EV-003 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
-| EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-005 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-001 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
+| EV-002 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
+| EV-003 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
+| EV-005 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
 | EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | この活動には、多くの場合、テストケースの入力を指定するためのガイドとして機能するカバレッジアイテムの識別が含まれる。 |
 | EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | EP では、カバレッジアイテムは同値パーティションである。カバレッジ 100％を達成するために、この技法では、テストケースは、識別されたすべてのパーティション（無効パーティションを含む）を、少なくとも 1 回はカバーするように通過しなければならない。 |
 | EV-008 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 2 値 BVA（Craig 2002、Myers 2011）では、境界値ごとに 2 つのカバレッジアイテムがある。2 つのカバレッジアイテムとは、この境界値と、隣接するパーティションに属するその最も近い隣接値である。 |

@@ -139,7 +139,7 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 | --- | --- |
 | `tests/unit/` | ユニットテスト。 |
 | `tests/integration/` | OS や外部コンポーネントとの統合テスト。 |
-| `tests/contract/` | ビルド済みマニフェストと公開関数の Help の Contract Test。 |
+| `tests/contract/` | ビルド済みマニフェストと公開関数の Help の契約テスト。 |
 | `tests/<ModuleName>.<Purpose>/` | Pesterテストから読み込むテスト専用C#プロジェクト。Pesterの `Mock` やPowerShellコードだけでは適切に表現できないテスト用実装がある場合だけ配置する。 |
 
 ### 3.4 開発と検証の設定
@@ -469,7 +469,7 @@ if ($PSBoundParameters.ContainsKey('Limit')) {
 
 追加した同名関数は通常のコマンド解決で隠す。元のCmdletを実行できるモジュール修飾名をHelpに記載する。
 
-Contract Testでは追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
+契約テストでは追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
 
 ### 8.12 スクリプトブロック
 
@@ -1301,12 +1301,12 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 <a id="table-33"></a>表33−静的解析
 
-| 目的 | 検査対象 | ツール |
+| 目的 | 対象 | ツール |
 | --- | --- | --- |
-| PowerShellの構文エラーを防ぐ。 | 製品コード、テストコード、設定スクリプト。 | `System.Management.Automation.Language.Parser` の `ParseFile()` 又は `ParseInput()` |
-| 承認済み動詞、エイリアス、危険な構文、未使用要素などを検出する。 | 製品コード、テストコード。 | PSScriptAnalyzerの `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1` |
-| 関数の複雑度とネスト深度を抑える。 | PowerShellの関数。 | PSCodeHealthの `Invoke-PSCodeHealth` と `Test-PSCodeHealthCompliance` |
-| コードの書式を統一する。 | フォーマット対象のPowerShellファイル。 | PSScriptAnalyzerの `Invoke-Formatter` |
+| 構文エラーを含む、コードの実際の又は潜在的な欠陥を検出する。 | 製品コード、テストコード及び設定スクリプト。 | `System.Management.Automation.Language.Parser` の `ParseFile()` 又は `ParseInput()`<!-- EV-001 --> |
+| コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | 製品コード及びテストコードの、承認されていない動詞、エイリアス、危険な構文、未使用要素など。 | PSScriptAnalyzerの `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1`<!-- EV-001、EV-002 --> |
+| 構造的に複雑度が高い部分を検出し、保守性を向上させる。 | PowerShellの関数の複雑度及びネストの深さ。 | PSCodeHealthの `Invoke-PSCodeHealth` と `Test-PSCodeHealthCompliance`<!-- EV-003、EV-004 --> |
+| インデントなどの書式に関するコーディング標準への準拠を検証し、可読性を上げる。 | フォーマット対象のPowerShellファイル。 | PSScriptAnalyzerの `Invoke-Formatter`<!-- EV-002、EV-005 --> |
 
 次の設定例は、PSScriptAnalyzerで検査する重大度と除外ルールを指定する。
 
@@ -1330,7 +1330,7 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 ### 21.1 テストの要点
 
-テストには Pester を使用する。ユニットテスト、統合テスト、Contract Test は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
+テストには Pester を使用する。ユニットテスト、統合テスト、契約テストは、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
 
 状態変更を行う公開関数では、ユニットテスト又は統合テストの該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
 
@@ -1350,13 +1350,13 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、統合テストで検証する。
 
-### 21.5 Contract Test
+### 21.5 契約テスト
 
-Contract Test では、ビルド済みマニフェストと公開関数の Help を検証する。
+契約テストでは、ビルド済みマニフェストと公開関数の Help を検証する。<!-- EV-006 -->
 
-Contract Testは、[表34](#table-34)による。
+契約テストは、[表34](#table-34)による。
 
-<a id="table-34"></a>表34−Contract Test
+<a id="table-34"></a>表34−契約テスト
 
 | 項目 | 検証 |
 | --- | --- |
@@ -1365,9 +1365,9 @@ Contract Testは、[表34](#table-34)による。
 
 C#アセンブリを配布するモジュールでは、次もあわせて検証する。
 
-Contract Testは、[表35](#table-35)による。
+契約テストは、[表35](#table-35)による。
 
-<a id="table-35"></a>表35−Contract Test
+<a id="table-35"></a>表35−契約テスト
 
 | 項目 | 検証 |
 | --- | --- |
@@ -1397,8 +1397,8 @@ CIは、[表36](#table-36)による。
 | `.\run.ps1 build` | `src/<ModuleName>/build.psd1` を使用して ModuleBuilder の `Build-Module` を実行し、配布モジュールと実行時C#アセンブリを生成する。 |
 | `.\run.ps1 test unit` | ユニットテストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 test integration` | 統合テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test contract` | Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test all` | ユニットテスト、統合テスト、Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test contract` | 契約テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test all` | ユニットテスト、統合テスト、契約テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 ci` | CI の一連の検証を実行する。 |
 
 `.\run.ps1 ci` では次の順に検証する。
@@ -1516,3 +1516,21 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 22章 | [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | ワークフローファイルへ記述できる要素を定義する。 |
 | 2章 | [Install a package manager for PowerShell - PowerShell \| Microsoft Learn](https://learn.microsoft.com/powershell/gallery/powershellget/update-powershell-51) | Windows PowerShell 5.1 へ PSResourceGet を導入する手順を示す。 |
 | 2章<br>23章 | [Microsoft.PowerShell.PSResourceGet Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x) | モジュールを管理するコマンドを示す。 |
+| 20章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析を説明したJSTQBのシラバス。 |
+| 20章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析を説明したJSTQBのシラバス。 |
+| 21章 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2 | 静的解析の目的は、コードやシステムアーキテクチャの実際の、または潜在的な欠陥を検出することと、それらの保守性を向上させることである。 |
+| EV-002 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.3 | 静的解析は、コーディング標準やガイドラインへの準拠を検証するために使用する。非準拠のコードが特定された場合、保守性を向上するためにコードを更新することができる。これらの標準やガイドラインは、命名規則、コメント、インデント、モジュール化など、必要なコーディングや設計のプラクティスを記述している。 |
+| EV-003 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.3 | コードやアーキテクチャの中で、構造的に複雑度が高い部分をハイライトする。 |
+| EV-004 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.1 | Thomas McCabe の理論[McCabe76]では，システムが複雑になればなるほど，保守が困難になり，欠陥が多く含まれるようになる。 |
+| EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.1 | 静的解析は、主にコードの特定の欠陥を検出するために使用するが、保守性やセキュリティを評価するためにも使用する。スペルチェッカーや可読性を上げるツールも、静的解析ツールの一例である。 |
+| EV-006 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%A5%91%E7%B4%84&exact_matches_first=true) “契約” | 契約テスト（contract testing）：統合テストの一種。インターフェースが契約における定義どおりに使用されることを検証する。 |
+-->

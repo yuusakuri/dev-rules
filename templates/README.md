@@ -6,12 +6,12 @@
 
 | 分類 | テンプレート | 概要 |
 | --- | --- | --- |
-| 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。JIS X 0166（ISO/IEC/IEEE 29148）の利害関係者要求仕様の情報項目に合わせた。<!-- EV-001 --> |
-| 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。JIS X 0166（ISO/IEC/IEEE 29148）のシステム要求仕様の情報項目に合わせた。<!-- EV-002、EV-003 --> |
-| 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。JIS X 0166（ISO/IEC/IEEE 29148）のソフトウェア要求仕様の情報項目に合わせた。<!-- EV-004 --> |
-| 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインタフェースの特性を示すテンプレート。JIS X 0171（ISO/IEC/IEEE 15289）及びJIS X 0170（ISO/IEC/IEEE 15288）を参考に作成した。<!-- EV-005、EV-006 --> |
+| 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。<!-- EV-001 --> |
+| 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
+| 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
+| 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインタフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
 | 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。JIS Z 8301及びISO/IEC Directives, Part 2を参考に作成した。 |
-| テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。ISO/IEC/IEEE 29119-3及びJSTQBを参考に作成した。<!-- EV-007、EV-008 --> |
+| テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-007、EV-008 --> |
 | テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-009、EV-010 --> |
 | テスト | [テストケース仕様書](documentation/test-case-specification.md) | カバレッジアイテム、テストケース及びテストプロシジャーを記載するテンプレート。<!-- EV-011、EV-012 --> |
 | テスト | [テスト結果記録](documentation/test-log.md) | テスト実行の詳細を時系列で記録するテンプレート。<!-- EV-013 --> |

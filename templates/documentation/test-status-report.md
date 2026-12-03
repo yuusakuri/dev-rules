@@ -1,4 +1,4 @@
-<!-- テスト進捗レポートのテンプレート。ISO/IEC/IEEE 29119-3のテストステータスレポート（Test status report）並びにテストデータ準備状況報告及びテスト環境準備状況報告、並びにJSTQB Foundation Levelシラバスのテスト進捗レポートの内容を参考に作成した。[根拠：EV-001、EV-002、EV-003]用語はISTQB用語集の日本語版による。公開する本文からは、このコメントを含む全ての執筆案内及びプレースホルダーを取り除く。 -->
+<!-- テスト進捗レポートのテンプレート。用語はISTQB用語集の日本語版による。公開する本文からは、このコメントを含む全ての執筆案内及びプレースホルダーを取り除く。 -->
 
 # テスト進捗レポート <テスト対象の名称> <報告期間>
 
@@ -6,25 +6,25 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 文書番号 | <文書番号><!-- EV-004 --> |
+| 文書番号 | <文書番号><!-- EV-001 --> |
 | 版 | <版> |
-| ステータス | <原案、承認済み、廃止などのステータス><!-- EV-004、EV-005 --> |
-| 発行者 | <文書を発行する組織><!-- EV-004、EV-006 --> |
+| ステータス | <原案、承認済み、廃止などのステータス><!-- EV-001、EV-002 --> |
+| 発行者 | <文書を発行する組織><!-- EV-001、EV-003 --> |
 | 責任者 | <報告に責任をもつ人> |
-| 報告期間 | <YYYY-MM-DD>〜<YYYY-MM-DD><!-- EV-001、EV-003 --> |
+| 報告期間 | <YYYY-MM-DD>〜<YYYY-MM-DD><!-- EV-004、EV-005 --> |
 | テスト計画書 | <対応するテスト計画書の名称及びリンク> |
 
 ## 1 はじめに
 
 ### 1.1 目的
 
-<!-- 報告の目的、読者及び範囲を記載する。[根拠：EV-006] -->
+<!-- 報告の目的、読者及び範囲を記載する。 [根拠：EV-003] -->
 
 本書は、<読者>に向けて、<報告の目的>を報告する。
 
 ### 1.2 適用範囲
 
-本書は、<テスト対象及び対象の版>の<テストレベル>に適用する。<!-- EV-006 -->
+本書は、<テスト対象及び対象の版>の<テストレベル>に適用する。<!-- EV-003 -->
 
 ### 1.3 上位文書
 
@@ -34,7 +34,7 @@
 
 | 文書番号 | 名称 |
 | --- | --- |
-| <文書番号> | <テスト計画書などの名称及びリンク><!-- EV-006 --> |
+| <文書番号> | <テスト計画書などの名称及びリンク><!-- EV-003 --> |
 
 ### 1.4 用語及び定義
 
@@ -44,11 +44,11 @@
 
 | 用語 | 定義 |
 | --- | --- |
-| <用語> | <その用語が指す概念>。<!-- EV-006 --> |
+| <用語> | <その用語が指す概念>。<!-- EV-003 --> |
 
 ## 2 テストの状況
 
-<!-- 計画どおり、遅延、中断などの全体の状況を1文から数文で記載する。[根拠：EV-001] -->
+<!-- 計画どおり、遅延、中断などの全体の状況を1文から数文で記載する。 [根拠：EV-004] -->
 
 <テストの全体の状況>
 
@@ -60,7 +60,7 @@
 
 | テスト活動 | 予定 | 実績 | 計画からのずれ | ずれの理由及び対策 | 計画全体への影響 |
 | --- | --- | --- | --- | --- | --- |
-| <テスト設計、テスト実行など> | <予定> | <実績> | <ずれ> | <理由及び対策> | <影響><!-- EV-001、EV-003、EV-007 --> |
+| <テスト設計、テスト実行など> | <予定> | <実績> | <ずれ> | <理由及び対策> | <影響><!-- EV-004、EV-005、EV-006 --> |
 
 ## 4 進捗を阻害している要因
 
@@ -70,11 +70,11 @@
 
 | 要因 | 影響 | 実施した対策又は実施する対策 |
 | --- | --- | --- |
-| <テスト環境が使用できないなど> | <影響> | <対策><!-- EV-001、EV-003 --> |
+| <テスト環境が使用できないなど> | <影響> | <対策><!-- EV-004、EV-005 --> |
 
 ## 5 メトリクス
 
-<!-- テスト計画書の収集するメトリクスで定めた項目を記載する。[根拠：EV-003] -->
+<!-- テスト計画書の収集するメトリクスで定めた項目を記載する。 [根拠：EV-005] -->
 
 メトリクスは、[表5](#table-5)による。
 
@@ -82,7 +82,7 @@
 
 | メトリクス | 予定値 | 測定値 | 備考 |
 | --- | --- | --- | --- |
-| <テストケースの実行率、合格率、未解決の欠陥の件数など> | <予定値> | <測定値> | <備考><!-- EV-008 --> |
+| <テストケースの実行率、合格率、未解決の欠陥の件数など> | <予定値> | <測定値> | <備考><!-- EV-007 --> |
 
 ## 6 テストデータ及びテスト環境の準備状況
 
@@ -92,7 +92,7 @@
 
 | テストデータ又はテスト環境のアイテム | 準備状況 | 備考 |
 | --- | --- | --- |
-| <テスト計画書のテストデータ要件又はテスト環境要件の項目> | <準備済み、準備中又は未着手> | <備考><!-- EV-002、EV-008 --> |
+| <テスト計画書のテストデータ要件又はテスト環境要件の項目> | <準備済み、準備中又は未着手> | <備考><!-- EV-008、EV-007 --> |
 
 ## 7 新しいリスク及び変化したリスク
 
@@ -102,15 +102,15 @@
 
 | リスク | 新規又は変化 | 影響 | 対応方針 |
 | --- | --- | --- | --- |
-| <リスク> | <新規又は変化> | <影響> | <対応方針><!-- EV-001、EV-003 --> |
+| <リスク> | <新規又は変化> | <影響> | <対応方針><!-- EV-004、EV-005 --> |
 
 ## 8 次の報告期間に予定しているテスト
 
-<次の報告期間に予定しているテスト活動><!-- EV-001、EV-003 -->
+<次の報告期間に予定しているテスト活動><!-- EV-004、EV-005 -->
 
 ## 9 結論及び推奨
 
-<!-- 報告の内容から導いた結論、及び次に取るべき行動の推奨を記載する。[根拠：EV-006] -->
+<!-- 報告の内容から導いた結論、及び次に取るべき行動の推奨を記載する。 [根拠：EV-003] -->
 
 <結論及び推奨>
 
@@ -121,14 +121,14 @@
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
-| EV-002 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
-| EV-003 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
-| EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-005 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
-| EV-006 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
-| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
-| EV-008 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
+| EV-001 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
+| EV-002 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-003 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 7.6 | 報告は，次の要素を含まなければならない。／発行日付及び状況／範囲／発行組織／提供者／概要／報告の目的，読者及び範囲を含めた序文／文脈（仮定）／本体（結果を得る方式を含む。）／結論及び推奨／参照／参考文献／用語集／変更履歴 |
+| EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.3 | 7.3 Test status report／7.3.2 Test status／7.3.3 Reporting period／7.3.4 Progress against test plan／7.3.5 Factors blocking progress／7.3.6 Test measures／7.3.7 New and changed risks／7.3.8 Planned testing |
+| EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは通常、定期的に（毎日、毎週など）作成し、以下の内容を含む：テスト期間／テストの進捗状況（例：テストスケジュールの前倒し、遅れ）、顕著な逸脱を含む／テストに支障をきたすもの、およびその回避策／テストメトリクス（例については 5.3.1 項参照）／テスト期間中に新たに発生したリスクと変更されたリスク／次の期間で計画しているテスト |
+| EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
+| EV-008 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.7、8.8 | Test data readiness report／8.8 Test environment readiness report |
 -->
 
 ## 変更履歴
