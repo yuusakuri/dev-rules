@@ -143,7 +143,7 @@
 
 ### 4.1 プロダクトリスク
 
-<!-- プロダクトリスクとプロジェクトリスクとを分けて記載する。[根拠：EV-016、EV-017] リスクレベルは、リスクの可能性とリスクの影響とから決める。[根拠：EV-018]別資料で管理する場合は、参照先を記載する。 -->
+<!-- プロダクトリスクとプロジェクトリスクとを分けて記載する。[根拠：EV-016、EV-017] リスクレベルは、リスクの可能性とリスクの影響とから決定する。[根拠：EV-018]別資料で管理する場合は、参照先を記載する。 -->
 
 プロダクトリスクは、[表10](#table-10)による。
 
@@ -190,7 +190,7 @@
 
 ### 5.2 テスト技法及びカバレッジ基準
 
-<!-- テストタイプ又はテストの対象ごとに、使用するテスト技法と、満たすカバレッジ基準を一つだけ指定する。上位の基準は下位の基準を包含する。[根拠：EV-043、EV-011、EV-044] 境界値分析を使う場合は、2値BVAと3値BVAとのどちらを使うかも記載する。[根拠：EV-045、EV-046] ホワイトボックスカバレッジを測る場合は、その基準を100 %で指定する。[根拠：EV-047] -->
+<!-- テストタイプ又はテストの対象ごとに、使用するテスト技法と、満たすカバレッジ基準を一つだけ指定する。上位の基準は下位の基準を包含する。[根拠：EV-043、EV-011、EV-044] 境界値分析を使用する場合は、2値BVAと3値BVAとのどちらを使用するかも記載する。[根拠：EV-045、EV-046] ホワイトボックスカバレッジを測る場合は、その基準を100 %で指定する。[根拠：EV-047] -->
 
 テスト技法及びカバレッジ基準は、[表13](#table-13)による。
 
@@ -202,7 +202,7 @@
 
 ### 5.3 テスト観点の方針
 
-<!-- テスト観点（大分類）ごとの優先度と、テストマップで使う記号を決める。[根拠：EV-050]使わない記号の行は削除する。 -->
+<!-- テスト観点（大分類）ごとの優先度と、テストマップで使用する記号を決定する。[根拠：EV-050]使用しない記号の行は削除する。 -->
 
 テスト観点の優先度は、[表14](#table-14)による。
 
@@ -212,7 +212,7 @@
 | --- | --- | --- |
 | <テスト観点> | <A、B又はC> | <理由> |
 
-テストマップで使う記号は、[表15](#table-15)による。
+テストマップで使用する記号は、[表15](#table-15)による。
 
 <a id="table-15"></a>表15−テストマップの記号
 
@@ -295,7 +295,7 @@
 
 ### 5.9 メトリクス
 
-<!-- テストの進捗状況、テスト対象の品質及びテスト活動の有効性を示すメトリクスを決める。[根拠：EV-065] 開発規模など、開発側からの提供が必要なデータがある場合は、提供が可能かを事前に確認する。[根拠：EV-066] -->
+<!-- テストの進捗状況、テスト対象の品質及びテスト活動の有効性を示すメトリクスを決定する。[根拠：EV-065] 開発規模など、開発側からの提供が必要なデータがある場合は、提供が可能かを事前に確認する。[根拠：EV-066] -->
 
 収集するメトリクスは、[表21](#table-21)による。
 
@@ -437,17 +437,17 @@
 | EV-047 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | ホワイトボックスカバレッジの要求レベルを指定する場合は、100%で指定するのが良い。／ISO 29119-4 で規定されているものでは、実行不可能なカバレッジアイテムを計算から除外できるため、カバレッジ 100%を達成可能な目標にすることができる。 |
 | EV-048 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | EP では、カバレッジアイテムは同値パーティションである。カバレッジ 100％を達成するために、この技法では、テストケースは、識別されたすべてのパーティション（無効パーティションを含む）を、少なくとも 1 回はカバーするように通過しなければならない。 |
 | EV-049 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジ（0 スイッチカバレッジとも呼ばれる）では、カバレッジアイテムは単一の有効な遷移である。 |
-| EV-050 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 3 | 並べた機能と観点の交わる箇所に、「テストが実施できるか/実施できないか」、「テストが実施できるのであればテストの重要度はどのぐらいか」を記載していきます。 |
-| EV-051 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | すべてのテスト観点がすべての設計単位に適用できるわけではありません。 |
-| EV-052 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう \| Qbook](https://www.qbook.jp/column/744.html) 本文 | 適用できない箇所には「－」などを記載し、テスト実施を行わないことが分かるようにします。 |
-| EV-053 | [テストマップとは？2つの目的・重要性と作成方法を解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 2 | その理由が「テストできない観点だから」だったのか、「観点を考えるのが抜けてしまっていた」からなのかがわかりません。 |
+| EV-050 | [テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 3 | 並べた機能と観点の交わる箇所に、「テストが実施できるか/実施できないか」、「テストが実施できるのであればテストの重要度はどのぐらいか」を記載していきます。 |
+| EV-051 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう\| Qbook](https://www.qbook.jp/column/744.html) 本文 | すべてのテスト観点がすべての設計単位に適用できるわけではありません。 |
+| EV-052 | [テストマップとは？テストを俯瞰し、抜け漏れ防止やテストケース数のバランス調整を行おう\| Qbook](https://www.qbook.jp/column/744.html) 本文 | 適用できない箇所には「－」などを記載し、テスト実施を行わないことが分かるようにします。 |
+| EV-053 | [テストマップとは？2つの目的・重要性と作成方法を解説\| Qbook](https://www.qbook.jp/academy/curriculum/0003/lessons/ad00010/) 2 | その理由が「テストできない観点だから」だったのか、「観点を考えるのが抜けてしまっていた」からなのかがわかりません。 |
 | EV-054 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準と終了基準は、テストレベルごとに定義するべきであり、テスト対象によって異なる。 |
 | EV-055 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準では、ある活動を行うための事前条件を定義する。 |
 | EV-056 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 典型的な開始基準としては、リソースの可用性（例：人、ツール、環境、テストデータ、予算、時間）、テストウェアの可用性（例：テストベース、試験性が保たれた要件、ユーザーストーリー、テストケース）、テスト対象の初期品質レベル（例：すべてのスモークテストが合格）、などがある。 |
 | EV-057 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 終了基準では、活動の完了を宣言するために何を達成しなければならないかを定義する。 |
 | EV-058 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 典型的な終了基準には、徹底度の測定（達成されたカバレッジレベル、未解決欠陥の数、欠陥密度、不合格になったテストケースの数など）、および完了基準（計画したテストが実行された、静的テストを実行した、発見したすべての欠陥がレポートされた、すべてのリグレッションテストが自動化されたなど）などがある。 |
 | EV-059 | [テスト計画書とは？テンプレート(29119規格対応)の書き方11ステップを解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0002/lessons/6664-2/) 3 | テスト中断/再開基準には、対象のテスト活動を中断、再開するための基準を指定します。／テスト活動を中断・再開する権限を誰が持っているのかを特定します。 |
-| EV-060 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】 \| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストケースの結果を「OK」「NG」などと端的に記載します。実行手順を行った結果が、期待結果と完全に同じであれば「OK」、そうでなければ「NG」です。また、事情があって実行を見送る場合は「保留」や「NT（Not Tested）」などと記載します。ただし、記載方法はプロジェクトによってさまざまです。 |
+| EV-060 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストケースの結果を「OK」「NG」などと端的に記載します。実行手順を行った結果が、期待結果と完全に同じであれば「OK」、そうでなければ「NG」です。また、事情があって実行を見送る場合は「保留」や「NT（Not Tested）」などと記載します。ただし、記載方法はプロジェクトによってさまざまです。 |
 | EV-061 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 3.22 | test result: indication of whether or not a specific test case has passed or failed |
 | EV-062 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | ステークホルダーの利益や要件に対する欠陥の重要度（影響の度合い） |
 | EV-063 | [ISTQB Glossary（日本語） “重要度”](https://glossary.istqb.org/ja_JP/search?term=%E9%87%8D%E8%A6%81%E5%BA%A6&exact_matches_first=true) | コンポーネントやシステムの開発、また運用に対し欠陥が与える影響の度合。 |
@@ -456,7 +456,7 @@
 | EV-066 | [テスト計画書とは？テンプレート(29119規格対応)の書き方11ステップを解説 \| Qbook](https://www.qbook.jp/academy/curriculum/0002/lessons/6664-2/) 3 | また、開発規模やコードステップ数など、開発からの情報提供が必要なものがある場合、事前に情報提供が可能か確認します。 |
 | EV-067 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.1 | テスト進捗メトリクス（例：テストケースの実装進捗、テスト環境の準備進捗、テストケースの実行/未実行、合格/不合格の数、テスト実行時間など）／欠陥メトリクス（例：発見、修正された欠陥の数と優先度、欠陥密度、欠陥検出率）／カバレッジメトリクス（例：要件カバレッジ、コードカバレッジ） |
 | EV-068 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | カバレッジは、少なくとも 1 つのテストケースによって通したパーティションの数を、識別されたパーティションの総数で割った値として測定し、パーセンテージで表す。 |
-| EV-069 | [不具合報告書とは？目的や記載項目、作成のポイントを解説 \| Qbook](https://www.qbook.jp/column/2296.html) 目的 | 不具合分析では、機能別の発生件数や発生タイミングなどのデータを集め、傾向や問題点を多角的に分析します。 |
+| EV-069 | [不具合報告書とは？目的や記載項目、作成のポイントを解説\| Qbook](https://www.qbook.jp/column/2296.html) 目的 | 不具合分析では、機能別の発生件数や発生タイミングなどのデータを集め、傾向や問題点を多角的に分析します。 |
 | EV-070 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.5、8.6 | 8.5 Test data requirements／8.5.3 Description／8.5.4 Responsibility／8.5.5 Period needed／8.5.6 Resetting needs／8.5.7 Archiving or disposal／8.6 Test environment requirements／8.6.3 Test environment item／8.6.4 Description／8.6.5 Responsibility／8.6.6 Period needed |
 | EV-071 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.3 | テスト設計の作業成果物には、（優先順位を付けた）テストケース、テストチャーター、カバレッジアイテム、テストデータ要件とテスト環境要件が含まれる。 |
 | EV-072 | [ISTQB Glossary（日本語） “テスト環境”](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%92%B0%E5%A2%83&exact_matches_first=true) | テストの実行に必要なハードウェア、インスツルメンテーション、シミュレータ、ソフトウェアツール、その他の支援要素を含む環境。 |

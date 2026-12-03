@@ -211,7 +211,7 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 3章<br>4章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストレベルの名称及び焦点、並びにデシジョンテーブルテストを説明したJSTQBのシラバス。 |
 | 3章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
 | 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
-| 4章 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ \| Qbook](https://www.qbook.jp/column/663.html) | デシジョンテーブルの目的、作り方及び簡略化の方法を説明する、バルテスの記事。 |
+| 4章 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) | デシジョンテーブルの目的、作り方及び簡略化の方法を説明する、バルテスの記事。 |
 
 <!--
 根拠表
@@ -236,5 +236,5 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | EV-014 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
 | EV-015 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
 | EV-016 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
-| EV-017 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ \| Qbook](https://www.qbook.jp/column/663.html) 3-2 | 例えば、ある遊園地ではゴーカートに乗るためには小学校3年生以上かつ身長140cm以上でなければならないという規則を設けているとします。／「小学校3年生以上」がN、「身長140cm以上」が「-」（Y/Nの意味）、「ゴーカート乗車」がNという1つのルールにまとめることができます。 |
+| EV-017 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) 3-2 | 例えば、ある遊園地ではゴーカートに乗るためには小学校3年生以上かつ身長140cm以上でなければならないという規則を設けているとします。／「小学校3年生以上」がN、「身長140cm以上」が「-」（Y/Nの意味）、「ゴーカート乗車」がNという1つのルールにまとめることができます。 |
 -->

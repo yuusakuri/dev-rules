@@ -180,7 +180,7 @@
 | EV-005 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 6.4.4.3 | 利害関係者の関心事を識別する。 |
 | EV-006 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 4.1.12 | システムにおいて関心を集める事柄のことで，システムの一人以上の利害関係者に関係すること |
 | EV-007 | [JIS X 0170:2020 システムライフサイクルプロセス](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 4.1.7、4.1.8 | 特定の，システムに対する関心事の観点から，システムのアーキテクチャを表現している作業成果物／特定の，システムに対する関心事を枠組みに収めるために，アーキテクチャビューを構築し，解釈し，用いるための規約を確立している作業成果物 |
-| EV-008 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法 \| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを一意に決められるIDを記載します。組織やプロジェクト等の規則に従い管理できるIDにします。 |
+| EV-008 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを一意に決められるIDを記載します。組織やプロジェクト等の規則に従い管理できるIDにします。 |
 | EV-009 | [JIS X 0166:2014 システム及びソフトウェア技術－ライフサイクルプロセス－要求エンジニアリング](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 9.5.8 | ソフトウェア要求事項をソフトウェア要素に配分する。／機能とソフトウェア要素との間の相互参照表を用いて，配分を要約することが望ましい。 |
 | EV-010 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネントテスト（ユニットテストとも呼ばれる）は、コンポーネントを単独でテストすることに焦点を当てる。 |
 | EV-011 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネント統合テスト（ユニット統合テストとも呼ばれる）は、コンポーネント間のインターフェース、および相互処理に焦点を当てる。 |

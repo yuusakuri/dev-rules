@@ -50,9 +50,9 @@
 | EV-004 | [JIS X 0171:2020 システム及びソフトウェア技術－ライフサイクルにおける情報項目の内容（ドキュメンテーション）](https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html) 9.1 | 記録は，次の要素を含まなければならない。／記録の日付，記録された日付，及び状況／範囲／対象又はカテゴリ／発行組織／参照／本体／一意な記録識別名 |
 | EV-005 | [ISO/IEC/IEEE 29119-3 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 3.22 | test result: indication of whether or not a specific test case has passed or failed |
 | EV-006 | [ISTQB Glossary（日本語） “実際の結果”](https://glossary.istqb.org/ja_JP/search?term=%E5%AE%9F%E9%9A%9B%E3%81%AE%E7%B5%90%E6%9E%9C&exact_matches_first=true) | コンポーネントやシステムをテストしたときに、生じた／観察された振る舞い。 |
-| EV-007 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】 \| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
+| EV-007 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
 | EV-008 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.4 | テストアイテム（テスト対象の個々の部分）を含むすべての構成アイテムを一意に識別して、バージョンコントロール行い、変更の追跡を行い、他の構成アイテムと関連付けをして、テストプロセス全体を通してトレーサビリティを維持できる。 |
 | EV-009 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | テスト対象およびテスト環境の特定 |
-| EV-010 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】 \| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストで使ったアカウント情報や申し送り事項、不具合票の番号など、テスト実行結果を後から確認する際に必要な情報を記載しましょう。 |
-| EV-011 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】 \| Qbook](https://www.qbook.jp/column/1794.html) 3-4 | 具体的には、各テストケースに関連する仕様書や設計書、エビデンスなどのパスやリンクを添えると良いでしょう。 |
+| EV-010 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 2 | テストで使ったアカウント情報や申し送り事項、不具合票の番号など、テスト実行結果を後から確認する際に必要な情報を記載しましょう。 |
+| EV-011 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 3-4 | 具体的には、各テストケースに関連する仕様書や設計書、エビデンスなどのパスやリンクを添えると良いでしょう。 |
 -->
