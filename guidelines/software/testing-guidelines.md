@@ -118,7 +118,7 @@ MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わ
 
 分岐や条件のカバレッジは、要求された振る舞いから作ったテストで届いていない箇所を探すために使う。カバレッジ率は実行された箇所を示すだけで、期待する振る舞いを確認したことは示さないため、テストが十分であることの根拠にしない。
 
-ユニットテストでは分岐に加えて、複合条件を含む判定でMC/DCを、統合テストでは関数とその呼び出しが実行されたかを測ることが望ましい。分岐だけを測ると、判定の中の一部の条件や、組み合わせた処理の間の呼び出しが検証されていないことに気づけない。
+ユニットテストでは、テスト対象のリスクに応じて、ステートメント、デシジョン（ブランチ）又はMC/DCのうち一つの基準を選んで測ることが望ましい。<!-- EV-007、EV-008 --> 判定に複数の条件を含むコードでは、MC/DCを選ぶと、デシジョンだけでは気づけない判定の中の一部の条件の検証漏れに気づける。判定に複数の条件を含まないコードでMC/DCを選ぶことは無駄である。<!-- EV-009、EV-010 --> 統合テストでは、全ての関数を少なくとも一度は呼び出したかを測ることが望ましい。<!-- EV-011 -->
 
 命令や分岐がテストで実行されない箇所を見つけた場合は、ケースを加えるだけでなく、仕様にない不要なコードではないかも確かめることが望ましい。仕様に対応しないコードは、テストされないまま意図しない振る舞いを生む。
 
@@ -210,18 +210,18 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 2章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
 | 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
 | 2章<br>6章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
-| 4章<br>5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアのユニット、統合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、フォールトインジェクションテスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
+| 5章 | [ISO 26262-6 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | モデルとコードのバックツーバックテストを含むソフトウェアの検証方法を示す。 |
 | 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
 | 3章 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストレベルの名称及び焦点を説明したJSTQBのシラバス。 |
 | 3章 | [ISTQB Glossary（日本語）](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
-| 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | フォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
+| 4章 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表
 
-根拠IDは、本文の文末に記載したIDに対応する。根拠IDを付けた文は、本書のうちテストレベルの名称及びフォールトインジェクションテストの用語に関する文である。
+根拠IDは、本文の文末に記載したIDに対応する。根拠IDを付けた文は、本書のうちテストレベルの名称、フォールトインジェクションテストの用語及びカバレッジ基準に関する文である。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
@@ -231,4 +231,9 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | EV-004 | [JSTQB Foundation Levelシラバス Version 2023V4.0.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システム統合テストは、テスト対象システムと他のシステム、外部サービスとのインターフェースのテストに焦点を当てる。 |
 | EV-005 | [ISTQB Glossary（日本語） “統合テスト”](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%B1%E5%90%88%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) | 統合テスト（integration testing）：コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。／コンポーネント統合テスト：複数コンポーネントの統合テスト。／システム統合テスト：複数システムの統合テスト。 |
 | EV-006 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.4 | フォールトインジェクションテストは、システムの環境における欠陥（例えば、電源の故障、形式が正しくない入力メッセージ、プロセスやサービスが利用できない、ファイルが見つからない、メモリが利用できない）、及び、システム自体の欠陥（例えば、宇宙線によるビットの反転、設計不良、コーディング不良）が存在する場合のシステムの堅牢性をテストするものである。 |
+| EV-007 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | テスト対象に対して要求されるホワイトボックスカバレッジを指定する場合、カバレッジ基準を 1 つだけ指定することが必要となる。（例えば、100%のステートメントカバレッジと 100%の MC/DC の両方を要求する必要はない）。 |
+| EV-008 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | どのホワイトボックステスト技法を使用するかの選択は、一般的にテスト対象の性質とその認識されるリスクに基づく。 |
+| EV-009 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
+| EV-010 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
+| EV-011 | [JSTQB Advanced Levelシラバス テクニカルテストアナリスト Version 4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.7 | より徹底した API テストは、呼び出し可能なエンティティが少なくとも一度は確認できること、または可能なすべての関数を少なくとも一度は呼び出すことができることを確認する。 |
 -->
