@@ -86,8 +86,6 @@ let using_generic = Router::new()
 | 2章 | [rust/library/std/src at master · rust-lang/rust](https://github.com/rust-lang/rust/tree/master/library/std/src) | 機能名をモジュール名とする配置を示す。 |
 | 3章 | [axum `examples/dependency-injection`](https://github.com/tokio-rs/axum/blob/3d78036dcac289d6c1d54934708acb6a5bd73686/examples/dependency-injection/src/main.rs#L23-L149) | 実装型を保持する構成の選び方を示す。 |
 | 4章 | [Clippy Documentation](https://doc.rust-lang.org/clippy/) | Clippyの使い方を示す。 |
-| 4章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析を説明したJSTQBのシラバス。 |
-| 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析及びセキュリティテストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表

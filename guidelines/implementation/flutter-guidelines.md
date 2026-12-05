@@ -61,8 +61,6 @@
 | 2章 | [Internationalizing Flutter apps](https://docs.flutter.dev/ui/internationalization) | Flutterアプリケーションの多言語対応の方法を示す。 |
 | 3章 | [Testing Flutter apps](https://docs.flutter.dev/testing/overview) | Flutterアプリケーションのテストの種類を示す。 |
 | 3章 | [Check app functionality with an integration test](https://docs.flutter.dev/testing/integration-tests) | `integration_test`による主要フローの検証方法を示す。 |
-| 3章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析及びリグレッションテストを説明したJSTQBのシラバス。 |
-| 3章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析及びセキュリティテストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表

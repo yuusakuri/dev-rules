@@ -67,8 +67,6 @@ Pylintは`pylint --disable=all --enable=too-many-nested-blocks,cyclic-import --m
 | 4. 検証 | [Ruff Rules](https://docs.astral.sh/ruff/rules/) | Ruffのルールと、ルールが属するグループを確認する。 |
 | 4. 検証 | [Pylint Messages](https://pylint.readthedocs.io/en/stable/user_guide/messages/messages_overview.html) | `too-many-nested-blocks`と`cyclic-import`の検出内容を確認する。 |
 | 4. 検証 | [Supported Languages and Lockfiles](https://google.github.io/osv-scanner/supported-languages-and-lockfiles/) | OSV-Scannerが対応するPythonのロックファイルを確認する。 |
-| 4. 検証 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析、リグレッションテスト及びホワイトボックステストを説明したJSTQBのシラバス。 |
-| 4. 検証 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析及びセキュリティテストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表

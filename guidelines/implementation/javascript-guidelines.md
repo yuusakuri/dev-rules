@@ -114,8 +114,6 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 | 2章 | [pnpm run \| pnpm](https://pnpm.io/ja/cli/run) | `pnpm run`を定義する。 |
 | 2章 | [pnx \| pnpm](https://pnpm.io/cli/dlx) | `pnpm dlx`を定義する。 |
 | 2章 | [ワークスペース \| pnpm](https://pnpm.io/ja/workspaces) | `pnpm-workspace.yaml`及び`workspace:`プロトコルを定義する。 |
-| 5章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析、リグレッションテスト及びホワイトボックステストを説明したJSTQBのシラバス。 |
-| 5章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析及びセキュリティテストを説明したJSTQBのシラバス。 |
 
 <!--
 根拠表
