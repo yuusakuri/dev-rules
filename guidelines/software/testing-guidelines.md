@@ -10,6 +10,12 @@
 
 本書は、テスト対象、テストケースの選定方法及び検証内容を規定する。本書は、[ソフトウェア設計ガイドライン](software-design-guidelines.md)を前提とする。
 
+### 1.3 用語及び定義
+
+本書で用いる主な用語及び定義は、[テスト文書作成ガイドライン](../documentation/test-documentation-guidelines.md#13-用語及び定義)の表1による。
+
+注記 テストは、品質コントロール（QC）の主要な形式であり、プロセス指向の予防的アプローチである品質保証（QA）とは異なる。<!-- EV-001、EV-002、EV-003 -->
+
 ## 2 テスト対象の決定
 
 ### 2.1 利用者に価値のある振る舞いだけを検証する
@@ -47,19 +53,21 @@
 
 自分たちが書いた処理と組み合わせて初めて成立する振る舞いは、その組み合わせを対象として検証する。
 
-## 3 テストの種別
+## 3 テストレベル
 
-テストは次の種別に分け、同じ振る舞いは確認できる最も下位の種別で検証する。上位の種別ほど実行に時間がかかって結果が返るまで待たされ、変更で壊れやすく、失敗しても原因の箇所を絞り込みにくい。
+テストは、ユニットテスト、ユニット統合テスト、システムテスト、システム統合テスト及び受け入れテストのテストレベルに分ける。上位のテストレベルほど、テストの粒度が粗く、テストの分離が少なく、テストの実行時間が長いため、同じ振る舞いは、確認できる最も下位のテストレベルで検証する。<!-- EV-004、EV-005 -->
 
-テストの種別は、[表2](#table-2)による。
+テストレベルは、[表2](#table-2)による。テストレベルの名称は、JSTQB Foundation Levelシラバス及びISTQB用語集による。括弧内は、JSTQB Foundation Levelシラバスが示す名称である。ユニット統合テスト及びシステム統合テストをまとめて、統合テストという。<!-- EV-006、EV-007、EV-008 -->
 
-<a id="table-2"></a>表2−テストの種別
+<a id="table-2"></a>表2−テストレベル
 
-| 種別 | 担当する範囲 |
-| --- | --- |
-| 単体テスト | 外部I/Oを持たない計算、変換、業務上の制約、状態遷移。複数の処理を組み合わせる対象では、組み合わせた結果として現れる値と状態。 |
-| 結合テスト | データベース、HTTP、OSの機能、ミドルウェアなど、外部と接続する処理と内部処理のつながり。 |
-| E2Eテスト | 利用者の主要な操作と、停止するとサービスの提供に重大な影響を与える処理経路。 |
+| テストレベル | 担当する範囲 | 呼び方の例 |
+| --- | --- | --- |
+| ユニットテスト（コンポーネントテスト） | コンポーネントを単独でテストする。 | unit<!-- EV-006、EV-009 --> |
+| ユニット統合テスト（コンポーネント統合テスト） | コンポーネント間のインターフェース及び相互処理をテストする。 | integration<!-- EV-007、EV-010 --> |
+| システムテスト | システム全体の振る舞い及び能力をテストする。エンドツーエンドのタスクに対する機能テスト及び品質特性に対する非機能テストを含む。 | e2e<!-- EV-011、EV-012 --> |
+| システム統合テスト | テスト対象のシステムと、他のシステム及び外部サービスとのインターフェースをテストする。 | integration<!-- EV-013、EV-014 --> |
+| 受け入れテスト | 妥当性確認と、デプロイの準備ができていることの実証をする。システムがユーザーのビジネスニーズを満たしていることを確認する。 | UAT、アルファテスト、ベータテスト<!-- EV-015、EV-016 --> |
 
 ## 4 テストケースの設計
 
@@ -75,32 +83,29 @@
 
 仕様から導いたケースに加えて、空の値、null、重複した値、桁あふれする値、過去に欠陥が見つかった入力のように、誤りやすいと分かっている入力をケースへ加えることが望ましい。これらの入力は仕様に明記されないことが多く、仕様から導いたケースだけでは漏れやすい。
 
-### 4.4 条件の組み合わせを整理して選ぶ
+### 4.4 条件の組み合わせはデシジョンテーブルで整理する
 
-複数の条件によって結果が変わる場合は、条件と期待結果の対応を整理し、意味の異なる組み合わせを選ぶ。組み合わせを数えずに選ぶと、結果が変わる条件の抜けに気づけない。
+複数の条件の組み合わせによって結果が変わる場合は、条件とアクションとを行とし、各列に条件の一意な組み合わせと、そのときのアクションとを記載したデシジョンテーブルで整理する。実行可能な条件の組み合わせを含む列を、全てテストケースで通す。結果に影響しない条件は“−”として列をまとめ、表を最小化する。条件が多い場合は、最小化したデシジョンテーブル又はリスクベースドアプローチで、確認する列の数を減らす。<!-- EV-017、EV-018、EV-019、EV-020、EV-021 -->
 
-MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わせを選ぶことが望ましい。MC/DCでは、ほかの条件を変えずにその条件だけを変えると結果が変わるケースの組を、条件ごとに含める。n個の条件をおよそn+1件のケースで検証でき、どの条件の判定を誤っても結果の違いとして現れる。
+例えば、ゴーカートに乗るには小学校3年生以上かつ身長140 cm以上でなければならないという規則は、[表3](#table-3)のように整理する。小学校3年生以上でない場合は身長にかかわらず乗車できないため、身長の条件を“−”として二つの列を一つにまとめ、3列をそれぞれテストケースにする。<!-- EV-022 -->
 
-会員が5 000円以上を購入するか、クーポンを持っている場合に送料を無料にする仕様では、次の4件を選ぶ。
+<a id="table-3"></a>表3−ゴーカートの乗車条件のデシジョンテーブル
 
-条件の組み合わせを整理して選ぶは、[表3](#table-3)による。
-
-<a id="table-3"></a>表3−条件の組み合わせを整理して選ぶ
-
-| 会員 | 5 000円以上 | クーポン | 送料無料 | 結果を変える条件 |
+| 区分 | 条件又はアクション | 列1 | 列2 | 列3 |
 | --- | --- | --- | --- | --- |
-| はい | はい | いいえ | はい | 基準とするケース |
-| いいえ | はい | いいえ | いいえ | 会員（1行目と比べる） |
-| はい | いいえ | いいえ | いいえ | 5 000円以上（1行目と比べる） |
-| はい | いいえ | はい | はい | クーポン（3行目と比べる） |
+| 条件 | 小学校3年生以上である | T | T | F |
+| 条件 | 身長140 cm以上である | T | F | − |
+| アクション | 乗車を許可する | X | − | − |
+
+注記 Tは条件を満たす、Fは条件を満たさない、条件の行の“−”は条件の値が結果に影響しない、Xはアクションが発生する、アクションの行の“−”はアクションが発生しないことを表す。<!-- EV-023、EV-024、EV-025、EV-026、EV-027、EV-028、EV-029 -->
 
 ### 4.5 状態遷移は禁止された遷移も検証する
 
 状態によって許可される操作や結果が変わる場合は、状態、操作、遷移先を基準にケースを選ぶ。許可された遷移が成立することに加えて、禁止された遷移が拒否されることも検証する。
 
-### 4.6 依存先の故障を注入して異常時の振る舞いを確かめる
+### 4.6 フォールトインジェクションテストで異常時の振る舞いを確かめる
 
-依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで注入し、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。
+依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。正常に応答する依存先だけで検証すると、故障時に誤ったデータを書き込む、応答を返さないといった欠陥を見落とす。<!-- EV-030 -->
 
 ### 4.7 処理の間で受け渡す値を検証する
 
@@ -118,7 +123,7 @@ MC/DC（Modified Condition/Decision Coverage）を満たすように組み合わ
 
 分岐や条件のカバレッジは、要求された振る舞いから作ったテストで届いていない箇所を探すために使う。カバレッジ率は実行された箇所を示すだけで、期待する振る舞いを確認したことは示さないため、テストが十分であることの根拠にしない。
 
-単体テストでは分岐に加えて、複合条件を含む判定でMC/DCを、結合テストでは関数とその呼び出しが実行されたかを測ることが望ましい。分岐だけを測ると、判定の中の一部の条件や、組み合わせた処理の間の呼び出しが検証されていないことに気づけない。
+ユニットテストでは、テスト対象のリスクに応じて、ステートメント、デシジョン（ブランチ）又はMC/DCのうち一つの基準を選んで測ることが望ましい。判定に複数の条件を含むコードでは、MC/DCを選ぶと、デシジョンだけでは気づけない判定の中の一部の条件の検証漏れに気づける。判定に複数の条件を含まないコードでMC/DCを選ぶことは無駄である。統合テストでは、全ての関数を少なくとも一度は呼び出したかを測ることが望ましい。<!-- EV-031、EV-032、EV-033、EV-034、EV-035 -->
 
 命令や分岐がテストで実行されない箇所を見つけた場合は、ケースを加えるだけでなく、仕様にない不要なコードではないかも確かめることが望ましい。仕様に対応しないコードは、テストされないまま意図しない振る舞いを生む。
 
@@ -193,16 +198,30 @@ Test Doubleの選び方の要点は、[表5](#table-5)による。
 
 SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再現ではなく、やり取りの記録と判定にある。使うのは、インタラクションを検証する場合に限る。
 
-### 7.3 独立して変更される依存先はContract Testで裏付ける
+### 7.3 独立して変更される依存先は契約テストで裏付ける
 
-自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、Contract Testを設け、Test Doubleの応答が実物の契約と一致していることを定期的に確認する。依存先の変更にTest Doubleが追随できないと、テストは通るのに本番では動かない状態になる。
+自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、契約テストを設け、Test Doubleの応答が実物の契約と一致していることを定期的に確認する。依存先の変更にTest Doubleが追随できないと、テストは通るのに本番では動かない状態になる。<!-- EV-036 -->
+
+## 8 tidy
+
+プロジェクトの構成、方針及びドキュメントが整っていることは、テストレベルのテストとは別に、tidyで検査する。<!-- EV-037 -->
+
+tidyでは、例えば、コードの書式、ファイル名、依存関係のライセンス、ソースツリーへ混入したバイナリ及びドキュメントの不足を検査する。<!-- EV-038 -->
+
+tidyは、独立したプログラムとして作る場合は`tools/tidy/`に、テストフレームワークのテストとして作る場合は`tests/tidy/`に配置する。<!-- EV-039、EV-040 -->
+
+tidyは、テストを実行するコマンドに`tidy`を指定し、`test tidy`の形で実行する。<!-- EV-041、EV-042 -->
+
+例 Rustのコンパイラーでは、`./x test tidy`でtidyを実行する。<!-- EV-041 -->
 
 ## 参考文献
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 2章 | [ISO/IEC 25010:2023 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model](https://www.iso.org/standard/78176.html) | 製品が満たす品質特性を定義する。 |
-| 3章 | [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html) | 上位の種別のテストほど壊れやすく、実行に時間がかかることを説明する。 |
+| 3章 | [Test Organization - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-03-test-organization.html) | Rustのunit tests及びintegration testsを説明する。 |
+| 3章 | [Installation \| Playwright](https://playwright.dev/docs/intro) | end-to-endテストのフレームワークを示す。 |
+| 3章 | [airflow/contributing-docs/testing/integration_tests.rst at main · apache/airflow · GitHub](https://github.com/apache/airflow/blob/main/contributing-docs/testing/integration_tests.rst) | 外部サービスとの相互作用を確認するAirflowのintegration testsを説明する。 |
 | 4章 | [ISO/IEC/IEEE 29119-4:2021 - Software and systems engineering — Software testing — Part 4: Test techniques](https://www.iso.org/standard/79430.html) | テスト設計技法を定義する。 |
 | 2章<br>4章 | [Certified Tester Foundation Level (CTFL) v4.0 Overview](https://www.istqb.org/certifications/certified-tester-foundation-level/) | テスト技術者の基礎知識を示すシラバスを公開している。 |
 | 5章<br>6章 | [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) | 状態検証と振る舞い検証との違いを説明する。 |
@@ -210,7 +229,65 @@ SpyとMockも依存先を置き換えるが、選ぶ理由は振る舞いの再�
 | 2章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
 | 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
 | 2章<br>6章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
-| 4章<br>5章 | [ISO 26262-6:2018 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | ソフトウェアの単体、結合、組込みソフトウェアの検証で、要求に基づくテスト、インターフェースのテスト、故障注入テスト、モデルとコードのバックツーバックテスト、同値クラス、境界値、エラー推測、機能の依存の分析、運用上のユースケースの分析によるテストケースの導出、命令、分岐、MC/DC、関数、呼び出しのカバレッジを、安全度の水準に応じて推奨する。 |
-| 4章 | [A Practical Tutorial on Modified Condition/Decision Coverage - NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/citations/20010057789) | MC/DCの定義と、条件ごとに結果を変えるケースの組を選ぶ手順を説明する。 |
+| 5章 | [ISO 26262-6:2018 - Road vehicles — Functional safety — Part 6: Product development at the software level](https://www.iso.org/standard/68388.html) | モデルとコードのバックツーバックテストを含むソフトウェアの検証方法を示す。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
-| 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleが実際のサービスの振る舞いと一致していることを確認する方法を説明する。 |
+| 1章<br>3章<br>4章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストと品質保証との関係、テストレベルの名称及び焦点、テストピラミッド並びにデシジョンテーブルテストを説明したJSTQBのシラバス。 |
+| 3章<br>7章 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
+| 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
+| 4章 | [技術文書作成ガイドライン](../documentation/technical-document-guidelines.md) | 表の空欄の書き方を含む、技術文書の書き方の規則。 |
+| 4章 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) | デシジョンテーブルの目的、作り方及び簡略化の方法を説明する、バルテスの記事。 |
+| 8章 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) | Rustプロジェクトの構成、方針及びドキュメントを検査するtidyの検査項目と実行方法を説明する。 |
+| 8章 | [rust/src/tools/tidy at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/tree/main/src/tools/tidy) | Rustのコンパイラーのtidyを、独立したプログラムとして配置している。 |
+| 8章 | [rust-analyzer/lib/smol_str/tests/tidy.rs at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/lib/smol_str/tests/tidy.rs) | smol_strのtidyを、テストのフォルダに配置している。 |
+| 8章 | [rust-analyzer/docs/book/src/contributing/architecture.md at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md) | rust-analyzerでは、書式の検査及びtidyを`cargo test`で実行することを説明する。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。英語の資料は、英語の原文を引用する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.2.2 | 「テスト」と「品質保証」（QA）という用語を同じように使う人が多くいる。しかし、テストと品質保証は同じではない。テストは品質コントロール（QC）の形式の 1 つである。 |
+| EV-002 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.2.2 | QA は、プロセスの実装と改善に焦点を当てた、プロセス指向の予防的アプローチである。 |
+| EV-003 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.2.2 | QC は、適切な品質の達成を支援する活動に焦点を当てた、プロダクト指向の是正アプローチである。テストは品質コントロールの主要な形式であり、その他に形式的手法（モデル検査や定理証明）、シミュレーション、プロトタイピングなどがある。 |
+| EV-004 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.6 | また、ユニット（コンポーネント）テスト、統合（コンポーネント統合）テスト、エンドツーエンドテストを定義する一般的なモデルもある。 |
+| EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.6 | レイヤーが高いほど、テストの粒度が粗くなり、テストの分離が少なくなり、テスト実行時間は遅くなる。最下位レイヤーのテストは、小さく、分離され、速く、機能の一部をチェックするため、通常、妥当なカバレッジを達成するためには多くのテストが必要となる。 |
+| EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネントテスト（ユニットテストとも呼ばれる）は、コンポーネントを単独でテストすることに焦点を当てる。 |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | コンポーネント統合テスト（ユニット統合テストとも呼ばれる）は、コンポーネント間のインターフェース、および相互処理に焦点を当てる。 |
+| EV-008 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E7%B5%B1%E5%90%88%E3%83%86%E3%82%B9%E3%83%88&exact_matches_first=true) “統合テスト” | 統合テスト（integration testing）：コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。／コンポーネント統合テスト：複数コンポーネントの統合テスト。／システム統合テスト：複数システムの統合テスト。 |
+| EV-009 | [Test Organization - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-03-test-organization.html) “Test Organization” | Unit tests are small and more focused, testing one module in isolation at a time, and can test private interfaces. |
+| EV-010 | [Test Organization - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-03-test-organization.html) “Test Organization” | Integration tests are entirely external to your library and use your code in the same way any other external code would, using only the public interface and potentially exercising multiple modules per test. |
+| EV-011 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システムテストは、多くの場合、エンドツーエンドのタスクに対する機能テストや品質特性に対する非機能テストといったシステムやプロダクト全体の振る舞いや能力の全般に焦点を当てる。 |
+| EV-012 | [Installation \| Playwright](https://playwright.dev/docs/intro) “Introduction” | Playwright Test is an end-to-end test framework for modern web apps. |
+| EV-013 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | システム統合テストは、テスト対象システムと他のシステム、外部サービスとのインターフェースのテストに焦点を当てる。 |
+| EV-014 | [airflow/contributing-docs/testing/integration_tests.rst at main · apache/airflow · GitHub](https://github.com/apache/airflow/blob/main/contributing-docs/testing/integration_tests.rst) “Airflow Integration Tests” | Integration tests in Airflow check the interactions between Airflow components and external services that could run as separate Docker containers, without connecting to an external API on the internet.／The integration tests are all stored in the tests/integration folder |
+| EV-015 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | 受け入れテストは、妥当性確認と、デプロイの準備ができていることの実証に焦点を当てる。これは、システムがユーザーのビジネスニーズを満たしていることを意味する。 |
+| EV-016 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.1 | 受け入れテストの主な形式としては、ユーザー受け入れテスト(UAT)、運用受け入れテスト、契約、および規制による受け入れテスト、アルファテストおよびベータテストがある。 |
+| EV-017 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 条件とアクションは表の行となる。各列は、条件の一意な組み合わせを定義する判定のルールと、関連するアクションに対応する。 |
+| EV-018 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルは、条件のさまざまな組み合わせがどのようにさまざまな結果をもたらすかを仕様化しているシステム要件の実装をテストするために使用する。 |
+| EV-019 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
+| EV-020 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
+| EV-021 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
+| EV-022 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) 3-2 | 例えば、ある遊園地ではゴーカートに乗るためには小学校3年生以上かつ身長140cm以上でなければならないという規則を設けているとします。／「小学校3年生以上」がN、「身長140cm以上」が「-」（Y/Nの意味）、「ゴーカート乗車」がNという1つのルールにまとめることができます。 |
+| EV-023 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "T"（真）は、条件が満たされていることを意味する。 |
+| EV-024 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "F"（偽）は、条件が満たされていないことを意味する。 |
+| EV-025 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "-"は、その条件の値がアクションの結果に無関係であることを意味する。 |
+| EV-026 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | "X"は、そのアクションが発生すべきことを意味する。 |
+| EV-027 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) 2 | X：その動作を行う ※YやT、1、○などと記述することもある／-：その動作を行わない ※N、F、0、空白などと記述することもある |
+| EV-028 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | その他の表記を使うこともある。 |
+| EV-029 | [技術文書作成ガイドライン](../documentation/technical-document-guidelines.md#16-表) 16 | 表の一部に空欄がある場合は、“−”を入れる。 |
+| EV-030 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.4.4 | フォールトインジェクションテストは、システムの環境における欠陥（例えば、電源の故障、形式が正しくない入力メッセージ、プロセスやサービスが利用できない、ファイルが見つからない、メモリが利用できない）、及び、システム自体の欠陥（例えば、宇宙線によるビットの反転、設計不良、コーディング不良）が存在する場合のシステムの堅牢性をテストするものである。 |
+| EV-031 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | テスト対象に対して要求されるホワイトボックスカバレッジを指定する場合、カバレッジ基準を 1 つだけ指定することが必要となる。（例えば、100%のステートメントカバレッジと 100%の MC/DC の両方を要求する必要はない）。 |
+| EV-032 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | どのホワイトボックステスト技法を使用するかの選択は、一般的にテスト対象の性質とその認識されるリスクに基づく。 |
+| EV-033 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
+| EV-034 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
+| EV-035 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.7 | より徹底した API テストは、呼び出し可能なエンティティが少なくとも一度は確認できること、または可能なすべての関数を少なくとも一度は呼び出すことができることを確認する。 |
+| EV-036 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%A5%91%E7%B4%84&exact_matches_first=true) “契約” | 契約テスト（contract testing）：統合テストの一種。インターフェースが契約における定義どおりに使用されることを検証する。 |
+| EV-037 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy | Tidy is the Rust project's custom internal linter and a crucial part of our testing and continuous integration (CI) infrastructure. It is designed to enforce a consistent style and formatting across the entire codebase, but its role extends beyond simple linting. Tidy also helps with infrastructure, policy, and documentation, ensuring the project remains organized, functional, and... tidy. |
+| EV-038 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy Checks | `style`: Check to enforce various stylistic guidelines on the Rust codebase.／`filenames`: Check to prevent invalid characters in file names.／`bins`: Prevent stray binaries from being checked into the source tree.／`deps` / `extdeps`: Check for valid licenses and sources for external dependencies.／`error_codes`: Check to ensure error codes are properly documented and tested. |
+| EV-039 | [rust/src/tools/tidy at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/tree/main/src/tools/tidy) | `src/tools/tidy` |
+| EV-040 | [rust-analyzer/lib/smol_str/tests/tidy.rs at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/lib/smol_str/tests/tidy.rs) | `lib/smol_str/tests/tidy.rs` |
+| EV-041 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy Checks | `./x test tidy` |
+| EV-042 | [rust-analyzer/docs/book/src/contributing/architecture.md at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md) Testing | There's no additional checks in CI, formatting and tidy tests are run with `cargo test`. |
+-->
