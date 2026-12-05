@@ -139,7 +139,7 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 | --- | --- |
 | `tests/unit/` | ユニットテスト。 |
 | `tests/integration/` | OS や外部コンポーネントとの統合テスト。 |
-| `tests/contract/` | ビルド済みマニフェストと公開関数の Help の契約テスト。 |
+| `tests/tidy/` | ビルド済みマニフェスト、公開関数の Help 及び配布モジュールの構成を検査する tidy。 |
 | `tests/<ModuleName>.<Purpose>/` | Pesterテストから読み込むテスト専用C#プロジェクト。Pesterの `Mock` やPowerShellコードだけでは適切に表現できないテスト用実装がある場合だけ配置する。 |
 
 ### 3.4 開発と検証の設定
@@ -469,7 +469,7 @@ if ($PSBoundParameters.ContainsKey('Limit')) {
 
 追加した同名関数は通常のコマンド解決で隠す。元のCmdletを実行できるモジュール修飾名をHelpに記載する。
 
-契約テストでは追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
+統合テストでは、追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
 
 ### 8.12 スクリプトブロック
 
@@ -1330,7 +1330,7 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 ### 21.1 テストの要点
 
-テストには Pester を使用する。ユニットテスト、統合テスト、契約テストは、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
+テストには Pester を使用する。ユニットテスト、統合テスト及び tidy は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
 
 状態変更を行う公開関数では、ユニットテスト又は統合テストの該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
 
@@ -1350,24 +1350,24 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、統合テストで検証する。
 
-### 21.5 契約テスト
+### 21.5 tidy
 
-契約テストでは、ビルド済みマニフェストと公開関数の Help を検証する。<!-- EV-006 -->
+tidy は、プロジェクトの構成、方針及びドキュメントが整っていることを検査するテストである。<!-- EV-006 -->
 
-契約テストは、[表34](#table-34)による。
+tidy では、ビルド済みマニフェスト、公開関数の Help 及び配布モジュールの構成を検査する。
 
-<a id="table-34"></a>表34−契約テスト
+tidy は、[表34](#table-34)による。
+
+<a id="table-34"></a>表34−tidy
 
 | 項目 | 検証 |
 | --- | --- |
 | マニフェスト | ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` に対して `Test-ModuleManifest` を実行し、成功することを確認する。 |
 | Help | すべての公開関数に必要な Help が存在する。 |
 
-C#アセンブリを配布するモジュールでは、次もあわせて検証する。
+C#アセンブリを配布するモジュールの tidy は、[表35](#table-35)による。
 
-契約テストは、[表35](#table-35)による。
-
-<a id="table-35"></a>表35−契約テスト
+<a id="table-35"></a>表35−C#アセンブリを配布するモジュールの tidy
 
 | 項目 | 検証 |
 | --- | --- |
@@ -1397,8 +1397,8 @@ CIは、[表36](#table-36)による。
 | `.\run.ps1 build` | `src/<ModuleName>/build.psd1` を使用して ModuleBuilder の `Build-Module` を実行し、配布モジュールと実行時C#アセンブリを生成する。 |
 | `.\run.ps1 test unit` | ユニットテストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 test integration` | 統合テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test contract` | 契約テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test all` | ユニットテスト、統合テスト、契約テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test tidy` | tidy を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test all` | ユニットテスト、統合テスト及び tidy を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 ci` | CI の一連の検証を実行する。 |
 
 `.\run.ps1 ci` では次の順に検証する。
@@ -1518,12 +1518,12 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 2章<br>23章 | [Microsoft.PowerShell.PSResourceGet Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x) | モジュールを管理するコマンドを示す。 |
 | 20章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | 静的解析を説明したJSTQBのシラバス。 |
 | 20章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | 静的解析を説明したJSTQBのシラバス。 |
-| 21章 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
+| 21章 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) | Rustプロジェクトの構成、方針及びドキュメントを検査するtidyの検査項目を説明する。 |
 
 <!--
 根拠表
 
-根拠IDは、本文の文末及び表の行末に記載したIDに対応する。
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。Rustのtidyの説明には日本語版がないため、英語の原文を引用する。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
@@ -1532,5 +1532,5 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | EV-003 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.3 | コードやアーキテクチャの中で、構造的に複雑度が高い部分をハイライトする。 |
 | EV-004 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.1 | Thomas McCabe の理論[McCabe76]では，システムが複雑になればなるほど，保守が困難になり，欠陥が多く含まれるようになる。 |
 | EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.1 | 静的解析は、主にコードの特定の欠陥を検出するために使用するが、保守性やセキュリティを評価するためにも使用する。スペルチェッカーや可読性を上げるツールも、静的解析ツールの一例である。 |
-| EV-006 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%A5%91%E7%B4%84&exact_matches_first=true) “契約” | 契約テスト（contract testing）：統合テストの一種。インターフェースが契約における定義どおりに使用されることを検証する。 |
+| EV-006 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy | It is designed to enforce a consistent style and formatting across the entire codebase, but its role extends beyond simple linting. Tidy also helps with infrastructure, policy, and documentation, ensuring the project remains organized, functional, and... tidy. |
 -->
