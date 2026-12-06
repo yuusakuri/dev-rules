@@ -1,12 +1,48 @@
 # テンプレート
 
-文書を書き始めるためのひな形である。`<>`で囲んだ箇所をプロジェクトの内容へ置き換えて使う。
+文書及びハーネスを作り始めるためのひな形である。`<>`又は`［］`で囲んだ箇所をプロジェクトの内容へ置き換えて使う。コメントで記載した執筆案内は、文書の完成時に取り除く。
 
 ## テンプレート一覧
 
 | 分類 | テンプレート | 概要 |
 | --- | --- | --- |
-| 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 製品要求仕様書のテンプレート。 |
-| 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェア要求仕様書のテンプレート。JIS X 0166（ISO/IEC/IEEE 29148）を参考に作成した。 |
-| 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア設計記述書のテンプレート。IEEE 1016及びISO/IEC/IEEE 42010を参考に作成した。 |
-| 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。JIS Z 8301及びISO/IEC Directives, Part 2を参考に作成した。 |
+| 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。<!-- EV-001 --> |
+| 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
+| 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
+| 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインタフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
+| 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。 |
+| テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-007、EV-008 --> |
+| テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-009、EV-010 --> |
+| テスト | [テストケース仕様書](documentation/test-case-specification.md) | カバレッジアイテム、テストケース及びテストプロシジャーを記載するテンプレート。<!-- EV-011、EV-012 --> |
+| テスト | [テスト結果記録](documentation/test-log.md) | テスト実行の詳細を時系列で記録するテンプレート。<!-- EV-013 --> |
+| テスト | [欠陥レポート](documentation/defect-report.md) | 欠陥の発生、特性及びステータスを報告するテンプレート。<!-- EV-014 --> |
+| テスト | [テスト進捗レポート](documentation/test-status-report.md) | テストの継続的なコントロールを支援する情報を報告するテンプレート。<!-- EV-015 --> |
+| テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-016 --> |
+| テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-017 --> |
+| ハーネス | [エージェントハーネス](agent-harness/README.md) | 評価コマンドで測れる目標に向けて、Claude Code又はCodexを終了時刻まで自律で改善させるハーネスのテンプレート。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。ISO/IEC/IEEE 29119-3には日本語版がないため、英語の原文を引用する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 9.3 | 9.3では，利害関係者要求仕様（StRS）書の規定事項を定義する。 |
+| EV-002 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 9.4 | 9.4では，システム要求仕様（SyRS）の規定事項を定義する。 |
+| EV-003 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 9.4.3.1 | システムの主要な要素を，人的要素を含めて記述し |
+| EV-004 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) 9.5 | 9.5では，ソフトウェア要求仕様（SRS）の規定事項を定義する。 |
+| EV-005 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 10.76 | ソフトウェア設計記述は，一つ以上のシステム，サブシステム，ソフトウェア品目，又は他のシステム構成部品，及びそれらのインタフェースの特性を示す。／外部のインタフェース，ソフトウェア構成部品，ソフトウェアユニット，及び他のインタフェースの識別／詳細設計を促進するために，必要に応じて，更に洗練されたソフトウェア構成部品へのソフトウェア品目の要求事項の割付け／データ，指示又は情報を受け渡し，かつ，受け取るために，他の品目と通信する（システム，構成品目，利用者，ハードウェア，ソフトウェアなどの）品目の記述／データフロー及び制御フローを含めた実行の概念／セキュリティの考慮／再利用要素／エラー処理／方式上の構成要素及びソフトウェア両方の要求事項の追跡可能性情報／プロトコルの仕様 |
+| EV-006 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) 6.4.4.2 | 識別された利害関係者の関心事がアーキテクチャで取り組まれている。／ビューポイントが作成されている。／システムが利用される状況，境界及び外部インタフェースが定義されている。／ビュー及びモデルが作成されている。／システム要素及びシステム要素間のインタフェースが識別されている。／アーキテクチャ要素と，利害関係者要求事項及びシステム要求事項との間のトレーサビリティが構築 |
+| EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、テスト目的を達成するための手段やスケジュールを文書化する |
+| EV-008 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.2 | 7.2 Test plan／7.2.2 Context of testing／7.2.3 Assumptions and constraints／7.2.4 Stakeholders／7.2.5 Testing communication／7.2.6 Risk register／7.2.7 Test strategy／7.2.8 Testing activities and estimates／7.2.9 Staffing／7.2.10 Schedule |
+| EV-009 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 冒頭 | そのテスト対象の全体を見据え、上記を明確化し、テストの指針や骨格を定めることにあります。 |
+| EV-010 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.2 | 8.2 Test model specification／8.2.2 Unique identifier／8.2.3 Objective／8.2.4 Priority／8.2.5 Test strategy extract／8.2.6 Test model／8.2.7 Traceability |
+| EV-011 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
+| EV-012 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
+| EV-013 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%B5%90%E6%9E%9C%E8%A8%98%E9%8C%B2&exact_matches_first=true) “テスト結果記録” | テスト実行の詳細を時系列的に記録したもの。 |
+| EV-014 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88&exact_matches_first=true) “欠陥レポート” | 欠陥の発生、特性、およびステータスを報告するドキュメント。 |
+| EV-015 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
+| EV-016 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト完了レポートは、テストの特定の段階（テストレベル、テストサイクル、イテレーションなど）を要約し、その後のテストのための情報を提供することができる。 |
+| EV-017 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) “テストチャーター” | テストセッションのゴールや目的を記述したドキュメント。 |
+-->
