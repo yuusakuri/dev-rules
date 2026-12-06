@@ -22,13 +22,13 @@
 | 装飾より階層を優先する | — | 情報のまとまりや重要度は、余白、文字サイズ、文字ウェイト、境界線を優先して表現し、強い色や影を多用しない。 | 画面全体の統一感を保ちながら、情報構造を明確にする。 | — |
 | コンポーネントの分割 | 画面のコンポーネント分割 | 見出し、入力欄、一覧項目、操作領域など、役割を説明できる単位に分割する。独立して理解、変更、再利用できる範囲を一つの単位とする。 | 各コンポーネントの役割と変更範囲を明確にできる。 | — |
 | デザイン値 | — | 色、文字サイズ、余白、角丸、影などをデザイントークンとして一元管理し、各設計領域の名前空間に定義する。`名前空間.キー` 又は `名前空間.分類.キー` の論理表現で参照し、テーマも同じトークンを使用する。 | 値の意味と所属を明確にし、同じ意味を持つ値の不一致を防ぎながら、デザイン変更を一括して反映できる。 | — |
-| タスクへの適合性 | — | 利用者の作業に必要な情報及び操作だけを、作業の順序に合わせて配置する。 | 利用者が不要な操作をせずに作業を完了できる。 | ISO 9241-110の原則（suitability for the user's tasks）。 |
-| 自己記述性 | — | 現在の画面、状態、次に行える操作及び入力の形式を、説明書を読まなくても分かるように表示する。 | 利用者が次に行うことを画面から判断できる。 | ISO 9241-110の原則（self-descriptiveness）。 |
-| 期待への一致 | — | 同じ意味の操作、用語及び配置は、製品全体で同じにし、利用者が慣れた慣習に合わせる。 | 利用者が予測したとおりに操作できる。 | ISO 9241-110の原則（conformity with user expectations）。 |
-| 学習性 | — | 初めて使う利用者への手掛かりと、使い慣れた利用者が速く操作するための手段とを用意する。 | 利用者が操作を覚えやすく、慣れるほど速く操作できる。 | ISO 9241-110の原則（learnability）。 |
-| 可制御性 | — | 処理の開始、中断、再開及び取消しの時点と、表示の大きさ及び並び順とを、利用者が選べるようにする。 | 利用者が自分の作業の進め方を制御できる。 | ISO 9241-110の原則（controllability）。 |
-| 使用エラーへの頑健性 | — | 誤りの起きにくい入力手段を用意し、誤りは原因と修正方法とともに示し、操作を元に戻せるようにする。元に戻せない操作は、実行の前に確認する。 | 操作を誤っても、少ない手間で正しい状態に戻せる。 | ISO 9241-110の原則（use error robustness）。 |
-| ユーザエンゲージメント | — | 操作に即座に応答し、処理の進捗及び完了を明示する。 | 利用者が中断せずに使い続けられる。 | ISO 9241-110の原則（user engagement）。 |
+| タスクへの適合性 | — | 利用者の作業に必要な情報及び操作だけを、作業の順序に合わせて配置する。 | 利用者が不要な操作をせずに作業を完了できる。 | —<!-- EV-001 --> |
+| 自己記述性 | — | 現在の画面、状態、次に行える操作及び入力の形式を、説明書を読まなくても分かるように表示する。 | 利用者が次に行うことを画面から判断できる。 | —<!-- EV-002 --> |
+| 期待への一致 | — | 同じ意味の操作、用語及び配置は、製品全体で同じにし、利用者が慣れた慣習に合わせる。 | 利用者が予測したとおりに操作できる。 | —<!-- EV-003 --> |
+| 学習性 | — | 初めて使う利用者への手掛かりと、使い慣れた利用者が速く操作するための手段とを用意する。 | 利用者が操作を覚えやすく、慣れるほど速く操作できる。 | —<!-- EV-004 --> |
+| 可制御性 | — | 処理の開始、中断、再開及び取消しの時点と、表示の大きさ及び並び順とを、利用者が選べるようにする。 | 利用者が自分の作業の進め方を制御できる。 | —<!-- EV-005 --> |
+| 使用エラーへの頑健性 | — | 誤りの起きにくい入力手段を用意し、誤りは原因と修正方法とともに示し、操作を元に戻せるようにする。元に戻せない操作は、実行の前に確認する。 | 操作を誤っても、少ない手間で正しい状態に戻せる。 | —<!-- EV-006 --> |
+| ユーザエンゲージメント | — | 操作に即座に応答し、処理の進捗及び完了を明示する。 | 利用者が中断せずに使い続けられる。 | —<!-- EV-007 --> |
 
 本書のpx表記は、ルート文字サイズが16pxの場合の基準値を示す。`rem` を使用する値は、対応するpx相当値を併記する。
 
@@ -1041,7 +1041,9 @@ Transitionの対象は、背景色、境界線、文字色、透明度、必要�
 
 ## 21 アクセシビリティ
 
-アクセシビリティの適合目標は、ISO/IEC 40500:2025（WCAG 2.2）のレベルAAとする。JIS X 8341-3への適合を表明する必要がある場合は、同規格の現行版の達成基準でも試験する。JIS X 8341-3:2016は、WCAG 2.0（ISO/IEC 40500:2012）と一致する。
+アクセシビリティの適合目標は、WCAG 2.2のレベルAAとする。<!-- EV-008、EV-009 -->
+
+JIS X 8341-3への適合を表明する必要がある場合は、同規格の現行版の達成基準でも試験する。<!-- EV-010 -->
 
 アクセシビリティは、[表60](#table-60)による。
 
@@ -1062,8 +1064,29 @@ Transitionの対象は、背景色、境界線、文字色、透明度、必要�
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 2章 | [ISO 9241-110:2020 - Ergonomics of human-system interaction — Part 110: Interaction principles](https://www.iso.org/standard/75258.html) | 利用者とシステムとの対話の7原則を定めた国際規格。JIS Z 8520:2022は、この規格と一致する。 |
+| 2章 | [ISO 9241-110:2020 - Ergonomics of human-system interaction — Part 110: Interaction principles](https://www.iso.org/standard/75258.html) | 利用者とシステムとのインタラクションの7原則を定めた国際規格。 |
+| 2章 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) | ISO 9241-110:2020の目次、序文及び4章の見本を示すiTeh Standardsのページ。 |
 | 21章 | [ISO/IEC 40500:2025 - Information technology — W3C Web Content Accessibility Guidelines (WCAG) 2.2](https://www.iso.org/standard/91029.html) | WCAG 2.2を国際規格としたもの。 |
 | 21章 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) | Webコンテンツのアクセシビリティの達成基準及び適合レベルを定める。 |
-| 21章 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso) | WCAG 2.2がISO/IEC 40500:2025として承認されたことを示す。 |
+| 21章 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) | WCAG 2.2をウェブアクセシビリティ基盤委員会が日本語に翻訳したもの。 |
+| 21章 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) | WCAG 2.2がISO/IEC 40500:2025として承認されたことを示す。 |
 | 21章 | [ウェブコンテンツのアクセシビリティに関するJISの改正版「JIS X 8341-3:2016」が公示](https://current.ndl.go.jp/car/31070) | JIS X 8341-3:2016がISO/IEC 40500:2012と一致することを示す。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。英語の資料は、英語の原文を引用する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Suitability for the user’s tasks: An interactive system is suitable for the user's tasks when it supports the users in the completion of their tasks, i.e. when the operating functions and the user-system interactions are based on the task characteristics (rather than the technology chosen to perform the task). |
+| EV-002 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Self-descriptiveness: The interactive system presents appropriate information, where needed by the user, to make its capabilities and use immediately obvious to the user without unnecessary user-system interactions. |
+| EV-003 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Conformity with user expectations: The interactive system’s behaviour is predictable based on the context of use and commonly accepted conventions in this context. |
+| EV-004 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Learnability: The interactive system supports discovery of its capabilities and how to use them, allows exploration of the interactive system, minimizes the need for learning and provides support when learning is needed. |
+| EV-005 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Controllability: The interactive system allows the user to maintain control of the user interface and the interactions, including the speed and sequence and individualization of the user-system interaction. |
+| EV-006 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Use error robustness: The interactive system assists the user in avoiding errors and in case of identifiable errors treats them tolerantly and assists the user when recovering from errors. |
+| EV-007 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | User engagement: The interactive system presents functions and information in an inviting and motivating manner supporting continued interaction with the system. |
+| EV-008 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 5.2.1 | レベル AA 適合の場合、ウェブページはレベル A 及びレベル AA の達成基準の全てを満たす、又はレベル AA に適合している代替版が提供されている。 |
+| EV-009 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) | Web Content Accessibility Guidelines (WCAG) 2.2 is now an approved International Organization for Standardization (ISO) standard: ISO/IEC 40500:2025. |
+| EV-010 | [ウェブコンテンツのアクセシビリティに関するJISの改正版「JIS X 8341-3:2016」が公示](https://current.ndl.go.jp/car/31070) | 2012年10月にW3C勧告「WCAG 2.0」が、国際規格の「ISO/IEC40500:2012」として承認されたことをふまえ、「ISO/IEC40500:2012」と内容を一致させることが主眼とされていたものです。 |
+-->
