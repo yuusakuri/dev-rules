@@ -14,7 +14,7 @@
 
 PlantUMLを正本として扱う。図を変更する場合は、PlantUMLを修正して画像を再生成する。生成した画像は直接編集しない。
 
-PlantUMLは、構文に誤りがある図についてもエラーの内容を描いた画像を出力するため、[6.3](#63-構文の検査)の方法で検査してから変換する。
+PlantUMLは、構文に誤りがある図についてもエラーの内容を描いた画像を出力するため、[6.3 構文の検査](#63-構文の検査)の方法で検査してから変換する。
 
 PNGは、PlantUMLで直接生成せず、PlantUMLで生成したSVGから変換する。PlantUMLのPNG出力は、Javaの描画処理で描かれ、SVGとは別の描画結果になる。
 
@@ -80,7 +80,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools plantuml 
 
 ### 6.2 PNGへの変換
 
-[6.1](#61-svgへの変換)で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。
+[6.1 SVGへの変換](#61-svgへの変換)で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。
 
 ```shell
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-png --input-file docs/images/order-sequence.svg --output-file docs/images/order-sequence.png
