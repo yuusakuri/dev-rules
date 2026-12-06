@@ -55,7 +55,7 @@
 
 テストは、ユニットテスト、ユニット統合テスト、システムテスト、システム統合テスト及び受け入れテストのテストレベルに分ける。上位のテストレベルほど、テストの粒度が粗く、テストの分離が少なく、テストの実行時間が長いため、同じ振る舞いは、確認できる最も下位のテストレベルで検証する。<!-- EV-001、EV-002 -->
 
-テストレベルは、[表2](#table-2)による。括弧内は、JSTQB Foundation Levelシラバスが示す名称である。ユニット統合テスト及びシステム統合テストをまとめて、統合テストという。<!-- EV-003、EV-004、EV-005 -->
+テストレベルは、[表2](#table-2)による。ユニット統合テスト及びシステム統合テストをまとめて、統合テストという。<!-- EV-003、EV-004、EV-005 -->
 
 <a id="table-2"></a>表2−テストレベル
 
@@ -394,8 +394,8 @@ tidyの配置及び実行方法は、[リポジトリガイドライン](../deve
 | 4章 | [シナリオテストとは？実施の目的やシナリオ作成の流れ・ポイントを解説\| Qbook](https://www.qbook.jp/column/1643.html) | シナリオテストの目的及びシナリオの作成手順を説明する、バルテスの記事。 |
 | 4章 | [「状態遷移図」と「状態遷移表」とは？書き方やテストのポイントを解説\| Qbook](https://www.qbook.jp/column/629.html) | 状態遷移図及び状態遷移表の書き方と状態遷移テストのポイントを説明する、バルテスの記事。 |
 | 4章 | [テスト技法「境界値分析」とは？境界値テスト3つの手順と注意点を解説\| Qbook](https://www.qbook.jp/column/646.html) | 境界値分析の手順と注意点を説明する、バルテスの記事。 |
-| 4章 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) | 組合せテストの技法、手順及び使いこなすポイントを説明する、バルテスの記事。<!-- EV-113 --> |
-| 4章 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-112、EV-196、EV-114 --> |
+| 4章 | [組合せテストとは？技法や手順と使いこなす4つのポイント\| Qbook](https://www.qbook.jp/column/662.html) | 組合せテストの技法、手順及び使いこなすポイントを説明する、バルテスの記事。<!-- EV-023 --> |
+| 4章 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-022、EV-063、EV-024 --> |
 | 2章 | [ISO/IEC 25010:2023 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model](https://www.iso.org/standard/78176.html) | 製品が満たす品質特性を定義する。 |
 | 3章 | [Test Organization - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-03-test-organization.html) | Rustのunit tests及びintegration testsを説明する。 |
 | 3章 | [Installation \| Playwright](https://playwright.dev/docs/intro) | end-to-endテストのフレームワークを示す。 |
