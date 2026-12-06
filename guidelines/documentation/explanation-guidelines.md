@@ -20,7 +20,7 @@
 
 | 用語 | 定義 |
 | --- | --- |
-| 解説（Explanation） | 主題の背景、理由、設計判断及び他の事項との関係を説明し、読者の理解を深める文書。<br>出典：[Explanation - Diátaxis](https://diataxis.fr/explanation/)を変更 |
+| 解説（Explanation） | 主題の背景、理由、設計判断及び他の事項との関係を説明し、読者の理解を深める文書。 |
 
 ## 2 読者
 

@@ -20,7 +20,7 @@
 
 | 用語 | 定義 |
 | --- | --- |
-| 手順書（How-to guide） | 読者が特定の目的を達成するための手順を、作業の順序に従って示した文書。<br>出典：[How-to guides - Diátaxis](https://diataxis.fr/how-to-guides/)を変更 |
+| 手順書（How-to guide） | 読者が特定の目的を達成するための手順を、作業の順序に従って示した文書。 |
 
 ## 2 文体
 
