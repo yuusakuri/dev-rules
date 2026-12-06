@@ -2,7 +2,7 @@
 
 # テストケース仕様書 <テスト対象の名称>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#8-テストケース仕様書) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#6-テストケース仕様書) -->
 <!-- 本書にはテストケースの仕様だけを記載し、テスト結果、実行日、実行者などの実行の結果はテスト結果記録に記録する。 [根拠：EV-001] -->
 
 | 項目 | 内容 |

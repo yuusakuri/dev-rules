@@ -2,7 +2,7 @@
 
 # 欠陥レポート <欠陥ID> <タイトル>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#10-欠陥レポート) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#8-欠陥レポート) -->
 
 | 項目 | 内容 |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 # テスト完了レポート <テスト対象の名称>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#12-テスト完了) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#10-テスト完了) -->
 
 | 項目 | 内容 |
 | --- | --- |

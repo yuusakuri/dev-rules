@@ -2,7 +2,7 @@
 
 # テスト結果記録 <テスト対象の名称>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#9-テスト結果記録) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#7-テスト結果記録) -->
 <!-- テスト実行の詳細を時系列で記録する。同じテストケースを再実行した場合も、上書きせずに行を追加する。 [根拠：EV-001] -->
 
 | 項目 | 内容 |

@@ -2,7 +2,7 @@
 
 # テスト進捗レポート <テスト対象の名称> <報告期間>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#94-進捗の報告) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#74-進捗の報告) -->
 
 | 項目 | 内容 |
 | --- | --- |

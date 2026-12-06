@@ -2,7 +2,7 @@
 
 # テストチャーター <セッションID>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#11-探索的テストの記録) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#9-探索的テストの記録) -->
 
 | 項目 | 内容 |
 | --- | --- |
