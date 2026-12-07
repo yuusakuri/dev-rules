@@ -1,4 +1,4 @@
-<!-- API仕様書の補足文書のテンプレート。APIごとに作成する。契約ファイルに記載した内容は本書に写さず、契約ファイルの該当箇所へのリンクとする。APIの方式によって該当しない項目は、“−”とする。 -->
+<!-- API仕様書のテンプレート。APIごとに作成する。契約ファイルに記載した内容は本書に写さず、契約ファイルの該当箇所へのリンクとする。APIの方式によって該当しない項目は、“−”とする。 -->
 
 # API仕様書 <API名>
 
@@ -69,11 +69,22 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- | --- | --- |
 | <操作のID> | <操作の名称> | <操作の目的の要約> | <方向> | <関数名、HTTPメソッドとパス、RPCのメソッド名、メッセージのチャネルなど> |
 
-## 4 呼び出しの手順
+## 4 処理説明
 
-<!-- 操作を決まった順序で呼び出す必要がある場合に、呼び出す順序及び途中で例外が発生した場合の対応を記載する。該当しない場合は、本章を削除する。 [根拠：EV-002] -->
+<!-- 複数の操作を組み合わせて行う処理ごとに項を設ける。該当する処理がない場合は、本章を削除する。 [根拠：EV-002、EV-003、EV-004、EV-005、EV-006] -->
 
-<呼び出す操作の順序、及び途中で例外が発生した場合の対応>
+### 4.1 <処理の名称>
+
+<処理の名称>の処理説明は、[表4](#table-4)による。
+
+<a id="table-4"></a>表4−<処理の名称>の処理説明
+
+| 項目 | 内容 |
+| --- | --- |
+| 事前条件 | <当該処理の事前処理の概要> |
+| 本処理 | <主処理の概要。呼び出す操作及びその順序を含む。> |
+| 終了条件 | <当該処理の終了処理の概要> |
+| 例外条件 | <例外が発生した場合の対応、回復手順などの概要> |
 
 ## 5 操作
 
@@ -81,18 +92,18 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ### 5.1 <操作のID> <操作の名称>
 
-<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-003] -->
+<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-007] -->
 
-<操作の名称>は、[表4](#table-4)による。
+<操作の名称>は、[表5](#table-5)による。
 
-<a id="table-4"></a>表4−<操作の名称>
+<a id="table-5"></a>表5−<操作の名称>
 
 | 項目 | 内容 |
 | --- | --- |
 | 構文 | <関数の宣言、HTTPメソッドとパスなどの呼び出しの形式、及び利用に必要なヘッダーファイル、ライブラリなど> |
 | 説明 | <操作が提供する機能> |
-| 入力 | [表5](#table-5) |
-| 出力 | [表6](#table-6)、<API全体のデータ形式と異なる場合は、応答の形式> |
+| 入力 | [表6](#table-6) |
+| 出力 | [表7](#table-7)、<API全体のデータ形式と異なる場合は、応答の形式> |
 | エラー | <エラーの識別子及び発生条件> |
 | 事前条件 | <呼び出す前に成り立っている必要がある条件> |
 | 事後条件 | <呼び出しの後に成り立つ条件及び副作用> |
@@ -104,11 +115,11 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 #### 5.1.1 入力
 
-<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-004] -->
+<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-008] -->
 
-入力のデータ項目は、[表5](#table-5)による。
+入力のデータ項目は、[表6](#table-6)による。
 
-<a id="table-5"></a>表5−<操作の名称>の入力
+<a id="table-6"></a>表6−<操作の名称>の入力
 
 | 項目名 | 識別子 | 位置 | 階層レベル | 項目説明 | 必須 | 型 | 桁数 | 繰り返し数 | 既定値 | 値域 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -116,9 +127,9 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 #### 5.1.2 出力
 
-出力のデータ項目は、[表6](#table-6)による。
+出力のデータ項目は、[表7](#table-7)による。
 
-<a id="table-6"></a>表6−<操作の名称>の出力
+<a id="table-7"></a>表7−<操作の名称>の出力
 
 | 項目名 | 識別子 | 位置 | 階層レベル | 項目説明 | 必須 | 型 | 桁数 | 繰り返し数 | 既定値 | 値域 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,11 +137,11 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 6 エラーの一覧
 
-<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-005、EV-002] -->
+<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-009、EV-002] -->
 
-エラーの一覧は、[表7](#table-7)による。
+エラーの一覧は、[表8](#table-8)による。
 
-<a id="table-7"></a>表7−エラーの一覧
+<a id="table-8"></a>表8−エラーの一覧
 
 | 識別子 | 意味 | 対処 |
 | --- | --- | --- |
@@ -138,11 +149,11 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 7 非推奨の操作及び項目
 
-<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-006] -->
+<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-010] -->
 
-非推奨の操作及び項目は、[表8](#table-8)による。
+非推奨の操作及び項目は、[表9](#table-9)による。
 
-<a id="table-8"></a>表8−非推奨の操作及び項目
+<a id="table-9"></a>表9−非推奨の操作及び項目
 
 | 対象 | 非推奨にした版 | 移行先 | 廃止の予定時期 |
 | --- | --- | --- | --- |
@@ -173,8 +184,12 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- |
 | EV-001 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
 | EV-002 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
-| EV-003 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
-| EV-004 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
-| EV-005 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
-| EV-006 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-003 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（事前条件）／当該処理の事前処理について概要を記述する。 |
+| EV-004 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（本処理）／主処理について概要を記述する。 |
+| EV-005 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（終了条件）／当該処理の終了処理について概要を記述する。 |
+| EV-006 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（例外条件）／例外が発生した場合の対応や、回復手順などの概要を記述する。 |
+| EV-007 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
+| EV-008 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
+| EV-009 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
+| EV-010 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
 -->

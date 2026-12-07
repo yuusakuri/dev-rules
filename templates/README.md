@@ -12,7 +12,7 @@
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインターフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
 | 設計 | [UI仕様書](documentation/ui-specification.md) | 製品全体に共通する画面一覧、画面遷移及び画面の共通ルールを記載するテンプレート。<!-- EV-007、EV-008、EV-009 --> |
 | 設計 | [画面設計書](documentation/screen-design-document.md) | 画面ごとのレイアウト、入出力項目及び画面上の動作を記載するテンプレート。<!-- EV-010、EV-011、EV-012 --> |
-| 設計 | [API仕様書](documentation/api-specification.md) | APIの全体、操作の一覧、操作ごとの入出力及びエラーを記載し、契約ファイルを補足するテンプレート。<!-- EV-013 --> |
+| 設計 | [API仕様書](documentation/api-specification.md) | APIの全体、操作の一覧、処理説明、操作ごとの入出力及びエラーを記載し、契約ファイルを補足するテンプレート。<!-- EV-013 --> |
 | 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。 |
 | テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-014、EV-015 --> |
 | テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-016、EV-017 --> |
