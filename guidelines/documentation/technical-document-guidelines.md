@@ -639,6 +639,8 @@ e) 慣用となっている場合
 
 外来語は、片仮名で書き、外来語の表記の基準による。
 
+外来語の長音は、英語の語末の-er、-or、-ar、-ty、-ryなどに当たるものを含めて、長音符号を用いて書く。<!-- EV-001 -->
+
 外来語は、語の性質及び使う場面に応じて、[表6](#table-6)のいずれかによって扱う。
 
 <a id="table-6"></a>表6−外来語の扱い
@@ -1202,3 +1204,13 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | 2章<br>4章<br>11章<br>12章<br>15章 | [Federal Plain Language Guidelines](https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf) | 米国連邦政府の文書をプレインランゲージで書く方法と、読者による評価の方法を示したガイドライン。 |
 | 2章<br>4章<br>11章 | [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) | 認知障害及び学習障害のある人が利用可能なコンテンツの設計目標と設計パターンを示したW3Cの文書。 |
 | 7章<br>8章<br>10章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述書の内容及び構成を定めた規格。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。英語の資料は、英語の原文を引用する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 Ⅰ－３ エ | 長音は、長音符号を使って書く。／英語の語末の－er、-or、-ar などに当たるものは、ア列の長音とし、長音符号を用いて書くのが原則である。そのほか、-ty、-ry など、y で終わる語も長音符号を用いて書く。 |
+-->
