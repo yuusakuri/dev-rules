@@ -8,7 +8,7 @@
 
 ### 1.2 適用範囲
 
-本書は、ブラウザー、モバイルアプリケーション、サーバー及び機器の間の通信方式、データ形式及び接続の設定について規定する。
+本書は、ブラウザー、モバイルアプリケーション、サーバー及び機器の間の通信方式、データ形式、接続の設定及びREST APIの設計について規定する。
 
 本書は、[アーキテクチャ設計ガイドライン](architecture-guidelines.md)を前提とする。
 
@@ -24,7 +24,7 @@
 | HTTP/3 | QUICの上で動作するHTTPの版。パケットの損失が、他の要求の遅延に波及しない。 |
 | QUIC | UDPの上で、暗号化、多重化及び再送を行うトランスポートプロトコル。 |
 | REST | HTTPのメソッド及びURLでリソースを操作するAPIの設計様式。 |
-| GraphQL | クライアントが必要な項目を問合せで指定する、APIの問合せ言語。 |
+| GraphQL | クライアントが必要な項目を問い合わせで指定する、APIの問い合わせ言語。 |
 | gRPC | Protocol Buffers及びHTTP/2を使うRPCの仕組み。 |
 | Protocol Buffers | スキーマに基づいて、データを小さなバイナリにする形式。 |
 | SSE（Server-Sent Events） | サーバーからブラウザーへ、HTTPの応答としてイベントを逐次送る仕組み。 |
@@ -78,11 +78,11 @@
 
 ### 3.2 ポーリングを避ける
 
-更新を知るための定期的な問合せ（ポーリング）は、更新がない間も往復及び処理を消費し、更新の反映が問合せの間隔だけ遅れる。サーバーからの送信は、SSE、WebSocket又はWebhookで行う。ポーリングを使うのは、相手がこれらに対応していない場合に限り、その場合は間隔を指数関数的に延ばす。
+更新を知るための定期的な問い合わせ（ポーリング）は、更新がない間も往復及び処理を消費し、更新の反映が問い合わせの間隔だけ遅れる。サーバーからの送信は、SSE、WebSocket又はWebhookで行う。ポーリングを使うのは、相手がこれらに対応していない場合に限り、その場合は間隔を指数関数的に延ばす。
 
 ### 3.3 GraphQLを使う場合の条件
 
-GraphQLを使う場合は、問合せを事前に登録し、IDで呼び出す方式（persisted queries）にする。事前に登録すれば、問合せの文字列を送らずに済み、GETで送ってCDNのキャッシュも使える。問合せの深さ及び計算量には上限を設け、一つの問合せでサーバーを占有させない。関連するデータは、まとめて取得する仕組みで取得し、N+1クエリを避ける。
+GraphQLを使う場合は、問い合わせを事前に登録し、IDで呼び出す方式（persisted queries）にする。事前に登録すれば、問い合わせの文字列を送らずに済み、GETで送ってCDNのキャッシュも使える。問い合わせの深さ及び計算量には上限を設け、一つの問い合わせでサーバーを占有させない。関連するデータは、まとめて取得する仕組みで取得し、N+1クエリを避ける。
 
 ## 4 接続の設定
 
@@ -110,7 +110,7 @@ TLS 1.3及びQUICの0-RTTの再開は、べき等な要求にだけ使う。0-RT
 
 - 大量の数値の配列、座標、ベクトルなどは、JSONで送らず、バイナリ形式で送る。
 
-- 応答には、呼出し元が使う項目だけを含める。
+- 応答には、呼び出し元が使う項目だけを含める。
 
 - 一覧は、カーソルによるページ送りで返し、件数の上限を設ける。オフセットによるページ送りは、件数が増えると遅くなる。
 
@@ -118,13 +118,95 @@ TLS 1.3及びQUICの0-RTTの再開は、べき等な要求にだけ使う。0-RT
 
 画面の表示又は一つの処理のために、同じ相手へ複数の要求を直列に送らない。複数の資源を一度に取得するAPI、又は画面単位で集約するBFF（Backend for Frontend）を用意する。
 
-## 5 信頼性
+## 5 REST APIの設計
 
-### 5.1 べき等でない要求の再試行
+### 5.1 リソース名
 
-タイムアウト、再試行の条件及び待機の間隔は、[アーキテクチャ設計ガイドライン](architecture-guidelines.md)の5.1による。POSTなど、べき等でない要求を再試行する場合は、クライアントが生成したべき等キーを`Idempotency-Key`ヘッダーで送り、サーバーは同じキーの要求に同じ結果を返す。
+リソースの集合を表すパスの区画は、`/users`、`/orders`のように、リソースを表す名詞の複数形とする。個別のリソースは、`/users/{userId}`のように識別子で指定する。
 
-### 5.2 接続を維持する通信の再接続
+標準のメソッドで簡単に表せない操作だけを、カスタムメソッドとして定義する。副作用がある操作、又はリソース若しくはデータを変更するカスタムメソッドは、`POST`で要求する。
+
+### 5.2 HTTPメソッド
+
+HTTPメソッドは、[表3](#table-3)の用途で使用する。べき等なメソッドでは、同じ要求を再送しても、意図した効果が1回の要求と同じになるようにする。
+
+<a id="table-3"></a>表3−HTTPメソッドの用途
+
+| メソッド | 用途 | べき等性 |
+| --- | --- | --- |
+| `GET` | リソースの現在の表現を取得する。 | あり |
+| `POST` | リソース独自の意味に従って、要求に含めた表現を処理させる。作成及びカスタムメソッドに使う。 | なし |
+| `PUT` | リソースの状態を、要求に含めた表現で作成又は置換する。 | あり |
+| `PATCH` | 要求に含めた変更の集合を、リソースに適用する。 | なし。べき等になるように要求することはできる。 |
+| `DELETE` | 対象のリソースを削除する。 | あり |
+
+`PATCH`の再送を許す場合は、リソースが更新されていないことを前提条件とする要求（条件付き要求）など、べき等に要求する方法を定める。`POST`の再試行は、[6.1 べき等でない要求の再試行](#61-べき等でない要求の再試行)による。
+
+### 5.3 一覧のページ送り
+
+[4.4 データ形式を選ぶ](#44-データ形式を選ぶ)のカーソルによるページ送りは、次による。
+
+- 要求には、1ページに返す件数の上限を指定するパラメーター、及び次のページへ進むためのページトークンを受け取るパラメーターを設ける。
+
+- 件数の上限の指定は任意とし、省略した場合の既定値及び指定できる最大値を定める。
+
+- 応答には、次のページを取得するためのページトークンを含め、一覧の終わりに達した場合は空にする。
+
+- ページトークンは、一覧の続きを取得する位置だけを示す、URLで安全に使える不透明な文字列とし、クライアントに解析させない。
+
+### 5.4 エラーの形式
+
+エラーの応答は、Problem Details形式とする。API全体で同じ形式を使用し、新しいエラーの形式を定義しない。
+
+Problem Detailsのメンバーは、[表4](#table-4)による。
+
+<a id="table-4"></a>表4−Problem Detailsのメンバー
+
+| メンバー | 意味 |
+| --- | --- |
+| `type` | エラー種別を識別するURI参照。省略時は`about:blank`とみなされる。 |
+| `title` | エラー種別を人が理解するための短い要約。 |
+| `status` | このエラーの発生に対してサーバーが返したHTTPステータスコード。 |
+| `detail` | このエラーの発生に固有の、人が読むための説明。 |
+| `instance` | このエラーの発生を識別するURI参照。 |
+
+エラー種別は、`type`ごとに定める。入力項目ごとのエラー情報が必要な場合は、そのエラー種別に固有のメンバーとして定義する。
+
+### 5.5 HTTPステータスコード
+
+HTTPステータスコードは、[表5](#table-5)によって選択する。
+
+<a id="table-5"></a>表5−HTTPステータスコードの選択
+
+| コード | 使用する場面 |
+| --- | --- |
+| `200` | 要求が成功した場合。 |
+| `201` | 要求が成功し、一つ以上の新しいリソースを作成した場合。 |
+| `202` | 要求を受け付けたが、処理が完了していない場合。非同期の処理に使う。 |
+| `204` | 要求が成功し、応答に本文がない場合。 |
+| `400` | 構文の誤りなど、クライアント側の誤りによって要求を処理できない場合。 |
+| `401` | 有効な認証情報がないため、要求を適用しなかった場合。 |
+| `403` | 要求を理解したが、実行を拒否する場合。 |
+| `404` | 対象のリソースの現在の表現が見つからない場合、又はその存在を開示しない場合。 |
+| `409` | 対象のリソースの現在の状態と競合するため、要求を完了できない場合。 |
+| `422` | 要求の形式及び構文は正しいが、含まれる指示を処理できない場合。 |
+| `429` | 一定時間内の要求が多すぎる場合。 |
+| `500` | サーバーが予期しない状態になり、要求を処理できない場合。 |
+| `503` | 一時的な過負荷又は保守のため、要求を処理できない場合。 |
+
+### 5.6 バージョン及び提供終了の通知
+
+メジャーバージョンは、`/v1/users`のように、URLパスの最初の区画に置く。
+
+利用を非推奨とするリソースには、`Deprecation`ヘッダーを付け、非推奨とする時点を通知する。応答を終了する日時が確定している場合は、`Sunset`ヘッダーで通知する。移行先及び移行方法の情報は、`Link`ヘッダーの`deprecation`又は`sunset`のリンク関係で参照できるようにする。
+
+## 6 信頼性
+
+### 6.1 べき等でない要求の再試行
+
+タイムアウト、再試行の条件及び待機の間隔は、[アーキテクチャ設計ガイドライン](architecture-guidelines.md)の[5.1 タイムアウト及び再試行](architecture-guidelines.md#51-タイムアウト及び再試行)による。POSTなど、べき等でない要求を再試行する場合は、クライアントが生成したべき等キーを`Idempotency-Key`ヘッダーで送り、サーバーは同じキーの要求に同じ結果を返す。
+
+### 6.2 接続を維持する通信の再接続
 
 SSE、WebSocket、WebTransport及びMQTTでは、次による。
 
@@ -136,15 +218,15 @@ SSE、WebSocket、WebTransport及びMQTTでは、次による。
 
 - 受信側が処理しきれない場合に、送信を抑える仕組み（背圧）を設ける。
 
-### 5.3 非同期のメッセージ
+### 6.3 非同期のメッセージ
 
 メッセージキュー及びイベントストリームは、少なくとも1回の配信を前提とし、受信側の処理をべき等にする。処理に繰り返し失敗したメッセージは、デッドレターキューへ移し、他のメッセージの処理を止めない。
 
-### 5.4 Webhookの受信
+### 6.4 Webhookの受信
 
 Webhookを受信する場合は、署名を検証した後すぐに2xxを返し、処理は非同期に行う。同じイベントが複数回届くことを前提に、イベントのIDで重複を除く。
 
-## 6 セキュリティ
+## 7 セキュリティ
 
 通信のセキュリティは、次による。
 
@@ -156,7 +238,7 @@ Webhookを受信する場合は、署名を検証した後すぐに2xxを返し�
 
 - メッセージの大きさ、接続数及び要求の頻度に上限を設ける。
 
-## 7 チェックリスト
+## 8 チェックリスト
 
 - 通信の相手及び型から、[表2](#table-2)で方式を選んでいる。
 
@@ -169,6 +251,12 @@ Webhookを受信する場合は、署名を検証した後すぐに2xxを返し�
 - サーバーからの接続を、接続プールで再利用している。
 
 - 一つの処理で、同じ相手へ直列の要求を送っていない。
+
+- REST APIのリソース名、HTTPメソッド及びHTTPステータスコードが、[5章](#5-rest-apiの設計)に従っている。
+
+- REST APIのエラーの応答が、Problem Details形式である。
+
+- 一覧のページ送りに、件数の上限の既定値及び最大値がある。
 
 - べき等でない要求の再試行に、べき等キーを使っている。
 
@@ -184,16 +272,25 @@ Webhookを受信する場合は、署名を検証した後すぐに2xxを返し�
 | 1章<br>4章 | [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114) | HTTP/3を定義する。 |
 | 1章<br>4章 | [RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport](https://www.rfc-editor.org/rfc/rfc9000) | QUICを定義する。 |
 | 4章 | [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446) | TLS 1.3及び0-RTTのデータの再送の危険を定義する。 |
-| 1章<br>3章<br>5章 | [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110) | HTTPのメソッド、べき等なメソッド、範囲要求及び状態コードを定義する。 |
+| 1章<br>3章<br>5章<br>6章 | [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110) | HTTPのメソッド、べき等なメソッド、範囲要求及びステータスコードを定義する。 |
 | 3章 | [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) | HTTPのAPIの記述形式を定義する。 |
-| 3章 | [GraphQL Specification](https://spec.graphql.org/) | GraphQLの問合せ言語を定義する。 |
+| 3章 | [GraphQL Specification](https://spec.graphql.org/) | GraphQLの問い合わせ言語を定義する。 |
 | 3章 | [Introduction to gRPC](https://grpc.io/docs/what-is-grpc/introduction/) | gRPC及びProtocol Buffersの仕組みを示す。 |
-| 3章<br>5章 | [HTML Standard - Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) | SSE及び`Last-Event-ID`による再開を定義する。 |
+| 3章<br>6章 | [HTML Standard - Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) | SSE及び`Last-Event-ID`による再開を定義する。 |
 | 3章 | [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455) | WebSocketを定義する。 |
 | 3章 | [WebTransport](https://www.w3.org/TR/webtransport/) | WebTransportのAPIを定義する。 |
 | 3章 | [WebRTC API](https://developer.mozilla.org/ja/docs/Web/API/WebRTC_API) | WebRTCの構成要素を示す。 |
 | 3章 | [MQTT Version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html) | MQTT及び配信の保証の水準を定義する。 |
 | 3章 | [非同期リクエスト-リプライパターン](https://learn.microsoft.com/ja-jp/azure/architecture/patterns/async-request-reply) | 非同期の処理の受付及び完了の通知の設計パターンを示す。 |
-| 5章 | [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) | べき等キーをHTTPヘッダーで送る方法を定義する。 |
-| 5章 | [Amazon SQS でのデッドレターキューの使用](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | 処理に繰り返し失敗したメッセージを分離する方法を示す。 |
-| 5章<br>6章 | [Standard Webhooks](https://www.standardwebhooks.com/) | Webhookの署名、再送及び重複の扱いを定める。 |
+| 5章 | [AIP-122: Resource names](https://google.aip.dev/122) | リソース名の構成を定めた、GoogleのAPI設計指針。 |
+| 5章 | [AIP-136: Custom methods](https://google.aip.dev/136) | カスタムメソッドの定義方法を定めた、GoogleのAPI設計指針。 |
+| 5章 | [RFC 5789: PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789.html) | HTTPの部分更新のメソッド及び条件付き要求を定義する。 |
+| 5章 | [AIP-158: Pagination](https://google.aip.dev/158) | 一覧のページ分割の方法を定めた、GoogleのAPI設計指針。 |
+| 5章 | [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) | HTTP APIのエラー情報の表現形式を定義する。 |
+| 5章 | [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html) | 要求の頻度の制限などを示すHTTPステータスコードを定義する。 |
+| 5章 | [AIP-185: API Versioning](https://google.aip.dev/185) | APIのバージョンの付け方を定めた、GoogleのAPI設計指針。 |
+| 5章 | [RFC 9745: The Deprecation HTTP Response Header Field](https://www.rfc-editor.org/rfc/rfc9745.html) | リソースの利用を非推奨とすることを通知するヘッダーを定義する。 |
+| 5章 | [RFC 8594: The Sunset HTTP Header Field](https://www.rfc-editor.org/rfc/rfc8594.html) | リソースが応答を終了する日時を通知するヘッダーを定義する。 |
+| 6章 | [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) | べき等キーをHTTPヘッダーで送る方法を定義する。 |
+| 6章 | [Amazon SQS でのデッドレターキューの使用](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | 処理に繰り返し失敗したメッセージを分離する方法を示す。 |
+| 6章<br>7章 | [Standard Webhooks](https://www.standardwebhooks.com/) | Webhookの署名、再送及び重複の扱いを定める。 |
