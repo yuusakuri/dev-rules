@@ -35,7 +35,8 @@
 | 文書 | [Webページからの画像取得ガイドライン](documentation/web-image-guidelines.md) | Webページの画像を、提供元が配布する画像ファイルから取得するガイドライン。 | なし |
 | 文書 | [READMEガイドライン](documentation/readme-guidelines.md) | リポジトリのREADMEの記載方法を定めるガイドライン。 | リポジトリガイドライン |
 | 文書 | [テスト文書作成ガイドライン](documentation/test-documentation-guidelines.md) | テスト活動で作成するテスト文書の作成方法を示し、テストベースとテストウェアとの間のトレーサビリティを確立及び維持するためのガイドライン。| 技術文書作成ガイドライン、リファレンス文書作成ガイドライン、テストガイドライン<!-- EV-001 --> |
-| 文書 | [API仕様書作成ガイドライン](documentation/api-specification-guidelines.md) | API仕様書の作成方法を示し、設計者、実装者、利用者及びテスト担当者の間で拘束力をもつ契約としてAPIを記述するためのガイドライン。 | 技術文書作成ガイドライン<!-- EV-002 --> |
+| 文書 | [UI仕様書及び画面設計書作成ガイドライン](documentation/screen-design-guidelines.md) | UI仕様書及び画面設計書の作成方法を示し、画面の見た目だけでは表せない利用者の操作とシステムの応答とを合意するためのガイドライン。 | 技術文書作成ガイドライン、Web UIガイドライン<!-- EV-002 --> |
+| 文書 | [API仕様書作成ガイドライン](documentation/api-specification-guidelines.md) | API仕様書の作成方法を示し、設計者、実装者、利用者及びテスト担当者の間で拘束力をもつ契約としてAPIを記述するためのガイドライン。 | 技術文書作成ガイドライン<!-- EV-003 --> |
 
 ## 適用手順
 
@@ -53,5 +54,6 @@
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
 | EV-001 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストベースの各要素と関連するテストウェア（例えば、テスト条件、リスク、テストケース）、テスト結果、検出した欠陥との間のトレーサビリティを、テストプロセス全体を通して確立、および維持することが重要である。 |
-| EV-002 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.1 | An Interface view description serves as a binding contract among designers, programmers, customers, and testers. |
+| EV-002 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第１部 2.1 | 発注者と開発者は、画面レイアウトの視覚的表現だけでは記述できないユーザの操作とその操作に対するシステムの応答情報を合意できる。 |
+| EV-003 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.1 | An Interface view description serves as a binding contract among designers, programmers, customers, and testers. |
 -->
