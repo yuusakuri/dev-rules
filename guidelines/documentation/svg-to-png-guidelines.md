@@ -44,7 +44,7 @@ SVGからPNGへの変換には、イメージに含まれる`svg-to-png`を使�
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-png --input-file "<input.svg>" --output-file "<output.png>"
 ```
 
-コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`svg-to-png`のパラメーターを[表1](#table-1)に示す。
+コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`svg-to-png`のパラメーターを[表1](#table-1)に示す。
 
 <a id="table-1"></a>表1−変換コマンドのパラメーター
 
@@ -76,4 +76,4 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-pn
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 4章 | [Puppeteer](https://pptr.dev/) | 変換ツールがChromiumの操作に用いるライブラリーを説明する文書。 |
+| 4章 | [Puppeteer](https://pptr.dev/) | 変換ツールがChromiumの操作に用いるライブラリを説明する文書。 |
