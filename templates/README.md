@@ -12,21 +12,22 @@
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインターフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
 | 設計 | [UI仕様書](documentation/ui-specification.md) | 製品全体に共通する画面一覧、画面遷移及び画面の共通ルールを記載するテンプレート。<!-- EV-007、EV-008、EV-009 --> |
 | 設計 | [画面設計書](documentation/screen-design-document.md) | 画面ごとのレイアウト、入出力項目及び画面上の動作を記載するテンプレート。<!-- EV-010、EV-011、EV-012 --> |
+| 設計 | [API仕様書](documentation/api-specification.md) | APIの全体、操作の一覧、操作ごとの入出力及びエラーを記載し、契約ファイルを補足するテンプレート。<!-- EV-013 --> |
 | 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。 |
-| テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-013、EV-014 --> |
-| テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-015、EV-016 --> |
-| テスト | [テストケース仕様書](documentation/test-case-specification.md) | カバレッジアイテム、テストケース及びテストプロシジャーを記載するテンプレート。<!-- EV-017、EV-018 --> |
-| テスト | [テスト結果記録](documentation/test-log.md) | テスト実行の詳細を時系列で記録するテンプレート。<!-- EV-019 --> |
-| テスト | [欠陥レポート](documentation/defect-report.md) | 欠陥の発生、特性及びステータスを報告するテンプレート。<!-- EV-020 --> |
-| テスト | [テスト進捗レポート](documentation/test-status-report.md) | テストの継続的なコントロールを支援する情報を報告するテンプレート。<!-- EV-021 --> |
-| テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-022 --> |
-| テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-023 --> |
+| テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-014、EV-015 --> |
+| テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-016、EV-017 --> |
+| テスト | [テストケース仕様書](documentation/test-case-specification.md) | カバレッジアイテム、テストケース及びテストプロシジャーを記載するテンプレート。<!-- EV-018、EV-019 --> |
+| テスト | [テスト結果記録](documentation/test-log.md) | テスト実行の詳細を時系列で記録するテンプレート。<!-- EV-020 --> |
+| テスト | [欠陥レポート](documentation/defect-report.md) | 欠陥の発生、特性及びステータスを報告するテンプレート。<!-- EV-021 --> |
+| テスト | [テスト進捗レポート](documentation/test-status-report.md) | テストの継続的なコントロールを支援する情報を報告するテンプレート。<!-- EV-022 --> |
+| テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-023 --> |
+| テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-024 --> |
 | ハーネス | [エージェントハーネス](agent-harness/README.md) | 評価コマンドで測れる目標に向けて、Claude Code又はCodexを終了時刻まで自律で改善させるハーネスのテンプレート。 |
 
 <!--
 根拠表
 
-根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。ISO/IEC/IEEE 29119-3には日本語版がないため、英語の原文を引用する。
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
@@ -42,15 +43,16 @@
 | EV-010 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 3.1 | アプリケーションを構成する画面イメージを表す図表である。 |
 | EV-011 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 4.1 | 画面にて入力／画面から出力する項目の外部仕様を定義したもの。 |
 | EV-012 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 5.1 | 画面上の動作に関する外部仕様を定義したもの。 |
-| EV-013 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、テスト目的を達成するための手段やスケジュールを文書化する |
-| EV-014 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.2 | 7.2 Test plan／7.2.2 Context of testing／7.2.3 Assumptions and constraints／7.2.4 Stakeholders／7.2.5 Testing communication／7.2.6 Risk register／7.2.7 Test strategy／7.2.8 Testing activities and estimates／7.2.9 Staffing／7.2.10 Schedule |
-| EV-015 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 冒頭 | そのテスト対象の全体を見据え、上記を明確化し、テストの指針や骨格を定めることにあります。 |
-| EV-016 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.2 | 8.2 Test model specification／8.2.2 Unique identifier／8.2.3 Objective／8.2.4 Priority／8.2.5 Test strategy extract／8.2.6 Test model／8.2.7 Traceability |
-| EV-017 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
-| EV-018 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
-| EV-019 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%B5%90%E6%9E%9C%E8%A8%98%E9%8C%B2&exact_matches_first=true) “テスト結果記録” | テスト実行の詳細を時系列的に記録したもの。 |
-| EV-020 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88&exact_matches_first=true) “欠陥レポート” | 欠陥の発生、特性、およびステータスを報告するドキュメント。 |
-| EV-021 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
-| EV-022 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト完了レポートは、テストの特定の段階（テストレベル、テストサイクル、イテレーションなど）を要約し、その後のテストのための情報を提供することができる。 |
-| EV-023 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) “テストチャーター” | テストセッションのゴールや目的を記述したドキュメント。 |
+| EV-013 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
+| EV-014 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.1 | テスト計画書は、テスト目的を達成するための手段やスケジュールを文書化する |
+| EV-015 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 7.2 | 7.2 Test plan／7.2.2 Context of testing／7.2.3 Assumptions and constraints／7.2.4 Stakeholders／7.2.5 Testing communication／7.2.6 Risk register／7.2.7 Test strategy／7.2.8 Testing activities and estimates／7.2.9 Staffing／7.2.10 Schedule |
+| EV-016 | [テスト設計仕様書とは？各項目と作成の流れ・注意点・使い方を解説\| Qbook](https://www.qbook.jp/column/1677.html) 冒頭 | そのテスト対象の全体を見据え、上記を明確化し、テストの指針や骨格を定めることにあります。 |
+| EV-017 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.2 | 8.2 Test model specification／8.2.2 Unique identifier／8.2.3 Objective／8.2.4 Priority／8.2.5 Test strategy extract／8.2.6 Test model／8.2.7 Traceability |
+| EV-018 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
+| EV-019 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
+| EV-020 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E7%B5%90%E6%9E%9C%E8%A8%98%E9%8C%B2&exact_matches_first=true) “テスト結果記録” | テスト実行の詳細を時系列的に記録したもの。 |
+| EV-021 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E6%AC%A0%E9%99%A5%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88&exact_matches_first=true) “欠陥レポート” | 欠陥の発生、特性、およびステータスを報告するドキュメント。 |
+| EV-022 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト進捗レポートは、テストの継続的なコントロールを支援し、テスト計画書からの逸脱や状況の変化により、テストスケジュール、リソース、またはテスト計画の修正が必要な場合に、十分な情報を提供しなければならない。 |
+| EV-023 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト完了レポートは、テストの特定の段階（テストレベル、テストサイクル、イテレーションなど）を要約し、その後のテストのための情報を提供することができる。 |
+| EV-024 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) “テストチャーター” | テストセッションのゴールや目的を記述したドキュメント。 |
 -->
