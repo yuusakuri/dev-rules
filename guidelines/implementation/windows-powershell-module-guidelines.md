@@ -1520,7 +1520,7 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 <!--
 根拠表
 
-根拠IDは、本文の文末及び表の行末に記載したIDに対応する。Rustのtidyの説明には日本語版がないため、英語の原文を引用する。
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
