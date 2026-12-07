@@ -45,7 +45,7 @@ PDFの図には、線及び文字をPDFの描画命令で描いたベクター�
 docker build -t dev-rules-tools -f docker/Dockerfile .
 ```
 
-[4章 抽出手順](#4-抽出手順)の各コマンドは、PDFがあるディレクトリで、次の`<command>`に置き換えて実行する。コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+[4章 抽出手順](#4-抽出手順)の各コマンドは、PDFがあるディレクトリで、次の`<command>`に置き換えて実行する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools <command>
@@ -166,7 +166,7 @@ magick <mask.png> -resize '<width>x<height>!' <mask-resized.png>
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 2章 | [Poppler](https://poppler.freedesktop.org/) | PDFを描画するライブラリー及びCLIを提供するPopplerの公式サイト。 |
+| 2章 | [Poppler](https://poppler.freedesktop.org/) | PDFを描画するライブラリ及びCLIを提供するPopplerの公式サイト。 |
 | 4章 | [pdftocairo(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdftocairo.1.en.html) | ページの範囲を切り出してPDF、SVG及びPNGに変換するコマンドの説明。ベクター出力での範囲の単位及び配置を説明する。 |
 | 4章 | [pdfimages(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdfimages.1.en.html) | PDFに埋め込まれた画像を一覧表示及び抽出するコマンドの説明。 |
 | 4章 | [pdftotext(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdftotext.1.en.html) | ページ内の語の座標を出力するコマンドの説明。 |

@@ -68,7 +68,7 @@ flowchart LR
 
 ### 7.1 SVGへの変換
 
-プロジェクトのルートで次のコマンドを実行し、定義ファイルをSVGに変換する。コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+プロジェクトのルートで次のコマンドを実行し、定義ファイルをSVGに変換する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools mmdc -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.svg
