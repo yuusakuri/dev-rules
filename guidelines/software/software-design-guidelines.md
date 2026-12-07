@@ -338,7 +338,7 @@ A → B → A のような循環依存は、モジュール間の境界が崩れ
 
 ### 6.1 オブジェクト生成
 
-生成に必要な引数が多い場合や、任意項目を組み合わせて段階的に組み立てる場合は、Builderパターンを採用する。生成手順を専用のBuilderへ分離すれば、引数が並んだだけのコンストラクタや、散らばった生成処理を避けられる。
+生成に必要な引数が多い場合や、任意項目を組み合わせて段階的に組み立てる場合は、Builderパターンを採用する。生成手順を専用のBuilderへ分離すれば、引数が並んだだけのコンストラクターや、散らばった生成処理を避けられる。
 
 条件によって異なる実装を返す場合や、外部リソースを参照して生成する場合は、専用の生成関数又はFactoryパターンで生成の詳細を隠す。
 
@@ -471,8 +471,8 @@ impl UserRepo for InMemoryUserRepo {
 | `widget` | 画面へ描画する部品を表す型に使用する。描画する対象を名前に含める。 | [`ratatui`の`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html)、[`Paragraph`](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html) | 名詞 | 表示 |
 | `tokenizer` | 自然言語や検索対象の文字列を、単語、サブワード、検索語などの処理単位へ分割する型に使用する。 | [`tokenizers`の`Tokenizer`](https://docs.rs/tokenizers/latest/tokenizers/tokenizer/struct.Tokenizer.html) | 名詞 | 解析 |
 | `lexer` | プログラム言語や独自言語の入力文字列を、識別子、数値、キーワード、記号などの種類付きトークンへ変換する型に使用する。 | [`logos`の`Lexer`](https://docs.rs/logos/latest/logos/struct.Lexer.html) | 名詞 | 解析 |
-| `reader` | ファイル、ストリーム、デバイス、メモリなどの入力元からデータを読み取る型に使用する。読み取り位置、部分読み取り、終端、入力バッファの管理を主な責務とする。CSVなどの形式では、読み取りと併せてレコードへの解析も担う。関連: `writer`、`parser`も参照。 | [`BufReader`](https://doc.rust-lang.org/std/io/struct.BufReader.html)、[`polars_io`の`CsvReader`](https://docs.rs/polars-io/latest/polars_io/csv/read/struct.CsvReader.html) | 名詞 | 入出力 |
-| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファ、`flush` の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
+| `reader` | ファイル、ストリーム、デバイス、メモリなどの入力元からデータを読み取る型に使用する。読み取り位置、部分読み取り、終端、入力バッファーの管理を主な責務とする。CSVなどの形式では、読み取りと併せてレコードへの解析も担う。関連: `writer`、`parser`も参照。 | [`BufReader`](https://doc.rust-lang.org/std/io/struct.BufReader.html)、[`polars_io`の`CsvReader`](https://docs.rs/polars-io/latest/polars_io/csv/read/struct.CsvReader.html) | 名詞 | 入出力 |
+| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファー、`flush` の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
 | `parser` | 文字列、バイト列、トークン列を、定義された文法や形式に従った構文構造へ変換する型に使用する。区切り、階層、順序、構文上の妥当性の判断を主な責務とする。 CSVなどの形式をバイト列から段階的に解析するAPIでは、`Decoder`という名前も使われる。 | [`clap`の`Parser`](https://docs.rs/clap/latest/clap/trait.Parser.html)、[`pulldown_cmark`の`Parser`](https://docs.rs/pulldown-cmark/latest/pulldown_cmark/struct.Parser.html)、[`arrow_csv`の`Decoder::decode`](https://docs.rs/arrow-csv/latest/arrow_csv/reader/struct.Decoder.html#method.decode) | 名詞 | 解析 |
 | `encoder` | 値やPacketを、保存、転送、通信などに使用する符号化表現へ変換する型に使用する。通信ではPacketからFrameを構築する処理や、Frameを送信可能なバイト列へ変換してヘッダー、長さ、区切り、検査値などを付加する処理に使用する。関連: `decoder`、`codec`も参照。 | [`image`の`PngEncoder`](https://docs.rs/image/latest/image/codecs/png/struct.PngEncoder.html) | 名詞 | 変換 |
 | `decoder` | 符号化された表現を、元の表現又は後続処理が利用できる表現へ戻す型に使用する。通信では受信したバイト列からFrameを復元する処理や、Frameの内容を解釈してPacketを生成する処理に使用する。関連: `encoder`、`codec`も参照。 | [`image`の`JpegDecoder`](https://docs.rs/image/latest/image/codecs/jpeg/struct.JpegDecoder.html) | 名詞 | 変換 |
@@ -493,7 +493,7 @@ impl UserRepo for InMemoryUserRepo {
 | `store` | 読み書きの両方が発生し、順序を問わない状態又はデータの保持場所を表す型に使用する。保持する対象を名前に含める。 | [`rustls`の`RootCertStore`](https://docs.rs/rustls/latest/rustls/struct.RootCertStore.html)、[`ClientSessionStore`](https://docs.rs/rustls/latest/rustls/client/trait.ClientSessionStore.html) | 名詞 | データ |
 | `repository` | データをDB、ファイルなどの永続化ストレージへ保存し、取得する契約に使用する。利用側が必要とする操作だけを公開し、保存方式は実装へ閉じ込める。実装の名前には保存先を含める。 | axumの[`UserRepo`](https://github.com/tokio-rs/axum/blob/3d78036dcac289d6c1d54934708acb6a5bd73686/examples/dependency-injection/src/main.rs#L150-L154)、[`InMemoryUserRepo`](https://github.com/tokio-rs/axum/blob/3d78036dcac289d6c1d54934708acb6a5bd73686/examples/dependency-injection/src/main.rs#L156-L159) | 名詞 | データ |
 | `registry` | 名前やキーによって要素を登録、照会し、何が登録されているかをメモリ上で管理する型に使用する。 | [`tracing_subscriber`の`Registry`](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/registry/struct.Registry.html) | 名詞 | データ |
-| `transaction` | 複数の操作をまとめて確定又は取消しする境界を表す型に使用する。 | [`sqlx`の`Transaction`](https://docs.rs/sqlx/latest/sqlx/struct.Transaction.html) | 名詞 | データ |
+| `transaction` | 複数の操作をまとめて確定又は取り消しする境界を表す型に使用する。 | [`sqlx`の`Transaction`](https://docs.rs/sqlx/latest/sqlx/struct.Transaction.html) | 名詞 | データ |
 | `clock` | 現在時刻又は経過時間を供給する型に使用する。実装の名前には、供給元と時刻の性質を含める。 | [`wasmtime_wasi`の`HostWallClock`](https://docs.rs/wasmtime-wasi/latest/wasmtime_wasi/clocks/trait.HostWallClock.html)、[`wasmtime_wasi`の`HostMonotonicClock`](https://docs.rs/wasmtime-wasi/latest/wasmtime_wasi/clocks/trait.HostMonotonicClock.html) | 名詞 | リソース |
 | `provider` | 要求に応じて、値又は使用する実装を取得、生成して供給する型に使用する。何を供給するかを名前に含める。 | [`opentelemetry`の`TracerProvider`](https://docs.rs/opentelemetry/latest/opentelemetry/trace/trait.TracerProvider.html)、[`opentelemetry_sdk`の`SdkTracerProvider`](https://docs.rs/opentelemetry_sdk/latest/opentelemetry_sdk/trace/struct.SdkTracerProvider.html)、[`aws_credential_types`の`SharedCredentialsProvider`](https://github.com/awslabs/aws-sdk-rust/blob/3e53e326e97f4272ec282ce460aaee77a26f7e30/sdk/aws-credential-types/src/provider/credentials.rs#L129) | 名詞 | データ |
 | `generator` | 新しい値や表現を生成する型に使用する。生成する対象を名前に含めるか、生成対象が文脈から決まるモジュールへ置く。 | [`ruff_python_codegen`の`Generator`](https://docs.rs/ruff_python_codegen/latest/ruff_python_codegen/struct.Generator.html) | 名詞 | 生成 |
