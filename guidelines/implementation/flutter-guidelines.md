@@ -33,13 +33,12 @@
 | `apps/<app-name>/lib/<feature>/<feature>.dart` | [flutter_todosの`todos_overview.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/lib/todos_overview/todos_overview.dart) | Feature外へ公開する型、処理、Screen、Widget、BLoC、Handler、外部境界の契約、各実装の生成関数だけを`export`する。 |
 | `apps/<app-name>/lib/<feature>/presentation/` | [flutter_todosの`todos_overview/view`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/view)、[`todos_overview/bloc`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/bloc)、[`todos_overview/widgets`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/widgets) | ルーティングの遷移先となるScreenを`screens/`、Featureが所有する表示で再利用するWidgetを`widgets/`、表示状態を管理するEvent、State、BLoCを`bloc/`へ配置する。別Featureでも再利用するWidgetは、`<feature>.dart`から明示的に`export`する。 |
 | `apps/<app-name>/lib/<feature>/<capability>.dart` | [todos_apiの`todos_api.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/packages/todos_api/lib/src/todos_api.dart) | Featureが必要とする外部境界の操作を契約として定義する。 |
-| `apps/<app-name>/test/` | [flutter_todosの`test`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/test) | `lib/`と同じ構成で、ユニットテストを配置する。ファイル名は対象のファイル名へ`_test`を付ける。 |
-| `apps/<app-name>/integration_test/integration/<feature>_test.dart` | [compass_appの`app_server_data_test.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/integration_test/app_server_data_test.dart) | Feature間又はFeatureと外部I/Oとの相互作用を検証する統合テストを配置する。 |
-| `apps/<app-name>/integration_test/e2e/<flow>_test.dart` | [flutter_counterの`app_test.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_counter/integration_test/app_test.dart) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
+| `apps/<app-name>/test/` | [flutter_todosの`test`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/test) | `lib/`と同じ構成で、ユニットテスト及びウィジェットテストを配置する。ウィジェットテストは、単一のWidgetをテストするユニットテストである。ファイル名は対象のファイル名へ`_test`を付ける。 |
+| `apps/<app-name>/integration_test/<flow>_test.dart` | [flutter_counterの`app_test.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_counter/integration_test/app_test.dart)、[compass_appの`app_server_data_test.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/integration_test/app_server_data_test.dart) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。Flutterのintegration testは、アプリケーション全体又はその大部分をテストするため、システムテストに当たる。 |
 
 ## 3 検証
 
-モノレポでは、書式検査と脆弱性検査をリポジトリルートで実行する。静的解析とユニットテストは各Flutterパッケージで、統合テストとシステムテストは各アプリケーションで実行する。
+モノレポでは、書式検査と脆弱性検査をリポジトリルートで実行する。静的解析とユニットテストは各Flutterパッケージで、システムテストは各アプリケーションで実行する。
 
 検証は、[表2](#table-2)による。
 
@@ -50,8 +49,7 @@
 | 静的解析 | インデントなどの書式に関するコーディング標準への準拠を検証し、可読性を上げる。 | アプリケーション内の全てのDartソースコード。 | `dart format -o none --set-exit-if-changed .`<!-- EV-001、EV-002 --> |
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | アプリケーション内のDartソースコード及び解析設定。 | `flutter analyze --fatal-infos --fatal-warnings`<!-- EV-003、EV-001 --> |
 | ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `test/`に配置したテスト及びそのコードカバレッジ。 | `flutter test --coverage`<!-- EV-004、EV-005、EV-006 --> |
-| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/integration/`に配置したテスト。 | `flutter test integration_test/integration`<!-- EV-004、EV-005 --> |
-| システムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/e2e/`に配置したテスト。 | `flutter test integration_test/e2e`<!-- EV-004、EV-005 --> |
+| システムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
 | 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全ての`pubspec.lock`。 | `osv-scanner scan source -r .`<!-- EV-007 --> |
 
 ## 参考文献
