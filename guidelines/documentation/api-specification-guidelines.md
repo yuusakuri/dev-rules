@@ -85,18 +85,17 @@ API全体に共通する事項は、[表4](#table-4)の項目で記載する。<
 | 項目 | 内容 |
 | --- | --- |
 | 目的 | APIが提供する機能の概要 |
-| 相手先 | APIを利用するプログラム、ソフトウェア部品又はシステム<!-- EV-020 --> |
-| 方式 | 関数呼び出し、通信プロトコルなどの、呼び出す方式<!-- EV-002、EV-024 --> |
+| 接続先相手 | APIを利用するプログラム、ソフトウェア部品又はシステムの名称<!-- EV-020、EV-025 --> |
+| 接続方式 | 関数呼び出し、通信プロトコルなどの、呼び出す方式<!-- EV-002、EV-024、EV-026 --> |
 | 契約ファイル | 契約ファイルへのリンク |
-| 接続先 | 通信のAPIでは環境ごとの接続先のURLなど、関数呼び出しのAPIではライブラリの名前など<!-- EV-025 --> |
+| サーバー | 環境ごとの、APIを提供するサーバーのURLなど<!-- EV-027、EV-028 --> |
 | データ形式 | JSON、バイナリなどのデータの形式及び文字コード<!-- EV-024 --> |
-| 認証及び認可 | 呼び出す者を確認する方式、及び操作ごとに必要な権限<!-- EV-026、EV-027 --> |
-| 利用制限 | 単位時間当たりの呼び出しの回数、データの大きさなどの上限、及び上限を超えた場合の応答<!-- EV-028 --> |
-| 呼び出しの頻度 | 想定する呼び出しの周期又は頻度<!-- EV-029 --> |
-| バージョン | APIのバージョン<!-- EV-009、EV-030 --> |
-| 問い合わせ先 | APIの提供者への問い合わせの窓口<!-- EV-031、EV-032 --> |
-| 利用条件 | 利用規約、ライセンスなどの、APIを利用する条件<!-- EV-033、EV-034 --> |
-| データの更新頻度 | APIで提供するデータを更新する頻度<!-- EV-035 --> |
+| 認証方式 | 呼び出す者を確認する方式<!-- EV-029、EV-030 --> |
+| 利用制限 | 単位時間当たりの呼び出しの回数、データの大きさなどの上限、及び上限を超えた場合の応答<!-- EV-031 --> |
+| バージョン | APIのバージョン<!-- EV-009、EV-032 --> |
+| 問い合わせ窓口 | APIの提供者への問い合わせの窓口<!-- EV-033、EV-034 --> |
+| 利用規約 | API利用規約、データ利用規約、ライセンスなどの、APIを利用する条件<!-- EV-035、EV-036 --> |
+| データ更新頻度 | APIで提供するデータを更新する頻度<!-- EV-037 --> |
 
 APIの一覧は、[表5](#table-5)の項目で記載する。<!-- EV-020 -->
 
@@ -104,61 +103,63 @@ APIの一覧は、[表5](#table-5)の項目で記載する。<!-- EV-020 -->
 
 | 項目 | 内容 |
 | --- | --- |
-| 識別子 | 操作を一意に識別する名前又は番号 |
-| 名前 | 操作の名前<!-- EV-036 --> |
-| 概要 | 操作の目的の要約<!-- EV-036 --> |
-| 方向 | 利用者からの呼び出し、提供側からのコールバック又は通知、メッセージの送信又は受信の別<!-- EV-037 --> |
+| ID | 操作を一意に識別する識別子<!-- EV-038 --> |
+| 名称 | 操作の名称<!-- EV-039、EV-038 --> |
+| 概要 | 操作の目的の要約<!-- EV-039 --> |
+| 方向 | 利用者からの呼び出し、提供側からのコールバック又は通知、メッセージの送信又は受信の別<!-- EV-040 --> |
 | 呼び出し方法 | 関数名、HTTPメソッドとパス、RPCのメソッド名、メッセージのチャネルなど<!-- EV-012 --> |
 
 ### 3.2 操作ごとの記載項目
 
-操作ごとに、[表6](#table-6)の項目を記載する。契約ファイルの記法で書ける項目は、契約ファイルに記載する。入力及び出力の各データ項目は、[3.3 データ項目の記載項目](#33-データ項目の記載項目)の属性で記載する。<!-- EV-038、EV-036、EV-012、EV-039、EV-040、EV-041 -->
+操作ごとに、[表6](#table-6)の項目を記載する。契約ファイルの記法で書ける項目は、契約ファイルに記載する。入力及び出力の各データ項目は、[3.3 データ項目の記載項目](#33-データ項目の記載項目)の属性で記載する。<!-- EV-041、EV-039、EV-012、EV-042、EV-043、EV-044 -->
 
 <a id="table-6"></a>表6−操作ごとの記載項目
 
 | 項目 | 内容 |
 | --- | --- |
-| 名前 | 操作の名前及び目的の要約<!-- EV-036 --> |
-| 構文 | 関数の宣言、HTTPメソッドとパスなどの呼び出しの形式。利用に必要なヘッダーファイルなども記載する。<!-- EV-012 --> |
-| 説明 | 操作が提供する機能<!-- EV-039 --> |
-| 入力 | 引数、パラメーター又は要求の本文。入力と出力とを兼ねる引数も含める。<!-- EV-038、EV-013、EV-042 --> |
-| 出力 | 戻り値、出力引数又は応答の本文、及びその形式。入力と出力とを兼ねる引数も含める。<!-- EV-038、EV-040、EV-014、EV-042、EV-043 --> |
-| エラー | エラーごとのエラーコード、例外又はステータスコード、その発生条件、及び呼び出し側の対処<!-- EV-038、EV-041、EV-044、EV-010 --> |
-| 事前条件 | 呼び出す前に成り立っている必要がある条件<!-- EV-045 --> |
-| 事後条件 | 呼び出しの後に成り立つ条件。データの変更などの副作用を含む。<!-- EV-046 --> |
-| 並行性 | スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、処理の完了まで待つかなどの、並行して呼び出す場合の性質。割り込み処理から呼び出せるかどうかも含める。<!-- EV-003、EV-004、EV-005、EV-047 --> |
-| タイミング | 呼び出しの周期、呼び出しの順序、応答時間などの、時間に関する制約<!-- EV-029 --> |
-| 使用例 | 呼び出しのコード、又は要求及び応答の例<!-- EV-048、EV-049 --> |
+| 名称 | 操作の名称及び目的の要約<!-- EV-039 --> |
+| 構文 | 関数の宣言、HTTPメソッドとパスなどの呼び出しの形式。利用に必要なヘッダーファイル、ライブラリなども記載する。<!-- EV-012 --> |
+| 説明 | 操作が提供する機能<!-- EV-042 --> |
+| 入力 | 引数、パラメーター又は要求の本文。入力と出力とを兼ねる引数も含める。<!-- EV-041、EV-013、EV-045 --> |
+| 出力 | 戻り値、出力引数又は応答の本文、及びその形式。入力と出力とを兼ねる引数も含める。<!-- EV-041、EV-043、EV-014、EV-045、EV-046 --> |
+| エラー | エラーごとのエラーコード、例外又はステータスコード、その発生条件、及び呼び出し側の対処<!-- EV-041、EV-044、EV-047、EV-010 --> |
+| 事前条件 | 呼び出す前に成り立っている必要がある条件<!-- EV-048 --> |
+| 事後条件 | 呼び出しの後に成り立つ条件。データの変更などの副作用を含む。<!-- EV-049 --> |
+| 必要な権限 | 操作を呼び出すために必要な権限<!-- EV-050 --> |
+| 並行性 | スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、処理の完了まで待つかなどの、並行して呼び出す場合の性質。割り込み処理から呼び出せるかどうかも含める。<!-- EV-003、EV-004、EV-005、EV-051 --> |
+| 処理タイミング | 呼び出しの周期、頻度、順序、応答時間などの、時間に関する制約<!-- EV-052、EV-053 --> |
+| データ量 | 1回の呼び出しで扱うデータの量<!-- EV-054 --> |
+| 使用例 | 呼び出しのコード、又は要求及び応答の例<!-- EV-055、EV-056 --> |
 
 ### 3.3 データ項目の記載項目
 
-入力及び出力のデータ項目には、[表7](#table-7)の属性を記載する。<!-- EV-050、EV-021 -->
+入力及び出力のデータ項目には、[表7](#table-7)の属性を記載する。<!-- EV-057、EV-021 -->
 
 <a id="table-7"></a>表7−データ項目の属性
 
 | 属性 | 内容 |
 | --- | --- |
-| 項目名 | データ項目を特定するための名称<!-- EV-051 --> |
+| 項目名 | データ項目を特定するための名称<!-- EV-058 --> |
 | 識別子 | 契約ファイル又はソースコードでの、フィールド名、引数名などの名前 |
-| 位置 | パス、クエリ、ヘッダー、本文などの、項目を置く場所<!-- EV-052、EV-053 --> |
-| 階層 | データが階層構造をもつ場合の、項目の階層<!-- EV-054 --> |
-| 説明 | 項目の意味及び用途<!-- EV-050、EV-051 --> |
-| 必須 | 必須、任意又は条件付きで必須（その条件）<!-- EV-055 --> |
-| データ型 | 文字列、整数、真偽値、構造体などの型<!-- EV-050、EV-038 --> |
-| 桁数又はサイズ | 桁数又はバイト数、及び固定長か可変長か<!-- EV-056 --> |
-| 多重度 | 繰り返す回数<!-- EV-051 --> |
+| 位置 | パス、クエリ、ヘッダー、本文などの、項目を置く場所<!-- EV-059、EV-060 --> |
+| 階層レベル | データが階層構造をもつ場合の、項目の階層レベル<!-- EV-061 --> |
+| 項目説明 | 項目の意味及び用途<!-- EV-057、EV-058 --> |
+| 必須 | 必須、任意又は条件付きで必須（その条件）<!-- EV-062 --> |
+| 型 | 文字列、整数、真偽値、構造体などのデータ型<!-- EV-057、EV-041、EV-063 --> |
+| 桁数 | 桁数又はバイト数。固定長か可変長かも記載する。<!-- EV-064 --> |
+| 繰り返し数 | データが繰り返される場合の、繰り返す回数<!-- EV-058 --> |
 | 既定値 | 省略した場合に使われる値 |
-| 値域 | 許容する値の範囲、列挙する値、形式及び単位。値がないこと（null）を許す場合は、その旨も記載する。<!-- EV-050、EV-038、EV-024 --> |
+| 値域 | 許容する値の範囲、列挙する値、形式及び単位。値がないこと（null）を許す場合は、その旨も記載する。<!-- EV-057、EV-041、EV-024 --> |
 
 ## 4 互換性及びバージョン
 
-APIのバージョンは、メジャー、マイナー及びパッチの3つの数で表す。互換性のない変更ではメジャーバージョンを、後方互換性のある機能の追加ではマイナーバージョンを、後方互換性のある不具合の修正ではパッチバージョンを上げる。<!-- EV-030 -->
+APIのバージョンは、メジャー、マイナー及びパッチの3つの数で表す。互換性のない変更ではメジャーバージョンを、後方互換性のある機能の追加ではマイナーバージョンを、後方互換性のある不具合の修正ではパッチバージョンを上げる。<!-- EV-032 -->
 
-操作、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-057、EV-058、EV-059、EV-060、EV-061 -->
+操作、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-065、EV-066、EV-067、EV-068、EV-069 -->
 
-関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-062、EV-063 -->
+関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-070、EV-071 -->
 
-非推奨にする操作及び項目には、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-064、EV-065 -->
+非推奨にする操作及び項目には、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-072、EV-073 -->
 
 ## 参考文献
 
@@ -213,45 +214,53 @@ APIのバージョンは、メジャー、マイナー及びパッチの3つの�
 | EV-022 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりの方式について、その概要を記述したもの |
 | EV-023 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8 | This description includes the details of external and internal interfaces not provided in the SRS. |
 | EV-024 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.2.1 | The rules governing the interaction include the communications protocol, data format, acceptable values, and the meaning of each value. |
-| EV-025 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.1.1 servers | An array of Server Objects, which provide connectivity information to a target server. |
-| EV-026 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.1.1 security | A declaration of which security mechanisms can be used across the API. |
-| EV-027 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Security Requirement Object | Lists the required security schemes to execute this operation. |
-| EV-028 | [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html) 4 | The 429 status code indicates that the user has sent too many requests in a given amount of time ("rate limiting"). |
-| EV-029 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.5.2.1 | This attribute is used to describe the nature of each interaction including such characteristics as timing and conditions for interaction. |
-| EV-030 | [セマンティック バージョニング 2.0.0](https://semver.org/lang/ja/) 概要 | APIの変更に互換性のない場合はメジャーバージョンを、 後方互換性があり機能性を追加した場合はマイナーバージョンを、 後方互換性を伴うバグ修正をした場合はパッチバージョンを上げます。 |
-| EV-031 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | contact には問い合わせ窓口メール・URL を記述する。 |
-| EV-032 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.2.1 | The contact information for the exposed API. |
-| EV-033 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | license には利用規約のリンク等を記述する。 |
-| EV-034 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.2.1 | A URI for the Terms of Service for the API.／The license information for the exposed API. |
-| EV-035 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | description は API の目的、関連法令、データ更新頻度、使用上の注意等を記述する。 |
-| EV-036 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the name or names of the entry and briefly states its purpose. |
-| EV-037 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
-| EV-038 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.2.1 | This attribute provides a description of the input ranges, the meaning of inputs and outputs, the type and format of each input or output, and output error codes. |
-| EV-039 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section describes the functionality of the function or header. |
-| EV-040 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section indicates the possible return values, if any. |
-| EV-041 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
-| EV-042 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
-| EV-043 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 c | 下記一覧記載のフィールドで構成するJSON 形式のデータを返却します。 |
-| EV-044 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \exception | Starts an exception description for an exception object with name <exception-object>. |
-| EV-045 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \pre | Starts a paragraph where the precondition of an entity can be described. |
-| EV-046 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \post | Starts a paragraph where the postcondition of an entity can be described. |
-| EV-047 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
-| EV-048 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
-| EV-049 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | Example of the parameter’s potential value; see Working With Examples. |
-| EV-050 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.1 | 構成する項目の型、桁数、説明などを規定する。 |
-| EV-051 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目を特定するための名称を記述する。／データが繰り返される場合、その繰り返し回数を記述する。／当該システムでの使い方、意味と記述する。 |
-| EV-052 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | The location of the parameter. |
-| EV-053 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.4 | クエリパラメータ、パスパラメータ、ヘッダパラメータ、クッキーパラメータ等を定義する。 |
-| EV-054 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データが階層構造を持つ場合、その各項目の階層レベルを記述する。 |
-| EV-055 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 b | ※ 告示 ID、告示名称のどちらかを必須指定 |
-| EV-056 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | 項目の桁数やバイト数を記述をする。／可変長データか固定長データかの区別を記述する。 |
-| EV-057 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
-| EV-058 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
-| EV-059 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
-| EV-060 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
-| EV-061 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
-| EV-062 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
-| EV-063 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
-| EV-064 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
-| EV-065 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
+| EV-025 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 当該システムと関連する外部システムを識別する名称 |
+| EV-026 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 外部インタフェースが具体的にどのような仕組みで実現されるかの方式の説明 |
+| EV-027 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.1.1 servers | An array of Server Objects, which provide connectivity information to a target server. |
+| EV-028 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.2 | サーバセクションで、API が提供されるサーバの URL や説明を試験環境/本番環境毎に記述する。 |
+| EV-029 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.1.1 security | A declaration of which security mechanisms can be used across the API. |
+| EV-030 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 3.2 | API キーや OAuth 等の認証方式、アクセス制限 |
+| EV-031 | [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html) 4 | The 429 status code indicates that the user has sent too many requests in a given amount of time ("rate limiting"). |
+| EV-032 | [セマンティック バージョニング 2.0.0](https://semver.org/lang/ja/) 概要 | APIの変更に互換性のない場合はメジャーバージョンを、 後方互換性があり機能性を追加した場合はマイナーバージョンを、 後方互換性を伴うバグ修正をした場合はパッチバージョンを上げます。 |
+| EV-033 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | contact には問い合わせ窓口メール・URL を記述する。 |
+| EV-034 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.2.1 | The contact information for the exposed API. |
+| EV-035 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | license には利用規約のリンク等を記述する。 |
+| EV-036 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) 4.2.1 | A URI for the Terms of Service for the API.／The license information for the exposed API. |
+| EV-037 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.1 | description は API の目的、関連法令、データ更新頻度、使用上の注意等を記述する。 |
+| EV-038 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | インタフェースを特定する識別子を記述する。／インタフェースを特定する名称を記述する。 |
+| EV-039 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the name or names of the entry and briefly states its purpose. |
+| EV-040 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
+| EV-041 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.2.1 | This attribute provides a description of the input ranges, the meaning of inputs and outputs, the type and format of each input or output, and output error codes. |
+| EV-042 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section describes the functionality of the function or header. |
+| EV-043 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section indicates the possible return values, if any. |
+| EV-044 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
+| EV-045 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
+| EV-046 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 c | 下記一覧記載のフィールドで構成するJSON 形式のデータを返却します。 |
+| EV-047 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \exception | Starts an exception description for an exception object with name <exception-object>. |
+| EV-048 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \pre | Starts a paragraph where the precondition of an entity can be described. |
+| EV-049 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \post | Starts a paragraph where the postcondition of an entity can be described. |
+| EV-050 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Security Requirement Object | Lists the required security schemes to execute this operation. |
+| EV-051 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
+| EV-052 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.5.2.1 | This attribute is used to describe the nature of each interaction including such characteristics as timing and conditions for interaction. |
+| EV-053 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 外部インタフェースを使ったデータの送り出し／受け取りがどのような処理タイミングで実行されるかの説明 |
+| EV-054 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理1回当りに取り扱うデータ量を記述する。 |
+| EV-055 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
+| EV-056 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | Example of the parameter’s potential value; see Working With Examples. |
+| EV-057 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.1 | 構成する項目の型、桁数、説明などを規定する。 |
+| EV-058 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目を特定するための名称を記述する。／データが繰り返される場合、その繰り返し回数を記述する。／当該システムでの使い方、意味と記述する。 |
+| EV-059 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | The location of the parameter. |
+| EV-060 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.4 | クエリパラメータ、パスパラメータ、ヘッダパラメータ、クッキーパラメータ等を定義する。 |
+| EV-061 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データが階層構造を持つ場合、その各項目の階層レベルを記述する。 |
+| EV-062 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 b | ※ 告示 ID、告示名称のどちらかを必須指定 |
+| EV-063 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目のデータ型（半角英数字、年月日型など）を記述する。 |
+| EV-064 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | 項目の桁数やバイト数を記述をする。／可変長データか固定長データかの区別を記述する。 |
+| EV-065 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
+| EV-066 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
+| EV-067 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
+| EV-068 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
+| EV-069 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
+| EV-070 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
+| EV-071 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
+| EV-072 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-073 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
 -->
