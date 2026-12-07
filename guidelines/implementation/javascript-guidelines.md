@@ -68,7 +68,7 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 | `apps/<app-name>/src/<feature>/presentation/state/` | [Blueskyの`src/state/session`](https://github.com/bluesky-social/social-app/tree/main/src/state/session) | Signal、Store、Contextと表示状態の操作を配置する。 |
 | `<file>.test.ts`、`<component>.test.tsx` | [Blueskyの`bskylink/src/index.test.ts`](https://github.com/bluesky-social/social-app/blob/main/bskylink/src/index.test.ts) | ユニットテストを、実装ファイルと同じフォルダへ配置する。 |
 | `apps/<app-name>/tests/integration/<feature>.test.ts` | [VS Codeの`test/integration/browser/src`](https://github.com/microsoft/vscode/tree/main/test/integration/browser/src) | Feature間又はFeatureと外部I/Oとの相互作用を検証する統合テストを配置する。 |
-| `apps/<app-name>/tests/e2e/<flow>.test.ts` | [Cal.comの`login.e2e.ts`](https://github.com/calcom/cal.com/blob/main/apps/web/playwright/login.e2e.ts) | システムテスト。 |
+| `apps/<app-name>/tests/e2e/<flow>.test.ts` | [Cal.comの`login.e2e.ts`](https://github.com/calcom/cal.com/blob/main/apps/web/playwright/login.e2e.ts) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
 
 ## 4 型
 
@@ -92,7 +92,8 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | 危険な型操作、未処理のPromise、複雑な条件式及び追跡しにくいロジック。 | typescript-eslint strict-type-checked、SonarJS<!-- EV-003、EV-001 --> |
 | 静的解析 | モジュール間の結合度を下げ、保守性を向上させる。 | TypeScript及びJavaScriptのimportの循環依存。 | eslint-plugin-importの`import/no-cycle`ルールを`error`として設定する。<!-- EV-006 --> |
 | 静的解析 | 呼び出されていない関数などの不正を検出する。 | 未使用のexport、ファイル及び依存パッケージ、並びに孤立したエントリーポイント。 | Knip<!-- EV-007 --> |
-| ユニットテスト及び統合テスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `<file>.test.ts`、`<component>.test.tsx`及び`tests/integration/`に配置したテスト、並びにそれらのコードカバレッジ。 | `vitest run --coverage`<!-- EV-008、EV-009、EV-010 --> |
+| ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `<file>.test.ts`、`<component>.test.tsx`に配置したテスト及びそのコードカバレッジ。 | `vitest run --coverage src`<!-- EV-008、EV-009、EV-010 --> |
+| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `tests/integration/`に配置したテスト。 | `vitest run tests/integration`<!-- EV-008、EV-009 --> |
 | システムテスト | 変更によって悪影響が生じないことを確認する。 | `tests/e2e/`に配置したテスト。 | `package.json`の`test:e2e`スクリプト<!-- EV-008、EV-009 --> |
 | 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全てのJavaScript向けロックファイル。 | `osv-scanner scan source -r .`<!-- EV-011 --> |
 
