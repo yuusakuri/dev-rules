@@ -8,7 +8,7 @@
 
 ### 1.2 適用範囲
 
-本書は、特定のフレームワーク、ライブラリ、言語に依存しないWeb UIのデザインについて規定する。
+本書は、特定のフレームワーク、ライブラリー、言語に依存しないWeb UIのデザインについて規定する。
 
 ## 2 設計方針
 
@@ -22,13 +22,13 @@
 | 装飾より階層を優先する | — | 情報のまとまりや重要度は、余白、文字サイズ、文字ウェイト、境界線を優先して表現し、強い色や影を多用しない。 | 画面全体の統一感を保ちながら、情報構造を明確にする。 | — |
 | コンポーネントの分割 | 画面のコンポーネント分割 | 見出し、入力欄、一覧項目、操作領域など、役割を説明できる単位に分割する。独立して理解、変更、再利用できる範囲を一つの単位とする。 | 各コンポーネントの役割と変更範囲を明確にできる。 | — |
 | デザイン値 | — | 色、文字サイズ、余白、角丸、影などをデザイントークンとして一元管理し、各設計領域の名前空間に定義する。`名前空間.キー` 又は `名前空間.分類.キー` の論理表現で参照し、テーマも同じトークンを使用する。 | 値の意味と所属を明確にし、同じ意味を持つ値の不一致を防ぎながら、デザイン変更を一括して反映できる。 | — |
-| タスクへの適合性 | — | 利用者の作業に必要な情報及び操作だけを、作業の順序に合わせて配置する。 | 利用者が不要な操作をせずに作業を完了できる。 | —<!-- EV-001 --> |
-| 自己記述性 | — | 現在の画面、状態、次に行える操作及び入力の形式を、説明書を読まなくても分かるように表示する。 | 利用者が次に行うことを画面から判断できる。 | —<!-- EV-002 --> |
-| 期待への一致 | — | 同じ意味の操作、用語及び配置は、製品全体で同じにし、利用者が慣れた慣習に合わせる。 | 利用者が予測したとおりに操作できる。 | —<!-- EV-003 --> |
-| 学習性 | — | 初めて使う利用者への手掛かりと、使い慣れた利用者が速く操作するための手段とを用意する。 | 利用者が操作を覚えやすく、慣れるほど速く操作できる。 | —<!-- EV-004 --> |
-| 可制御性 | — | 処理の開始、中断、再開及び取消しの時点と、表示の大きさ及び並び順とを、利用者が選べるようにする。 | 利用者が自分の作業の進め方を制御できる。 | —<!-- EV-005 --> |
-| 使用エラーへの頑健性 | — | 誤りの起きにくい入力手段を用意し、誤りは原因と修正方法とともに示し、操作を元に戻せるようにする。元に戻せない操作は、実行の前に確認する。 | 操作を誤っても、少ない手間で正しい状態に戻せる。 | —<!-- EV-006 --> |
-| ユーザエンゲージメント | — | 操作に即座に応答し、処理の進捗及び完了を明示する。 | 利用者が中断せずに使い続けられる。 | —<!-- EV-007 --> |
+| ユーザーが行うタスクへの適合性 | — | 利用者の作業に必要な情報及び操作だけを、作業の順序に合わせて配置する。 | 利用者が不要な操作をせずに作業を完了できる。 | —<!-- EV-001 --> |
+| インタラクティブシステムの自己記述性 | — | 現在の画面、状態、次に行える操作及び入力の形式を、説明書を読まなくても分かるように表示する。 | 利用者が次に行うことを画面から判断できる。 | —<!-- EV-001 --> |
+| ユーザーが抱く期待への一致 | — | 同じ意味の操作、用語及び配置は、製品全体で同じにし、利用者が慣れた慣習に合わせる。 | 利用者が予測したとおりに操作できる。 | —<!-- EV-001 --> |
+| ユーザーによる学習性 | — | 機能及びその使い方を利用者が見つけられるようにし、試しながら操作できるようにする。学習が必要な場合は、その場で手掛かりを示す。 | 利用者が少ない学習で操作を覚えられる。 | —<!-- EV-001 --> |
+| ユーザーによる制御可能性 | — | 処理の開始、中断、再開及び取消し、操作の速さ及び順序、並びに表示の設定を、利用者が制御できるようにする。 | 利用者が自分の作業の進め方を制御できる。 | —<!-- EV-001 --> |
+| ユースエラーへの耐性 | — | 誤りの起きにくい入力手段を用意し、誤りは原因と修正方法とともに示し、操作を元に戻せるようにする。元に戻せない操作は、実行の前に確認する。 | 操作を誤っても、少ない手間で正しい状態に戻せる。 | —<!-- EV-001 --> |
+| ユーザーエンゲージメント | — | 機能及び情報を、利用者が使い続ける意欲をもてるように示す。 | 利用者が継続して使える。 | —<!-- EV-001 --> |
 
 本書のpx表記は、ルート文字サイズが16pxの場合の基準値を示す。`rem` を使用する値は、対応するpx相当値を併記する。
 
@@ -336,7 +336,7 @@
 
 ## 8 アイコン
 
-アイコンは、線幅、塗り方、端部の形状、視覚上の大きさが揃った同一系統のものを使用する。特定のアイコンライブラリには依存せず、アイコンサイズは `icon.size.*` 名前空間で定義する。
+アイコンは、線幅、塗り方、端部の形状、視覚上の大きさが揃った同一系統のものを使用する。特定のアイコンライブラリーには依存せず、アイコンサイズは `icon.size.*` 名前空間で定義する。
 
 アイコンは、[表18](#table-18)による。
 
@@ -594,9 +594,9 @@
 | ナビゲーション項目 | Default | 背景を透明にする。 | 設定ナビゲーションを平坦に表示できる。 | — |
 | ナビゲーション項目 | Hover | `color.navigation-hover`を使用する。 | 操作対象を識別できる。 | — |
 | ナビゲーション項目 | 選択中 | `color.navigation-selected`を使用する。 | 現在位置をNeutral色で示せる。 | — |
-| 現在位置 | カテゴリの表示中 | 表示中のカテゴリを一つだけ選択状態にし、Linkへ `aria-current="page"` を付ける。 | 視覚と支援技術の両方で表示中の設定カテゴリを判断できる。 | — |
-| 固定表示 | 広い表示領域 | 設定ナビゲーションを固定表示し、上端の位置をヘッダー高さとコンテンツ上余白に合わせる。 | 長い設定内容をスクロールしても別カテゴリへ移動できる。 | — |
-| 設定検索 | — | H1の下に“設定を検索”をプレースホルダーとする検索入力欄を配置し、設定名と説明文を部分一致で検索する。 | 設定カテゴリが分からない場合も名称や説明から到達できる。 | — |
+| 現在位置 | カテゴリーの表示中 | 表示中のカテゴリーを一つだけ選択状態にし、Linkへ `aria-current="page"` を付ける。 | 視覚と支援技術の両方で表示中の設定カテゴリーを判断できる。 | — |
+| 固定表示 | 広い表示領域 | 設定ナビゲーションを固定表示し、上端の位置をヘッダー高さとコンテンツ上余白に合わせる。 | 長い設定内容をスクロールしても別カテゴリーへ移動できる。 | — |
+| 設定検索 | — | H1の下に“設定を検索”をプレースホルダーとする検索入力欄を配置し、設定名と説明文を部分一致で検索する。 | 設定カテゴリーが分からない場合も名称や説明から到達できる。 | — |
 | 検索語の消去 | 検索語の入力済み | 入力欄の右端に検索語を消去する操作を表示する。 | 検索条件を入力欄から直接解除できる。 | — |
 | 検索結果 | 検索語の入力済み | 一致した設定を設定グループ単位で表示し、一致部分を強調する。0件の場合は“一致する設定はありません”と表示する。 | 検索結果の所属と該当箇所を把握できる。 | — |
 
@@ -608,7 +608,7 @@
 
 | 対象 | 条件 | アクション | 結果 | 説明 |
 | --- | --- | --- | --- | --- |
-| 情報階層 | — | カテゴリ名をH2、設定グループ名をH3、設定名をLabelとして表示する。 | ページ、カテゴリ、設定グループ、設定項目の順序を見出し構造でも理解できる。 | — |
+| 情報階層 | — | カテゴリー名をH2、設定グループ名をH3、設定名をLabelとして表示する。 | ページ、カテゴリー、設定グループ、設定項目の順序を見出し構造でも理解できる。 | — |
 | 設定グループ | — | グループ間に `space.8` を設け、設定項目は1pxの `color.border` と上下 `space.5` で区切る。設定項目ごとのCard、影、強い背景色は使用しない。 | 設定を平坦に一覧でき、囲みの重複を防げる。 | — |
 | 設定名と説明 | — | 設定名に `font.size.md` と `font.weight.semibold`、補助説明に `font.size.sm` と `color.muted-foreground` を使用する。 | 操作対象と補足情報の優先度を区別できる。 | — |
 | Switch | 二値設定での使用 | 設定名と説明の右側に配置する。幅が不足する場合は説明の下へ移動する。 | 二値設定の現在値を設定名と同じ視線上で確認できる。 | — |
@@ -664,7 +664,7 @@
 | 文字 | `font.size.md` と `font.weight.medium` を使用する。 |
 | 左右の余白 | `space.3` を使用する。 |
 | Iconと文字の間隔 | `space.2` を使用する。 |
-| IconだけのButton | 見た目は小さく保ち、操作領域はアクセシビリティのTarget Sizeを満たすように拡張する。 |
+| IconだけのButton | 見た目は小さく保ち、操作領域はアクセシビリティーのTarget Sizeを満たすように拡張する。 |
 | 形状と状態 | 文字とIconを中央へ揃え、文字列をButton内で折り返さない。Primaryは `shadow.sm` で背景からわずかに分離し、押下中は影を外す。状態変化で文字やIconの位置を動かさない。 |
 | Disabled | 操作を無効化し、影を外して不透明度を下げる。文字が読めなくなるほど薄くせず、Pointer Cursorを表示しない。 |
 
@@ -888,8 +888,8 @@ Enumは、[表50](#table-50)による。
 
 | 対象 | 仕様 |
 | --- | --- |
-| 用途 | 状態、種別、カテゴリなど、あらかじめ定義した選択肢に使用する。単一選択と複数選択を列定義で区別する。 |
-| 表示 | 選択肢の表示名を左揃えで表示する。状態の意味を持つ列だけにBadgeと状態色を使用し、一般的なカテゴリへ色付きBadgeを多用しない。 |
+| 用途 | 状態、種別、カテゴリーなど、あらかじめ定義した選択肢に使用する。単一選択と複数選択を列定義で区別する。 |
+| 表示 | 選択肢の表示名を左揃えで表示する。状態の意味を持つ列だけにBadgeと状態色を使用し、一般的なカテゴリーへ色付きBadgeを多用しない。 |
 | 初期条件 | 単一選択では“いずれかと一致する”、複数選択では“いずれかを含む”を使用する。 |
 | 条件 | 単一選択では“いずれかと一致する”“いずれにも一致しない”“空である”“空でない”を選択できるようにする。複数選択では、これらに加えて“すべてを含む”を選択できるようにする。 |
 | 入力 | 選択肢名を検索できるチェックリストを使用し、複数の候補を選択できるようにする。 |
@@ -1037,17 +1037,19 @@ Transitionの対象は、背景色、境界線、文字色、透明度、必要�
 | 対象 | 条件 | アクション | 結果 | 説明 |
 | --- | --- | --- | --- | --- |
 | テーブル | 表示領域幅の超過 | 横スクロールを使用する。 | 情報を削除せずに狭い画面へ対応する。 | — |
-| 領域の寸法 | 表示領域高基準の寸法指定 | `vh` より `dvh` を優先する。 | モバイルブラウザの動的なUIによる高さのずれを抑える。 | — |
+| 領域の寸法 | 表示領域高基準の寸法指定 | `vh` より `dvh` を優先する。 | モバイルブラウザーの動的なUIによる高さのずれを抑える。 | — |
 
-## 21 アクセシビリティ
+## 21 アクセシビリティー
 
-アクセシビリティの適合目標は、WCAG 2.2のレベルAAとする。<!-- EV-008、EV-009 -->
+アクセシビリティーの適合目標は、WCAG 2.2のレベルAAとする。<!-- EV-002、EV-003 -->
 
-JIS X 8341-3への適合を表明する必要がある場合は、同規格の現行版の達成基準でも試験する。<!-- EV-010 -->
+JIS X 8341-3への適合を表明する必要がある場合は、同規格の現行版の達成基準でも試験する。<!-- EV-004 -->
 
-アクセシビリティは、[表60](#table-60)による。
+JIS X 8341-3:2016への対応の度合いは、準拠、一部準拠又は配慮のいずれかで示す。<!-- EV-005 -->
 
-<a id="table-60"></a>表60−アクセシビリティ
+アクセシビリティーは、[表60](#table-60)による。
+
+<a id="table-60"></a>表60−アクセシビリティー
 
 | 対象 | 条件 | アクション | 結果 | 説明 |
 | --- | --- | --- | --- | --- |
@@ -1056,37 +1058,48 @@ JIS X 8341-3への適合を表明する必要がある場合は、同規格の�
 | 通常の文字 | — | 背景とのコントラスト比を4.5:1以上とする。 | 文字を識別しやすくする。 | — |
 | 大きな文字、UIの視覚要素 | — | 背景とのコントラスト比を3:1以上とする。 | 状態やコントロールを識別しやすくする。 | — |
 | 文字、UI | 文字サイズの拡大 | 固定高さによる切り取りを避ける。 | 利用者が文字サイズを変更しても内容を読めるようにする。 | — |
-| コンテナ | 内容量の変化 | 固定高さではなく `min-height` を優先する。 | 文字拡大や内容増加による欠けを防ぐ。 | — |
+| コンテナー | 内容量の変化 | 固定高さではなく `min-height` を優先する。 | 文字拡大や内容増加による欠けを防ぐ。 | — |
 | 操作 | アイコンだけの操作表示 | アクセシブルな名前を付け、必要に応じてTooltipを表示する。 | 操作内容を視覚以外の方法でも理解できるようにする。 | — |
 | 操作要素 | ポインター又はタッチでの操作 | Target Sizeを最低 `2.75rem × 2.75rem`（44px × 44px相当）とする。見た目のコントロールが小さい場合は、操作領域を拡張する。 | 小さい画面でも目的の操作を選びやすくし、誤操作を減らす。 | — |
+| 操作要素 | キーボードフォーカスの移動 | キーボードだけでフォーカスを外せるようにする。 | キーボードの利用者が一つの部品から抜け出せなくなることを防ぐ。 | —<!-- EV-006 --> |
+| キーボードショートカット | 文字、数字又は記号だけのキーへの割当て | 解除する手段、修飾キーを含むキーへ割り当て直す手段、又は部品にフォーカスがあるときだけ有効にする手段のいずれかを用意する。 | 意図しないショートカットの実行を防ぐ。 | —<!-- EV-007 --> |
+| 固定表示の要素 | キーボードフォーカスの移動 | フォーカスを受け取った部品の全体を、固定表示のヘッダー、フッターなどで隠さない。 | 利用者がフォーカスの位置を見失わないようにする。 | —<!-- EV-008 --> |
+| ドラッグ操作 | — | ドラッグせずに、単一のポインター操作でも同じ機能を実行できるようにする。ただし、ドラッグが不可欠な場合を除く。 | ドラッグが難しい利用者も操作できるようにする。 | —<!-- EV-009 --> |
+| ヘルプ | 複数のページでの提供 | 連絡先、自己解決の手段などのヘルプは、各ページの内容に対して同じ順序で配置する。 | 利用者がヘルプを探さずに見つけられる。 | —<!-- EV-010 --> |
+| 入力済みの情報 | 同じ手続きの中で再び必要になる場合 | 自動で入力するか、利用者が選べるようにする。 | 利用者が同じ情報を繰り返し入力せずに済む。 | —<!-- EV-011 --> |
+| 認証 | パスワードの記憶などの認知機能のテスト | パスワード管理ツールによる入力及び貼り付けを妨げないなど、認知機能のテストに頼らない手段を用意する。 | 利用者が記憶に頼らずに認証できる。 | —<!-- EV-012 --> |
 
 ## 参考文献
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 2章 | [ISO 9241-110:2020 - Ergonomics of human-system interaction — Part 110: Interaction principles](https://www.iso.org/standard/75258.html) | 利用者とシステムとのインタラクションの7原則を定めた国際規格。 |
-| 2章 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) | ISO 9241-110:2020の目次、序文及び4章の見本を示すiTeh Standardsのページ。 |
+| 2章 | [JIS Z 8520:2022 人間工学―人とシステムとのインタラクション―インタラクションの原則 \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20Z%208520%3A2022) | ISO 9241-110:2020を基に、ユーザーとシステムとのインタラクションの原則を定めた日本産業規格。 |
+| 2章 | [人間工学ISO/JIS規格便覧2023](https://www.ergonomics.jp/official/page-docs/iso_jis/2023_Ergo_ISO_Binran_Oct-3.pdf) | 日本人間工学会が、人間工学のISO規格及びJISの内容の概要をまとめた便覧。 |
 | 21章 | [ISO/IEC 40500:2025 - Information technology — W3C Web Content Accessibility Guidelines (WCAG) 2.2](https://www.iso.org/standard/91029.html) | WCAG 2.2を国際規格としたもの。 |
-| 21章 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) | Webコンテンツのアクセシビリティの達成基準及び適合レベルを定める。 |
+| 21章 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) | Webコンテンツのアクセシビリティーの達成基準及び適合レベルを定める。 |
 | 21章 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) | WCAG 2.2をウェブアクセシビリティ基盤委員会が日本語に翻訳したもの。 |
 | 21章 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) | WCAG 2.2がISO/IEC 40500:2025として承認されたことを示す。 |
-| 21章 | [ウェブコンテンツのアクセシビリティに関するJISの改正版「JIS X 8341-3:2016」が公示](https://current.ndl.go.jp/car/31070) | JIS X 8341-3:2016がISO/IEC 40500:2012と一致することを示す。 |
+| 21章 | [JIS X 8341-3:2016 高齢者・障害者等配慮設計指針―情報通信における機器，ソフトウェア及びサービス―第３部：ウェブコンテンツ \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%208341-3%3A2016) | ウェブコンテンツが確保すべきアクセシビリティーの基準を定めた日本産業規格。 |
+| 21章 | [ウェブコンテンツの JIS X 8341-3:2016 対応度表記ガイドライン](https://waic.jp/docs/jis2016/compliance-guidelines/202104/) | JIS X 8341-3:2016への対応の度合いの表記方法を定めた、ウェブアクセシビリティ基盤委員会のガイドライン。 |
 
 <!--
 根拠表
 
-根拠IDは、本文の文末及び表の行末に記載したIDに対応する。英語の資料は、英語の原文を引用する。
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。英語の資料は、英語の原文を引用する。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Suitability for the user’s tasks: An interactive system is suitable for the user's tasks when it supports the users in the completion of their tasks, i.e. when the operating functions and the user-system interactions are based on the task characteristics (rather than the technology chosen to perform the task). |
-| EV-002 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Self-descriptiveness: The interactive system presents appropriate information, where needed by the user, to make its capabilities and use immediately obvious to the user without unnecessary user-system interactions. |
-| EV-003 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Conformity with user expectations: The interactive system’s behaviour is predictable based on the context of use and commonly accepted conventions in this context. |
-| EV-004 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Learnability: The interactive system supports discovery of its capabilities and how to use them, allows exploration of the interactive system, minimizes the need for learning and provides support when learning is needed. |
-| EV-005 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Controllability: The interactive system allows the user to maintain control of the user interface and the interactions, including the speed and sequence and individualization of the user-system interaction. |
-| EV-006 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | Use error robustness: The interactive system assists the user in avoiding errors and in case of identifiable errors treats them tolerantly and assists the user when recovering from errors. |
-| EV-007 | [EN ISO 9241-110:2020 - Ergonomics of Human-System Interaction](https://standards.iteh.ai/catalog/standards/cen/7cfeb7e3-9a82-44af-871c-116631d1d051/en-iso-9241-110-2020) 4.1 | User engagement: The interactive system presents functions and information in an inviting and motivating manner supporting continued interaction with the system. |
-| EV-008 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 5.2.1 | レベル AA 適合の場合、ウェブページはレベル A 及びレベル AA の達成基準の全てを満たす、又はレベル AA に適合している代替版が提供されている。 |
-| EV-009 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) | Web Content Accessibility Guidelines (WCAG) 2.2 is now an approved International Organization for Standardization (ISO) standard: ISO/IEC 40500:2025. |
-| EV-010 | [ウェブコンテンツのアクセシビリティに関するJISの改正版「JIS X 8341-3:2016」が公示](https://current.ndl.go.jp/car/31070) | 2012年10月にW3C勧告「WCAG 2.0」が、国際規格の「ISO/IEC40500:2012」として承認されたことをふまえ、「ISO/IEC40500:2012」と内容を一致させることが主眼とされていたものです。 |
+| EV-001 | [人間工学ISO/JIS規格便覧2023](https://www.ergonomics.jp/official/page-docs/iso_jis/2023_Ergo_ISO_Binran_Oct-3.pdf) ISO 9241-110:2020 | 7 原則は、Suitability for the user’s tasks (ユーザが行うタスクへの適合性) 、Self-descriptiveness(インタラクティブシステムの自己記述性) 、Conformity with user expectations(ユーザが抱く期待への一致) 、Learnability(ユーザによる学習性)、Controllability（ユーザによる制御可能性）、Use error robustness (ユースエラーへの耐性)、User engagement (ユーザエンゲージメント)である。 |
+| EV-002 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 5.2.1 | レベル AA 適合の場合、ウェブページはレベル A 及びレベル AA の達成基準の全てを満たす、又はレベル AA に適合している代替版が提供されている。 |
+| EV-003 | [WCAG 2.2 Approved as an ISO Standard](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) | Web Content Accessibility Guidelines (WCAG) 2.2 is now an approved International Organization for Standardization (ISO) standard: ISO/IEC 40500:2025. |
+| EV-004 | [JIS X 8341-3:2016 高齢者・障害者等配慮設計指針―情報通信における機器，ソフトウェア及びサービス―第３部：ウェブコンテンツ \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%208341-3%3A2016) 対応国際規格 | ISO/IEC 40500:2012 (IDT) |
+| EV-005 | [ウェブコンテンツの JIS X 8341-3:2016 対応度表記ガイドライン](https://waic.jp/docs/jis2016/compliance-guidelines/202104/) 2. | 「準拠」「一部準拠」は、ウェブコンテンツを『JIS X 8341-3:2016』の要件に従って制作・開発したうえで、『附属書JB（参考） 試験方法』に示されている方法や手順などを参考に試験を実施し、試験結果に基づいて対応の度合いを示す際に用いる表記である。／「配慮」は、「準拠」「一部準拠」に至らない場合の対応度を示す際に用いる表記である。 |
+| EV-006 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 2.1.2 | キーボードインタフェースを用いてキーボードフォーカスをそのページのあるコンポーネントに移動できる場合、キーボードインタフェースだけを用いてそのコンポーネントからフォーカスを外すことが可能である。 |
+| EV-007 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 2.1.4 | 文字 (大文字及び小文字を含む)、句読点、数字、又は記号だけを使用したキーボードショートカットがコンテンツに実装されている場合、少なくとも次のいずれかを満たしている |
+| EV-008 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 2.4.11 | ユーザインタフェース コンポーネントがキーボードフォーカスを受け取るとき、コンテンツ制作者が作成したコンテンツによって、そのコンポーネントの全体が隠されるようなことがない。 |
+| EV-009 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 2.5.7 | 操作にドラッグ動作を用いる全ての機能は、ドラッグなしのシングルポインタで完遂できる。ただし、ドラッグが必要不可欠である、又はその機能がユーザエージェントによって決定され、かつコンテンツ制作者によって変更されていない場合は除く。 |
+| EV-010 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 3.2.6 | ウェブページが次のヘルプのメカニズムのいずれかを含み、かつ、それらのメカニズムがウェブページ一式の中にある複数のウェブページで繰り返されている場合、他のページコンテンツに対して相対的に同じ順序で出現する。 |
+| EV-011 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 3.3.7 | 以前に利用者によって入力された、又は利用者に対して提供された情報であって、同一のプロセスにおいて再入力する必要がある情報は、次のいずれかである:／自動入力される。又は、／利用者が選択可能である。 |
+| EV-012 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 3.3.8 | 認知機能のテスト (パスワードを記憶する、パズルを解くなど) は、認証プロセスのどのステップにおいても要求されない。ただし、そのステップが次の少なくとも一つを提供する場合は除く／パスワードマネージャーによるパスワード入力の支援によって、記憶の必要性を軽減する。及び、コピー＆ペーストによって、再度のタイピングに伴う認知負荷を軽減する。 |
 -->
