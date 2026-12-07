@@ -50,7 +50,8 @@
 | 静的解析 | インデントなどの書式に関するコーディング標準への準拠を検証し、可読性を上げる。 | アプリケーション内の全てのDartソースコード。 | `dart format -o none --set-exit-if-changed .`<!-- EV-001、EV-002 --> |
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | アプリケーション内のDartソースコード及び解析設定。 | `flutter analyze --fatal-infos --fatal-warnings`<!-- EV-003、EV-001 --> |
 | ユニットテスト | 変更によって悪影響が生じないことを確認する。 | `test/`に配置したテスト。 | `flutter test`<!-- EV-004、EV-005 --> |
-| 統合テスト及びシステムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
+| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
+| システムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
 | 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全ての`pubspec.lock`。 | `osv-scanner scan source -r .`<!-- EV-006 --> |
 
 ## 参考文献

@@ -51,7 +51,8 @@ Pylintは`pylint --disable=all --enable=too-many-nested-blocks,cyclic-import --m
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | 型注釈のない定義、誤りを招きやすい記述、複雑な条件式及び追跡しにくいロジック。 | `ruff check .`<!-- EV-003、EV-001 --> |
 | 静的解析 | モジュール間の結合度を下げ、保守性を向上させる。 | Pythonのimportの循環依存。 | Pylintの`cyclic-import`ルール<!-- EV-006 --> |
 | 静的解析 | 呼び出されていない関数などの不正を検出する。 | 未使用の関数、クラス、変数及び依存パッケージ。 | `vulture src tests`、`deptry src`<!-- EV-007 --> |
-| ユニットテスト及び統合テスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`及び`tests/integration/`に配置したテスト、並びにそれらのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration`<!-- EV-008、EV-009、EV-010 --> |
+| ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`及び`tests/integration/`に配置したテスト、並びにそれらのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration`<!-- EV-008、EV-009、EV-010 --> |
+| 統合テスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`及び`tests/integration/`に配置したテスト、並びにそれらのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration`<!-- EV-008、EV-009、EV-010 --> |
 | システムテスト | 変更によって悪影響が生じないことを確認する。 | `tests/e2e/`に配置したテスト。 | `pytest tests/e2e`<!-- EV-008、EV-009 --> |
 | 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全てのPython向けロックファイル。 | `osv-scanner scan source -r .`<!-- EV-011 --> |
 
