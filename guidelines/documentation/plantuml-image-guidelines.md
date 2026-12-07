@@ -60,7 +60,7 @@ API --> 利用者 : 受付番号を返す
 
 ### 6.1 SVGへの変換
 
-プロジェクトのルートで次のコマンドを実行し、`docs/diagrams`の全ての定義ファイルをSVGに変換して`docs/images`へ出力する。コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+プロジェクトのルートで次のコマンドを実行し、`docs/diagrams`の全ての定義ファイルをSVGに変換して`docs/images`へ出力する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools plantuml --check-before-run --charset UTF-8 --svg --output-dir ../images "docs/diagrams/*.puml"

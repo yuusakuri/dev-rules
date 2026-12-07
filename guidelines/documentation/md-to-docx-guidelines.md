@@ -38,7 +38,7 @@ docker build -t dev-rules-tools -f docker/Dockerfile .
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools markdown-to-docx --input-file "<input.md>" --output-file "<output.docx>" --style docx
 ```
 
-コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
+コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
 
 <a id="table-1"></a>表1−変換コマンドのパラメーター
 

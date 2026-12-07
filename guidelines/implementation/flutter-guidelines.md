@@ -10,15 +10,15 @@
 
 本書は、Dartで実装するFlutterアプリケーションの実装について規定する。本書は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)、[アプリケーション設計ガイドライン](../software/application-design-guidelines.md)を前提とする。
 
-## 2 フォルダ構成
+## 2 フォルダー構成
 
-ソースルートは`lib/`とし、“アプリケーション設計ガイドライン”のフォルダ構成をその下へ置く。Flutter固有の配置を次に示す。
+ソースルートは`lib/`とし、“アプリケーション設計ガイドライン”のフォルダー構成をその下へ置く。Flutter固有の配置を次に示す。
 
 本書において、表示状態の管理にはBLoCを使用する前提で記載する。Provider、Riverpodなどを採用する場合は、`bloc/`をその方式が定める配置へ置き換える。方式が配置を定めない場合は、“参考文献”のFlutterアーキテクチャガイドに合わせて`view_models/`を使用する。
 
-フォルダ構成は、[表1](#table-1)による。
+フォルダー構成は、[表1](#table-1)による。
 
-<a id="table-1"></a>表1−フォルダ構成
+<a id="table-1"></a>表1−フォルダー構成
 
 | パス | 例 | 説明 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@
 | `apps/<app-name>/lib/app/theme/` | [flutter_todosの`lib/theme`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/theme) | Theme、色、文字スタイル、余白など、アプリケーション全体のデザイン値を定義する。 |
 | `apps/<app-name>/lib/l10n/` | [flutter_todosの`lib/l10n/app_en.arb`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/lib/l10n/app_en.arb) | ARB形式の翻訳データを配置する。文言へ埋め込む数値、日付の書式は、プレースホルダーの`format`で指定する。 |
 | `apps/<app-name>/lib/locale_format/` | [compass_appの`date_format_start_end.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/date_format_start_end.dart) | 文言の外側で使う数値、日付、通貨などの書式処理を`intl`パッケージで定義する。 |
-| `apps/<app-name>/lib/ui/` | [compass_appの`lib/ui/core/ui`](https://github.com/flutter/samples/tree/main/compass_app/app/lib/ui/core/ui) | 複数のFeatureへ公開する、機能固有の判断を持たないUI部品を役割ごとのサブフォルダへ配置する。公開するUI部品は`ui.dart`から`export`する。 |
+| `apps/<app-name>/lib/ui/` | [compass_appの`lib/ui/core/ui`](https://github.com/flutter/samples/tree/main/compass_app/app/lib/ui/core/ui) | 複数のFeatureへ公開する、機能固有の判断を持たないUI部品を役割ごとのサブフォルダーへ配置する。公開するUI部品は`ui.dart`から`export`する。 |
 | `apps/<app-name>/lib/<feature>/<feature>.dart` | [flutter_todosの`todos_overview.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/lib/todos_overview/todos_overview.dart) | Feature外へ公開する型、処理、Screen、Widget、BLoC、Handler、外部境界の契約、各実装の生成関数だけを`export`する。 |
 | `apps/<app-name>/lib/<feature>/presentation/` | [flutter_todosの`todos_overview/view`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/view)、[`todos_overview/bloc`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/bloc)、[`todos_overview/widgets`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/widgets) | ルーティングの遷移先となるScreenを`screens/`、Featureが所有する表示で再利用するWidgetを`widgets/`、表示状態を管理するEvent、State、BLoCを`bloc/`へ配置する。別Featureでも再利用するWidgetは、`<feature>.dart`から明示的に`export`する。 |
 | `apps/<app-name>/lib/<feature>/<capability>.dart` | [todos_apiの`todos_api.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/packages/todos_api/lib/src/todos_api.dart) | Featureが必要とする外部境界の操作を契約として定義する。 |

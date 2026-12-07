@@ -12,9 +12,9 @@
 
 ---
 
-## 2. フォルダ構成
+## 2. フォルダー構成
 
-ソースルートは`src/`とし、「アプリケーション設計ガイドライン」のフォルダ構成を`src/<package>/`の下へ置く。テストは、インストールしたパッケージを検証するため、ソースルートの外へ配置する。`tests/`以下の各フォルダには`__init__.py`を置き、ユニットテストと統合テストで同じファイル名を使用できるようにする。Python固有の配置を次に示す。
+ソースルートは`src/`とし、「アプリケーション設計ガイドライン」のフォルダー構成を`src/<package>/`の下へ置く。テストは、インストールしたパッケージを検証するため、ソースルートの外へ配置する。`tests/`以下の各フォルダーには`__init__.py`を置き、ユニットテストと統合テストで同じファイル名を使用できるようにする。Python固有の配置を次に示す。
 
 | パス | 例 | 説明 |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Pylintは`pylint --disable=all --enable=too-many-nested-blocks,cyclic-import --m
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 1 はじめに | [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/) | Pythonの記述方法を確認する。 |
-| 2. フォルダ構成 | [Good Integration Practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html) | `src/`配置と、テストをソースルートの外へ置く構成を確認する。 |
+| 2. フォルダー構成 | [Good Integration Practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html) | `src/`配置と、テストをソースルートの外へ置く構成を確認する。 |
 | 3. 型、4. 検証 | [The mypy command line](https://mypy.readthedocs.io/en/stable/command_line.html) | `--strict`が有効にする型検査を確認する。 |
 | 4. 検証 | [Ruff Rules](https://docs.astral.sh/ruff/rules/) | Ruffのルールと、ルールが属するグループを確認する。 |
 | 4. 検証 | [Pylint Messages](https://pylint.readthedocs.io/en/stable/user_guide/messages/messages_overview.html) | `too-many-nested-blocks`と`cyclic-import`の検出内容を確認する。 |

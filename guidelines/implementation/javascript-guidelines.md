@@ -54,11 +54,11 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 | `package.json`のスクリプトを実行する。 | `pnpm run <script>` |
 | 依存関係に追加せずにパッケージを実行する。 | `pnpm dlx <package>` |
 
-## 3 フォルダ構成
+## 3 フォルダー構成
 
-フォルダ構成は、[表2](#table-2)による。
+フォルダー構成は、[表2](#table-2)による。
 
-<a id="table-2"></a>表2−フォルダ構成
+<a id="table-2"></a>表2−フォルダー構成
 
 | パス | 例 | 説明 |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 | `apps/<app-name>/src/<feature>/presentation/screens/` | [Blueskyの`src/screens/Login`](https://github.com/bluesky-social/social-app/tree/main/src/screens/Login) | ルーティングの遷移先となるScreen Componentを配置する。 |
 | `apps/<app-name>/src/<feature>/presentation/components/` | [Blueskyの`src/screens/Login/components`](https://github.com/bluesky-social/social-app/tree/main/src/screens/Login/components) | Featureが所有する表示で再利用するComponentを配置する。別Featureでも再利用するComponentは、`index.ts`から明示的にexportする。 |
 | `apps/<app-name>/src/<feature>/presentation/state/` | [Blueskyの`src/state/session`](https://github.com/bluesky-social/social-app/tree/main/src/state/session) | Signal、Store、Contextと表示状態の操作を配置する。 |
-| `<file>.test.ts`、`<component>.test.tsx` | [Blueskyの`bskylink/src/index.test.ts`](https://github.com/bluesky-social/social-app/blob/main/bskylink/src/index.test.ts) | ユニットテストを、実装ファイルと同じフォルダへ配置する。 |
+| `<file>.test.ts`、`<component>.test.tsx` | [Blueskyの`bskylink/src/index.test.ts`](https://github.com/bluesky-social/social-app/blob/main/bskylink/src/index.test.ts) | ユニットテストを、実装ファイルと同じフォルダーへ配置する。 |
 | `apps/<app-name>/tests/integration/<feature>.test.ts` | [VS Codeの`test/integration/browser/src`](https://github.com/microsoft/vscode/tree/main/test/integration/browser/src) | Feature間又はFeatureと外部I/Oとの相互作用を検証する統合テストを配置する。 |
 | `apps/<app-name>/tests/e2e/<flow>.test.ts` | [Cal.comの`login.e2e.ts`](https://github.com/calcom/cal.com/blob/main/apps/web/playwright/login.e2e.ts) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
 
