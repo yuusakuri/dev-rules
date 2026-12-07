@@ -69,13 +69,19 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- | --- | --- |
 | <操作のID> | <操作の名称> | <操作の目的の要約> | <方向> | <関数名、HTTPメソッドとパス、RPCのメソッド名、メッセージのチャネルなど> |
 
-## 4 操作
+## 4 呼び出しの手順
+
+<!-- 操作を決まった順序で呼び出す必要がある場合に、呼び出す順序及び途中で例外が発生した場合の対応を記載する。該当しない場合は、本章を削除する。 [根拠：EV-002] -->
+
+<呼び出す操作の順序、及び途中で例外が発生した場合の対応>
+
+## 5 操作
 
 <!-- 操作ごとに項を設ける。操作が多い場合は、機能のまとまりごとに本章を別の文書に分け、ここからリンクしてもよい。 -->
 
-### 4.1 <操作のID> <操作の名称>
+### 5.1 <操作のID> <操作の名称>
 
-<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-002] -->
+<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-003] -->
 
 <操作の名称>は、[表4](#table-4)による。
 
@@ -96,9 +102,9 @@ API全体に共通する事項は、[表2](#table-2)による。
 | データ量 | <1回の呼び出しで扱うデータの量> |
 | 使用例 | <呼び出しのコード、又は要求及び応答の例> |
 
-#### 4.1.1 入力
+#### 5.1.1 入力
 
-<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-003] -->
+<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-004] -->
 
 入力のデータ項目は、[表5](#table-5)による。
 
@@ -108,7 +114,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <項目名> | <フィールド名、引数名など> | <パス、クエリ、ヘッダー、本文など> | <階層レベル> | <意味及び用途> | <必須、任意又は条件付きで必須（その条件）> | <データ型> | <桁数又はバイト数、及び固定長か可変長か> | <繰り返す回数> | <既定値又は“−”> | <範囲、列挙する値、形式、単位及びnullを許すかどうか> |
 
-#### 4.1.2 出力
+#### 5.1.2 出力
 
 出力のデータ項目は、[表6](#table-6)による。
 
@@ -118,9 +124,9 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <項目名> | <フィールド名、引数名など> | <パス、クエリ、ヘッダー、本文など> | <階層レベル> | <意味及び用途> | <必須、任意又は条件付きで必須（その条件）> | <データ型> | <桁数又はバイト数、及び固定長か可変長か> | <繰り返す回数> | <既定値又は“−”> | <範囲、列挙する値、形式、単位及びnullを許すかどうか> |
 
-## 5 エラーの一覧
+## 6 エラーの一覧
 
-<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-004、EV-005] -->
+<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-005、EV-002] -->
 
 エラーの一覧は、[表7](#table-7)による。
 
@@ -130,7 +136,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 | --- | --- | --- |
 | <エラーの識別子> | <エラーの意味> | <呼び出し側の対処> |
 
-## 6 非推奨の操作及び項目
+## 7 非推奨の操作及び項目
 
 <!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-006] -->
 
@@ -161,14 +167,14 @@ API全体に共通する事項は、[表2](#table-2)による。
 <!--
 根拠表
 
-根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。英語の資料は、英語の原文を引用する。
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
 | EV-001 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
-| EV-002 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
-| EV-003 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
-| EV-004 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
-| EV-005 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
+| EV-002 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
+| EV-003 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
+| EV-004 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
+| EV-005 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
 | EV-006 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
 -->
