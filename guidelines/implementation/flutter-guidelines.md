@@ -34,8 +34,8 @@
 | `apps/<app-name>/lib/<feature>/presentation/` | [flutter_todosの`todos_overview/view`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/view)、[`todos_overview/bloc`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/bloc)、[`todos_overview/widgets`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/lib/todos_overview/widgets) | ルーティングの遷移先となるScreenを`screens/`、Featureが所有する表示で再利用するWidgetを`widgets/`、表示状態を管理するEvent、State、BLoCを`bloc/`へ配置する。別Featureでも再利用するWidgetは、`<feature>.dart`から明示的に`export`する。 |
 | `apps/<app-name>/lib/<feature>/<capability>.dart` | [todos_apiの`todos_api.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_todos/packages/todos_api/lib/src/todos_api.dart) | Featureが必要とする外部境界の操作を契約として定義する。 |
 | `apps/<app-name>/test/` | [flutter_todosの`test`](https://github.com/felangel/bloc/tree/master/examples/flutter_todos/test) | `lib/`と同じ構成で、ユニットテストを配置する。ファイル名は対象のファイル名へ`_test`を付ける。 |
-| `apps/<app-name>/integration_test/<feature>_test.dart` | [compass_appの`app_server_data_test.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/integration_test/app_server_data_test.dart) | Featureと実際の外部I/Oとの接続を検証する統合テストを配置する。 |
-| `apps/<app-name>/integration_test/<flow>_test.dart` | [flutter_counterの`app_test.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_counter/integration_test/app_test.dart) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
+| `apps/<app-name>/integration_test/integration/<feature>_test.dart` | [compass_appの`app_server_data_test.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/integration_test/app_server_data_test.dart) | Feature間又はFeatureと外部I/Oとの相互作用を検証する統合テストを配置する。 |
+| `apps/<app-name>/integration_test/e2e/<flow>_test.dart` | [flutter_counterの`app_test.dart`](https://github.com/felangel/bloc/blob/master/examples/flutter_counter/integration_test/app_test.dart) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
 
 ## 3 検証
 
@@ -49,10 +49,10 @@
 | --- | --- | --- | --- |
 | 静的解析 | インデントなどの書式に関するコーディング標準への準拠を検証し、可読性を上げる。 | アプリケーション内の全てのDartソースコード。 | `dart format -o none --set-exit-if-changed .`<!-- EV-001、EV-002 --> |
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | アプリケーション内のDartソースコード及び解析設定。 | `flutter analyze --fatal-infos --fatal-warnings`<!-- EV-003、EV-001 --> |
-| ユニットテスト | 変更によって悪影響が生じないことを確認する。 | `test/`に配置したテスト。 | `flutter test`<!-- EV-004、EV-005 --> |
-| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
-| システムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/`に配置したテスト。 | `flutter test integration_test`<!-- EV-004、EV-005 --> |
-| 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全ての`pubspec.lock`。 | `osv-scanner scan source -r .`<!-- EV-006 --> |
+| ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `test/`に配置したテスト及びそのコードカバレッジ。 | `flutter test --coverage`<!-- EV-004、EV-005、EV-006 --> |
+| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/integration/`に配置したテスト。 | `flutter test integration_test/integration`<!-- EV-004、EV-005 --> |
+| システムテスト | 変更によって悪影響が生じないことを確認する。 | `integration_test/e2e/`に配置したテスト。 | `flutter test integration_test/e2e`<!-- EV-004、EV-005 --> |
+| 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全ての`pubspec.lock`。 | `osv-scanner scan source -r .`<!-- EV-007 --> |
 
 ## 参考文献
 
@@ -75,5 +75,6 @@
 | EV-003 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2 | 静的解析の目的は、コードやシステムアーキテクチャの実際の、または潜在的な欠陥を検出することと、それらの保守性を向上させることである。 |
 | EV-004 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | リグレッションテストでは、すでに確認テスト済みの修正を含め、変更によって悪影響が生じないことを確認する。 |
 | EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 2.2.3 | あるテストレベルで欠陥の修正および/または変更が行われた場合、テスト対象の確認テストおよび/またはリグレッションテストはすべてのテストレベルで必要となる。 |
-| EV-006 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.3 | 広く利用可能なツールを使用して、脆弱性スキャンを実施する。このようなツールは、システムを侵害するために直接使用するのではなく、セキュリティポリシーに違反する、または違反する可能性のある脆弱性を特定するために使用する。 |
+| EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.3.3 | ブラックボックステストだけを実施しても、実際のコードカバレッジを測定することはできない。ホワイトボックステストは、カバレッジを客観的に測定し、テストを追加で作りカバレッジを向上させ、コードの信頼性を高めるために必要な情報を提供するものである。 |
+| EV-007 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 4.3 | 広く利用可能なツールを使用して、脆弱性スキャンを実施する。このようなツールは、システムを侵害するために直接使用するのではなく、セキュリティポリシーに違反する、または違反する可能性のある脆弱性を特定するために使用する。 |
 -->

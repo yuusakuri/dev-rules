@@ -23,9 +23,9 @@
 | `apps/<app-name>/src/<package>/__main__.py` | [Flaskの`src/flask/__main__.py`](https://github.com/pallets/flask/blob/main/src/flask/__main__.py) | `python -m <package>`で実行するエントリーポイント。 |
 | `apps/<app-name>/src/<package>/<feature>/__init__.py` | [Home Assistantの`components/light/__init__.py`](https://github.com/home-assistant/core/blob/dev/homeassistant/components/light/__init__.py) | Featureの公開境界。Feature外へ公開する型、関数、クラス、各実装の生成関数だけを公開する。 |
 | `apps/<app-name>/tests/conftest.py` | [Flaskの`tests/conftest.py`](https://github.com/pallets/flask/blob/main/tests/conftest.py) | 複数のテストで共有するfixtureを配置する。 |
-| `apps/<app-name>/tests/unit/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/unit`](https://github.com/apache/airflow/tree/main/airflow-core/tests/unit) | ユニットテスト。 |
+| `apps/<app-name>/tests/unit/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/unit`](https://github.com/apache/airflow/tree/main/airflow-core/tests/unit) | ユニットテストを配置する。 |
 | `apps/<app-name>/tests/integration/<feature>/test_<module>.py` | [Airflowの`airflow-core/tests/integration`](https://github.com/apache/airflow/tree/main/airflow-core/tests/integration) | Feature間又はFeatureと外部I/Oとの相互作用を検証する統合テストを配置する。 |
-| `apps/<app-name>/tests/e2e/<flow>/test_<flow>.py` | [Saleorの`saleor/tests/e2e/checkout`](https://github.com/saleor/saleor/tree/main/saleor/tests/e2e/checkout) | システムテスト。 |
+| `apps/<app-name>/tests/e2e/<flow>/test_<flow>.py` | [Saleorの`saleor/tests/e2e/checkout`](https://github.com/saleor/saleor/tree/main/saleor/tests/e2e/checkout) | 利用者の主要な操作をアプリケーション全体で検証するシステムテストを配置する。 |
 
 ---
 
@@ -51,8 +51,8 @@ Pylintは`pylint --disable=all --enable=too-many-nested-blocks,cyclic-import --m
 | 静的解析 | コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | 型注釈のない定義、誤りを招きやすい記述、複雑な条件式及び追跡しにくいロジック。 | `ruff check .`<!-- EV-003、EV-001 --> |
 | 静的解析 | モジュール間の結合度を下げ、保守性を向上させる。 | Pythonのimportの循環依存。 | Pylintの`cyclic-import`ルール<!-- EV-006 --> |
 | 静的解析 | 呼び出されていない関数などの不正を検出する。 | 未使用の関数、クラス、変数及び依存パッケージ。 | `vulture src tests`、`deptry src`<!-- EV-007 --> |
-| ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`及び`tests/integration/`に配置したテスト、並びにそれらのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration`<!-- EV-008、EV-009、EV-010 --> |
-| 統合テスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`及び`tests/integration/`に配置したテスト、並びにそれらのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit tests/integration`<!-- EV-008、EV-009、EV-010 --> |
+| ユニットテスト | 変更によって悪影響が生じないことを確認する。また、コードカバレッジを客観的に測定し、テストを追加してカバレッジを向上させるための情報を得る。 | `tests/unit/`に配置したテスト及びそのブランチカバレッジ。 | `pytest --cov=<package> --cov-branch tests/unit`<!-- EV-008、EV-009、EV-010 --> |
+| 統合テスト | 変更によって悪影響が生じないことを確認する。 | `tests/integration/`に配置したテスト。 | `pytest tests/integration`<!-- EV-008、EV-009 --> |
 | システムテスト | 変更によって悪影響が生じないことを確認する。 | `tests/e2e/`に配置したテスト。 | `pytest tests/e2e`<!-- EV-008、EV-009 --> |
 | 脆弱性スキャン | セキュリティポリシーに違反する、又は違反する可能性のある脆弱性を特定する。 | リポジトリ内の全てのPython向けロックファイル。 | `osv-scanner scan source -r .`<!-- EV-011 --> |
 
