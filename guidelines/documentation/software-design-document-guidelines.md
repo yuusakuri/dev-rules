@@ -83,28 +83,28 @@
 | --- | --- | --- |
 | システム構成 | ハードウェアを含めたシステム全体の構成、ソフトウェアの位置付け、並びにOS、言語、ハードウェア、性能及び稼働環境の条件。システム、業務、ハードウェア、ソフトウェア、ネットワークなどの視点から、システム全体を俯瞰できるようにする。 | [2 システム構成](../../templates/documentation/software-architecture-design.md#2-システム構成)<!-- EV-016、EV-017、EV-018 --> |
 | 構成図 | サブシステム構成、機能分割などの、コンポーネントの位置及び関係を示す図 | [3.1 構成図](../../templates/documentation/software-architecture-design.md#31-構成図)<!-- EV-019、EV-020 --> |
-| コンポーネント一覧 | コンポーネントID、名称、基本機能、動作形態、上位要件及びソフトウェア詳細設計書へのリンク。動作形態には、常駐、非常駐、あらかじめ決めたタイミングで実行する定期実行などを記載する。 | [3.2 コンポーネント一覧](../../templates/documentation/software-architecture-design.md#32-コンポーネント一覧)<!-- EV-021、EV-022、EV-010 --> |
+| コンポーネント一覧 | コンポーネントID、名称、基本機能、動作形態、上位要件及びソフトウェア詳細設計書へのリンク。動作形態には、常駐、非常駐、定期実行などを記載する。 | [3.2 コンポーネント一覧](../../templates/documentation/software-architecture-design.md#32-コンポーネント一覧)<!-- EV-021、EV-022、EV-010 --> |
 | インターフェース | コンポーネント間のインターフェースごとの、インターフェースID、名称、提供元、利用元、呼び出し手順、パラメーター及び復帰情報 | [4 インターフェース](../../templates/documentation/software-architecture-design.md#4-インターフェース)<!-- EV-023 --> |
 | 処理シーケンス | 信号、コマンド、データなどの検知、制御、変換、処理、通知及び格納を、ケースごとに示す処理シーケンス図 | [5 処理シーケンス](../../templates/documentation/software-architecture-design.md#5-処理シーケンス)<!-- EV-024 --> |
 | 処理フロー | データフロー及び制御フローを含む、ソフトウェアの実行の流れを示す図。データ及びその流れと各コンポーネントとの関係が分かるようにする。バッチ処理は、ジョブフローとして記載する。 | [6 処理フロー](../../templates/documentation/software-architecture-design.md#6-処理フロー)<!-- EV-025、EV-026、EV-027 --> |
 | 状態遷移 | コンポーネント内部及びコンポーネント間の状態の定義及び状態遷移 | [7 状態遷移](../../templates/documentation/software-architecture-design.md#7-状態遷移)<!-- EV-028 --> |
 | 制御方式 | リカバリ方式、性能実現方式、多言語対応、ソフトウェアの更新方式、障害調査データ取得方式などの、ソフトウェア全体に適用する制御方式 | [8 制御方式](../../templates/documentation/software-architecture-design.md#8-制御方式)<!-- EV-029 --> |
-| データモデル | データベース、ファイル、テーブルなどの全てのデータを関連付けたデータモデルの図 | [9.1 データモデル](../../templates/documentation/software-architecture-design.md#91-データモデル)<!-- EV-030、EV-031 --> |
-| データ一覧 | データごとの、種類、マスターデータなどの分類、使用目的及び排他制御 | [9.2 データ一覧](../../templates/documentation/software-architecture-design.md#92-データ一覧)<!-- EV-032、EV-033、EV-034 --> |
-| データ項目 | コードを含む全てのデータ項目の意味 | [9.3 データ項目](../../templates/documentation/software-architecture-design.md#93-データ項目)<!-- EV-032 --> |
-| CRUD | データとコンポーネントとの組み合わせごとの、生成、参照、更新及び削除の対応 | [9.4 CRUD](../../templates/documentation/software-architecture-design.md#94-crud)<!-- EV-035、EV-033 --> |
-| 例外一覧 | 異常及び例外のコード、メッセージ、意味及び対策 | [10 例外一覧](../../templates/documentation/software-architecture-design.md#10-例外一覧)<!-- EV-036 --> |
-| 性能見積もり | 必要な性能、対象条件及び処理シーケンス、見積もり、並びに各処理要素の見積もりの根拠 | [11 性能見積もり](../../templates/documentation/software-architecture-design.md#11-性能見積もり)<!-- EV-037、EV-038 --> |
+| データモデル | データベース、ファイル、テーブルなどの全てのデータと、データ間の関連を示すER図 | [9.1 データモデル](../../templates/documentation/software-architecture-design.md#91-データモデル)<!-- EV-030、EV-031、EV-032 --> |
+| データ一覧 | データごとの、種類、マスターデータなどの分類、使用目的及び排他制御 | [9.2 データ一覧](../../templates/documentation/software-architecture-design.md#92-データ一覧)<!-- EV-033、EV-034、EV-035 --> |
+| データ項目 | コードを含む全てのデータ項目の意味 | [9.3 データ項目](../../templates/documentation/software-architecture-design.md#93-データ項目)<!-- EV-033 --> |
+| CRUD | データとコンポーネントとの組み合わせごとの、生成、参照、更新及び削除の対応 | [9.4 CRUD](../../templates/documentation/software-architecture-design.md#94-crud)<!-- EV-036、EV-034 --> |
+| 例外一覧 | 異常及び例外のコード、メッセージ、意味及び対策 | [10 例外一覧](../../templates/documentation/software-architecture-design.md#10-例外一覧)<!-- EV-037 --> |
+| 性能見積もり | 必要な性能、対象条件及び処理シーケンス、見積もり、並びに各処理要素の見積もりの根拠 | [11 性能見積もり](../../templates/documentation/software-architecture-design.md#11-性能見積もり)<!-- EV-038、EV-039 --> |
 
 ### 3.3 コンポーネントの分け方
 
-コンポーネントは、ソフトウェア詳細設計を担当者に割り振ることができる粒度まで分ける。<!-- EV-039 -->
+コンポーネントは、ソフトウェア詳細設計を担当者に割り振ることができる粒度まで分ける。<!-- EV-040 -->
 
-コンポーネントを分けるときは、保守性、開発効率、テストの効率、信頼性、拡張性及び安全性を考慮する。責務の分け方は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)の[2 責務の分離](../software/software-design-guidelines.md#2-責務の分離)による。<!-- EV-040 -->
+コンポーネントを分けるときは、保守性、開発効率、テストの効率、信頼性、拡張性及び安全性を考慮する。責務の分け方は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)の[2 責務の分離](../software/software-design-guidelines.md#2-責務の分離)による。<!-- EV-041 -->
 
 ### 3.4 性能の見積もり
 
-性能は、最悪条件で見積もる。性能に大きく影響する処理要素は、実測に基づくデータを参考にして見積もる。<!-- EV-041 -->
+性能は、最悪条件で見積もる。性能に大きく影響する処理要素は、実測に基づくデータを参考にして見積もる。<!-- EV-042 -->
 
 ## 4 ソフトウェア詳細設計書
 
@@ -120,20 +120,20 @@
 
 | 項目 | 内容 | 記載先 |
 | --- | --- | --- |
-| 構成要素一覧 | 構成要素ID、名称及び機能概要 | [2.1 構成要素一覧](../../templates/documentation/software-detailed-design.md#21-構成要素一覧)<!-- EV-042 --> |
-| 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係を示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-042 --> |
-| 詳細処理 | 構成要素ごとの、引数、戻り値、処理内容及び制約事項 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-043 --> |
-| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-044 --> |
-| リソース定義 | 共通に使用するリソースの名称、用途、構造、値とその意味、サイズ、並びに取得及び解放の方法 | [5 リソース定義](../../templates/documentation/software-detailed-design.md#5-リソース定義)<!-- EV-045 --> |
-| ハードウェア制御方法 | ハードウェアごとの、書き込み及び読み出しの方法、設定値、アドレス又はポート番号、並びに制約事項 | [6 ハードウェア制御方法](../../templates/documentation/software-detailed-design.md#6-ハードウェア制御方法)<!-- EV-046 --> |
-| システム初期化処理 | ハードウェア及びソフトウェアを初期化する順序、対象、並びに初期化の方法及び初期値 | [7 システム初期化処理](../../templates/documentation/software-detailed-design.md#7-システム初期化処理)<!-- EV-047 --> |
-| 共通定義 | エラー値、コンパイル条件、リソースのサイズなどの、共通に使用する値 | [8 共通定義](../../templates/documentation/software-detailed-design.md#8-共通定義)<!-- EV-048 --> |
-| 構成要素間インターフェース | 構成要素間の相互作用を時系列に示すシーケンス図、並びにインターフェースごとの呼び出し方法、結果、データ形式及び制約事項 | [9 構成要素間インターフェース](../../templates/documentation/software-detailed-design.md#9-構成要素間インターフェース)<!-- EV-049、EV-050 --> |
-| メモリ使用量 | メモリ種別ごとの、構成要素又はリソースごとの使用量 | [10 メモリ使用量](../../templates/documentation/software-detailed-design.md#10-メモリ使用量)<!-- EV-051 --> |
+| 構成要素一覧 | 構成要素ID、名称及び機能概要 | [2.1 構成要素一覧](../../templates/documentation/software-detailed-design.md#21-構成要素一覧)<!-- EV-043 --> |
+| 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係を示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-043 --> |
+| 詳細処理 | 構成要素ごとの、引数、戻り値、処理内容及び制約事項 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-044 --> |
+| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-045 --> |
+| リソース定義 | 共通に使用するリソースの名称、用途、構造、値とその意味、サイズ、並びに取得及び解放の方法 | [5 リソース定義](../../templates/documentation/software-detailed-design.md#5-リソース定義)<!-- EV-046 --> |
+| ハードウェア制御方法 | ハードウェアごとの、書き込み及び読み出しの方法、設定値、アドレス又はポート番号、並びに制約事項 | [6 ハードウェア制御方法](../../templates/documentation/software-detailed-design.md#6-ハードウェア制御方法)<!-- EV-047 --> |
+| システム初期化処理 | ハードウェア及びソフトウェアを初期化する順序、対象、並びに初期化の方法及び初期値 | [7 システム初期化処理](../../templates/documentation/software-detailed-design.md#7-システム初期化処理)<!-- EV-048 --> |
+| 共通定義 | エラー値、コンパイル条件、リソースのサイズなどの、共通に使用する値 | [8 共通定義](../../templates/documentation/software-detailed-design.md#8-共通定義)<!-- EV-049 --> |
+| 構成要素間インターフェース | 構成要素間の相互作用を時系列に示すシーケンス図、並びにインターフェースごとの呼び出し方法、結果、データ形式及び制約事項 | [9 構成要素間インターフェース](../../templates/documentation/software-detailed-design.md#9-構成要素間インターフェース)<!-- EV-050、EV-051 --> |
+| メモリ使用量 | メモリ種別ごとの、構成要素又はリソースごとの使用量 | [10 メモリ使用量](../../templates/documentation/software-detailed-design.md#10-メモリ使用量)<!-- EV-052 --> |
 
 ### 4.3 構成要素の分け方
 
-構成要素は、実装、コンパイル及びユニットテストを実施する最小の単位まで分ける。<!-- EV-052 -->
+構成要素は、実装、コンパイル及びユニットテストを実施する最小の単位まで分ける。<!-- EV-053 -->
 
 ## 5 確認
 
@@ -143,8 +143,8 @@
 
 | 文書 | 確認する観点 |
 | --- | --- |
-| ソフトウェアアーキテクチャ設計書 | コンポーネントの機能、コンポーネントの集合としての振る舞い、及びコンポーネント間のインターフェースが明確で妥当であること。<br>ソフトウェア詳細設計ができる水準まで具体化されていること。<br>ソフトウェア要求仕様書の要件との間でトレーサビリティが取れていること。<!-- EV-053 --> |
-| ソフトウェア詳細設計書 | 構成要素の切り分けが正しく、各構成要素の処理内容が明確であること。<br>構成要素間のインターフェースの情報が整合していること。<br>コンポーネントと構成要素との間で一貫性があること。<br>実装に必要な情報が漏れなく記載されていること。<!-- EV-054 --> |
+| ソフトウェアアーキテクチャ設計書 | コンポーネントの機能、コンポーネントの集合としての振る舞い、及びコンポーネント間のインターフェースが明確で妥当であること。<br>ソフトウェア詳細設計ができる水準まで具体化されていること。<br>ソフトウェア要求仕様書の要件との間でトレーサビリティが取れていること。<!-- EV-054 --> |
+| ソフトウェア詳細設計書 | 構成要素の切り分けが正しく、各構成要素の処理内容が明確であること。<br>構成要素間のインターフェースの情報が整合していること。<br>コンポーネントと構成要素との間で一貫性があること。<br>実装に必要な情報が漏れなく記載されていること。<!-- EV-055 --> |
 
 ## 参考文献
 
@@ -197,27 +197,28 @@
 | EV-029 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ／・性能実現方式：要求される機器性能を実現する並行処理制御／・他国語対応：複数の外国語に対応するための変化方式／・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式／・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
 | EV-030 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E | データに関する設計・定義事項が一元的に漏れなく記載されるようになっているか |
 | EV-031 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-1 | データモデル／要件定義で作成した概念レベルのモデルを詳細化。全てのデータ（データベース、ファイル、テーブル等）を関連づけて記載 |
-| EV-032 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-2 | データベース、ファイル、テーブルなどのデータに関する説明（マスターデータ等の分類、標準化レベル等も記載）／全てのデータ項目（コード含む）の意味定義も記載 |
-| EV-033 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
-| EV-034 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
-| EV-035 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-3 | CRUD／データと機能の処理別マトリックス。データの生成から更新、参照、消滅までのライフサイクルを記載 |
-| EV-036 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
-| EV-037 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
-| EV-038 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
-| EV-039 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | ソフトウェア・アーキテクチャ設計では、各ソフトウェア詳細設計担当者に割り振れるレベルまで機能ユニットを詳細化する。 |
-| EV-040 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | 保守性、開発効率、テスト効率性、信頼性、拡張性、安全性を考慮する。 |
-| EV-041 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 正確で、最悪条件での性能を見積もるようにする。／・クリティカルな要素は実測に基づくデータを参考にする |
-| EV-042 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 全プログラムユニットの名称と機能概要を一覧化する。／・プログラムユニット間の相互関係（起動方法、インタフェース概要など） |
-| EV-043 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・プログラムユニット名／・引数／・戻り値／・処理内容（ハードウェア制御方法、タイミング、エラー処理、利用するOSシステムコールや汎用ライブラリの引数値、高速化が必要な場合はその条件と手法など）／・制約事項（処理時間、割り込みなど） |
-| EV-044 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
-| EV-045 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 共通に使用するリソース（メモリ、DBなど）の詳細内容を記載する。／・リソース名／・用途／・構造／・値とその意味／・サイズ／・取得・解放 |
-| EV-046 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・ハードウェアへの書き込み/読み出し方法／・設定値／・アドレス/ポート番号／・制約事項（順序、禁止事項など） |
-| EV-047 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
-| EV-048 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・エラー値／・コンパイル条件／・リソースのサイズ（メモリ、DBなど） |
-| EV-049 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | プログラムユニット間の相互作用を時系列に表す。 |
-| EV-050 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・呼び出し方法（値、意味）／・結果（値、意味）／・データフォーマット（構造、値、意味、サイズ）／・制約事項 |
-| EV-051 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | メモリ種別ごとに使用量を記載する。使用量が分析できるように、各ユニットやリソースごとに記載することが望ましい。 |
-| EV-052 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.1.1 | プログラムユニットは、実装・コンパイルおよび単体テストを実施する最小レベルまで分割する。 |
-| EV-053 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.2.1 | ・機能ユニットの機能の明確性・妥当性／・機能ユニットの集合として振る舞いの明確性・妥当性／・機能ユニット間のインタフェースの明確性・妥当性／・具体化レベルと詳細設計の実現可能性／③ソフトウェア要求との対応（トレーサビリティ）が取れているか確認する |
-| EV-054 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.2.1 | 個々のユニットの切り分けの正しさ、および各ユニットの処理内容の明確さ／ユニット間のインタフェース情報の整合性／機能ユニットとプログラムユニット間の一貫性／実装に必要な情報は漏れなくソフトウェア詳細設計書に記載されているか |
+| EV-032 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデル／画面や帳票などに含まれる情報を抜き出して、意味のある単位（識別キー）ごとにまとめた情報の集合体である「データ」と、他のデータとの関連を 1 枚に表現した図で、ER（Entity Relationship）図という表記法で記述します。 |
+| EV-033 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-2 | データベース、ファイル、テーブルなどのデータに関する説明（マスターデータ等の分類、標準化レベル等も記載）／全てのデータ項目（コード含む）の意味定義も記載 |
+| EV-034 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
+| EV-035 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
+| EV-036 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-3 | CRUD／データと機能の処理別マトリックス。データの生成から更新、参照、消滅までのライフサイクルを記載 |
+| EV-037 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
+| EV-038 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
+| EV-039 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
+| EV-040 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | ソフトウェア・アーキテクチャ設計では、各ソフトウェア詳細設計担当者に割り振れるレベルまで機能ユニットを詳細化する。 |
+| EV-041 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | 保守性、開発効率、テスト効率性、信頼性、拡張性、安全性を考慮する。 |
+| EV-042 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 正確で、最悪条件での性能を見積もるようにする。／・クリティカルな要素は実測に基づくデータを参考にする |
+| EV-043 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 全プログラムユニットの名称と機能概要を一覧化する。／・プログラムユニット間の相互関係（起動方法、インタフェース概要など） |
+| EV-044 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・プログラムユニット名／・引数／・戻り値／・処理内容（ハードウェア制御方法、タイミング、エラー処理、利用するOSシステムコールや汎用ライブラリの引数値、高速化が必要な場合はその条件と手法など）／・制約事項（処理時間、割り込みなど） |
+| EV-045 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
+| EV-046 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 共通に使用するリソース（メモリ、DBなど）の詳細内容を記載する。／・リソース名／・用途／・構造／・値とその意味／・サイズ／・取得・解放 |
+| EV-047 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・ハードウェアへの書き込み/読み出し方法／・設定値／・アドレス/ポート番号／・制約事項（順序、禁止事項など） |
+| EV-048 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
+| EV-049 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・エラー値／・コンパイル条件／・リソースのサイズ（メモリ、DBなど） |
+| EV-050 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | プログラムユニット間の相互作用を時系列に表す。 |
+| EV-051 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・呼び出し方法（値、意味）／・結果（値、意味）／・データフォーマット（構造、値、意味、サイズ）／・制約事項 |
+| EV-052 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | メモリ種別ごとに使用量を記載する。使用量が分析できるように、各ユニットやリソースごとに記載することが望ましい。 |
+| EV-053 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.1.1 | プログラムユニットは、実装・コンパイルおよび単体テストを実施する最小レベルまで分割する。 |
+| EV-054 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.2.1 | ・機能ユニットの機能の明確性・妥当性／・機能ユニットの集合として振る舞いの明確性・妥当性／・機能ユニット間のインタフェースの明確性・妥当性／・具体化レベルと詳細設計の実現可能性／③ソフトウェア要求との対応（トレーサビリティ）が取れているか確認する |
+| EV-055 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.2.1 | 個々のユニットの切り分けの正しさ、および各ユニットの処理内容の明確さ／ユニット間のインタフェース情報の整合性／機能ユニットとプログラムユニット間の一貫性／実装に必要な情報は漏れなくソフトウェア詳細設計書に記載されているか |
 -->
