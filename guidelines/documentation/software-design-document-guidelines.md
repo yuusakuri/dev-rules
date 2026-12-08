@@ -22,8 +22,8 @@
 
 | 文書 | 記載する内容 | 作成する単位 |
 | --- | --- | --- |
-| [ソフトウェアアーキテクチャ設計書](../../templates/documentation/software-architecture-design.md) | システム構成、ソフトウェア構成、インターフェース、処理フロー、制御方式、共通データ、例外、性能及び資源使用量の見積もり、並びに意思決定 | ソフトウェア<!-- EV-001、EV-002 --> |
-| [ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md) | ユニットの構成及び処理、状態管理、リソース、ハードウェア制御、初期化処理、共通定義、ユニット間インターフェース、並びに資源使用量 | コンポーネント<!-- EV-003、EV-004 --> |
+| [ソフトウェアアーキテクチャ設計書](../../templates/documentation/software-architecture-design.md) | システム構成、ソフトウェア構成、インターフェース、処理シーケンス、処理フロー、状態遷移、制御方式、データ、例外一覧及び性能見積もり | ソフトウェア<!-- EV-001、EV-002 --> |
+| [ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md) | ユニット構成、ユニット詳細処理、状態管理、リソース定義、ハードウェア制御方法、システム初期化処理、共通定義、ユニット間インターフェース及びメモリ使用量 | コンポーネント<!-- EV-003、EV-004 --> |
 
 ### 2.2 用語及び定義
 
@@ -57,7 +57,6 @@
 | --- | --- |
 | コンポーネント | `CMP-<連番>` |
 | インターフェース | `IF-<連番>` |
-| 意思決定 | `DEC-<連番>` |
 | ユニット | `UNT-<コンポーネント>-<連番>` |
 
 `<コンポーネント>`は、コンポーネントIDから`CMP-`を除いた部分を表す。
@@ -70,7 +69,7 @@
 
 ### 3.1 役割
 
-ソフトウェアアーキテクチャ設計書は、ソフトウェア要求仕様書の要件の実現方法を、ソフトウェア構成、インターフェース、処理フロー及び制御方式として記載する。性能及び資源使用量の見積もり並びに意思決定は、設計の妥当性を示し、仕様の変更及び障害への対処に用いるために記載する。<!-- EV-001、EV-012 -->
+ソフトウェアアーキテクチャ設計書は、ソフトウェア要求仕様書の要件の実現方法を、ソフトウェア構成、インターフェース、処理シーケンス、処理フロー及び制御方式として記載する。性能見積もりは、設計の妥当性を示し、仕様の変更及び障害への対処に用いるために記載する。<!-- EV-001、EV-012 -->
 
 ### 3.2 記載する項目
 
@@ -84,13 +83,13 @@
 | 構成図 | コンポーネントの位置及び関係を示す図 | [3.1 構成図](../../templates/documentation/software-architecture-design.md#31-構成図)<!-- EV-015 --> |
 | コンポーネント一覧 | コンポーネントID、名称、基本機能、動作形態、上位要件及びソフトウェア詳細設計書へのリンク | [3.2 コンポーネント一覧](../../templates/documentation/software-architecture-design.md#32-コンポーネント一覧)<!-- EV-016、EV-007 --> |
 | インターフェース | コンポーネント間のインターフェースごとの、インターフェースID、名称、提供元、利用元、呼び出し手順、パラメーター及び復帰情報 | [4 インターフェース](../../templates/documentation/software-architecture-design.md#4-インターフェース)<!-- EV-017 --> |
-| 処理フロー | 信号、コマンド、データなどの検知、制御、変換、処理、通知及び格納を、ケースごとに示す処理シーケンス図 | [5 処理フロー](../../templates/documentation/software-architecture-design.md#5-処理フロー)<!-- EV-018 --> |
-| 状態遷移 | コンポーネント内部及びコンポーネント間の状態の定義及び状態遷移 | [5.2 状態遷移](../../templates/documentation/software-architecture-design.md#52-状態遷移)<!-- EV-019 --> |
-| 制御方式 | リカバリ方式、性能実現方式、多言語対応、ソフトウェアの更新方式、障害調査データ取得方式などの、ソフトウェア全体に適用する制御方式 | [6 制御方式](../../templates/documentation/software-architecture-design.md#6-制御方式)<!-- EV-020 --> |
-| 共通データ | ソフトウェア全体で共通に扱うデータの使用目的、更新元、参照元及び排他制御 | [7 共通データ](../../templates/documentation/software-architecture-design.md#7-共通データ)<!-- EV-021、EV-022 --> |
-| 例外一覧 | 異常及び例外のコード、メッセージ、意味及び対策 | [8 例外一覧](../../templates/documentation/software-architecture-design.md#8-例外一覧)<!-- EV-023 --> |
-| 性能及び資源使用量の見積もり | 必要な性能、対象条件及び処理シーケンス、見積もり、並びに各処理要素の見積もりの根拠。メモリなどの資源の使用量の見積もり | [9 性能及び資源使用量の見積もり](../../templates/documentation/software-architecture-design.md#9-性能及び資源使用量の見積もり)<!-- EV-024、EV-025 --> |
-| 意思決定 | 代替案の分析を必要とする意思決定ごとの、状況、ニーズ、選定基準、代替案、解決策、意思決定の根拠及び前提 | [10 意思決定](../../templates/documentation/software-architecture-design.md#10-意思決定)<!-- EV-026、EV-012 --> |
+| 処理シーケンス | 信号、コマンド、データなどの検知、制御、変換、処理、通知及び格納を、ケースごとに示す処理シーケンス図 | [5 処理シーケンス](../../templates/documentation/software-architecture-design.md#5-処理シーケンス)<!-- EV-018 --> |
+| 処理フロー | データフロー及び制御フローを含む、ソフトウェアの実行の流れを示す図 | [6 処理フロー](../../templates/documentation/software-architecture-design.md#6-処理フロー)<!-- EV-019 --> |
+| 状態遷移 | コンポーネント内部及びコンポーネント間の状態の定義及び状態遷移 | [7 状態遷移](../../templates/documentation/software-architecture-design.md#7-状態遷移)<!-- EV-020 --> |
+| 制御方式 | リカバリ方式、性能実現方式、多言語対応、ソフトウェアの更新方式、障害調査データ取得方式などの、ソフトウェア全体に適用する制御方式 | [8 制御方式](../../templates/documentation/software-architecture-design.md#8-制御方式)<!-- EV-021 --> |
+| データ | 共通データなどの、システム全体で共通に扱うデータの使用目的、更新元、参照元及び排他制御 | [9 データ](../../templates/documentation/software-architecture-design.md#9-データ)<!-- EV-022、EV-023 --> |
+| 例外一覧 | 異常及び例外のコード、メッセージ、意味及び対策 | [10 例外一覧](../../templates/documentation/software-architecture-design.md#10-例外一覧)<!-- EV-024 --> |
+| 性能見積もり | 必要な性能、対象条件及び処理シーケンス、見積もり、並びに各処理要素の見積もりの根拠 | [11 性能見積もり](../../templates/documentation/software-architecture-design.md#11-性能見積もり)<!-- EV-025、EV-026 --> |
 
 ### 3.3 コンポーネントの分け方
 
@@ -116,16 +115,16 @@
 
 | 項目 | 内容 | 記載先 |
 | --- | --- | --- |
-| ユニット一覧 | ユニットID、名称及び機能概要 | [2.1 ユニット一覧](../../templates/documentation/software-detailed-design.md#21-ユニット一覧)<!-- EV-030 --> |
+| ユニット一覧表 | ユニットID、名称及び機能概要 | [2.1 ユニット一覧表](../../templates/documentation/software-detailed-design.md#21-ユニット一覧表)<!-- EV-030 --> |
 | ユニット構成図 | ユニットの構成、並びに起動方法、インターフェースの概要などのユニット間の相互関係を示す図 | [2.2 ユニット構成図](../../templates/documentation/software-detailed-design.md#22-ユニット構成図)<!-- EV-030 --> |
-| ユニットの処理 | ユニットごとの、引数、戻り値、処理内容及び制約事項 | [3 ユニットの処理](../../templates/documentation/software-detailed-design.md#3-ユニットの処理)<!-- EV-031 --> |
+| ユニット詳細処理 | ユニットごとの、引数、戻り値、処理内容及び制約事項 | [3 ユニット詳細処理](../../templates/documentation/software-detailed-design.md#3-ユニット詳細処理)<!-- EV-031 --> |
 | 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-032 --> |
 | リソース定義 | 共通に使用するリソースの名称、用途、構造、値とその意味、サイズ、並びに取得及び解放の方法 | [5 リソース定義](../../templates/documentation/software-detailed-design.md#5-リソース定義)<!-- EV-033 --> |
-| ハードウェア制御 | ハードウェアごとの、書き込み及び読み出しの方法、設定値、アドレス又はポート番号、並びに制約事項 | [6 ハードウェア制御](../../templates/documentation/software-detailed-design.md#6-ハードウェア制御)<!-- EV-034 --> |
-| 初期化処理 | ハードウェア及びソフトウェアを初期化する順序、対象、並びに初期化の方法及び初期値 | [7 初期化処理](../../templates/documentation/software-detailed-design.md#7-初期化処理)<!-- EV-035 --> |
+| ハードウェア制御方法 | ハードウェアごとの、書き込み及び読み出しの方法、設定値、アドレス又はポート番号、並びに制約事項 | [6 ハードウェア制御方法](../../templates/documentation/software-detailed-design.md#6-ハードウェア制御方法)<!-- EV-034 --> |
+| システム初期化処理 | ハードウェア及びソフトウェアを初期化する順序、対象、並びに初期化の方法及び初期値 | [7 システム初期化処理](../../templates/documentation/software-detailed-design.md#7-システム初期化処理)<!-- EV-035 --> |
 | 共通定義 | エラー値、コンパイル条件、リソースのサイズなどの、共通に使用する値 | [8 共通定義](../../templates/documentation/software-detailed-design.md#8-共通定義)<!-- EV-036 --> |
 | ユニット間インターフェース | ユニット間の相互作用を時系列に示すシーケンス図、並びにインターフェースごとの呼び出し方法、結果、データ形式及び制約事項 | [9 ユニット間インターフェース](../../templates/documentation/software-detailed-design.md#9-ユニット間インターフェース)<!-- EV-037、EV-038 --> |
-| 資源使用量 | 資源の種別ごとの、ユニット又はリソースごとの使用量 | [10 資源使用量](../../templates/documentation/software-detailed-design.md#10-資源使用量)<!-- EV-039 --> |
+| メモリ使用量 | メモリ種別ごとの、ユニット又はリソースごとの使用量 | [10 メモリ使用量](../../templates/documentation/software-detailed-design.md#10-メモリ使用量)<!-- EV-039 --> |
 
 ### 4.3 ユニットの分け方
 
@@ -150,8 +149,9 @@
 | 2章 | [JSTQB-SyllabusFoundation_Version2018.J03](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_Version2018.J03.pdf) | JSTQB認定テスト技術者資格のFoundation Levelのシラバス。 |
 | 2章<br>3章 | [JIS X 0166:2021 システム及びソフトウェア技術―ライフサイクルプロセス―要求エンジニアリング \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200166%3A2021) | 要求エンジニアリングのプロセス及び情報項目を定めた日本産業規格。 |
 | 2章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述の情報内容及び構成を定めるIEEEの規格。 |
-| 2章<br>3章 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) | システムのライフサイクルプロセスを定めた日本産業規格。 |
+| 2章 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) | システムのライフサイクルプロセスを定めた日本産業規格。 |
 | 2章 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) | ユースケースの記載項目を説明する、バルテスの記事。 |
+| 3章 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) | ライフサイクルで作成する情報項目の内容を定めた日本産業規格。 |
 
 <!--
 根拠表
@@ -178,14 +178,14 @@
 | EV-016 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ソフトウェアを構成する機能ユニットの名称/基本機能/動作形態 |
 | EV-017 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | ③機能ユニット間インタフェースを設計する／呼び出し手順、パラメータ、復帰情報等を設計する。 |
 | EV-018 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 機能ユニット間の処理シーケンス図等を利用し、信号、コマンド、データ等の検知、制御、変換、処理、通知、格納等を、ケースごとに記載する。 |
-| EV-019 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.3 | 各機能ユニット内部および機能ユニット間の状態定義、状態遷移を明確化 |
-| EV-020 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ／・性能実現方式：要求される機器性能を実現する並行処理制御／・他国語対応：複数の外国語に対応するための変化方式／・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式／・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
-| EV-021 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
-| EV-022 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
-| EV-023 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
-| EV-024 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
-| EV-025 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
-| EV-026 | [JIS X 0170:2025 システム及びソフトウェア技術－システムライフサイクルプロセス \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200170%3A2025) 6.3.3.2、6.3.3.3 | 代替案の分析を必要とする意思決定が識別されている。／行動の進路の代替案が識別され評価されている。／好ましい行動の進路が選定されている。／解決案，意思決定の論理的根拠及び前提が識別されている。／意思決定を行う状況及びニーズを識別する。／望まれる成果及び測定可能な選定基準を決定する。／意思決定した解決策，意思決定根拠及び前提を記録する。 |
+| EV-019 | [JIS X 0171:2020 システム及びソフトウェア技術―ライフサイクルにおける情報項目の内容（ドキュメンテーション） \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20X%200171%3A2020) 10.76 | ソフトウェア設計記述は，一つ以上のシステム，サブシステム，ソフトウェア品目，又は他のシステム構成部品，及びそれらのインタフェースの特性を示す。／データフロー及び制御フローを含めた実行の概念 |
+| EV-020 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.3 | 各機能ユニット内部および機能ユニット間の状態定義、状態遷移を明確化 |
+| EV-021 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ／・性能実現方式：要求される機器性能を実現する並行処理制御／・他国語対応：複数の外国語に対応するための変化方式／・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式／・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
+| EV-022 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
+| EV-023 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
+| EV-024 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
+| EV-025 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
+| EV-026 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
 | EV-027 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | ソフトウェア・アーキテクチャ設計では、各ソフトウェア詳細設計担当者に割り振れるレベルまで機能ユニットを詳細化する。 |
 | EV-028 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | 保守性、開発効率、テスト効率性、信頼性、拡張性、安全性を考慮する。 |
 | EV-029 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 正確で、最悪条件での性能を見積もるようにする。／・クリティカルな要素は実測に基づくデータを参考にする |
