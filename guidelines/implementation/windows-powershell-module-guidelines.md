@@ -6,7 +6,7 @@
 
 本書は、Windows PowerShellモジュールの開発における作業効率の向上及び品質の安定化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、Windows PowerShell 5.1向けモジュールの実装について規定する。本書は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)と[リポジトリガイドライン](../development/repository-guidelines.md)を前提とする。
 
