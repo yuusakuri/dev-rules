@@ -73,7 +73,7 @@ UI仕様書には、[表3](#table-3)の項目を記載する。記載先には�
 | 対応環境 | ブラウザー、OS、画面幅、ブレークポイント、入力手段、表示設定及び支援技術 | [2.2 対応環境](../../templates/documentation/ui-specification.md#22-対応環境) |
 | 性能の目標 | 指標、目標及び測定の方法。Webアプリケーションでは、Core Web VitalsのLCP、INP及びCLSを、モバイル端末とデスクトップ端末とに分けて、ページ読み込みの75パーセンタイルで測定する。 | [3 性能の目標](../../templates/documentation/ui-specification.md#3-性能の目標)<!-- EV-015、EV-016、EV-017 --> |
 | インタラクションの振る舞い | [Web UIガイドライン](../ui/web-ui-guidelines.md)の[表1](../ui/web-ui-guidelines.md#table-1)のインタラクションの原則ごとの、製品に共通する振る舞い | [4 インタラクションの振る舞い](../../templates/documentation/ui-specification.md#4-インタラクションの振る舞い)<!-- EV-018 --> |
-| 画面一覧 | 画面ID、画面名、分類、説明、要求ID、URL、利用者、必要な権限及び画面設計書へのリンク。分類には、メニュー、入力フォーム、一覧表示などの画面の種類を記載する。画面一覧は、画面設計書の目次として使う。 | [5 画面一覧](../../templates/documentation/ui-specification.md#5-画面一覧)<!-- EV-002、EV-019、EV-020 --> |
+| 画面一覧 | 画面ID、画面名、説明、要求ID、URI、利用者、必要な権限及び画面設計書へのリンク。URIには、WebのURL、モバイルアプリのディープリンクなどの、画面を直接開くURIを記載し、URIで直接開けない画面では“−”を記載する。画面一覧は、画面設計書の目次として使う。 | [5 画面一覧](../../templates/documentation/ui-specification.md#5-画面一覧)<!-- EV-002、EV-019、EV-020 --> |
 | 画面遷移 | 表示される画面とその順序、遷移を起こすイベント、及び条件分岐がある場合はその条件 | [6 画面遷移](../../templates/documentation/ui-specification.md#6-画面遷移)<!-- EV-003、EV-021 --> |
 | デザインシステム | 使用するデザインシステム | [7.1 デザインシステム](../../templates/documentation/ui-specification.md#71-デザインシステム) |
 | 画面遷移のパターン | 複数の画面が準じる遷移のパターン。エラー、セッション切れ、ブラウザーの戻る操作、再読み込み、未保存の入力がある画面からの離脱及び複数の画面にまたがる手続きでの扱いを含める。 | [7.2 画面遷移のパターン](../../templates/documentation/ui-specification.md#72-画面遷移のパターン)<!-- EV-012、EV-022 --> |
@@ -96,7 +96,7 @@ UI仕様書には、[表3](#table-3)の項目を記載する。記載先には�
 
 | 項目 | 内容 | 記載先 |
 | --- | --- | --- |
-| 画面の概要 | 画面ID、画面名、分類、ページタイトル、要求ID、URL、利用者、必要な権限、目的、遷移元及び遷移先。目的には、何のための画面なのかを記載する。 | [2 画面の概要](../../templates/documentation/screen-design-document.md#2-画面の概要)<!-- EV-010、EV-028 --> |
+| 画面の概要 | 画面ID、画面名、ページタイトル、要求ID、URI、利用者、必要な権限、目的、遷移元及び遷移先。目的には、何のための画面なのかを記載する。 | [2 画面の概要](../../templates/documentation/screen-design-document.md#2-画面の概要)<!-- EV-010、EV-028 --> |
 | レイアウト | ワイヤーフレーム又はモックアップ、入力項目、ボタンなどの位置及び大きさ、並びにUI仕様書のブレークポイントごとの配置の変更 | [3 レイアウト](../../templates/documentation/screen-design-document.md#3-レイアウト)<!-- EV-005、EV-029 --> |
 | 表示項目 | 名前、領域、部品、取得元、表示条件、表示形式及び代替テキスト | [4 表示項目](../../templates/documentation/screen-design-document.md#4-表示項目)<!-- EV-006、EV-030、EV-031、EV-032 --> |
 | 一覧表示 | 一覧の領域ごとのページ分割、1ページの件数、初期の並び順、並べ替えできる項目、件数の上限及び上限を超えた場合の表示 | [4.1 一覧表示](../../templates/documentation/screen-design-document.md#41-一覧表示) |
@@ -156,6 +156,7 @@ UI仕様書には、[表3](#table-3)の項目を記載する。記載先には�
 | 3章 | [JIS Z 8520:2022 人間工学―人とシステムとのインタラクション―インタラクションの原則 \| 日本規格協会](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS%20Z%208520%3A2022) | ISO 9241-110:2020を基に、ユーザーとシステムとのインタラクションの原則を定めた日本産業規格。 |
 | 3章 | [人間工学ISO/JIS規格便覧2023](https://www.ergonomics.jp/official/page-docs/iso_jis/2023_Ergo_ISO_Binran_Oct-3.pdf) | 日本人間工学会が、人間工学のISO規格及びJISの内容の概要をまとめた便覧。 |
 | 3章 | [Web Vitals \| Articles \| web.dev](https://web.dev/articles/vitals?hl=ja) | Core Web Vitalsの指標及び測定のしきい値を示す、web.devの記事。 |
+| 3章 | [ディープリンクについて \| App architecture \| Android Developers](https://developer.android.com/training/app-links?hl=ja) | Androidアプリのディープリンクの仕組み及び種類を示す、Android Developersの記事。 |
 | 4章 | [インプットテキスト（使い方）｜デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/components/input-text/usage/) | 入力欄の構成要素及び記述の方法を示す、デジタル庁のデザインシステム。 |
 
 <!--
@@ -183,8 +184,8 @@ UI仕様書には、[表3](#table-3)の項目を記載する。記載先には�
 | EV-016 | [Web Vitals \| Articles \| web.dev](https://web.dev/articles/vitals?hl=ja) Core Web Vitals | Largest Contentful Paint（LCP）: 読み込みパフォーマンスの尺度。／Interaction to Next Paint（INP）: インタラクティブ性の尺度。／Cumulative Layout Shift（CLS）: 視覚的な安定性を測定します。 |
 | EV-017 | [Web Vitals \| Articles \| web.dev](https://web.dev/articles/vitals?hl=ja) Core Web Vitals | ほとんどのユーザーに対してこれらの指標の推奨される目標値を確実に達成するには、モバイル デバイスとデスクトップ デバイスに分割されたページ読み込みの 75 パーセンタイル を測定するのが適切なしきい値です。 |
 | EV-018 | [人間工学ISO/JIS規格便覧2023](https://www.ergonomics.jp/official/page-docs/iso_jis/2023_Ergo_ISO_Binran_Oct-3.pdf) ISO 9241-110:2020 | 人とシステムとのインタラクションを設計・評価する際に、人間工学的見地から望ましいインタラクションとは如何なるものかを考える基本的視座を 7 原則という形で与えている。 |
-| EV-019 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 1.2 | 画面の種類。例えば、メニュー、入力フォーム、一覧表示等がある。後で画面の共通化を検討するために分類を記入する。 |
-| EV-020 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 1.1 | 画面レイアウトや入出力項目の目次の役割を持つ。 |
+| EV-019 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 1.1 | 画面レイアウトや入出力項目の目次の役割を持つ。 |
+| EV-020 | [ディープリンクについて \| App architecture \| Android Developers](https://developer.android.com/training/app-links?hl=ja) ディープリンクについて | Android ディープリンクを使用すると、ユーザーがタップしたリンク（ウェブ ブラウジング、検索、通知など）から、アプリのコンテンツに直接誘導できます。／インテントを使用すると、カスタム URI から標準のウェブスキームやドメインまで、複数のタイプのディープリンクを処理するように登録できます。 |
 | EV-021 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第２部 2.1 | 表示される画面と、その画面の順序関係。／画面から画面への遷移を起こすきっかけとなるイベント。／条件分岐がある場合は、その条件と条件に対応する分岐遷移。 |
 | EV-022 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 3.3.7 | 以前に利用者によって入力された、又は利用者に対して提供された情報であって、同一のプロセスにおいて再入力する必要がある情報は、次のいずれかである:／自動入力される。又は、／利用者が選択可能である。 |
 | EV-023 | [Web Content Accessibility Guidelines (WCAG) 2.2 (日本語訳)](https://waic.jp/translations/WCAG22/) 2.4.11 | ユーザインタフェース コンポーネントがキーボードフォーカスを受け取るとき、コンテンツ制作者が作成したコンテンツによって、そのコンポーネントの全体が隠されるようなことがない。 |
