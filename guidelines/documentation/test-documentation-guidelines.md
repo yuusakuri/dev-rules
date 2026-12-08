@@ -125,8 +125,8 @@ flowchart TD
 
 | テストレベル | 焦点 | 要求IDに記載する識別子 |
 | --- | --- | --- |
-| ユニットテスト | 単独のコンポーネント | [ソフトウェア設計記述書](../../templates/documentation/software-design-description.md)の、種別がソフトウェア構成部品の設計要素の識別子<!-- EV-076、EV-077 --> |
-| ユニット統合テスト | コンポーネント間のインターフェース及び相互処理 | [ソフトウェア設計記述書](../../templates/documentation/software-design-description.md)の、種別がインターフェースの設計要素の識別子<!-- EV-078、EV-079 --> |
+| ユニットテスト | 単独のコンポーネント | [ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md)のユニットの識別子<!-- EV-076、EV-077 --> |
+| ユニット統合テスト | コンポーネント間のインターフェース及び相互処理 | [ソフトウェアアーキテクチャ設計書](../../templates/documentation/software-architecture-design.md)のインターフェースの識別子<!-- EV-078、EV-079 --> |
 | システムテスト | システム全体の振る舞い及び能力 | [システム要求仕様書](../../templates/documentation/system-requirements-specification.md)又は[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の要件の識別子<!-- EV-080、EV-081 --> |
 | システム統合テスト | 他のシステム及び外部サービスとのインターフェース | [システム要求仕様書](../../templates/documentation/system-requirements-specification.md)又は[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の、外部インターフェースの要件の識別子<!-- EV-082、EV-079 --> |
 | 受け入れテスト | 妥当性確認と、デプロイの準備ができていることの実証 | [製品要求仕様書](../../templates/documentation/product-requirements-document.md)などのステークホルダー要件の識別子<!-- EV-083、EV-084 --> |

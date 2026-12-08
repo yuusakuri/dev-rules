@@ -60,7 +60,7 @@ API仕様書には、契約ファイルでは表せない、処理説明、業�
 | データ項目 | 契約ファイルのスキーマ又は型の定義<!-- EV-020 --> |
 | 処理説明 | API仕様書の処理説明<!-- EV-021、EV-008 --> |
 
-[ソフトウェア設計記述書](../../templates/documentation/software-design-description.md)の、種別がインターフェースの設計要素には、ソフトウェア要求仕様書に記載していない外部及び内部のインターフェースを記載する。インターフェースの詳細は、API仕様書を参照する。<!-- EV-022、EV-009 -->
+[ソフトウェアアーキテクチャ設計書](../../templates/documentation/software-architecture-design.md)の[4 インターフェース](../../templates/documentation/software-architecture-design.md#4-インターフェース)には、ソフトウェア要求仕様書に記載していない外部及び内部のインターフェースを記載する。インターフェースの詳細は、API仕様書を参照する。<!-- EV-022、EV-009 -->
 
 ## 3 記載する項目
 
