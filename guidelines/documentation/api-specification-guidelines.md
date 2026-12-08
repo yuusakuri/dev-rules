@@ -112,7 +112,7 @@ APIを用いたデータのやりとりの方式について、その概要を�
 | 終了条件 | 当該処理の終了処理の概要<!-- EV-042 --> |
 | 例外条件 | 例外が発生した場合の対応、回復手順などの概要<!-- EV-043 --> |
 
-複数の操作を決められた順に呼び出す処理は、APIをどの順序で使うかが分かるように、呼び出し元、本API及び外部システムの間で操作を呼び出す順序を処理シーケンス図で示す。<!-- EV-044、EV-045 -->
+複数の操作を決められた順に呼び出す処理は、APIをどの順序で使うかが分かるように、呼び出し元、本API及び外部システムの間で操作を呼び出す順序をシーケンス図で示す。<!-- EV-044、EV-045 -->
 
 ### 3.3 操作ごとの記載項目
 
@@ -185,7 +185,7 @@ APIのバージョンは、メジャー、マイナー及びパッチの3つの�
 | 2章 | [GraphQL Specification](https://spec.graphql.org/September2025/) | GraphQLの型システム及び型システム定義言語を定めた仕様。 |
 | 3章 | [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html) | 要求の頻度制限などを示すHTTPステータスコードを追加した仕様。 |
 | 3章 | [DS-464-2 APIテクニカルガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/fe5f0631-c978-42db-8416-6759cfa7e53a/f6ca1b7b/20241001_policies_development_management_outline_04.pdf) | デジタル庁がAPIの開発で技術的に考慮すべき事項及び留意点を示した実践ガイドブック。 |
-| 3章 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) | 処理シーケンスフロー図を含む、PayPayの決済APIの公式文書。 |
+| 3章 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) | シーケンスフロー図を含む、PayPayの決済APIの公式文書。 |
 | 4章 | [AIP-185: API Versioning](https://google.aip.dev/185) | APIのバージョンの付け方を定めた、GoogleのAPI設計指針。 |
 | 4章 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) | 後方互換性を保つ変更と失う変更とを定めた、GoogleのAPI設計指針。 |
 | 4章 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) | C++のライブラリのバイナリ互換性を保つ変更と失う変更とを示した、KDEの方針。 |
