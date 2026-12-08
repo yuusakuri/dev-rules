@@ -6,7 +6,7 @@
 
 本書は、Pythonを使用した開発における作業効率の向上及び品質の安定化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、Pythonによる実装について規定する。本書は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)、[PEP 8](https://peps.python.org/pep-0008/)を前提とする。
 

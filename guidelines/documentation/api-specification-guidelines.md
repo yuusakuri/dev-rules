@@ -6,7 +6,7 @@
 
 本書は、API仕様書の作成方法を示し、APIの設計者、実装者、利用者及びテスト担当者の間で拘束力をもつ契約として、APIを記述できるようにすることを目的とする。<!-- EV-001 -->
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、プログラム、ソフトウェア部品又は外部システムに機能を提供するAPIの、仕様書の作成方法について規定する。OS、ライブラリの関数、メッセージング及びWebサービスを含む、あらゆる種類のAPIに適用する。<!-- EV-002 -->
 
@@ -50,7 +50,7 @@ API仕様書には、契約ファイルでは表せない、処理説明、業�
 
 ### 2.3 他の文書との関係
 
-外部システムとの間のAPIの一覧は、[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の[2.1 外部インターフェース](../../templates/documentation/software-requirements-specification.md#21-外部インターフェース)に記載する。API仕様書には、各APIの詳細を[表3](#table-3)のように記載する。<!-- EV-019、EV-020、EV-021 -->
+外部システムとの間のAPIの一覧は、[ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)の[3.1 外部インターフェース](../../templates/documentation/software-requirements-specification.md#31-外部インターフェース)に記載する。API仕様書には、各APIの詳細を[表3](#table-3)のように記載する。<!-- EV-019、EV-020、EV-021 -->
 
 <a id="table-3"></a>表3−外部インターフェースの記載先
 
