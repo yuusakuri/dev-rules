@@ -71,7 +71,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 4 処理説明
 
-<!-- 処理ごとに項を設け、APIを用いたデータのやりとりの方式について、その概要を記載する。該当する処理がない場合は、本章を削除する。 [根拠：EV-002、EV-003、EV-004、EV-005、EV-006] -->
+<!-- 処理ごとに項を設け、APIを用いたデータのやりとりの方式について、その概要を記載する。複数の操作を決められた順に呼び出す処理は、呼び出し元、本API及び外部システムの間で操作を呼び出す順序を示す処理シーケンス図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。該当する処理がない場合は、本章を削除する。 [根拠：EV-002、EV-003、EV-004、EV-005、EV-006、EV-007、EV-008] -->
 
 ### 4.1 <処理の名称>
 
@@ -86,13 +86,19 @@ API全体に共通する事項は、[表2](#table-2)による。
 | 終了条件 | <当該処理の終了処理の概要> |
 | 例外条件 | <例外が発生した場合の対応、回復手順などの概要> |
 
+<処理の名称>の処理シーケンスは、[図1](#figure-1)による。
+
+![<処理シーケンス図の代替テキスト>](<処理シーケンス図の画像のパス>)
+
+<a id="figure-1"></a>図1−<処理の名称>の処理シーケンス
+
 ## 5 操作
 
 <!-- 操作ごとに項を設ける。操作が多い場合は、機能のまとまりごとに本章を別の文書に分け、ここからリンクしてもよい。 -->
 
 ### 5.1 <操作のID> <操作の名称>
 
-<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-007] -->
+<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-009] -->
 
 <操作の名称>は、[表5](#table-5)による。
 
@@ -115,7 +121,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 #### 5.1.1 入力
 
-<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-008] -->
+<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-010] -->
 
 入力のデータ項目は、[表6](#table-6)による。
 
@@ -137,7 +143,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 6 エラーの一覧
 
-<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-009、EV-002] -->
+<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-011、EV-002] -->
 
 エラーの一覧は、[表8](#table-8)による。
 
@@ -149,7 +155,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 7 非推奨の操作及び項目
 
-<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-010] -->
+<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-012] -->
 
 非推奨の操作及び項目は、[表9](#table-9)による。
 
@@ -188,8 +194,10 @@ API全体に共通する事項は、[表2](#table-2)による。
 | EV-004 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（本処理）／主処理について概要を記述する。 |
 | EV-005 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（終了条件）／当該処理の終了処理について概要を記述する。 |
 | EV-006 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（例外条件）／例外が発生した場合の対応や、回復手順などの概要を記述する。 |
-| EV-007 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
-| EV-008 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
-| EV-009 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
-| EV-010 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-007 | [DS-464-2 APIテクニカルガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/fe5f0631-c978-42db-8416-6759cfa7e53a/f6ca1b7b/20241001_policies_development_management_outline_04.pdf) 2.2 2) | 特に手続API（一連の処理を通じ、手続に関する機能を提供するものをいう。）では、既定のフローに従って順次APIを呼び出すことが多いため、API間の繋がりを示すAPI管理等の仕組みがあることが望ましい。 |
+| EV-008 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) 変更履歴 | 増額ReAuthorize処理と減額ReAuthorize処理のシーケンスフロー図を追加しました。 |
+| EV-009 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
+| EV-010 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
+| EV-011 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
+| EV-012 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
 -->
