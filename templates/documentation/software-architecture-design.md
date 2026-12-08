@@ -22,7 +22,7 @@
 
 ### 1.2 範囲
 
-本書は、<ソフトウェアの名称>のソフトウェア構成、インターフェース、処理フロー及びデータについて規定する。
+本書は、<ソフトウェアの名称>のソフトウェア構成、インターフェース、処理フロー、データ及び設定について規定する。
 
 本書は、<対象範囲>に適用する。
 
@@ -142,14 +142,15 @@
 | ソフトウェアの更新方式 | <リリース後のソフトウェアの更新方式> |
 | 障害調査データ取得方式 | <動作トレースなどの格納から取得及び解析までの流れ> |
 | 可用性 | <ソフトウェア、ハードウェア、ネットワークなどの障害時の振る舞い、復旧時間及びデータ復旧ポイント><!-- EV-018 --> |
+| ログ | <ログの出力先、出力する内容及びレベル><!-- EV-019 --> |
 
 ## 9 データ
 
-<!-- データに関する設計は、本章に漏れなく一元的に記載する。ソフトウェアが扱うデータがない場合は、本章を削除する。 [根拠：EV-019] -->
+<!-- データに関する設計は、本章に漏れなく一元的に記載する。ソフトウェアが扱うデータがない場合は、本章を削除する。 [根拠：EV-020] -->
 
 ### 9.1 データモデル
 
-<!-- データベース、ファイル、テーブルなどの全てのデータと、データ間の関連を示すER図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。 [根拠：EV-020、EV-021] -->
+<!-- データベース、ファイル、テーブルなどの全てのデータと、データ間の関連を示すER図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。 [根拠：EV-021、EV-022] -->
 
 データモデルは、[図5](#figure-5)による。
 
@@ -159,7 +160,7 @@
 
 ### 9.2 データ一覧
 
-<!-- データごとに、データベース、ファイル、テーブルなどの種類、マスターデータなどの分類、使用目的、保存期間及びデータ件数を記載する。排他制御が必要なデータには、その方法を記載する。 [根拠：EV-022、EV-023、EV-024、EV-025] -->
+<!-- データごとに、データベース、ファイル、テーブルなどの種類、マスターデータなどの分類、使用目的、保存期間及びデータ件数を記載する。排他制御が必要なデータには、その方法を記載する。 [根拠：EV-023、EV-024、EV-025、EV-026] -->
 
 データは、[表6](#table-6)による。
 
@@ -171,7 +172,7 @@
 
 ### 9.3 データ項目
 
-<!-- コードを含む全てのデータ項目の意味を定義する。 [根拠：EV-022] -->
+<!-- コードを含む全てのデータ項目の意味を定義する。 [根拠：EV-023] -->
 
 データ項目は、[表7](#table-7)による。
 
@@ -183,7 +184,7 @@
 
 ### 9.4 CRUD
 
-<!-- データとコンポーネントとの組み合わせごとに、生成（C）、参照（R）、更新（U）及び削除（D）のうち、コンポーネントが行う処理を記載する。データの生成から削除までのライフサイクルが分かるようにする。 [根拠：EV-026、EV-024] -->
+<!-- データとコンポーネントとの組み合わせごとに、生成（C）、参照（R）、更新（U）及び削除（D）のうち、コンポーネントが行う処理を記載する。データの生成から削除までのライフサイクルが分かるようにする。 [根拠：EV-027、EV-025] -->
 
 データとコンポーネントとの処理の対応は、[表8](#table-8)による。
 
@@ -195,7 +196,7 @@
 
 ### 9.5 コード一覧
 
-<!-- ソフトウェアで使用するコードごとに、用途及び構造を記載する。コードを使用しない場合は、本節を削除する。 [根拠：EV-027] -->
+<!-- ソフトウェアで使用するコードごとに、用途及び構造を記載する。コードを使用しない場合は、本節を削除する。 [根拠：EV-028] -->
 
 コードは、[表9](#table-9)による。
 
@@ -207,7 +208,7 @@
 
 ### 9.6 コード内容定義
 
-<!-- コードの値ごとに意味をもたせる場合に、コード値と意味を記載する。該当しない場合は、本節を削除する。 [根拠：EV-028] -->
+<!-- コードの値ごとに意味をもたせる場合に、コード値と意味を記載する。該当しない場合は、本節を削除する。 [根拠：EV-029] -->
 
 コード値及びその意味は、[表10](#table-10)による。
 
@@ -217,25 +218,37 @@
 | --- | --- | --- |
 | <コードの名称> | <コード値> | <意味> |
 
-## 10 例外一覧
+## 10 設定
 
-<!-- 異常及び例外のコード、メッセージ、意味及び対策を記載する。 [根拠：EV-029] -->
+<!-- パラメーターファイル、ミドルウェア、クラウドサービスなどに設定する値のうち、設定値の決定に検討や調査が必要なものを記載する。他の設計から自明に決まる設定は省略してよい。設定がない場合は、本章を削除する。 [根拠：EV-030、EV-031] -->
 
-例外は、[表11](#table-11)による。
+設定は、[表11](#table-11)による。
 
-<a id="table-11"></a>表11−例外一覧
+<a id="table-11"></a>表11−設定
+
+| 設定先 | 設定項目 | 既定値 | 設定できる範囲 | 反映方法 | コンポーネントID |
+| --- | --- | --- | --- | --- | --- |
+| <パラメーターファイル、クラウドサービスなどの設定先> | <設定項目の名称及び意味> | <既定値> | <設定できる値の範囲> | <再起動の要否などの反映方法> | <設定を使用するコンポーネントID> |
+
+## 11 例外一覧
+
+<!-- 異常及び例外のコード、メッセージ、意味及び対策を記載する。 [根拠：EV-032] -->
+
+例外は、[表12](#table-12)による。
+
+<a id="table-12"></a>表12−例外一覧
 
 | コード | メッセージ | 意味 | 対策 |
 | --- | --- | --- | --- |
 | <異常又は例外のコード> | <メッセージ> | <意味> | <対策> |
 
-## 11 性能見積もり
+## 12 性能見積もり
 
-<!-- 性能を定量的に見積もる。最悪条件での性能を見積もり、根拠には、各処理要素の見積もりを記載する。 [根拠：EV-030、EV-031] -->
+<!-- 性能を定量的に見積もる。最悪条件での性能を見積もり、根拠には、各処理要素の見積もりを記載する。 [根拠：EV-033、EV-034] -->
 
-性能見積もりは、[表12](#table-12)による。
+性能見積もりは、[表13](#table-13)による。
 
-<a id="table-12"></a>表12−性能見積もり
+<a id="table-13"></a>表13−性能見積もり
 
 | 対象 | 必要な性能 | 対象条件及び処理シーケンス | 見積もり | 根拠 |
 | --- | --- | --- | --- | --- |
@@ -274,19 +287,22 @@
 | EV-016 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.3 | 振る舞いの整理については状態遷移モデル他の手法を利用して整理する。／各機能ユニット内部および機能ユニット間の状態定義、状態遷移を明確化 |
 | EV-017 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ／・性能実現方式：要求される機器性能を実現する並行処理制御／・他国語対応：複数の外国語に対応するための変化方式／・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式／・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
 | EV-018 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.3 3 A | システム方式設計書／情報システムがユーザ数、データ量、リクエスト数、レスポンス等の性能要件やソフトウェア、ハードウェア、ネットワーク等の障害時の振る舞い、復旧時間、データ復旧ポイント等の可用性要件といった非機能要件を満たしていることを確認する。 |
-| EV-019 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E | データに関する設計・定義事項が一元的に漏れなく記載されるようになっているか |
-| EV-020 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-1 | データモデル／要件定義で作成した概念レベルのモデルを詳細化。全てのデータ（データベース、ファイル、テーブル等）を関連づけて記載 |
-| EV-021 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデル／画面や帳票などに含まれる情報を抜き出して、意味のある単位（識別キー）ごとにまとめた情報の集合体である「データ」と、他のデータとの関連を 1 枚に表現した図で、ER（Entity Relationship）図という表記法で記述します。 |
-| EV-022 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-2 | データベース、ファイル、テーブルなどのデータに関する説明（マスターデータ等の分類、標準化レベル等も記載）／全てのデータ項目（コード含む）の意味定義も記載 |
-| EV-023 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データ一覧／マスターデータとマスターデータ以外に分け、データの用途や保存期間、データ件数などを定義します。 |
-| EV-024 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
-| EV-025 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
-| EV-026 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-3 | CRUD／データと機能の処理別マトリックス。データの生成から更新、参照、消滅までのライフサイクルを記載 |
-| EV-027 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | コード一覧／その情報システム内で使用するコードの用途や構造を定義します。 |
-| EV-028 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | コード内容定義／コードの値ごとに意味を持たせた場合の、コード値と意味の一覧です |
-| EV-029 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
-| EV-030 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
-| EV-031 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。／正確で、最悪条件での性能を見積もるようにする。 |
+| EV-019 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.4 3 B | 結合テストでは、データベースやファイルへの入出力、ログ出力、暗号化／復号化、同時アクセス・排他制御など、業務目線だけでなくシステム目線の観点についても網羅されているかチェックします。 |
+| EV-020 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E | データに関する設計・定義事項が一元的に漏れなく記載されるようになっているか |
+| EV-021 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-1 | データモデル／要件定義で作成した概念レベルのモデルを詳細化。全てのデータ（データベース、ファイル、テーブル等）を関連づけて記載 |
+| EV-022 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデル／画面や帳票などに含まれる情報を抜き出して、意味のある単位（識別キー）ごとにまとめた情報の集合体である「データ」と、他のデータとの関連を 1 枚に表現した図で、ER（Entity Relationship）図という表記法で記述します。 |
+| EV-023 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-2 | データベース、ファイル、テーブルなどのデータに関する説明（マスターデータ等の分類、標準化レベル等も記載）／全てのデータ項目（コード含む）の意味定義も記載 |
+| EV-024 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データ一覧／マスターデータとマスターデータ以外に分け、データの用途や保存期間、データ件数などを定義します。 |
+| EV-025 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 共通データなどシステム全体で共通に扱うデータの使用目的、更新/参照元などを記載する。 |
+| EV-026 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.4 | 排他的処理が必要な共通データについては更新 / 参照元を明確化する。 |
+| EV-027 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 3-3 | CRUD／データと機能の処理別マトリックス。データの生成から更新、参照、消滅までのライフサイクルを記載 |
+| EV-028 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | コード一覧／その情報システム内で使用するコードの用途や構造を定義します。 |
+| EV-029 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | コード内容定義／コードの値ごとに意味を持たせた場合の、コード値と意味の一覧です |
+| EV-030 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第6章 Step.5 2 A | 実際に動くプログラム（実行モジュール）とそれを生み出すソースコードだけでは動きません。これら以外にも例えば以下のようなものが必要となります。／パラメータファイル、パッケージやクラウドサービスに設定する設定値 |
+| EV-031 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 参考7-6 | これらの設定には、設定値の決定に十分に検討や調査が必要なものから、他の設計により自明で決まるようなものまで様々な難易度のものがあります。／たしかに設定に関する設計書は必要ですが、全ての設定に対して機能の設計等と同じだけ工数がかかることは稀です。 |
+| EV-032 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
+| EV-033 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
+| EV-034 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。／正確で、最悪条件での性能を見積もるようにする。 |
 -->
 
 ## 変更履歴
