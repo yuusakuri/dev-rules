@@ -9,12 +9,12 @@
 | 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。<!-- EV-001 --> |
 | 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
 | 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
-| 設計 | [ソフトウェアアーキテクチャ設計書](documentation/software-architecture-design.md) | 要件の実現方法を、ソフトウェア構成、インターフェース、シーケンス図、処理フロー、制御方式及びデータとして記載するテンプレート。<!-- EV-005 --> |
+| 設計 | [ソフトウェアアーキテクチャ設計書](documentation/software-architecture-design.md) | 要件の実現方法を、ソフトウェア構成、インターフェース、シーケンス図、処理フロー、データ、ファイル、及びログ、可用性などの方式として記載するテンプレート。<!-- EV-005 --> |
 | 設計 | [ソフトウェア詳細設計書](documentation/software-detailed-design.md) | コンポーネントの構成要素、各構成要素の処理及び構成要素間のインターフェースを、実装できる水準で記載するテンプレート。<!-- EV-006 --> |
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインターフェースの特性を示すテンプレート。<!-- EV-007、EV-008 --> |
 | 設計 | [UI仕様書](documentation/ui-specification.md) | 製品全体に共通する画面一覧、画面遷移及び画面の共通ルールを記載するテンプレート。<!-- EV-009、EV-010、EV-011 --> |
 | 設計 | [画面設計書](documentation/screen-design-document.md) | 画面ごとのレイアウト、入出力項目及び画面上の動作を記載するテンプレート。<!-- EV-012、EV-013、EV-014 --> |
-| 設計 | [API仕様書](documentation/api-specification.md) | APIの全体、操作の一覧、処理説明、操作ごとの入出力及びエラーを記載し、契約ファイルを補足するテンプレート。<!-- EV-015 --> |
+| 設計 | [API仕様書](documentation/api-specification.md) | API共通定義、API一覧、処理説明、エラー一覧、及びAPIごとのリクエスト、レスポンスなどを記載し、契約ファイルを補足するテンプレート。<!-- EV-015 --> |
 | 技術文書 | [技術文書](documentation/technical-document.md) | 技術文書のテンプレート。 |
 | テスト | [テスト計画書](documentation/test-plan.md) | テスト目的を達成するための手段及びスケジュールを記載するテンプレート。<!-- EV-016、EV-017 --> |
 | テスト | [テストモデル仕様書](documentation/test-model-specification.md) | どの部分をどのような内容でテストするかを示し、テストの指針及び骨格を定めるテンプレート。<!-- EV-018、EV-019 --> |

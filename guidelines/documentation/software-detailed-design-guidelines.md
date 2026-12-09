@@ -73,24 +73,21 @@
 | 項目 | 内容 | 記載先 |
 | --- | --- | --- |
 | 構成要素一覧 | 構成要素ID、名称及び機能概要 | [2.1 構成要素一覧](../../templates/documentation/software-detailed-design.md#21-構成要素一覧)<!-- EV-008 --> |
-| 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係を示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-008 --> |
-| 詳細処理 | 構成要素ごとの、引数、戻り値、処理内容及び制約事項 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-009 --> |
-| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-010 --> |
-| リソース定義 | 共通に使用するリソースの名称、用途、構造、値とその意味、サイズ、並びに取得及び解放の方法 | [5 リソース定義](../../templates/documentation/software-detailed-design.md#5-リソース定義)<!-- EV-011 --> |
-| 物理データモデル | データベースを扱うコンポーネントの、RDBMSの機能及び制約を考慮した物理データベースの設計 | [6 物理データモデル](../../templates/documentation/software-detailed-design.md#6-物理データモデル)<!-- EV-012、EV-013 --> |
-| テーブル定義 | テーブルごとの、列、データ項目、データ型及びインテグリティ制約 | [6.1 テーブル定義](../../templates/documentation/software-detailed-design.md#61-テーブル定義)<!-- EV-014 --> |
-| インデックス | インデックスごとの、テーブル、列及びアクセス経路 | [6.2 インデックス](../../templates/documentation/software-detailed-design.md#62-インデックス)<!-- EV-015 --> |
-| 区分化及び配置 | テーブルの区分化、非正規化、必要ディスク容量及びデータベースの物理的な配置 | [6.3 区分化及び配置](../../templates/documentation/software-detailed-design.md#63-区分化及び配置)<!-- EV-016、EV-013 --> |
-| データ操作 | 構成要素ごとの、テーブルに対するSQLなどのデータ操作及びトランザクションの範囲 | [6.4 データ操作](../../templates/documentation/software-detailed-design.md#64-データ操作)<!-- EV-017 --> |
-| ハードウェア制御方法 | ハードウェアごとの、書き込み及び読み出しの方法、設定値、アドレス又はポート番号、並びに制約事項 | [7 ハードウェア制御方法](../../templates/documentation/software-detailed-design.md#7-ハードウェア制御方法)<!-- EV-018 --> |
-| システム初期化処理 | ハードウェア及びソフトウェアを初期化する順序、対象、並びに初期化の方法及び初期値 | [8 システム初期化処理](../../templates/documentation/software-detailed-design.md#8-システム初期化処理)<!-- EV-019 --> |
-| 共通定義 | エラー値、コンパイル条件、リソースのサイズなどの、共通に使用する値 | [9 共通定義](../../templates/documentation/software-detailed-design.md#9-共通定義)<!-- EV-020 --> |
-| 構成要素間インターフェース | 処理ごとに構成要素間の相互作用を時系列に示すシーケンス図、並びにインターフェースごとの呼び出し方法、結果、データ形式及び制約事項 | [10 構成要素間インターフェース](../../templates/documentation/software-detailed-design.md#10-構成要素間インターフェース)<!-- EV-021、EV-022 --> |
-| メモリ使用量 | メモリ種別ごとの、構成要素又はリソースごとの使用量 | [11 メモリ使用量](../../templates/documentation/software-detailed-design.md#11-メモリ使用量)<!-- EV-023 --> |
+| 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係をUMLで示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-008 --> |
+| 詳細処理 | 構成要素ごとの、引数、戻り値、データベース、ファイル、画面などとの入出力、入力のチェック及び編集の方法を含む処理内容、及び制約事項 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-009、EV-010 --> |
+| 初期化処理 | ソフトウェアの起動時に初期化する順序、対象、並びに初期化の方法及び初期値 | [3.1 初期化処理](../../templates/documentation/software-detailed-design.md#31-初期化処理)<!-- EV-011 --> |
+| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-012 --> |
+| 物理データモデル | データベースを扱うコンポーネントの、RDBMSの機能及び制約を考慮した物理データベースの設計 | [5 物理データモデル](../../templates/documentation/software-detailed-design.md#5-物理データモデル)<!-- EV-013、EV-014 --> |
+| テーブル定義 | テーブルごとの、列、データ項目、データ型及びインテグリティ制約 | [5.1 テーブル定義](../../templates/documentation/software-detailed-design.md#51-テーブル定義)<!-- EV-015 --> |
+| インデックス | インデックスごとの、テーブル、列及びアクセス経路 | [5.2 インデックス](../../templates/documentation/software-detailed-design.md#52-インデックス)<!-- EV-016 --> |
+| 区分化及び配置 | テーブルの区分化、非正規化、必要ディスク容量及びデータベースの物理的な配置 | [5.3 区分化及び配置](../../templates/documentation/software-detailed-design.md#53-区分化及び配置)<!-- EV-017、EV-014 --> |
+| データ操作 | 構成要素ごとの、テーブルに対するSQLなどのデータ操作及びトランザクションの範囲 | [5.4 データ操作](../../templates/documentation/software-detailed-design.md#54-データ操作)<!-- EV-018 --> |
+| 共通定義 | エラー値、コンパイル条件、リソースのサイズなどの、プログラムの中で複数の構成要素が共通に使用する値 | [6 共通定義](../../templates/documentation/software-detailed-design.md#6-共通定義)<!-- EV-019 --> |
+| 構成要素間インターフェース | 処理ごとに構成要素間の相互作用を時系列に示すUMLのシーケンス図、並びにインターフェースごとの呼び出し方法、結果、データ形式及び制約事項 | [7 構成要素間インターフェース](../../templates/documentation/software-detailed-design.md#7-構成要素間インターフェース)<!-- EV-020、EV-021 --> |
 
 ### 3.3 構成要素の分け方
 
-構成要素は、実装、コンパイル及びユニットテストを実施する最小の単位まで分ける。<!-- EV-024 -->
+構成要素は、実装、コンパイル及びユニットテストを実施する最小の単位まで分ける。<!-- EV-022 -->
 
 ## 4 確認
 
@@ -100,7 +97,7 @@
 
 | 確認する観点 |
 | --- |
-| 構成要素の切り分けが正しく、各構成要素の処理内容が明確であること。<br>構成要素間のインターフェースの情報が整合していること。<br>コンポーネントと構成要素との間で一貫性があること。<br>実装に必要な情報が漏れなく記載されていること。<!-- EV-025 --> |
+| 構成要素の切り分けが正しく、各構成要素の処理内容が明確であること。<br>構成要素間のインターフェースの情報が整合していること。<br>コンポーネントと構成要素との間で一貫性があること。<br>実装に必要な情報が漏れなく記載されていること。<!-- EV-023 --> |
 
 ## 参考文献
 
@@ -125,21 +122,19 @@
 | EV-006 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法 | ユースケースを一意に決められるIDを記載します。組織やプロジェクト等の規則に従い管理できるIDにします。 |
 | EV-007 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.2.1 | ③ソフトウェア要求との対応（トレーサビリティ）が取れているか確認する |
 | EV-008 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 全プログラムユニットの名称と機能概要を一覧化する。／・プログラムユニット間の相互関係（起動方法、インタフェース概要など） |
-| EV-009 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・プログラムユニット名／・引数／・戻り値／・処理内容（ハードウェア制御方法、タイミング、エラー処理、利用するOSシステムコールや汎用ライブラリの引数値、高速化が必要な場合はその条件と手法など）／・制約事項（処理時間、割り込みなど） |
-| EV-010 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
-| EV-011 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | 共通に使用するリソース（メモリ、DBなど）の詳細内容を記載する。／・リソース名／・用途／・構造／・値とその意味／・サイズ／・取得・解放 |
-| EV-012 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデルには「概念データモデル」「論理データモデル」「物理データモデル」の 3 種が存在します |
-| EV-013 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (4) ターゲットRDBMSの機能や制約を考慮の上，物理データベース設計を行う。また，必要ディスク容量の計算や，ロック制御方式の設定を行う。 |
-| EV-014 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ 列の設計／・ データタイプの選定に関する知識／・ インテグリティ制約を実装する能力 |
-| EV-015 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／データベース定義→テーブル定義→インデックス定義→ビュー定義→アクセス権限定義 |
-| EV-016 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | ・ テーブルの区分化設計／・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／(6) 代替データベース，複数ディスクへの分散，データの格納順序，障害対策などを考慮して，データベースの物理的な配置を決定する。 |
-| EV-017 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (1) トランザクションの特性を分析し，データの利用要件を詳細に定義する。／・ データ操作を設計する能力（SQLを設計し，ユーティリティを活用する能力，データ分析に統計処理を適用する能力） |
-| EV-018 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・ハードウェアへの書き込み/読み出し方法／・設定値／・アドレス/ポート番号／・制約事項（順序、禁止事項など） |
-| EV-019 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
-| EV-020 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・エラー値／・コンパイル条件／・リソースのサイズ（メモリ、DBなど） |
-| EV-021 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | プログラムユニット間の相互作用を時系列に表す。 |
-| EV-022 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・呼び出し方法（値、意味）／・結果（値、意味）／・データフォーマット（構造、値、意味、サイズ）／・制約事項 |
-| EV-023 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | メモリ種別ごとに使用量を記載する。使用量が分析できるように、各ユニットやリソースごとに記載することが望ましい。 |
-| EV-024 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.1.1 | プログラムユニットは、実装・コンパイルおよび単体テストを実施する最小レベルまで分割する。 |
-| EV-025 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.2.1 | 個々のユニットの切り分けの正しさ、および各ユニットの処理内容の明確さ／ユニット間のインタフェース情報の整合性／機能ユニットとプログラムユニット間の一貫性／実装に必要な情報は漏れなくソフトウェア詳細設計書に記載されているか |
+| EV-009 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・プログラムユニット名／・引数／・戻り値／・処理内容（タイミング、エラー処理、利用するOSシステムコールや汎用ライブラリの引数値、高速化が必要な場合はその条件と手法など）／・制約事項（処理時間など） |
+| EV-010 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.2 2 E 表7-5 2-3 | 各機能別処理内容／機能毎の処理概要、入出力（データベース、ファイル、画面、帳票など）関連図、チェック／編集要領など定型標準フォームに記載 |
+| EV-011 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
+| EV-012 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
+| EV-013 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデルには「概念データモデル」「論理データモデル」「物理データモデル」の 3 種が存在します |
+| EV-014 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (4) ターゲットRDBMSの機能や制約を考慮の上，物理データベース設計を行う。また，必要ディスク容量の計算や，ロック制御方式の設定を行う。 |
+| EV-015 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ 列の設計／・ データタイプの選定に関する知識／・ インテグリティ制約を実装する能力 |
+| EV-016 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／データベース定義→テーブル定義→インデックス定義→ビュー定義→アクセス権限定義 |
+| EV-017 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | ・ テーブルの区分化設計／・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／(6) 代替データベース，複数ディスクへの分散，データの格納順序，障害対策などを考慮して，データベースの物理的な配置を決定する。 |
+| EV-018 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (1) トランザクションの特性を分析し，データの利用要件を詳細に定義する。／・ データ操作を設計する能力（SQLを設計し，ユーティリティを活用する能力，データ分析に統計処理を適用する能力） |
+| EV-019 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・エラー値／・コンパイル条件／・リソースのサイズ（メモリ、DBなど） |
+| EV-020 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | プログラムユニット間の相互作用を時系列に表す。 |
+| EV-021 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・呼び出し方法（値、意味）／・結果（値、意味）／・データフォーマット（構造、値、意味、サイズ）／・制約事項 |
+| EV-022 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.1.1 | プログラムユニットは、実装・コンパイルおよび単体テストを実施する最小レベルまで分割する。 |
+| EV-023 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP3 3.2.1 | 個々のユニットの切り分けの正しさ、および各ユニットの処理内容の明確さ／ユニット間のインタフェース情報の整合性／機能ユニットとプログラムユニット間の一貫性／実装に必要な情報は漏れなくソフトウェア詳細設計書に記載されているか |
 -->

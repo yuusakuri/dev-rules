@@ -130,7 +130,7 @@
 
 ## 6 画面遷移
 
-<!-- 画面遷移図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。表示される画面とその順序、遷移を起こすイベント、及び条件分岐がある場合はその条件を示す。遷移の条件は表で示す。 [根拠：EV-009] -->
+<!-- 画面遷移図をUMLで作成する。表示される画面とその順序、遷移を起こすイベント、及び条件分岐がある場合はその条件を示す。遷移の条件は表で示す。 [根拠：EV-009] -->
 
 画面遷移は、[図1](#figure-1)及び[表8](#table-8)による。
 
