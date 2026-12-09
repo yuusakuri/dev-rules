@@ -39,16 +39,14 @@
 | --- | --- | --- |
 | 構成要素一覧 | 構成要素ID、名称及び機能概要 | [2.1 構成要素一覧](../../templates/documentation/software-detailed-design.md#21-構成要素一覧)<!-- EV-003 --> |
 | 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係をUMLで示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-003 --> |
-| 詳細処理 | 処理ごとの、概要、前提条件、処理フロー、エラー処理、制約事項及びUMLのシーケンス図。処理フローは、シーケンス図で足りる場合は削除してよい。処理フローには、起動契機、手順を実行する構成要素、入力のチェック及び編集の方法、データベース、ファイル、画面などとの入出力、並びに呼び出す内部APIを含める。 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-004、EV-005、EV-006、EV-007、EV-008 --> |
-| 初期化処理 | 詳細処理と同じ項目で記載する、ソフトウェア又はコンポーネントの起動時又は生成時の初期化。処理フローには、初期化する順序、対象、並びに初期化の方法及び初期値を記載する。 | [3.1 初期化処理](../../templates/documentation/software-detailed-design.md#31-初期化処理)<!-- EV-009 --> |
-| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表又はUMLの状態マシン図 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-010 --> |
-| データ永続化 | データベース、ファイル、端末内のストレージなどに永続化するデータの、使用するデータストアの機能及び制約を考慮した物理的な設計。データストアの種類ごとに節を設け、使わない種類の節は削除する。 | [5 データ永続化](../../templates/documentation/software-detailed-design.md#5-データ永続化)<!-- EV-011、EV-012 --> |
-| テーブル | リレーショナルデータベースのテーブルごとの、列、データ項目、データ型及び制約。非正規化するテーブルはその理由を、パーティショニングするテーブルはパーティションキー及び分割の方法を記載する。 | [5.1 テーブル](../../templates/documentation/software-detailed-design.md#51-テーブル)<!-- EV-013、EV-014、EV-015 --> |
-| ドキュメント | ドキュメントデータベースのコレクションごとの、フィールドのパス、データ項目、データ型、必須及び制約、並びに関連するデータを埋め込むか参照するか | [5.2 ドキュメント](../../templates/documentation/software-detailed-design.md#52-ドキュメント)<!-- EV-016、EV-017 --> |
-| キーと値 | キーと値で格納するストアごとの、キー又はキーの形式、データ項目、値のデータ型及び有効期限 | [5.3 キーと値](../../templates/documentation/software-detailed-design.md#53-キーと値)<!-- EV-018、EV-019 --> |
-| ファイル | ファイルごとの、格納場所、形式及び文字コード、並びに項目、データ項目、データ型及び制約 | [5.4 ファイル](../../templates/documentation/software-detailed-design.md#54-ファイル)<!-- EV-020 --> |
-| インデックス | インデックスごとの、テーブル又はコレクション、列又はフィールド、及びアクセス経路 | [5.5 インデックス](../../templates/documentation/software-detailed-design.md#55-インデックス)<!-- EV-021 --> |
-| データ操作 | 構成要素ごとの、テーブル、コレクションなどに対するSQL、クエリなどのデータ操作及びトランザクションの範囲 | [5.6 データ操作](../../templates/documentation/software-detailed-design.md#56-データ操作)<!-- EV-022 --> |
+| 詳細処理 | 処理ごとの、概要、前提条件、処理フロー、エラー処理、制約事項及びUMLのシーケンス図。処理フローは、シーケンス図で足りる場合は削除してよい。処理フローには、起動契機、手順を実行する構成要素、入力のチェック及び編集の方法、データベース、ファイル、画面などとの入出力、呼び出す内部API、並びにデータを読み書きする手順の対象、操作及びトランザクションの開始と確定を含める。 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-004、EV-005、EV-006、EV-007、EV-008、EV-009 --> |
+| 初期化処理 | 詳細処理と同じ項目で記載する、ソフトウェア又はコンポーネントの起動時又は生成時の初期化。処理フローには、初期化する順序、対象、並びに初期化の方法及び初期値を記載する。 | [3.1 初期化処理](../../templates/documentation/software-detailed-design.md#31-初期化処理)<!-- EV-010 --> |
+| 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表又はUMLの状態マシン図 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-011 --> |
+| データ永続化 | データベース、ファイル、端末内のストレージなどに永続化するデータの、使用するデータストアの機能及び制約を考慮した物理的な構造。データストアの種類ごとに節を設け、その中にテーブル、ファイルなどの格納先ごとの節を設ける。データを読み書きする操作及びトランザクションの範囲は、詳細処理の処理フローに記載する。 | [5 データ永続化](../../templates/documentation/software-detailed-design.md#5-データ永続化)<!-- EV-012、EV-013 --> |
+| テーブル | リレーショナルデータベースのテーブルごとの、列、データ項目、データ型及び制約、非正規化する理由、インデックス及びそれを使うアクセス経路、並びにパーティションキー及び分割の方法 | [5.1 テーブル](../../templates/documentation/software-detailed-design.md#51-テーブル)<!-- EV-014、EV-015、EV-016、EV-017 --> |
+| ドキュメント | ドキュメントデータベースのコレクションごとの、フィールドのパス、データ項目、データ型、必須及び制約、関連するデータを埋め込むか参照するか、並びにインデックス及びそれを使うアクセス経路 | [5.2 ドキュメント](../../templates/documentation/software-detailed-design.md#52-ドキュメント)<!-- EV-018、EV-019、EV-017 --> |
+| キーと値 | キーと値で格納するストアごとの、キー又はキーの形式、データ項目、値のデータ型及び有効期限 | [5.3 キーと値](../../templates/documentation/software-detailed-design.md#53-キーと値)<!-- EV-020、EV-021 --> |
+| ファイル | ファイルごとの、格納場所、形式、文字コード及び書き込み方法、並びに項目、データ項目、データ型及び制約 | [5.4 ファイル](../../templates/documentation/software-detailed-design.md#54-ファイル)<!-- EV-022 --> |
 | 共通定義 | エラー値、ビルドの条件、リソースのサイズなどの、プログラムの中で複数の構成要素が共通に使用する値 | [6 共通定義](../../templates/documentation/software-detailed-design.md#6-共通定義)<!-- EV-023 --> |
 | 内部API（関数） | 構成要素が関数として提供するAPIごとの、概要、前提条件、関数の宣言、入力、出力、エラー及び制約事項 | [7.1 関数](../../templates/documentation/software-detailed-design.md#71-関数)<!-- EV-024、EV-025、EV-026、EV-027、EV-028 --> |
 | 内部API（REST） | 構成要素がHTTPで提供するAPIごとの、概要、前提条件、パス、リクエスト、レスポンス、エラー及び制約事項 | [7.2 REST](../../templates/documentation/software-detailed-design.md#72-rest)<!-- EV-024、EV-029、EV-030 --> |
@@ -132,20 +130,20 @@
 | EV-006 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \pre | Starts a paragraph where the precondition of an entity can be described. |
 | EV-007 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（例外条件）／例外が発生した場合の対応や、回復手順などの概要を記述する。 |
 | EV-008 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | プログラムユニット間の相互作用を時系列に表す。 |
-| EV-009 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
-| EV-010 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
-| EV-011 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデルには「概念データモデル」「論理データモデル」「物理データモデル」の 3 種が存在します |
-| EV-012 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (4) ターゲットRDBMSの機能や制約を考慮の上，物理データベース設計を行う。また，必要ディスク容量の計算や，ロック制御方式の設定を行う。 |
-| EV-013 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ 列の設計／・ データタイプの選定に関する知識／・ インテグリティ制約を実装する能力 |
-| EV-014 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | ・ テーブルの区分化設計／・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／(6) 代替データベース，複数ディスクへの分散，データの格納順序，障害対策などを考慮して，データベースの物理的な配置を決定する。 |
-| EV-015 | [PostgreSQL: Documentation: 5.13. Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) | Partitioning refers to splitting what is logically one large table into smaller physical pieces. |
-| EV-016 | [MongoDBでのデータモデリング - データベース マニュアル - MongoDB Docs](https://www.mongodb.com/ja-jp/docs/manual/data-modeling/) | MongoDBでは、データを埋め込みまたは参照することで関係をモデル化できます。 |
-| EV-017 | [JSONスキーマ検証の指定 - データベース マニュアル - MongoDBドキュメント](https://www.mongodb.com/ja-jp/docs/manual/core/schema-validation/specify-json-schema/) | JSON schema を使用して、人間が判読できる形式でフィールドの検証ルールを指定します。 |
-| EV-018 | [EXPIRE \| Redis](https://redis.io/docs/latest/commands/expire/) | Set a timeout on `key`. After the timeout has expired, the key will automatically be deleted. |
-| EV-019 | [DataStore \| Android Developers](https://developer.android.com/topic/libraries/architecture/datastore) | The Preferences DataStore implementation uses the DataStore and Preferences classes to persist key-value pairs to disk. |
-| EV-020 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 | やり取りするデータだけでなく、物理的なインタフェース、プロトコル、フロー図、文字コード、データフォーマット、取り扱う値の範囲、通信の速度等について、可能な限り詳細に記載する。 |
-| EV-021 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／データベース定義→テーブル定義→インデックス定義→ビュー定義→アクセス権限定義 |
-| EV-022 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (1) トランザクションの特性を分析し，データの利用要件を詳細に定義する。／・ データ操作を設計する能力（SQLを設計し，ユーティリティを活用する能力，データ分析に統計処理を適用する能力） |
+| EV-009 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (1) トランザクションの特性を分析し，データの利用要件を詳細に定義する。／・ データ操作を設計する能力（SQLを設計し，ユーティリティを活用する能力，データ分析に統計処理を適用する能力） |
+| EV-010 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ハードウェアおよびソフトウェアの初期化方法を記載する。／・初期化する順序 |
+| EV-011 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェアの状態と、その状態がイベントを起因として遷移する状態を記載する（状態遷移表）。 |
+| EV-012 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | データモデルには「概念データモデル」「論理データモデル」「物理データモデル」の 3 種が存在します |
+| EV-013 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | (4) ターゲットRDBMSの機能や制約を考慮の上，物理データベース設計を行う。また，必要ディスク容量の計算や，ロック制御方式の設定を行う。 |
+| EV-014 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ 列の設計／・ データタイプの選定に関する知識／・ インテグリティ制約を実装する能力 |
+| EV-015 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2 | ・ テーブルの区分化設計／・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／(6) 代替データベース，複数ディスクへの分散，データの格納順序，障害対策などを考慮して，データベースの物理的な配置を決定する。 |
+| EV-016 | [PostgreSQL: Documentation: 5.13. Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) | Partitioning refers to splitting what is logically one large table into smaller physical pieces. |
+| EV-017 | [データベーススペシャリスト試験（レベル4）シラバス](https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014bm-att/syllabus_db_ver4_1.pdf) 4-2、4-3 | ・ テーブルの非正規化，アクセス経路の選定，インデックスの選定／データベース定義→テーブル定義→インデックス定義→ビュー定義→アクセス権限定義 |
+| EV-018 | [MongoDBでのデータモデリング - データベース マニュアル - MongoDB Docs](https://www.mongodb.com/ja-jp/docs/manual/data-modeling/) | MongoDBでは、データを埋め込みまたは参照することで関係をモデル化できます。 |
+| EV-019 | [JSONスキーマ検証の指定 - データベース マニュアル - MongoDBドキュメント](https://www.mongodb.com/ja-jp/docs/manual/core/schema-validation/specify-json-schema/) | JSON schema を使用して、人間が判読できる形式でフィールドの検証ルールを指定します。 |
+| EV-020 | [EXPIRE \| Redis](https://redis.io/docs/latest/commands/expire/) | Set a timeout on `key`. After the timeout has expired, the key will automatically be deleted. |
+| EV-021 | [DataStore \| Android Developers](https://developer.android.com/topic/libraries/architecture/datastore) | The Preferences DataStore implementation uses the DataStore and Preferences classes to persist key-value pairs to disk. |
+| EV-022 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 | やり取りするデータだけでなく、物理的なインタフェース、プロトコル、フロー図、文字コード、データフォーマット、取り扱う値の範囲、通信の速度等について、可能な限り詳細に記載する。 |
 | EV-023 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・エラー値／・コンパイル条件／・リソースのサイズ（メモリ、DBなど） |
 | EV-024 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ・呼び出し方法（値、意味）／・結果（値、意味）／・データフォーマット（構造、値、意味、サイズ）／・制約事項 |
 | EV-025 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section describes the functionality of the function or header. |
