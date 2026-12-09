@@ -39,7 +39,7 @@
 | --- | --- | --- |
 | 構成要素一覧 | 構成要素ID、名称及び機能概要 | [2.1 構成要素一覧](../../templates/documentation/software-detailed-design.md#21-構成要素一覧)<!-- EV-003 --> |
 | 構成図 | 構成要素、並びに起動方法、インターフェースの概要などの構成要素間の相互関係をUMLで示す図 | [2.2 構成図](../../templates/documentation/software-detailed-design.md#22-構成図)<!-- EV-003 --> |
-| 詳細処理 | 処理ごとの、概要、前提条件、処理フロー、エラー処理、制約事項及びUMLのシーケンス図。処理フローには、起動契機、手順を実行する構成要素、入力のチェック及び編集の方法、データベース、ファイル、画面などとの入出力、並びに呼び出す内部APIを含める。 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-004、EV-005、EV-006、EV-007、EV-008 --> |
+| 詳細処理 | 処理ごとの、概要、前提条件、処理フロー、エラー処理、制約事項及びUMLのシーケンス図。処理フローは、シーケンス図で足りる場合は削除してよい。処理フローには、起動契機、手順を実行する構成要素、入力のチェック及び編集の方法、データベース、ファイル、画面などとの入出力、並びに呼び出す内部APIを含める。 | [3 詳細処理](../../templates/documentation/software-detailed-design.md#3-詳細処理)<!-- EV-004、EV-005、EV-006、EV-007、EV-008 --> |
 | 初期化処理 | 詳細処理と同じ項目で記載する、ソフトウェア又はコンポーネントの起動時又は生成時の初期化。処理フローには、初期化する順序、対象、並びに初期化の方法及び初期値を記載する。 | [3.1 初期化処理](../../templates/documentation/software-detailed-design.md#31-初期化処理)<!-- EV-009 --> |
 | 状態管理 | 状態とイベントとの組み合わせごとの遷移先を示す状態遷移表又はUMLの状態マシン図 | [4 状態管理](../../templates/documentation/software-detailed-design.md#4-状態管理)<!-- EV-010 --> |
 | データ永続化 | データベース、ファイル、端末内のストレージなどに永続化するデータの、使用するデータストアの機能及び制約を考慮した物理的な設計。データストアの種類ごとに節を設け、使わない種類の節は削除する。 | [5 データ永続化](../../templates/documentation/software-detailed-design.md#5-データ永続化)<!-- EV-011、EV-012 --> |
@@ -50,14 +50,14 @@
 | インデックス | インデックスごとの、テーブル又はコレクション、列又はフィールド、及びアクセス経路 | [5.5 インデックス](../../templates/documentation/software-detailed-design.md#55-インデックス)<!-- EV-021 --> |
 | データ操作 | 構成要素ごとの、テーブル、コレクションなどに対するSQL、クエリなどのデータ操作及びトランザクションの範囲 | [5.6 データ操作](../../templates/documentation/software-detailed-design.md#56-データ操作)<!-- EV-022 --> |
 | 共通定義 | エラー値、ビルドの条件、リソースのサイズなどの、プログラムの中で複数の構成要素が共通に使用する値 | [6 共通定義](../../templates/documentation/software-detailed-design.md#6-共通定義)<!-- EV-023 --> |
-| 内部API（関数） | 構成要素が関数として提供するAPIごとの、概要、前提条件、関数の宣言、入力、出力、エラー及び制約事項 | [7 内部API（関数）](../../templates/documentation/software-detailed-design.md#7-内部api関数)<!-- EV-024、EV-025、EV-026、EV-027、EV-028 --> |
-| 内部API（REST） | 構成要素がHTTPで提供するAPIごとの、概要、前提条件、パス、リクエスト、レスポンス、エラー及び制約事項 | [8 内部API（REST）](../../templates/documentation/software-detailed-design.md#8-内部apirest)<!-- EV-024、EV-029、EV-030 --> |
-| 内部API（gRPC） | 構成要素がgRPCで提供するメソッドごとの、概要、前提条件、メソッド、リクエスト、レスポンス、エラー及び制約事項 | [9 内部API（gRPC）](../../templates/documentation/software-detailed-design.md#9-内部apigrpc)<!-- EV-024、EV-031、EV-032 --> |
-| 内部API（メッセージ） | 構成要素がメッセージで通知するAPIごとの、概要、前提条件、宛先、メッセージ、エラー及び制約事項 | [10 内部API（メッセージ）](../../templates/documentation/software-detailed-design.md#10-内部apiメッセージ)<!-- EV-024、EV-033、EV-034、EV-035 --> |
+| 内部API（関数） | 構成要素が関数として提供するAPIごとの、概要、前提条件、関数の宣言、入力、出力、エラー及び制約事項 | [7.1 関数](../../templates/documentation/software-detailed-design.md#71-関数)<!-- EV-024、EV-025、EV-026、EV-027、EV-028 --> |
+| 内部API（REST） | 構成要素がHTTPで提供するAPIごとの、概要、前提条件、パス、リクエスト、レスポンス、エラー及び制約事項 | [7.2 REST](../../templates/documentation/software-detailed-design.md#72-rest)<!-- EV-024、EV-029、EV-030 --> |
+| 内部API（gRPC） | 構成要素がgRPCで提供するメソッドごとの、概要、前提条件、メソッド、リクエスト、レスポンス、エラー及び制約事項 | [7.3 gRPC](../../templates/documentation/software-detailed-design.md#73-grpc)<!-- EV-024、EV-031、EV-032 --> |
+| 内部API（メッセージ） | 構成要素がメッセージで通知するAPIごとの、概要、前提条件、宛先、メッセージ、エラー及び制約事項 | [7.4 メッセージ](../../templates/documentation/software-detailed-design.md#74-メッセージ)<!-- EV-024、EV-033、EV-034、EV-035 --> |
 
 ### 2.3 詳細処理及び内部APIの項の構成
 
-詳細処理の各節には、初期化処理を含めて、同じ項を同じ順序で設ける。内部APIは呼び出し方式ごとに章を分け、各章の節には、概要、前提条件、呼び出し方法、入力、出力、エラー及び制約事項に当たる項を、この順に設ける。呼び出し方法、入力及び出力に当たる項の名称は、呼び出し方式に合わせる。メッセージのように出力がない呼び出し方式では、出力に当たる項を設けない。該当しない項は削除し、使わない呼び出し方式の章は削除する。パラメーターの表は、[API仕様書作成ガイドライン](api-specification-guidelines.md)の[3.7 パラメーターの記載項目](api-specification-guidelines.md#37-パラメーターの記載項目)と同じ列及び記法とする。
+詳細処理の各節には、初期化処理を含めて、同じ項を同じ順序で設ける。内部APIの章には呼び出し方式ごとに節を設け、APIごとの節には、概要、前提条件、呼び出し方法、入力、出力、エラー及び制約事項に当たる項を、この順に設ける。呼び出し方法、入力及び出力に当たる項の名称は、呼び出し方式に合わせる。メッセージのように出力がない呼び出し方式では、出力に当たる項を設けない。該当しない項は削除し、使わない呼び出し方式の節は削除する。パラメーターの表は、[API仕様書作成ガイドライン](api-specification-guidelines.md)の[3.7 パラメーターの記載項目](api-specification-guidelines.md#37-パラメーターの記載項目)と同じ列及び記法とする。
 
 内部APIのエラーの対処には、呼び出し元が再試行してよいかどうかを含める。再試行してよいのは、再試行しても副作用が増えない場合とする。<!-- EV-036 -->
 
