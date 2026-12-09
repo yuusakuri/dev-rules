@@ -14,17 +14,17 @@
 
 ## 1 はじめに
 
-### 1.1 目的
-
-<!-- 本書によって実現しようとする効果を記載する。効果を達成するためのプロセスは記載しない。 -->
-
-<本書を作成する目的>
-
-### 1.2 範囲
+### 1.1 範囲
 
 本書は、<ソフトウェアの名称>のソフトウェア構成、API、処理、データ及び設定、並びにエラー処理、ログ、可用性などの方式について規定する。
 
 本書は、<対象範囲>に適用する。
+
+### 1.2 目的
+
+<!-- 本書によって実現しようとする効果を記載する。効果を達成するためのプロセスは記載しない。 -->
+
+<本書を作成する目的>
 
 ### 1.3 上位文書
 
@@ -70,13 +70,13 @@
 
 ### 3.2 コンポーネント一覧
 
-<!-- ソフトウェアを構成するコンポーネントごとに、名称及び基本機能を記載する。上位要件には、コンポーネントに割り付けた要件の識別子を記載する。 [根拠：EV-008、EV-009] -->
+<!-- ソフトウェアを構成するコンポーネントごとに、名称及び機能概要を記載する。上位要件には、コンポーネントに割り付けた要件の識別子を記載する。 [根拠：EV-008、EV-009] -->
 
 コンポーネントは、[表3](#table-3)による。
 
 <a id="table-3"></a>表3−コンポーネント一覧
 
-| コンポーネントID | 名称 | 基本機能 | 上位要件 |
+| コンポーネントID | 名称 | 機能概要 | 上位要件 |
 | --- | --- | --- | --- |
 | <コンポーネントID> | <コンポーネントの名称> | <コンポーネントが担う機能> | <要件の識別子><!-- EV-009 --> |
 
@@ -94,7 +94,7 @@ APIは、[表4](#table-4)による。
 
 ## 5 処理説明
 
-<!-- 処理ごとに節を設け、コンポーネントが連携して行う処理を記載する。各節には、概要、前提条件、処理フロー、異常時処理、制約事項及びシーケンス図の項を、この順に設ける。コンポーネントが連携する処理がない場合は、本章を削除する。 -->
+<!-- 処理ごとに節を設け、コンポーネントが連携して行う処理を記載する。各節には、概要、前提条件、処理フロー、エラー処理、制約事項及びシーケンス図の項を、この順に設ける。コンポーネントが連携する処理がない場合は、本章を削除する。 -->
 
 ### 5.1 <処理の名称>
 
@@ -120,11 +120,11 @@ APIは、[表4](#table-4)による。
 
 <a id="figure-2"></a>図2−<処理の名称>処理フロー
 
-#### 5.1.4 異常時処理
+#### 5.1.4 エラー処理
 
-<!-- 例外が発生した場合の対応及び回復手順を記載する。該当しない場合は、本項を削除する。 [根拠：EV-017] -->
+<!-- エラーが発生した場合の対処及び回復手順を記載する。該当しない場合は、本項を削除する。 [根拠：EV-017] -->
 
-<例外が発生した場合の対応及び回復手順>
+<エラーが発生した場合の対処及び回復手順>
 
 #### 5.1.5 制約事項
 
@@ -252,43 +252,79 @@ APIは、[表4](#table-4)による。
 
 <!-- 該当しない場合は、本章を削除する。 -->
 
-### 10.1 異常処理方式
+### 10.1 エラー処理方式
 
-<!-- 異常及び例外を検出したときの処理、通知及び復帰の方式を記載する。 [根拠：EV-036] -->
+<!-- エラーを検出したときの処理、通知及び復帰の方式を記載する。 [根拠：EV-036] -->
 
-<異常及び例外を処理する方式>
+<エラーを処理する方式>
 
-### 10.2 例外一覧
+### 10.2 エラー一覧
 
-<!-- コンポーネントに共通する異常及び例外のコード、メッセージ、意味及び対策を記載する。APIごとのエラーは、API仕様書のエラー一覧に記載する。該当しない場合は、本節を削除する。 [根拠：EV-037] -->
+<!-- コンポーネントに共通するエラーのコード、メッセージ、意味及び対処を記載する。APIごとのエラーは、API仕様書のエラー一覧に記載する。該当しない場合は、本節を削除する。 [根拠：EV-037] -->
 
-例外は、[表10](#table-10)による。
+エラーは、[表10](#table-10)による。
 
-<a id="table-10"></a>表10−例外一覧
+<a id="table-10"></a>表10−エラー一覧
 
-| コード | メッセージ | 意味 | 対策 |
+| コード | メッセージ | 意味 | 対処 |
 | --- | --- | --- | --- |
-| <異常又は例外のコード> | <メッセージ> | <意味> | <対策> |
+| <エラーのコード> | <メッセージ> | <意味> | <対処> |
 
 ## 11 ログ
 
 <!-- ログを出力しない場合は、本章を削除する。 -->
 
-### 11.1 ログの出力
+### 11.1 ログの種類
 
-<!-- ログの種類ごとに、出力先、出力する内容及びレベルを記載する。 [根拠：EV-035] -->
+<!-- 出力するログの種類ごとに、目的、出力するコンポーネント、出力先及び保存期間を記載する。種類には、アプリケーションログ、アクセスログ、認証ログ、監査ログ、データベースのログなどがある。 [根拠：EV-038、EV-039] -->
 
-ログは、[表11](#table-11)による。
+ログの種類は、[表11](#table-11)による。
 
-<a id="table-11"></a>表11−ログ
+<a id="table-11"></a>表11−ログの種類
 
-| ログ | 出力先 | 出力する内容 | レベル |
-| --- | --- | --- | --- |
-| <ログの種類> | <ファイル、ログの収集サービスなどの出力先> | <出力する内容> | <出力するレベル> |
+| ログの種類 | 目的 | 出力するコンポーネント | 出力先 | 保存期間 |
+| --- | --- | --- | --- | --- |
+| <アプリケーションログ、アクセスログなど> | <障害の調査、利用状況の分析、監査などの目的> | <コンポーネントID> | <ファイル、ログの収集サービスなどの出力先> | <保存期間> |
 
-### 11.2 障害調査データの取得
+### 11.2 ログの項目
 
-<!-- 障害の調査に用いるトレースなどのデータの、格納から取得及び解析までの流れを記載する。該当しない場合は、本節を削除する。 [根拠：EV-038] -->
+<!-- 全てのログに共通して記録する項目、及びログの形式を記載する。発生日時、レベル、出力したコンポーネント及び発生箇所、利用者又は呼び出し元、事象の種類及び内容、並びに複数のコンポーネントにまたがる処理を関連付けるトレースIDを含める。ログの種類ごとに加える項目がある場合は、その項目も記載する。 [根拠：EV-040、EV-041] -->
+
+ログの形式は、<JSONなどの形式>とする。ログの項目は、[表12](#table-12)による。
+
+<a id="table-12"></a>表12−ログの項目
+
+| 項目 | 内容 | 形式 |
+| --- | --- | --- |
+| <発生日時、レベル、トレースIDなど> | <記録する内容> | <ISO 8601の日時などの形式> |
+
+### 11.3 ログレベル
+
+<!-- レベルごとに、出力する事象を記載する。試験環境、本番環境などの環境ごとに出力する最低のレベルも記載する。 [根拠：EV-042] -->
+
+ログレベルは、[表13](#table-13)による。<環境ごとに出力する最低のレベル>
+
+<a id="table-13"></a>表13−ログレベル
+
+| レベル | 出力する事象 |
+| --- | --- |
+| <FATAL、ERROR、WARN、INFO、DEBUGなどのレベル> | <そのレベルで出力する事象> |
+
+### 11.4 記録しない情報
+
+<!-- パスワード、アクセストークン、セッションの識別子、個人情報などの、ログに記録しない情報を記載する。記録する必要がある場合は、マスク、ハッシュ化などの処理の方法を記載する。 [根拠：EV-043] -->
+
+<ログに記録しない情報及び処理の方法>
+
+### 11.5 収集及び監視
+
+<!-- ログを収集、保管及び検索する方法、並びにログから検知して通知する事象、通知先及び通知の方法を記載する。該当しない場合は、本節を削除する。 [根拠：EV-044、EV-039] -->
+
+<ログの収集、保管及び検索の方法、並びに通知する事象、通知先及び通知の方法>
+
+### 11.6 障害調査データの取得
+
+<!-- クラッシュレポート、ダンプ、トレースなどの、障害の調査に用いるデータの、格納から取得及び解析までの流れを記載する。該当しない場合は、本節を削除する。 [根拠：EV-045] -->
 
 <障害調査データの格納から取得及び解析までの流れ>
 
@@ -298,13 +334,13 @@ APIは、[表4](#table-4)による。
 
 ### 12.1 障害時の振る舞い
 
-<!-- ソフトウェア、ハードウェア、ネットワークなどの障害時の振る舞い、復旧時間及びデータ復旧ポイントを記載する。 [根拠：EV-039] -->
+<!-- ソフトウェア、ハードウェア、ネットワークなどの障害時の振る舞い、復旧時間及びデータ復旧ポイントを記載する。 [根拠：EV-046] -->
 
 <障害時の振る舞い、復旧時間及びデータ復旧ポイント>
 
 ### 12.2 リカバリ方式
 
-<!-- エラーの発生から再起動までの処理の流れを記載する。該当しない場合は、本節を削除する。 [根拠：EV-040] -->
+<!-- エラーの発生から再起動までの処理の流れを記載する。該当しない場合は、本節を削除する。 [根拠：EV-047] -->
 
 <エラーの発生から再起動までの処理の流れ>
 
@@ -314,17 +350,17 @@ APIは、[表4](#table-4)による。
 
 ### 13.1 性能実現方式
 
-<!-- 要求される性能を実現する並行処理などの方式を記載する。 [根拠：EV-041] -->
+<!-- 要求される性能を実現する並行処理などの方式を記載する。 [根拠：EV-048] -->
 
 <要求される性能を実現する方式>
 
 ### 13.2 性能見積もり
 
-<!-- 性能を定量的に見積もる。最悪条件での性能を見積もり、根拠には、各処理要素の見積もりを記載する。 [根拠：EV-042、EV-043] -->
+<!-- 性能を定量的に見積もる。最悪条件での性能を見積もり、根拠には、各処理要素の見積もりを記載する。 [根拠：EV-049、EV-050] -->
 
-性能見積もりは、[表12](#table-12)による。
+性能見積もりは、[表14](#table-14)による。
 
-<a id="table-12"></a>表12−性能見積もり
+<a id="table-14"></a>表14−性能見積もり
 
 | 対象 | 必要な性能 | 対象条件及び処理シーケンス | 見積もり | 根拠 |
 | --- | --- | --- | --- | --- |
@@ -332,13 +368,47 @@ APIは、[表4](#table-4)による。
 
 ## 14 多言語対応
 
-<!-- 複数の言語に対応する方式を記載する。該当しない場合は、本章を削除する。 [根拠：EV-044] -->
+<!-- 複数の言語又は地域に対応する方式を記載する。複数の言語又は地域に対応しない場合は、本章を削除する。 [根拠：EV-051] -->
 
-<複数の言語に対応する方式>
+### 14.1 対応する言語
+
+<!-- 対応する言語ごとに、言語タグ及び翻訳する対象を記載する。既定の言語は、翻訳がない場合にも使う言語として記載する。 [根拠：EV-052] -->
+
+対応する言語は、[表15](#table-15)による。既定の言語は、<既定の言語>とする。
+
+<a id="table-15"></a>表15−対応する言語
+
+| 言語 | 言語タグ | 翻訳する対象 |
+| --- | --- | --- |
+| <日本語、英語などの言語> | <ja、en-USなどの言語タグ> | <画面、メッセージ、メール、帳票などの対象> |
+
+### 14.2 言語の選択
+
+<!-- 表示する言語を決める方法及び優先順位を記載する。端末又はブラウザーの言語の設定、HTTPのAccept-Language、利用者が選んだ言語などから決める。利用者が言語を切り替えられるかどうかも記載する。 [根拠：EV-053] -->
+
+<表示する言語を決める方法及び優先順位>
+
+### 14.3 翻訳する文字列の管理
+
+<!-- 画面、メッセージなどの翻訳する文字列を、ソースコードから分離して管理する方法及び形式を記載する。マスターデータなどのデータを言語ごとに持つ場合は、その持ち方も記載する。 [根拠：EV-054] -->
+
+<翻訳する文字列を管理する方法及び形式>
+
+### 14.4 書式
+
+<!-- 日付、時刻、数値、通貨、並び順などの、言語又は地域によって変わる書式を扱う方法を記載する。複数のタイムゾーンを扱う場合は、日時を保存するときのタイムゾーン、及び表示するときの変換方法も記載する。 [根拠：EV-055] -->
+
+<言語又は地域によって変わる書式を扱う方法>
+
+### 14.5 文字
+
+<!-- 文字コード、及び右から左に書く言語などの文字の扱いを記載する。該当しない場合は、本節を削除する。 [根拠：EV-056] -->
+
+<文字コード及び文字の扱い>
 
 ## 15 ソフトウェアの更新
 
-<!-- リリース後のソフトウェアの更新方式を記載する。該当しない場合は、本章を削除する。 [根拠：EV-045] -->
+<!-- リリース後のソフトウェアの更新方式を記載する。該当しない場合は、本章を削除する。 [根拠：EV-057] -->
 
 <リリース後のソフトウェアの更新方式>
 
@@ -394,14 +464,26 @@ APIは、[表4](#table-4)による。
 | EV-035 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.4 3 B | 結合テストでは、データベースやファイルへの入出力、ログ出力、暗号化／復号化、同時アクセス・排他制御など、業務目線だけでなくシステム目線の観点についても網羅されているかチェックします。 |
 | EV-036 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW105） | ・信頼性要求／- システムの異常処理方式／- システムの異常動作モードからの復帰手順や復帰方式 |
 | EV-037 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
-| EV-038 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
-| EV-039 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.3 3 A | システム方式設計書／情報システムがユーザ数、データ量、リクエスト数、レスポンス等の性能要件やソフトウェア、ハードウェア、ネットワーク等の障害時の振る舞い、復旧時間、データ復旧ポイント等の可用性要件といった非機能要件を満たしていることを確認する。 |
-| EV-040 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ |
-| EV-041 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・性能実現方式：要求される機器性能を実現する並行処理制御 |
-| EV-042 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
-| EV-043 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。／正確で、最悪条件での性能を見積もるようにする。 |
-| EV-044 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・他国語対応：複数の外国語に対応するための変化方式 |
-| EV-045 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式 |
+| EV-038 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第9章 参考9-1 | 取得するログの例／ログの種類　説明／アクセスログ　Web サーバ等へのアクセスログ／アプリケーションログ　アプリケーションが出力するログ／API ログ　公開 API へのアクセスログ／DB ログ　データベースが出力するログ／ID 管理ログ／認証ログ　ID 管理や認証に関するログ |
+| EV-039 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第9章 参考9-1 | 運用設計時にこれらのデータ取得要否について十分検討するとともに、運用業務の中でも取得したデータ内容を確認しながら取得対象や取得方法（取得タイミング、保管期限等）を適宜見直してください。 |
+| EV-040 | [Logging - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) Event attributes | Each log entry needs to include sufficient information for the intended subsequent monitoring and analysis.／The application logs must record "when, where, who and what" for each event. |
+| EV-041 | [Logs Data Model \| OpenTelemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) Log and Event Record Definition | Timestamp／ObservedTimestamp／TraceId／SpanId／TraceFlags／SeverityText／SeverityNumber／Body／Resource／InstrumentationScope／Attributes／EventName |
+| EV-042 | [Logs Data Model \| OpenTelemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) Field: SeverityNumber | TRACE　A fine-grained debugging event. Typically disabled in default configurations.／DEBUG　A debugging event.／INFO　An informational event. Indicates that an event happened.／WARN　A warning event. Not an error but is likely more important than an informational event.／ERROR　An error event. Something went wrong.／FATAL　A fatal error such as application or system crash. |
+| EV-043 | [Logging - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) Data to exclude | The following should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted:／Session identification values (consider replacing with a hashed value if needed to track session specific events)／Access tokens／Sensitive personal data and some forms of personally identifiable information (PII) e.g. health, government identifiers, vulnerable people／Authentication passwords |
+| EV-044 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第9章 参考9-1 | そして、これらのデータを適切に取得することで、情報システムの稼働状況を的確に把握し、問題発生時に原因究明を効率的に行えるようになります。 |
+| EV-045 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
+| EV-046 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.3 3 A | システム方式設計書／情報システムがユーザ数、データ量、リクエスト数、レスポンス等の性能要件やソフトウェア、ハードウェア、ネットワーク等の障害時の振る舞い、復旧時間、データ復旧ポイント等の可用性要件といった非機能要件を満たしていることを確認する。 |
+| EV-047 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ |
+| EV-048 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・性能実現方式：要求される機器性能を実現する並行処理制御 |
+| EV-049 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
+| EV-050 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。／正確で、最悪条件での性能を見積もるようにする。 |
+| EV-051 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・他国語対応：複数の外国語に対応するための変化方式 |
+| EV-052 | [アプリをローカライズする \| App architecture \| Android Developers](https://developer.android.com/guide/topics/resources/localization?hl=ja) | ロケール固有のテキストを提供していないロケールでアプリが実行されると、res/values/strings.xml からデフォルトの文字列が読み込まれます。 |
+| EV-053 | [Accept-Language ヘッダー - HTTP \| MDN](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Accept-Language) | HTTP の Accept-Language リクエストヘッダーは、クライアントがどの言語を理解できるか、どの種類のロケールが推奨されるかを示します。 |
+| EV-054 | [Localization vs. Internationalization](https://www.w3.org/International/questions/qa-i18n.en.html) Internationalization | Separating localizable elements from source code or content, such that localized alternatives can be loaded or selected based on the user's international preferences as needed. |
+| EV-055 | [Localization vs. Internationalization](https://www.w3.org/International/questions/qa-i18n.en.html) Internationalization | Enabling code to support local, regional, language, or culturally related preferences. Typically this involves incorporating predefined localization data and features derived from existing libraries or user preferences. Examples include date and time formats, local calendars, number formats and numeral systems, sorting and presentation of lists, handling of personal names and forms of address, etc. |
+| EV-056 | [Localization vs. Internationalization](https://www.w3.org/International/questions/qa-i18n.en.html) Internationalization | This includes such things as enabling the use of Unicode, or ensuring the proper handling of legacy character encodings where appropriate／For example, adding markup in your DTD to support bidirectional text, or for identifying language. |
+| EV-057 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式 |
 -->
 
 ## 変更履歴
