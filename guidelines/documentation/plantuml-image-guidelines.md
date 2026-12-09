@@ -14,7 +14,7 @@
 
 PlantUMLを正本として扱う。図を変更する場合は、PlantUMLを修正して画像を再生成する。生成した画像は直接編集しない。
 
-PlantUMLは、構文に誤りがある図についてもエラーの内容を描いた画像を出力するため、[6.3 構文の検査](#63-構文の検査)の方法で検査してから変換する。
+PlantUMLは、構文に誤りがある図についてもエラーの内容を描いた画像を出力するため、6.3 構文の検査の方法で検査してから変換する。
 
 PNGは、PlantUMLで直接生成せず、PlantUMLで生成したSVGから変換する。PlantUMLのPNG出力は、Javaの描画処理で描かれ、SVGとは別の描画結果になる。
 
@@ -28,9 +28,9 @@ docker compose -f docker/compose.yaml build plantuml
 
 ## 4 ファイルの配置
 
-ファイルの配置を[表1](#table-1)に示す。
+ファイルの配置を表1に示す。
 
-<a id="table-1"></a>表1−ファイルの配置
+表1−ファイルの配置
 
 | パス | 内容 |
 | --- | --- |
@@ -66,9 +66,9 @@ API --> 利用者 : 受付番号を返す
 ./dev-rules/docker/plantuml/run.sh --check-before-run --charset UTF-8 --svg --output-dir ../images "docs/diagrams/*.puml"
 ```
 
-`plantuml`のパラメーターを[表2](#table-2)に示す。
+`plantuml`のパラメーターを表2に示す。
 
-<a id="table-2"></a>表2−変換コマンドのパラメーター
+表2−変換コマンドのパラメーター
 
 | パラメーター | 指定値と説明 |
 | --- | --- |
@@ -80,7 +80,7 @@ API --> 利用者 : 受付番号を返す
 
 ### 6.2 PNGへの変換
 
-[6.1 SVGへの変換](#61-svgへの変換)で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。事前に同ガイドラインの手順で`svg`サービスのイメージを作成する。
+6.1 SVGへの変換で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。事前に同ガイドラインの手順で`svg`サービスのイメージを作成する。
 
 ```shell
 ./dev-rules/docker/svg/run.sh --input-file docs/images/order-sequence.svg --output-file docs/images/order-sequence.png
@@ -98,9 +98,9 @@ API --> 利用者 : 受付番号を返す
 
 ## 7 確認
 
-変換後に、[表3](#table-3)の項目を確認する。
+変換後に、表3の項目を確認する。
 
-<a id="table-3"></a>表3−確認項目
+表3−確認項目
 
 | 項目 | 確認方法 |
 | --- | --- |

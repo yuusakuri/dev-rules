@@ -94,7 +94,7 @@ remのpx換算は`1rem = 16px`として併記する。`html`要素の`font-size`
 
 色相パレットにはLightとDarkの12段階があり、それぞれにAlphaがある。各段階はテーマが変わっても同じ用途を保ち、値はRadix Colorsに合わせる。
 
-各色段階はRadix Colorsが想定する代表的な用途を次のとおり示す。共有セマンティック色とカラーバリアントでは、[3.4 セマンティック色](#34-セマンティック色)および[3.5 カラーバリアント](#35-カラーバリアント)で定める対応を使用する。
+各色段階はRadix Colorsが想定する代表的な用途を次のとおり示す。共有セマンティック色とカラーバリアントでは、3.4 セマンティック色および3.5 カラーバリアントで定める対応を使用する。
 
 | 通常段階 | アルファ段階 | 使用箇所 |
 | -------- | ------------ | -------- |
@@ -598,7 +598,7 @@ Black AlphaとWhite Alphaは次の不透明度尺度とする。
 
 | 本書の章 | 参考文献 |
 | --- | --- |
-| 2. トークン体系<br>11. 動き | [Tokens \| Panda CSS - Panda CSS](https://panda-css.com/docs/theming/tokens) |
+| 2. トークン体系、11. 動き | [Tokens \| Panda CSS - Panda CSS](https://panda-css.com/docs/theming/tokens) |
 | 2. トークン体系 | [Theming \| Park UI](https://park-ui.com/docs/theming) |
 | 3. 色 | [Theming \| Park UI](https://park-ui.com/docs/theming) |
 | 3. 色 | [Scales – Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/scales) |
@@ -610,7 +610,7 @@ Black AlphaとWhite Alphaは次の不透明度尺度とする。
 | 3. 色 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) |
 | 3. 色 | [Understanding Success Criterion 1.4.3: Contrast (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) |
 | 3. 色 | [Understanding Success Criterion 1.4.11: Non-text Contrast \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) |
-| 4. レイアウト<br>5. 文字<br>6. 角丸<br>11. 動き | [Theme \| Panda CSS - Panda CSS](https://panda-css.com/docs/customization/theme) |
+| 4. レイアウト、5. 文字、6. 角丸、11. 動き | [Theme \| Panda CSS - Panda CSS](https://panda-css.com/docs/customization/theme) |
 | 4. レイアウト | [panda/packages/preset-panda/src/aspect-ratios.ts at main · chakra-ui/panda · GitHub](https://github.com/chakra-ui/panda/blob/main/packages/preset-panda/src/aspect-ratios.ts) |
 | 5. 文字 | [park-ui/packages/preset/src/theme/text-styles.ts at main · chakra-ui/park-ui · GitHub](https://github.com/chakra-ui/park-ui/blob/main/packages/preset/src/theme/text-styles.ts) |
 | 7. 影 | [park-ui/packages/preset/src/theme/tokens/shadows.ts at main · chakra-ui/park-ui · GitHub](https://github.com/chakra-ui/park-ui/blob/main/packages/preset/src/theme/tokens/shadows.ts) |

@@ -2,7 +2,7 @@
 
 # テストケース仕様書 <テスト対象の名称>
 
-<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md#6-テストケース仕様書) -->
+<!-- 作成方法：[テスト文書作成ガイドライン](../../guidelines/documentation/test-documentation-guidelines.md) -->
 <!-- 本書にはテストケースの仕様だけを記載し、テスト結果、実行日、実行者などの実行の結果はテスト結果記録に記録する。 [根拠：EV-001] -->
 
 | 項目 | 内容 |
@@ -27,7 +27,7 @@
 
 次に掲げる上位文書は、本書に引用されることによって、その一部又は全部が本書の要求事項を構成している。
 
-<a id="table-1"></a>表1−上位文書
+表1−上位文書
 
 | 文書番号 | 名称 |
 | --- | --- |
@@ -35,9 +35,9 @@
 
 ### 1.4 用語及び定義
 
-本書で用いる主な用語及び定義は、[表2](#table-2)による。
+本書で用いる主な用語及び定義は、表2による。
 
-<a id="table-2"></a>表2−用語及び定義
+表2−用語及び定義
 
 | 用語 | 定義 |
 | --- | --- |
@@ -47,9 +47,9 @@
 
 <!-- テストモデルとカバレッジ基準とから、カバレッジアイテムを識別する。例えば、同値パーティション、境界値、デシジョンテーブルの実行可能な列、有効な遷移など。 [根拠：EV-006、EV-007、EV-008、EV-009、EV-010] -->
 
-カバレッジアイテムは、[表3](#table-3)による。
+カバレッジアイテムは、表3による。
 
-<a id="table-3"></a>表3−カバレッジアイテム
+表3−カバレッジアイテム
 
 | カバレッジアイテムID | テストモデルID | カバレッジアイテム |
 | --- | --- | --- |
@@ -61,9 +61,9 @@
 
 <!-- 機能、画面、入力項目などの要素が多く煩雑になる場合は、テストケースIDの後に大項目（画面又は機能）、中項目（“する”を省略したテスト目的）及び小項目（テスト条件。省略可）の列を加えてもよい。 [根拠：EV-013] -->
 
-テストケースは、[表4](#table-4)による。
+テストケースは、表4による。
 
-<a id="table-4"></a>表4−テストケース
+表4−テストケース
 
 | テストケースID | 目的 | 優先度 | 要求ID | カバレッジアイテムID | 事前条件 | 入力 | 操作 | 期待結果 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,9 +73,9 @@
 
 <!-- テストケースを実行する順序と、開始前の準備及び終了後の後始末を記載する。テストケースを単独で実行できる場合は、“各テストケースを単独で実行する。”と記載する。 [根拠：EV-021] -->
 
-テストプロシジャーは、[表5](#table-5)による。
+テストプロシジャーは、表5による。
 
-<a id="table-5"></a>表5−テストプロシジャー
+表5−テストプロシジャー
 
 | 項目 | 内容 |
 | --- | --- |
@@ -102,7 +102,7 @@
 | --- | --- | --- |
 | EV-001 | [テストケースの書き方を項目別に解説！【作成例・テンプレート付き】\| Qbook](https://www.qbook.jp/column/1794.html) 1 | なお、テスト文書には上記項目のほかに「結果判定」「実行日」「実行者」といった結果情報も記載することが一般的です。これらは「テストログ」と呼ばれますが、本記事ではテストケースとは別のものとして扱います。 |
 | EV-002 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 5.2 | 5.2 Common information elements／5.2.1 Unique identifier／5.2.2 Issuing organization／5.2.3 Approval authority／5.2.4 Change history／5.2.5 Status／5.2.6 Introduction／5.2.7 Scope／5.2.8 References／5.2.9 Glossary |
-| EV-003 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md#72-文書情報) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
+| EV-003 | [技術文書作成ガイドライン](../../guidelines/documentation/technical-document-guidelines.md) 7.2 | ステータス（例えば、原案、承認済み、廃止） |
 | EV-004 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.3 | 8.3 Test case specification／8.3.2 Test coverage items／8.3.3 Test cases |
 | EV-005 | [ISO/IEC/IEEE 29119-3:2021 - Software and systems engineering — Software testing — Part 3: Test documentation](https://www.iso.org/standard/79429.html) 目次 8.4 | 8.4 Test procedure specification／8.4.3 Objective／8.4.4 Priority／8.4.5 Start up／8.4.6 Ordered test cases／8.4.7 Relationship to other procedures／8.4.8 Stop and wrap up |
 | EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | この活動には、多くの場合、テストケースの入力を指定するためのガイドとして機能するカバレッジアイテムの識別が含まれる。 |
@@ -127,4 +127,4 @@
 
 | 版 | 日付 | 変更内容 |
 | --- | --- | --- |
-| <版> | <YYYY-MM-DD> | <該当する章番号及び要点> |
+| <版> | `<YYYY-MM-DD>` | <該当する章番号及び要点> |

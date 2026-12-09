@@ -40,9 +40,9 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 
 モノレポでは、ルートに`pnpm-workspace.yaml`を置き、workspace間の依存関係を`workspace:`プロトコルで指定する。
 
-パッケージの操作には、[表1](#table-1)のコマンドを使用する。
+パッケージの操作には、表1のコマンドを使用する。
 
-<a id="table-1"></a>表1−パッケージの操作に使用するコマンド
+表1−パッケージの操作に使用するコマンド
 
 | 操作 | コマンド |
 | --- | --- |
@@ -56,9 +56,9 @@ pnpmのバージョンは、`package.json`の`devEngines.packageManager`で指�
 
 ## 3 フォルダー構成
 
-フォルダー構成は、[表2](#table-2)による。
+フォルダー構成は、表2による。
 
-<a id="table-2"></a>表2−フォルダー構成
+表2−フォルダー構成
 
 | パス | 例 | 説明 |
 | --- | --- | --- |
@@ -80,9 +80,9 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 
 モノレポでは、ルートの`package.json`に`verify`スクリプトを定義し、表の検証を対象となるすべてのworkspaceで実行する。
 
-検証は、[表3](#table-3)による。
+検証は、表3による。
 
-<a id="table-3"></a>表3−検証
+表3−検証
 
 | 検証 | 目的 | 対象 | ツール |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 1章<br>5章 | [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) | TypeScriptのスタイルガイドを示す。 |
+| 1章、5章 | [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) | TypeScriptのスタイルガイドを示す。 |
 | 5章 | [strict](https://www.typescriptlang.org/tsconfig/strict.html) | `strict`が有効にする型検査を示す。 |
 | 5章 | [Linting with Type Information](https://typescript-eslint.io/getting-started/typed-linting/) | 型情報を使用するlintの設定方法を示す。 |
 | 5章 | [max-depth](https://eslint.org/docs/latest/rules/max-depth) | ESLintが数えるブロックのネスト深度を示す。 |
@@ -110,7 +110,7 @@ ESLintは`eslint . --max-warnings 0`で実行し、警告を残さない。
 | 2章 | [package.json \| npm Docs](https://docs.npmjs.com/cli/v11/configuring-npm/package-json) | npmが`devEngines`を確認するコマンド及び動作を定義する。 |
 | 2章 | [Git との連携 \| pnpm](https://pnpm.io/ja/git) | `pnpm-lock.yaml`のコミットを推奨する。 |
 | 2章 | [pnpm install \| pnpm](https://pnpm.io/ja/cli/install) | `pnpm install`及び`--frozen-lockfile`を定義する。 |
-| 2章 | [pnpm add <pkg> \| pnpm](https://pnpm.io/ja/cli/add) | `pnpm add`を定義する。 |
+| 2章 | [pnpm add `<pkg>` \| pnpm](https://pnpm.io/ja/cli/add) | `pnpm add`を定義する。 |
 | 2章 | [pnpm remove \| pnpm](https://pnpm.io/ja/cli/remove) | `pnpm remove`を定義する。 |
 | 2章 | [pnpm run \| pnpm](https://pnpm.io/ja/cli/run) | `pnpm run`を定義する。 |
 | 2章 | [pnx \| pnpm](https://pnpm.io/cli/dlx) | `pnpm dlx`を定義する。 |

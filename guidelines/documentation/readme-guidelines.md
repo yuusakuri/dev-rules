@@ -28,9 +28,9 @@ READMEを読んだ人が、そのプロジェクトが何をするものか、�
 
 順序と役割は、どちらの言語でも変えない。
 
-見出しの構成は、[表1](#table-1)による。
+見出しの構成は、表1による。
 
-<a id="table-1"></a>表1−見出しの構成
+表1−見出しの構成
 
 | 英語見出し | 日本語見出し | 記載 | 内容 |
 | --- | --- | --- | --- |
@@ -70,11 +70,11 @@ READMEを新しく作るときは、[oss-repo-template](https://github.com/yuusa
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 2章 | [リポジトリの README ファイルについて - GitHub Docs](https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | READMEに記載する情報を説明する。 |
-| 3章<br>5章 | [Standard Readme — Specification](https://github.com/RichardLitt/standard-readme/blob/main/spec.md) | READMEの見出しの規定を示す。 |
-| 3章<br>4章 | [READMEs - Google Style Guides](https://google.github.io/styleguide/docguide/READMEs.html) | READMEの構成例を示す。 |
-| 2章<br>4章 | [Documentation Best Practices - Google Style Guides](https://google.github.io/styleguide/docguide/best_practices.html) | READMEの簡潔な書き方を説明する。 |
+| 3章、5章 | [Standard Readme — Specification](https://github.com/RichardLitt/standard-readme/blob/main/spec.md) | READMEの見出しの規定を示す。 |
+| 3章、4章 | [READMEs - Google Style Guides](https://google.github.io/styleguide/docguide/READMEs.html) | READMEの構成例を示す。 |
+| 2章、4章 | [Documentation Best Practices - Google Style Guides](https://google.github.io/styleguide/docguide/best_practices.html) | READMEの簡潔な書き方を説明する。 |
 | 4章 | [リポジトリコントリビューターのためのガイドラインを定める - GitHub Docs](https://docs.github.com/ja/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors) | 貢献の手順を専用ファイルで管理する方法を説明する。 |
 | 4章 | [リポジトリのライセンス - GitHub Docs](https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) | ライセンスファイルの配置を示す。 |
-| 2章<br>3章 | [Best-README-Template](https://github.com/othneildrew/Best-README-Template/blob/main/README.md) | READMEの書き方を示す。 |
+| 2章、3章 | [Best-README-Template](https://github.com/othneildrew/Best-README-Template/blob/main/README.md) | READMEの書き方を示す。 |
 | 3章 | [Awesome README](https://github.com/matiassingers/awesome-readme) | スクリーンショットやGIFを使ったREADMEの実例を紹介する。 |
-| 2章<br>3章 | [Zalando's README Template](https://github.com/zalando/zalando-howto-open-source/blob/master/READMEtemplate.md) | READMEのテンプレート（アーカイブ済み）。 |
+| 2章、3章 | [Zalando's README Template](https://github.com/zalando/zalando-howto-open-source/blob/master/READMEtemplate.md) | READMEのテンプレート（アーカイブ済み）。 |
