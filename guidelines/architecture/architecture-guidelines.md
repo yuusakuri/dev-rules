@@ -116,7 +116,7 @@ d) 処理を速くする。索引を追加する、アルゴリズムを変更�
 
 ### 3.2 決定をADRに記録する
 
-構成に関する決定は、[ADRテンプレート](../../templates/documentation/architecture-decision-record.md)を使い、1件の決定を1件のADRに記録する。ADRには、次の事項を記載する。
+構成に関する決定は、[ADR作成ガイドライン](../documentation/architecture-decision-record-guidelines.md)に従い、1件の決定を1件のADRに記録する。ADRには、次の事項を記載する。
 
 - 決定に関係する利害関係者及び関心事
 

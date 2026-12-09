@@ -10,7 +10,6 @@
 | 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
 | 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインターフェースの特性を示すテンプレート。<!-- EV-005、EV-006 --> |
-| 設計 | [ADR](documentation/architecture-decision-record.md) | 構成に関する一つの決定について、背景、選択肢、決定及び結果を記録するテンプレート。 |
 | 設計 | [UI仕様書](documentation/ui-specification.md) | 製品全体に共通する画面一覧、画面遷移及び画面の共通ルールを記載するテンプレート。<!-- EV-007、EV-008、EV-009 --> |
 | 設計 | [画面設計書](documentation/screen-design-document.md) | 画面ごとのレイアウト、入出力項目及び画面上の動作を記載するテンプレート。<!-- EV-010、EV-011、EV-012 --> |
 | 設計 | [API仕様書](documentation/api-specification.md) | APIの全体、操作の一覧、操作ごとの入出力及びエラーを記載し、契約ファイルを補足するテンプレート。<!-- EV-013 --> |
