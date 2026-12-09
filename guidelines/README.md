@@ -39,6 +39,7 @@
 | 文書 | [API仕様書作成ガイドライン](documentation/api-specification-guidelines.md) | API仕様書の作成方法を示し、設計者、実装者、利用者及びテスト担当者の間で拘束力をもつ契約としてAPIを記述するためのガイドライン。 | 技術文書作成ガイドライン<!-- EV-003 --> |
 | 文書 | [ソフトウェアアーキテクチャ設計書作成ガイドライン](documentation/software-architecture-design-guidelines.md) | ソフトウェアアーキテクチャ設計書の作成方法を示し、要件の実現方法を、詳細設計及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-004 --> |
 | 文書 | [ソフトウェア詳細設計書作成ガイドライン](documentation/software-detailed-design-guidelines.md) | ソフトウェア詳細設計書の作成方法を示し、コンポーネントの実現方法を、実装及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-005 --> |
+| 文書 | [ADR作成ガイドライン](documentation/architecture-decision-record-guidelines.md) | アーキテクチャ決定レコード（ADR）の作成方法を定めるガイドライン。MADR 4.0.0を上位文書とする。 | なし |
 
 ## 適用手順
 
