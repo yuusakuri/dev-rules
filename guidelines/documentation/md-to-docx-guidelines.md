@@ -69,7 +69,11 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 | PDFに含まれる図 | [PDFからの画像抽出ガイドライン](pdf-image-extraction-guidelines.md) |
 | Webページに含まれる図 | [Webページからの画像取得ガイドライン](web-image-guidelines.md) |
 
-SVGなどのベクター画像は、PNGに変換してからDOCXに埋め込む。Markdownから参照したSVGは、変換ツールがエラーにする。
+最終成果物がDOCXの場合は、PlantUMLなどで作成したUML図をSVGとして出力し、文書に埋め込む。SVGを使うと、図を拡大しても線や文字の輪郭を保てる。
+
+Geminiなどの対話型AIでも、図をSVGとして作成できる。
+
+変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。DOCXを最終成果物とする場合は、生成したDOCXをWordで開き、該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
 
 図をドキュメントの幅に収める場合は、表示サイズを調整する。画像の解像度を下げてはならない。
 
