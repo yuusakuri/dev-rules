@@ -213,11 +213,11 @@
 
 <!-- 処理ごとに、構成要素間の相互作用を時系列に示すシーケンス図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。 [根拠：EV-016] -->
 
-<処理の名称>のシーケンス図は、[図2](#figure-2)による。
+<処理の名称>シーケンス図は、[図2](#figure-2)による。
 
 ![<シーケンス図の代替テキスト>](<シーケンス図の画像のパス>)
 
-<a id="figure-2"></a>図2−<処理の名称>のシーケンス図
+<a id="figure-2"></a>図2−<処理の名称>シーケンス図
 
 ### 10.2 インターフェース詳細
 

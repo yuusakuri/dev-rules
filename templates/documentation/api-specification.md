@@ -53,13 +53,13 @@ API全体に共通する事項は、[表2](#table-2)による。
 | 認証方式 | <APIキー、OAuthなどの認証方式> |
 | 利用制限 | <呼び出しの回数、データの大きさなどの上限、及び上限を超えた場合の応答> |
 | バージョン | <APIのバージョン> |
-| 問い合わせ窓口 | <問い合わせ窓口のメールアドレス、URLなど> |
+| 問い合わせ窓口 | <問い合わせ窓口のメールアドレス、URLなど、及び問い合わせ時に示すリクエストIDなどの情報><!-- EV-001 --> |
 | 利用規約 | <利用規約、ライセンスなどへのリンク> |
 | データ更新頻度 | <提供するデータを更新する頻度> |
 
 ## 3 操作の一覧
 
-<!-- 出力／入力の識別には、関連するプログラム又はシステムとやりとりされる情報の方向を、出力又は入力で記載する。 [根拠：EV-001] -->
+<!-- 出力／入力の識別には、関連するプログラム又はシステムとやりとりされる情報の方向を、出力又は入力で記載する。本APIから呼び出し元へ送るWebhookなどの通知も、出力の操作として記載する。 [根拠：EV-002、EV-003] -->
 
 操作の一覧は、[表3](#table-3)による。
 
@@ -71,7 +71,7 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 ## 4 処理説明
 
-<!-- 処理ごとに項を設け、APIを用いたデータのやりとりの方式について、その概要を記載する。複数の操作を決められた順に呼び出す処理は、呼び出し元、本API及び外部システムの間で操作を呼び出す順序を示すシーケンス図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。該当する処理がない場合は、本章を削除する。 [根拠：EV-002、EV-003、EV-004、EV-005、EV-006、EV-007、EV-008] -->
+<!-- 処理ごとに項を設け、APIを用いたデータのやりとりの方式について、その概要を記載する。複数の操作を決められた順に呼び出す処理は、呼び出し元、本API及び外部システムの間で操作を呼び出す順序を示すシーケンス図を、[Mermaid図の画像変換ガイドライン](../../guidelines/documentation/mermaid-image-guidelines.md)又は[PlantUML図の画像変換ガイドライン](../../guidelines/documentation/plantuml-image-guidelines.md)によって作成する。該当する処理がない場合は、本章を削除する。 [根拠：EV-004、EV-005、EV-006、EV-007、EV-008、EV-009、EV-010] -->
 
 ### 4.1 <処理の名称>
 
@@ -84,82 +84,95 @@ API全体に共通する事項は、[表2](#table-2)による。
 | 事前条件 | <当該処理の事前処理の概要> |
 | 本処理 | <主処理の概要。データのやりとりに必要な手順及び内容を明確にする。> |
 | 終了条件 | <当該処理の終了処理の概要> |
-| 例外条件 | <例外が発生した場合の対応、回復手順などの概要> |
+| 例外条件 | <例外が発生した場合の対応、回復手順などの概要。タイムアウトなどで結果が不明な場合の、照会、取り消しなどの対処を含める。><!-- EV-011 --> |
 
-<処理の名称>のシーケンス図は、[図1](#figure-1)による。
+<処理の名称>シーケンス図は、[図1](#figure-1)による。
 
 ![<シーケンス図の代替テキスト>](<シーケンス図の画像のパス>)
 
-<a id="figure-1"></a>図1−<処理の名称>のシーケンス図
+<a id="figure-1"></a>図1−<処理の名称>シーケンス図
 
-## 5 操作
+## 5 状態遷移
+
+<!-- 操作又は事象によって状態が変わるデータがある場合に、操作又は事象ごとに、実施前の状態、実施後の状態及び呼び出し元へ送る通知を記載する。該当しない場合は、本章を削除する。 [根拠：EV-012] -->
+
+状態遷移は、[表5](#table-5)による。
+
+<a id="table-5"></a>表5−状態遷移
+
+| 操作又は事象 | 実施前の状態 | 実施後の状態 | 通知 |
+| --- | --- | --- | --- |
+| <操作のID、又は有効期限の超過などの事象> | <状態又は“−”> | <状態> | <呼び出し元へ送る通知又は“−”> |
+
+## 6 操作
 
 <!-- 操作ごとに項を設ける。操作が多い場合は、機能のまとまりごとに本章を別の文書に分け、ここからリンクしてもよい。 -->
 
-### 5.1 <操作のID> <操作の名称>
+### 6.1 <操作のID> <操作の名称>
 
-<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-009] -->
+<!-- エラーには、エラーの一覧の識別子及びこの操作でエラーが発生する条件を記載する。並行性には、スレッドセーフ、再入可能又は非同期シグナル安全であるか、同期か非同期か、及び割り込み処理から呼び出せるかを記載する。 [根拠：EV-013] -->
 
-<操作の名称>は、[表5](#table-5)による。
+<操作の名称>は、[表6](#table-6)による。
 
-<a id="table-5"></a>表5−<操作の名称>
+<a id="table-6"></a>表6−<操作の名称>
 
 | 項目 | 内容 |
 | --- | --- |
 | 構文 | <関数の宣言、HTTPメソッドとパスなどの呼び出しの形式、及び利用に必要なヘッダーファイル、ライブラリなど> |
 | 説明 | <操作が提供する機能> |
-| 入力 | [表6](#table-6) |
-| 出力 | [表7](#table-7)、<API全体のデータ形式と異なる場合は、応答の形式> |
+| 入力 | [表7](#table-7) |
+| 出力 | [表8](#table-8)、<API全体のデータ形式と異なる場合は、応答の形式> |
 | エラー | <エラーの識別子及び発生条件> |
 | 事前条件 | <呼び出す前に成り立っている必要がある条件> |
 | 事後条件 | <呼び出しの後に成り立つ条件及び副作用> |
 | 必要な権限 | <権限又は“−”> |
 | 並行性 | <並行して呼び出す場合の性質> |
 | 処理タイミング | <データの送り出し又は受け取りが実行される処理タイミング（周期、頻度、順序、応答時間など）> |
+| タイムアウト | <呼び出し側が設定するタイムアウトの推奨値、及びタイムアウトした場合の対処><!-- EV-014 --> |
 | データ量 | <処理1回当たりに取り扱うデータ量> |
 | 使用例 | <呼び出しのコード、又は要求及び応答の例> |
 
-#### 5.1.1 入力
+#### 6.1.1 入力
 
-<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-010] -->
+<!-- 入力と出力とを兼ねる引数は、入力及び出力の両方に記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、本表を設けず、その定義へのリンクとする。 [根拠：EV-015] -->
 
-入力のデータ項目は、[表6](#table-6)による。
+入力のデータ項目は、[表7](#table-7)による。
 
-<a id="table-6"></a>表6−<操作の名称>の入力
-
-| 項目名 | 識別子 | 位置 | 階層レベル | 項目説明 | 必須 | 型 | 桁数 | 繰り返し数 | 既定値 | 値域 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <項目名> | <フィールド名、引数名など> | <クエリ、パス、ヘッダー、クッキー、本文など> | <階層レベル> | <当該APIでの使い方及び意味> | <必須、任意又は条件付きで必須（その条件）> | <データ型> | <桁数又はバイト数、及び可変長データか固定長データかの区別> | <繰り返し回数> | <既定値又は“−”> | <範囲、列挙する値、形式、単位及びnullを許すかどうか> |
-
-#### 5.1.2 出力
-
-出力のデータ項目は、[表7](#table-7)による。
-
-<a id="table-7"></a>表7−<操作の名称>の出力
+<a id="table-7"></a>表7−<操作の名称>の入力
 
 | 項目名 | 識別子 | 位置 | 階層レベル | 項目説明 | 必須 | 型 | 桁数 | 繰り返し数 | 既定値 | 値域 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <項目名> | <フィールド名、引数名など> | <クエリ、パス、ヘッダー、クッキー、本文など> | <階層レベル> | <当該APIでの使い方及び意味> | <必須、任意又は条件付きで必須（その条件）> | <データ型> | <桁数又はバイト数、及び可変長データか固定長データかの区別> | <繰り返し回数> | <既定値又は“−”> | <範囲、列挙する値、形式、単位及びnullを許すかどうか> |
 
-## 6 エラーの一覧
+#### 6.1.2 出力
 
-<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-011、EV-002] -->
+出力のデータ項目は、[表8](#table-8)による。
 
-エラーの一覧は、[表8](#table-8)による。
+<a id="table-8"></a>表8−<操作の名称>の出力
 
-<a id="table-8"></a>表8−エラーの一覧
+| 項目名 | 識別子 | 位置 | 階層レベル | 項目説明 | 必須 | 型 | 桁数 | 繰り返し数 | 既定値 | 値域 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <項目名> | <フィールド名、引数名など> | <クエリ、パス、ヘッダー、クッキー、本文など> | <階層レベル> | <当該APIでの使い方及び意味> | <必須、任意又は条件付きで必須（その条件）> | <データ型> | <桁数又はバイト数、及び可変長データか固定長データかの区別> | <繰り返し回数> | <既定値又は“−”> | <範囲、列挙する値、形式、単位及びnullを許すかどうか> |
+
+## 7 エラーの一覧
+
+<!-- API全体で使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-016、EV-004] -->
+
+エラーの一覧は、[表9](#table-9)による。
+
+<a id="table-9"></a>表9−エラーの一覧
 
 | 識別子 | 意味 | 対処 |
 | --- | --- | --- |
 | <エラーの識別子> | <エラーの意味> | <呼び出し側の対処> |
 
-## 7 非推奨の操作及び項目
+## 8 非推奨の操作及び項目
 
-<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-012] -->
+<!-- 非推奨の操作及び項目がない場合は、本章を削除する。 [根拠：EV-017] -->
 
-非推奨の操作及び項目は、[表9](#table-9)による。
+非推奨の操作及び項目は、[表10](#table-10)による。
 
-<a id="table-9"></a>表9−非推奨の操作及び項目
+<a id="table-10"></a>表10−非推奨の操作及び項目
 
 | 対象 | 非推奨にした版 | 移行先 | 廃止の予定時期 |
 | --- | --- | --- | --- |
@@ -188,16 +201,21 @@ API全体に共通する事項は、[表2](#table-2)による。
 
 | 根拠ID | 資料 | 引用 |
 | --- | --- | --- |
-| EV-001 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
-| EV-002 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
-| EV-003 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（事前条件）／当該処理の事前処理について概要を記述する。 |
-| EV-004 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（本処理）／主処理について概要を記述する。 |
-| EV-005 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（終了条件）／当該処理の終了処理について概要を記述する。 |
-| EV-006 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（例外条件）／例外が発生した場合の対応や、回復手順などの概要を記述する。 |
-| EV-007 | [DS-464-2 APIテクニカルガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/fe5f0631-c978-42db-8416-6759cfa7e53a/f6ca1b7b/20241001_policies_development_management_outline_04.pdf) 2.2 2) | 特に手続API（一連の処理を通じ、手続に関する機能を提供するものをいう。）では、既定のフローに従って順次APIを呼び出すことが多いため、API間の繋がりを示すAPI管理等の仕組みがあることが望ましい。 |
-| EV-008 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) 変更履歴 | 増額ReAuthorize処理と減額ReAuthorize処理のシーケンスフロー図を追加しました。 |
-| EV-009 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
-| EV-010 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
-| EV-011 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
-| EV-012 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-001 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) API共通リクエストID | PayPayへお問い合わせの際は、このリクエストIDをご提示ください。 |
+| EV-002 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 1.2 | 関連する外部システムとやりとりされる情報の方向（出力［＝送り出し］、入力［＝受け取り］）を示す。 |
+| EV-003 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Webhookの設定 | PayPayは、アカウントでイベントが発生したときにアプリケーションに通知するWebhookを送信します。／Webhook処理が正常に終了した場合、`200 OK` のHTTPステータスコードを返してください。 |
+| EV-004 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.1 | 外部システムとのデータのやりとりに必要な手順と内容を明確にする。／例外が発生した場合の対応を明確にする。 |
+| EV-005 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（事前条件）／当該処理の事前処理について概要を記述する。 |
+| EV-006 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（本処理）／主処理について概要を記述する。 |
+| EV-007 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（終了条件）／当該処理の終了処理について概要を記述する。 |
+| EV-008 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 4.2 | 処理説明（例外条件）／例外が発生した場合の対応や、回復手順などの概要を記述する。 |
+| EV-009 | [DS-464-2 APIテクニカルガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/fe5f0631-c978-42db-8416-6759cfa7e53a/f6ca1b7b/20241001_policies_development_management_outline_04.pdf) 2.2 2) | 特に手続API（一連の処理を通じ、手続に関する機能を提供するものをいう。）では、既定のフローに従って順次APIを呼び出すことが多いため、API間の繋がりを示すAPI管理等の仕組みがあることが望ましい。 |
+| EV-010 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) 変更履歴 | 増額ReAuthorize処理と減額ReAuthorize処理のシーケンスフロー図を追加しました。 |
+| EV-011 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) 状態が不明な決済の処理 | 取引の状況を照会するには、照会APIを使用してください。PayPayにおいて元の取引が失敗になっているか存在しない場合は、同じ取引として新しいトランザクションを開始できます。／キャンセルAPIが提供されている場合は、取引をキャンセルすることもできます。 |
+| EV-012 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) 基本的なステータスの遷移 | イベント毎の基本的なステータスの遷移と、WEBHOOK通知については下記の通りとなります。／実施処理／実施前／実施後／WEBHOOK通知 |
+| EV-013 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Sync/Async: Behavior of this service. One of these values: "Synchronous" or "Asynchronous" or "Depends on configuration" |
+| EV-014 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Timeout | 推奨タイムアウト値は各APIで指定されています。／タイムアウトが発生した場合、それは状態が不明な決済として扱ってください。 |
+| EV-015 | [Specification of Basic Software Modules](https://www.autosar.org/fileadmin/standards/R23-11/CP/AUTOSAR_CP_SWS_BSWGeneral.pdf) 8.3.1 | Parameters (in):／Parameters (inout):／Parameters (out):／Return value: |
+| EV-016 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives the symbolic names of the error values returned by a function or stored into a variable accessed through the symbol errno if an error occurs. |
+| EV-017 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
 -->
