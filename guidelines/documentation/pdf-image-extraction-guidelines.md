@@ -39,22 +39,22 @@ PDFの図には、線及び文字をPDFの描画命令で描いたベクター�
 
 ## 3 抽出環境
 
-抽出には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。イメージには、PopplerのCLI及びImageMagick 7が含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+抽出には、dev-rulesの[`docker/pdf/Dockerfile`](../../docker/pdf/Dockerfile)で作成するDockerイメージを用いる。イメージには、PopplerのCLI及びImageMagick 7が含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build pdf
 ```
 
-[4章 抽出手順](#4-抽出手順)の各コマンドは、PDFがあるディレクトリで、次の`<command>`に置き換えて実行する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+[4章 抽出手順](#4-抽出手順)の各コマンドは、PDFがあるディレクトリから実行する。次の例は、そのディレクトリに`dev-rules`を配置した場合である。`<command>`には、各手順に示すコマンドと引数を指定する。コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools <command>
+./dev-rules/docker/pdf/run.sh <command>
 ```
 
 例えば、[4.1 図の種類の判別](#41-図の種類の判別)の一覧表示は次のコマンドになる。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools pdfimages -list -f <page> -l <page> <input.pdf>
+./dev-rules/docker/pdf/run.sh pdfimages -list -f <page> -l <page> <input.pdf>
 ```
 
 ## 4 抽出手順

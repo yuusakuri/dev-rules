@@ -18,10 +18,10 @@ Mermaidを正本として扱う。図を変更する場合は、Mermaidを修正
 
 ## 3 変換環境
 
-変換には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。イメージには、Mermaid CLI 12.0.0、Mermaid CLIが図を描画するChromium及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/mermaid/Dockerfile`](../../docker/mermaid/Dockerfile)で作成するDockerイメージを用いる。イメージには、Mermaid CLI 12.0.0、Mermaid CLIが図を描画するChrome for Testing及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build mermaid
 ```
 
 ## 4 ファイルの配置
@@ -68,13 +68,13 @@ flowchart LR
 
 ### 7.1 SVGへの変換
 
-プロジェクトのルートで次のコマンドを実行し、定義ファイルをSVGに変換する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+プロジェクトのルートに`dev-rules`を配置した場合は、同じルートで次のコマンドを実行し、定義ファイルをSVGに変換する。コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools mmdc -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.svg
+./dev-rules/docker/mermaid/run.sh -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.svg
 ```
 
-`mmdc`のパラメーターを[表2](#table-2)に示す。
+スクリプトが実行する`mmdc`のパラメーターを[表2](#table-2)に示す。
 
 <a id="table-2"></a>表2−変換コマンドのパラメーター
 
@@ -91,7 +91,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools mmdc -c m
 PNGは、長辺3840ピクセル以上で生成する。`--size`を指定しない場合、PNGは図の表示サイズと同じピクセル数になり、解像度が不足する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools mmdc -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.png --size 3840
+./dev-rules/docker/mermaid/run.sh -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.png --size 3840
 ```
 
 `--size`は、図の種類によって効かない場合がある。生成後に、PNGの長辺が3840ピクセル以上であることを確認する。
@@ -103,7 +103,7 @@ Mermaid CLIは、`--size`で指定したピクセル数でChromiumが図を直�
 Markdownに`mermaid`のコードブロックで図を記述した場合は、Markdownファイルを入力にする。Mermaid CLIは、コードブロックごとに画像を生成し、コードブロックを画像への参照に置き換えたMarkdownを出力する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools mmdc -c mermaid-config.json -i docs/guide.md -o docs/guide.export.md -a docs/export
+./dev-rules/docker/mermaid/run.sh -c mermaid-config.json -i docs/guide.md -o docs/guide.export.md -a docs/export
 ```
 
 変換後のMarkdownは、元のMarkdownと同じディレクトリに出力する。別のディレクトリへ出力すると、元のMarkdownにある他の画像やリンクの相対パスが変わる。

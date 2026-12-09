@@ -1,0 +1,39 @@
+name: dev-rules-tools
+
+services:
+  plantuml:
+    image: dev-rules-tools-plantuml
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: docker/plantuml/Dockerfile
+
+  mermaid:
+    image: dev-rules-tools-mermaid
+    pull_policy: never
+    init: true
+    build:
+      context: ..
+      dockerfile: docker/mermaid/Dockerfile
+
+  pdf:
+    image: dev-rules-tools-pdf
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: docker/pdf/Dockerfile
+
+  svg:
+    image: dev-rules-tools-svg
+    pull_policy: never
+    init: true
+    build:
+      context: ..
+      dockerfile: docker/svg/Dockerfile
+
+  markdown-to-docx:
+    image: dev-rules-tools-markdown-to-docx
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: docker/markdown-to-docx/Dockerfile

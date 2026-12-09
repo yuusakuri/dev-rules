@@ -70,6 +70,30 @@ git submodule add https://github.com/yuusakuri/dev-rules.git dev-rules
 実装、設計、レビューの前に `dev-rules/AGENTS.md` を読み、同ファイルが案内する該当ガイドラインに従うこと。
 ```
 
+## 図及び文書の変換ツール
+
+DockerとDocker Composeを使う。各用途のイメージはUbuntu 26.04を使用し、用途ごとのディレクトリに`Dockerfile`と実行スクリプトを置く。複数のイメージで同じ層を使う場合、Dockerはその層を1回だけ保存する。MermaidとSVGのイメージは、Ubuntu、Node.js及びブラウザーの層を共有する。
+
+| Composeサービス | 実行スクリプト | 用途 |
+| --- | --- | --- |
+| `plantuml` | `docker/plantuml/run.sh` | PlantUMLの構文を検査し、SVGを生成する。 |
+| `mermaid` | `docker/mermaid/run.sh` | Mermaidの図をSVG又はPNGに変換する。Markdown内の図の変換にも使う。 |
+| `pdf` | `docker/pdf/run.sh` | PDFから図を抽出する。PopplerとImageMagickのコマンドを実行する。 |
+| `svg` | `docker/svg/run.sh` | SVGをPNGに変換する。 |
+| `markdown-to-docx` | `docker/markdown-to-docx/run.sh` | Markdownを編集可能なDOCXに変換する。 |
+
+dev-rulesのルートで、必要なサービスを指定してイメージを作成する。例えば、SVGをPNGに変換する場合は、次のコマンドを実行する。
+
+```shell
+docker compose -f docker/compose.yaml build svg
+```
+
+入力ファイルがあるディレクトリに移動し、対応するスクリプトを実行する。スクリプトは、実行したディレクトリを読み書きできる状態でコンテナーの`/data`に割り当て、処理が終わるとコンテナーを削除する。次の例は、入力ファイルがあるディレクトリの直下に`dev-rules`を配置した場合である。
+
+```shell
+./dev-rules/docker/svg/run.sh --input-file diagram.svg --output-file diagram.png
+```
+
 ## テンプレートの利用
 
 文書を書き始めるためのひな形を [`templates/`](templates/README.md) に用意している。

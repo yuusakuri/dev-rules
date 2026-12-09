@@ -24,21 +24,21 @@ Markdownファイルを正本として扱う。内容を変更する場合は、
 
 ### 3.1 環境
 
-変換には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/markdown-to-docx/Dockerfile`](../../docker/markdown-to-docx/Dockerfile)で作成するDockerイメージを用いる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build markdown-to-docx
 ```
 
 ### 3.2 手順
 
-変換するMarkdownファイルがあるディレクトリで次のコマンドを実行し、DOCXを生成する。
+変換するMarkdownファイルがあるディレクトリに`dev-rules`を配置した場合は、同じディレクトリで次のコマンドを実行し、DOCXを生成する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools markdown-to-docx --input-file "<input.md>" --output-file "<output.docx>" --style docx
+./dev-rules/docker/markdown-to-docx/run.sh --input-file "<input.md>" --output-file "<output.docx>" --style docx
 ```
 
-コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
+コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
 
 <a id="table-1"></a>表1−変換コマンドのパラメーター
 
