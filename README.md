@@ -76,11 +76,11 @@ DockerとDocker Composeを使う。各用途のイメージはUbuntu 26.04を使
 
 | Composeサービス | 実行スクリプト | 用途 |
 | --- | --- | --- |
-| `plantuml` | `docker/plantuml/run.sh` | PlantUMLの構文を検査し、SVGを生成する。 |
-| `mermaid` | `docker/mermaid/run.sh` | Mermaidの図をSVG又はPNGに変換する。Markdown内の図の変換にも使う。 |
-| `pdf` | `docker/pdf/run.sh` | PDFから図を抽出する。PopplerとImageMagickのコマンドを実行する。 |
-| `svg` | `docker/svg/run.sh` | SVGをPNGに変換する。 |
-| `markdown-to-docx` | `docker/markdown-to-docx/run.sh` | Markdownを編集可能なDOCXに変換する。 |
+| [`plantuml`](docker/plantuml/README.md) | `docker/plantuml/run.sh` | PlantUMLの構文を検査し、SVGを生成する。 |
+| [`mermaid`](docker/mermaid/README.md) | `docker/mermaid/run.sh` | Mermaidの図をSVG又はPNGに変換する。Markdown内の図の変換にも使う。 |
+| [`pdf`](docker/pdf/README.md) | `docker/pdf/run.sh` | PDFから図を抽出する。PopplerとImageMagickのコマンドを実行する。 |
+| [`svg`](docker/svg/README.md) | `docker/svg/run.sh` | SVGをPNGに変換する。 |
+| [`markdown-to-docx`](docker/markdown-to-docx/README.md) | `docker/markdown-to-docx/run.sh` | Markdownを編集可能なDOCXに変換する。 |
 
 dev-rulesのルートで、必要なサービスを指定してイメージを作成する。例えば、SVGをPNGに変換する場合は、次のコマンドを実行する。
 
