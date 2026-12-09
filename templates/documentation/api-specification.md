@@ -160,7 +160,7 @@ APIの一覧は、[表4](#table-4)による。
 
 ## 6 エラー一覧
 
-<!-- 全てのAPIで使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。ステータスコードには、HTTPのAPIではHTTPステータスコードを、gRPCのAPIではgRPCのステータスコードを記載する。ステータスコードがない方式では、その列を削除する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。 [根拠：EV-015、EV-016、EV-017、EV-006] -->
+<!-- 全てのAPIで使うエラーを記載する。識別子には、エラーコード、例外の名前、HTTPのProblem Detailsのtypeなどを記載する。ステータスコードには、HTTPのAPIではHTTPステータスコードを、gRPCのAPIではgRPCのステータスコードを記載する。ステータスコードがない方式では、その列を削除する。対処には、エラーが発生した場合に呼び出し側が行うことを記載する。エラーを返すAPIがない場合は、本章を削除する。 [根拠：EV-015、EV-016、EV-017、EV-006] -->
 
 エラー一覧は、[表6](#table-6)による。
 
@@ -194,7 +194,7 @@ APIの一覧は、[表4](#table-4)による。
 
 ### 7.4 リクエスト
 
-<!-- 入力と出力とを兼ねる引数は、リクエスト及びレスポンスの両方に記載する。入力がない場合は、表を設けず、その旨を記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Array、Object、Number又はBooleanのいずれかとする。 [根拠：EV-029、EV-030、EV-031、EV-032] -->
+<!-- 入力と出力とを兼ねる引数は、リクエスト及びレスポンスの両方に記載する。入力がない場合は、表を設けず、その旨を記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Number、Integer、Boolean、Object、Array又はArray<要素の型>のいずれかとする。 [根拠：EV-029、EV-030、EV-031、EV-032、EV-033] -->
 
 リクエストのパラメーターは、[表7](#table-7)による。
 
@@ -206,7 +206,7 @@ APIの一覧は、[表4](#table-4)による。
 
 ### 7.5 レスポンス
 
-<!-- HTTPのAPIでは、成功した場合に返すHTTPステータスコードも記載する。データ形式がAPI共通定義と異なる場合は、その形式も記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-033、EV-034] -->
+<!-- 出力がない場合は、表を設けず、その旨を記載する。HTTPのAPIでは、成功した場合に返すHTTPステータスコードも記載する。データ形式がAPI共通定義と異なる場合は、その形式も記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-034、EV-035] -->
 
 成功した場合は、<HTTPステータスコード又は戻り値>を返す。レスポンスのパラメーターは、[表8](#table-8)による。
 
@@ -218,7 +218,7 @@ APIの一覧は、[表4](#table-4)による。
 
 ### 7.6 エラー
 
-<!-- このAPIで発生するエラーを、エラー一覧の識別子で記載する。 [根拠：EV-035、EV-015] -->
+<!-- このAPIで発生するエラーを、エラー一覧の識別子で記載する。エラーが発生しないAPIの場合は、本節を削除する。 [根拠：EV-036、EV-015] -->
 
 エラーは、[表9](#table-9)による。
 
@@ -230,13 +230,13 @@ APIの一覧は、[表4](#table-4)による。
 
 ### 7.7 制約事項
 
-<!-- スレッドセーフ又は非同期シグナル安全であるか、同期か非同期か、呼び出し側が設定するタイムアウトの推奨値及びタイムアウトした場合の対処、べき等であるかどうかなどの制約事項を記載する。該当しない場合は、本節を削除する。 [根拠：EV-036、EV-037、EV-038、EV-039] -->
+<!-- スレッドセーフ又は非同期シグナル安全であるか、同期か非同期か、呼び出し側が設定するタイムアウトの推奨値及びタイムアウトした場合の対処、べき等であるかどうかなどの制約事項を記載する。該当しない場合は、本節を削除する。 [根拠：EV-037、EV-038、EV-039、EV-040] -->
 
 <制約事項>
 
 ### 7.8 例
 
-<!-- 呼び出しのコード、又はリクエスト及びレスポンスの例を記載する。 [根拠：EV-040、EV-021] -->
+<!-- 呼び出しのコード、又はリクエスト及びレスポンスの例を記載する。契約ファイルに記載した例で足りる場合は、本節を削除する。 [根拠：EV-041、EV-021] -->
 
 <呼び出しのコード、又はリクエスト及びレスポンスの例>
 
@@ -295,12 +295,13 @@ APIの一覧は、[表4](#table-4)による。
 | EV-030 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 要求本文 | このメソッドには、要求本文を指定しません。 |
 | EV-031 | [AIP-161: Field masks](https://google.aip.dev/161) Specifying specific fields | Field masks must permit the specification of specific fields in a defined struct, using the `.` character for traversal. |
 | EV-032 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) 1. Introduction | JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). |
-| EV-033 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
-| EV-034 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) レスポンス要素 | アクションが成功すると、以下の HTTP レスポンスが返されます。 |
-| EV-035 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) エラー | すべてのアクションに共通のエラーについては、「共通エラー」を参照してください。 |
-| EV-036 | [attributes(7) - Linux manual page](https://man7.org/linux/man-pages/man7/attributes.7.html) DESCRIPTION | Various function manual pages include a section ATTRIBUTES that describes the safety of calling the function in various contexts. |
-| EV-037 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) | 関数は、同期的に (レスポンスを待って)、または非同期的に呼び出すことが可能です。 |
-| EV-038 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Timeout | 推奨タイムアウト値は各APIで指定されています。／タイムアウトが発生した場合、それは状態が不明な決済として扱ってください。 |
-| EV-039 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
-| EV-040 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
+| EV-033 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) 6.1.1 | String values MUST be one of the six primitive types ("null", "boolean", "object", "array", "number", or "string"), or "integer" which matches any number with a zero fractional part. |
+| EV-034 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
+| EV-035 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) レスポンス要素 | アクションが成功すると、以下の HTTP レスポンスが返されます。 |
+| EV-036 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) エラー | すべてのアクションに共通のエラーについては、「共通エラー」を参照してください。 |
+| EV-037 | [attributes(7) - Linux manual page](https://man7.org/linux/man-pages/man7/attributes.7.html) DESCRIPTION | Various function manual pages include a section ATTRIBUTES that describes the safety of calling the function in various contexts. |
+| EV-038 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) | 関数は、同期的に (レスポンスを待って)、または非同期的に呼び出すことが可能です。 |
+| EV-039 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Timeout | 推奨タイムアウト値は各APIで指定されています。／タイムアウトが発生した場合、それは状態が不明な決済として扱ってください。 |
+| EV-040 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
+| EV-041 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
 -->

@@ -80,7 +80,7 @@
 
 ### 3.1 初期化処理
 
-<!-- ソフトウェアの起動時に行う初期化処理を記載する。初期化処理がない場合は、本節を削除する。 [根拠：EV-005] -->
+<!-- ソフトウェア又はコンポーネントの起動時又は生成時に行う初期化処理を記載する。初期化処理がない場合は、本節を削除する。 [根拠：EV-005] -->
 
 #### 3.1.1 概要
 
@@ -174,7 +174,7 @@
 
 ## 4 状態管理
 
-<!-- ソフトウェアの状態と、イベントを起因とする状態の遷移先を、状態遷移表で記載する。該当しない場合は、本章を削除する。 [根拠：EV-010] -->
+<!-- ソフトウェアの状態と、イベントを起因とする状態の遷移先を、状態遷移表又はUMLの状態マシン図で記載する。状態マシン図で記載する場合は、表に代えて図を示す。該当しない場合は、本章を削除する。 [根拠：EV-010] -->
 
 状態遷移表は、[表4](#table-4)による。
 
@@ -223,7 +223,7 @@
 
 ### 5.4 データ操作
 
-<!-- 構成要素ごとに、格納単位に対するSQL、クエリなどのデータ操作と、トランザクションの範囲を記載する。 [根拠：EV-016] -->
+<!-- 構成要素ごとに、格納単位に対するSQL、クエリなどのデータ操作と、トランザクションの範囲を記載する。クエリ及びトランザクションを設計する必要がない場合は、本節を削除する。 [根拠：EV-016] -->
 
 データ操作は、[表7](#table-7)による。
 
@@ -235,7 +235,7 @@
 
 ## 6 共通定義
 
-<!-- エラー値、コンパイル条件、リソースのサイズなどの、プログラムの中で複数の構成要素が共通に使用する値を記載する。該当しない場合は、本章を削除する。 [根拠：EV-017] -->
+<!-- エラー値、ビルドの条件、リソースのサイズなどの、プログラムの中で複数の構成要素が共通に使用する値を記載する。該当しない場合は、本章を削除する。 [根拠：EV-017] -->
 
 共通定義は、[表8](#table-8)による。
 
@@ -286,7 +286,7 @@
 
 #### 7.1.5 出力
 
-<!-- 正常に終了した場合に返す戻り値及び出力引数を記載する。パラメーターは、入力と同じ規則で記載する。 [根拠：EV-023、EV-022] -->
+<!-- 正常に終了した場合に返す戻り値及び出力引数を記載する。出力がない場合は、表を設けず、その旨を記載する。パラメーターは、入力と同じ規則で記載する。 [根拠：EV-023、EV-022] -->
 
 正常に終了した場合は、<戻り値>を返す。出力は、[表10](#table-10)による。
 
@@ -298,7 +298,7 @@
 
 #### 7.1.6 エラー
 
-<!-- 関数が返すエラー値、送出する例外などを記載する。エラー値は、[6 共通定義](#6-共通定義)の名称で示す。対処には、再試行してよいかどうかを含める。 [根拠：EV-023、EV-024] -->
+<!-- 関数が返すエラー値、送出する例外などを記載する。エラー値は、[6 共通定義](#6-共通定義)の名称で示す。対処には、再試行してよいかどうかを含める。エラーが発生しないAPIの場合は、本項を削除する。 [根拠：EV-023、EV-024] -->
 
 エラーは、[表11](#table-11)による。
 
@@ -341,7 +341,7 @@
 
 #### 8.1.4 リクエスト
 
-<!-- 入力がない場合は、表を設けず、その旨を記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Array、Object、Number又はBooleanのいずれかとする。 [根拠：EV-028、EV-029、EV-030、EV-027] -->
+<!-- 入力がない場合は、表を設けず、その旨を記載する。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Number、Integer、Boolean、Object、Array又はArray<要素の型>のいずれかとする。 [根拠：EV-028、EV-029、EV-030、EV-027、EV-031] -->
 
 リクエストは、[表12](#table-12)による。
 
@@ -353,7 +353,7 @@
 
 #### 8.1.5 レスポンス
 
-<!-- 成功した場合に返すHTTPステータスコードも記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-031] -->
+<!-- 出力がない場合は、表を設けず、その旨を記載する。成功した場合に返すHTTPステータスコードも記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-032] -->
 
 成功した場合は、<HTTPステータスコード>を返す。レスポンスは、[表13](#table-13)による。
 
@@ -365,7 +365,7 @@
 
 #### 8.1.6 エラー
 
-<!-- 対処には、再試行してよいかどうかを含める。 [根拠：EV-032、EV-024] -->
+<!-- 対処には、再試行してよいかどうかを含める。エラーが発生しないAPIの場合は、本項を削除する。 [根拠：EV-033、EV-024] -->
 
 エラーは、[表14](#table-14)による。
 
@@ -377,7 +377,7 @@
 
 #### 8.1.7 制約事項
 
-<!-- 呼び出し側が設定するタイムアウトの推奨値、べき等であるかどうか、返す項目の数の上限などの制約事項を記載する。該当しない場合は、本項を削除する。 [根拠：EV-033、EV-034、EV-035] -->
+<!-- 呼び出し側が設定するタイムアウトの推奨値、べき等であるかどうか、返す項目の数の上限などの制約事項を記載する。該当しない場合は、本項を削除する。 [根拠：EV-034、EV-035、EV-036] -->
 
 <制約事項>
 
@@ -402,13 +402,13 @@
 
 #### 9.1.3 メソッド
 
-<!-- サービス名を含むメソッド名、定義したprotoファイル、及びUnary RPC、Server streaming RPC、Client streaming RPC又はBidirectional streaming RPCの区別を記載する。呼び出しに付けるメタデータがある場合は、そのキー及び意味も記載する。 [根拠：EV-036、EV-037] -->
+<!-- サービス名を含むメソッド名、定義したprotoファイル、及びUnary RPC、Server streaming RPC、Client streaming RPC又はBidirectional streaming RPCの区別を記載する。呼び出しに付けるメタデータがある場合は、そのキー及び意味も記載する。 [根拠：EV-037、EV-038] -->
 
 <サービス名を含むメソッド名、protoファイル及びRPCの種類>
 
 #### 9.1.4 リクエスト
 
-<!-- リクエストのメッセージ型及びそのフィールドを記載する。protoファイルの定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。 [根拠：EV-038、EV-039] -->
+<!-- リクエストのメッセージ型及びそのフィールドを記載する。protoファイルの定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。 [根拠：EV-039、EV-040] -->
 
 リクエストのメッセージ型は、<メッセージ型>とする。フィールドは、[表15](#table-15)による。
 
@@ -420,7 +420,7 @@
 
 #### 9.1.5 レスポンス
 
-<!-- レスポンスのメッセージ型及びそのフィールドを記載する。ストリーミングの場合は、メッセージを送受信する順序及び完了する条件も記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-038、EV-036] -->
+<!-- 出力がない場合は、表を設けず、その旨を記載する。レスポンスのメッセージ型及びそのフィールドを記載する。ストリーミングの場合は、メッセージを送受信する順序及び完了する条件も記載する。パラメーターは、リクエストと同じ規則で記載する。 [根拠：EV-039、EV-037] -->
 
 レスポンスのメッセージ型は、<メッセージ型>とする。フィールドは、[表16](#table-16)による。
 
@@ -432,7 +432,7 @@
 
 #### 9.1.6 エラー
 
-<!-- 対処には、再試行してよいかどうかを含める。 [根拠：EV-040、EV-024] -->
+<!-- 対処には、再試行してよいかどうかを含める。エラーが発生しないAPIの場合は、本項を削除する。 [根拠：EV-041、EV-024] -->
 
 エラーは、[表17](#table-17)による。
 
@@ -444,19 +444,19 @@
 
 #### 9.1.7 制約事項
 
-<!-- クライアントが設定するデッドラインの推奨値、べき等であるかどうか、メッセージの大きさの上限などの制約事項を記載する。該当しない場合は、本項を削除する。 [根拠：EV-041、EV-034] -->
+<!-- クライアントが設定するデッドラインの推奨値、べき等であるかどうか、メッセージの大きさの上限などの制約事項を記載する。該当しない場合は、本項を削除する。 [根拠：EV-042、EV-035] -->
 
 <制約事項>
 
 ## 10 内部API（メッセージ）
 
-<!-- 構成要素が他の構成要素又は他のコンポーネントにメッセージで通知するAPIを、メッセージごとに節を設けて記載する。イベントの通知も含める。各節には、概要、前提条件、宛先、メッセージ、エラー及び制約事項の項を、この順に設ける。構成要素の中だけで使うメッセージ、及びAPI仕様書に記載するAPIは記載しない。該当しない場合は、本章を削除する。 [根拠：EV-018、EV-042] -->
+<!-- 構成要素が他の構成要素又は他のコンポーネントにメッセージで通知するAPIを、メッセージごとに節を設けて記載する。イベントの通知も含める。各節には、概要、前提条件、宛先、メッセージ、エラー及び制約事項の項を、この順に設ける。構成要素の中だけで使うメッセージ、及びAPI仕様書に記載するAPIは記載しない。該当しない場合は、本章を削除する。 [根拠：EV-018、EV-043] -->
 
 ### 10.1 <メッセージの名称>
 
 #### 10.1.1 概要
 
-<!-- メッセージを発行する構成要素及び購読する構成要素、通知する事象、並びにメッセージを発行する契機を記載する。 [根拠：EV-043] -->
+<!-- メッセージを発行する構成要素及び購読する構成要素、通知する事象、並びにメッセージを発行する契機を記載する。 [根拠：EV-044] -->
 
 - 発行する構成要素：<構成要素ID>
 - 購読する構成要素：<構成要素ID又はコンポーネントID>
@@ -470,13 +470,13 @@
 
 #### 10.1.3 宛先
 
-<!-- メッセージを送受信するトピック、キューなどの宛先、及びデータ形式を記載する。 [根拠：EV-044] -->
+<!-- メッセージを送受信するトピック、キューなどの宛先、及びデータ形式を記載する。 [根拠：EV-045] -->
 
 <トピック、キューなどの宛先及びデータ形式>
 
 #### 10.1.4 メッセージ
 
-<!-- メッセージのヘッダー及び本文の項目を記載する。イベントの識別子、事象が発生した文脈及びイベントの種類を示す項目を含める。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Array、Object、Number又はBooleanのいずれかとする。 [根拠：EV-028、EV-029、EV-045、EV-046] -->
+<!-- メッセージのヘッダー及び本文の項目を記載する。イベントの識別子、事象が発生した文脈及びイベントの種類を示す項目を含める。契約ファイルのスキーマ又は型の定義に記載した場合は、表を設けず、その定義へのリンクとする。該当しない列は削除する。JSONの項目は、識別子を“parent”、“parent.child”のような親の項目からのパスで示し、型をString、Number、Integer、Boolean、Object、Array又はArray<要素の型>のいずれかとする。 [根拠：EV-028、EV-029、EV-046、EV-047、EV-031] -->
 
 メッセージの項目は、[表18](#table-18)による。
 
@@ -488,7 +488,7 @@
 
 #### 10.1.5 エラー
 
-<!-- 購読する構成要素がメッセージを処理できない場合の対処を記載する。対処には、再試行の回数及び間隔、デッドレターキューへの移動などを含める。 [根拠：EV-047、EV-024] -->
+<!-- 購読する構成要素がメッセージを処理できない場合の対処を記載する。対処には、再試行の回数及び間隔、デッドレターキューへの移動などを含める。エラーが発生しないAPIの場合は、本項を削除する。 [根拠：EV-048、EV-024] -->
 
 エラーは、[表19](#table-19)による。
 
@@ -500,7 +500,7 @@
 
 #### 10.1.6 制約事項
 
-<!-- 配信の保証、順序を保証するかどうか及び順序を保証する単位、メッセージの保持期間、メッセージの大きさの上限などの制約事項を記載する。同じメッセージが複数回配信される場合は、購読する構成要素が重複して受け取っても結果が変わらないように処理することを記載する。該当しない場合は、本項を削除する。 [根拠：EV-048、EV-049、EV-050、EV-034] -->
+<!-- 配信の保証、順序を保証するかどうか及び順序を保証する単位、メッセージの保持期間、メッセージの大きさの上限などの制約事項を記載する。同じメッセージが複数回配信される場合は、購読する構成要素が重複して受け取っても結果が変わらないように処理することを記載する。該当しない場合は、本項を削除する。 [根拠：EV-049、EV-050、EV-051、EV-035] -->
 
 <制約事項>
 
@@ -549,26 +549,27 @@
 | EV-028 | [AIP-161: Field masks](https://google.aip.dev/161) Specifying specific fields | Field masks must permit the specification of specific fields in a defined struct, using the `.` character for traversal. |
 | EV-029 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) 1. Introduction | JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). |
 | EV-030 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 要求本文 | このメソッドには、要求本文を指定しません。 |
-| EV-031 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
-| EV-032 | [Microsoft Graph のエラー応答とリソースの種類 - Microsoft Graph \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/errors) HTTP 状態コード | 次の表は、返される可能性のある HTTP ステータス コードの一覧とその説明を示します。 |
-| EV-033 | [ジッターを伴うタイムアウト、再試行、およびバックオフ](https://aws.amazon.com/jp/builders-library/timeouts-retries-and-backoff-with-jitter/) タイムアウト | Amazon のベストプラクティスは、リモートコールにタイムアウトを設定することです。 |
-| EV-034 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
-| EV-035 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) データの改ページとフィルター処理を実装する | サービス拒否攻撃を防ぐには、返される項目の数に上限を課すことをご検討ください。 |
-| EV-036 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) Service definition | gRPC lets you define four kinds of service method:／Unary RPCs where the client sends a single request to the server and gets a single response back／Server streaming RPCs where the client sends a request to the server and gets a stream to read a sequence of messages／Client streaming RPCs where the client writes a sequence of messages and sends them to the server／Bidirectional streaming RPCs where both sides send a sequence of messages using a read-write stream. |
-| EV-037 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) Metadata | User-defined metadata is not used by gRPC, which allows the client to provide information associated with the call to the server and vice versa. |
-| EV-038 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) Assigning Field Numbers | You must give each field in your message definition a number between `1` and `536,870,911` with the following restrictions: |
-| EV-039 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) Specifying Field Cardinality | Message fields can be one of the following:／`repeated`: this field type can be repeated zero or more times in a well-formed message. |
-| EV-040 | [Status Codes \| gRPC](https://grpc.io/docs/guides/status-codes/) Overview | All RPCs will result in a `status` being returned to the client. |
-| EV-041 | [Deadlines \| gRPC](https://grpc.io/docs/guides/deadlines/) Deadlines on the Client | By default, gRPC does not set a deadline／To avoid this you should always explicitly set a realistic deadline in your clients. |
-| EV-042 | [CloudEvents - Version 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) Event | An "event" is a data record expressing an occurrence and its context. |
-| EV-043 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Operation Object | Use `send` when it's expected that the application will send a message to the given／and `receive` when the application should expect receiving messages from the given |
-| EV-044 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Channel Object | The address is typically the "topic name", "routing key", "event type", or "path". |
-| EV-045 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Message | A message MAY contain a payload and MAY also contain headers. |
-| EV-046 | [CloudEvents - Version 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) REQUIRED Attributes | The following attributes are REQUIRED to be present in all CloudEvents:／id: Identifies the event.／source: Identifies the context in which an event happened.／type: This attribute contains a value describing the type of event related to the originating occurrence. |
-| EV-047 | [Amazon SQS でのデッドレターキューの使用 - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | Amazon SQS は、デッドレターキュー (DLQ) をサポートしています。これは、正常に処理されなかったメッセージをソースキューから送信する先のターゲットキューとなります。／`maxReceiveCount` は、メッセージがデッドレターキューに移動するまでに、コンシューマがソースキューからメッセージを受信できる回数です。 |
-| EV-048 | [Amazon SQS の標準キュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html) | 標準キューでは、少なくとも 1 回のメッセージ配信が保証されますが、分散性の高いアーキテクチャにより、メッセージの複数のコピーが配信されたり、メッセージが順不同で着信したりすることがあります。 |
-| EV-049 | [Amazon SQS FIFO キュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) | FIFO キューは*メッセージグループ*をサポートしており、単一のキュー内で複数のメッセージグループを順序付けて使用できます。 |
-| EV-050 | [Amazon SQS のメッセージキュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html) | デフォルトでは、メッセージは4日間保持されます。最小の期間は60秒(1分) です。最大は1,209,600秒(14日)です。／最小メッセージサイズは1バイト(1文字) です。最大は 1,048,576 バイト (1 MiB) です。 |
+| EV-031 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) 6.1.1 | String values MUST be one of the six primitive types ("null", "boolean", "object", "array", "number", or "string"), or "integer" which matches any number with a zero fractional part. |
+| EV-032 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
+| EV-033 | [Microsoft Graph のエラー応答とリソースの種類 - Microsoft Graph \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/errors) HTTP 状態コード | 次の表は、返される可能性のある HTTP ステータス コードの一覧とその説明を示します。 |
+| EV-034 | [ジッターを伴うタイムアウト、再試行、およびバックオフ](https://aws.amazon.com/jp/builders-library/timeouts-retries-and-backoff-with-jitter/) タイムアウト | Amazon のベストプラクティスは、リモートコールにタイムアウトを設定することです。 |
+| EV-035 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
+| EV-036 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) データの改ページとフィルター処理を実装する | サービス拒否攻撃を防ぐには、返される項目の数に上限を課すことをご検討ください。 |
+| EV-037 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) Service definition | gRPC lets you define four kinds of service method:／Unary RPCs where the client sends a single request to the server and gets a single response back／Server streaming RPCs where the client sends a request to the server and gets a stream to read a sequence of messages／Client streaming RPCs where the client writes a sequence of messages and sends them to the server／Bidirectional streaming RPCs where both sides send a sequence of messages using a read-write stream. |
+| EV-038 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) Metadata | User-defined metadata is not used by gRPC, which allows the client to provide information associated with the call to the server and vice versa. |
+| EV-039 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) Assigning Field Numbers | You must give each field in your message definition a number between `1` and `536,870,911` with the following restrictions: |
+| EV-040 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) Specifying Field Cardinality | Message fields can be one of the following:／`repeated`: this field type can be repeated zero or more times in a well-formed message. |
+| EV-041 | [Status Codes \| gRPC](https://grpc.io/docs/guides/status-codes/) Overview | All RPCs will result in a `status` being returned to the client. |
+| EV-042 | [Deadlines \| gRPC](https://grpc.io/docs/guides/deadlines/) Deadlines on the Client | By default, gRPC does not set a deadline／To avoid this you should always explicitly set a realistic deadline in your clients. |
+| EV-043 | [CloudEvents - Version 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) Event | An "event" is a data record expressing an occurrence and its context. |
+| EV-044 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Operation Object | Use `send` when it's expected that the application will send a message to the given／and `receive` when the application should expect receiving messages from the given |
+| EV-045 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Channel Object | The address is typically the "topic name", "routing key", "event type", or "path". |
+| EV-046 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Message | A message MAY contain a payload and MAY also contain headers. |
+| EV-047 | [CloudEvents - Version 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) REQUIRED Attributes | The following attributes are REQUIRED to be present in all CloudEvents:／id: Identifies the event.／source: Identifies the context in which an event happened.／type: This attribute contains a value describing the type of event related to the originating occurrence. |
+| EV-048 | [Amazon SQS でのデッドレターキューの使用 - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | Amazon SQS は、デッドレターキュー (DLQ) をサポートしています。これは、正常に処理されなかったメッセージをソースキューから送信する先のターゲットキューとなります。／`maxReceiveCount` は、メッセージがデッドレターキューに移動するまでに、コンシューマがソースキューからメッセージを受信できる回数です。 |
+| EV-049 | [Amazon SQS の標準キュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html) | 標準キューでは、少なくとも 1 回のメッセージ配信が保証されますが、分散性の高いアーキテクチャにより、メッセージの複数のコピーが配信されたり、メッセージが順不同で着信したりすることがあります。 |
+| EV-050 | [Amazon SQS FIFO キュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) | FIFO キューは*メッセージグループ*をサポートしており、単一のキュー内で複数のメッセージグループを順序付けて使用できます。 |
+| EV-051 | [Amazon SQS のメッセージキュー - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html) | デフォルトでは、メッセージは4日間保持されます。最小の期間は60秒(1分) です。最大は1,209,600秒(14日)です。／最小メッセージサイズは1バイト(1文字) です。最大は 1,048,576 バイト (1 MiB) です。 |
 -->
 
 ## 変更履歴

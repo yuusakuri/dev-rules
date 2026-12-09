@@ -27,7 +27,7 @@
 
 ### 2.1 API仕様書及び契約ファイル
 
-APIの仕様は、API仕様書及び契約ファイルに記載する。API仕様書は、[API仕様書のテンプレート](../../templates/documentation/api-specification.md)を用いて作成する。
+APIの仕様は、API仕様書及び契約ファイルに記載する。API仕様書は、[API仕様書のテンプレート](../../templates/documentation/api-specification.md)を用いて作成する。該当しない章、節及び項は削除し、以降の番号を繰り上げる。
 
 契約ファイルは、ソースコードの実装を読まなくても、人及びプログラムがAPIの機能を理解できるように記述する。<!-- EV-005、EV-006 -->
 
@@ -164,41 +164,29 @@ APIごとに章を設け、[表9](#table-9)の節で記載する。関数呼び�
 | 既定値 | 省略した場合に使われる値 |
 | 値域 | 許容する値の範囲、桁数又はバイト数、繰り返す場合の要素数、列挙する値、形式及び単位。値がないこと（null）を許す場合は、その旨も記載する。<!-- EV-071、EV-050、EV-021、EV-077、EV-072 --> |
 
-JSONの項目は、次のように記載する。<!-- EV-078、EV-079 -->
+JSONの項目は、次のように記載する。<!-- EV-078、EV-079、EV-080 -->
 
 - 識別子は、“parent”、“parent.child”のような、親の項目からのパスとする。
-- 型は、String、Array、Object、Number又はBooleanのいずれかとする。
-
-### 3.8 JSONの設計
-
-APIで送受信するJSONは、次のように設計する。
-
-- JSONは正規化し、エンティティを入れ子にせず平らに設計する。<!-- EV-080 -->
-- 各オブジェクトは、独立した責務及びライフサイクルをもつものとして扱う。<!-- EV-081 -->
-- 関連は、可能な限りオブジェクトの埋め込みではなく、IDの参照で表す。<!-- EV-082 -->
-- 同じエンティティを重複して表さず、一つの定義を複数の箇所から参照する。<!-- EV-083 -->
-- 値オブジェクト以外は、原則として入れ子にしない。<!-- EV-084 -->
+- 型は、String、Number、Integer、Boolean、Object、Array又はArray<要素の型>のいずれかとする。Array<要素の型>は、要素の型が決まっている配列を表す。
 
 ## 4 互換性及びバージョン
 
 APIのバージョンは、メジャー、マイナー及びパッチの3つの数で表す。互換性のない変更ではメジャーバージョンを、後方互換性のある機能の追加ではマイナーバージョンを、後方互換性のある不具合の修正ではパッチバージョンを上げる。<!-- EV-023 -->
 
-API、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-085、EV-086、EV-087、EV-088、EV-089 -->
+API、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-081、EV-082、EV-083、EV-084、EV-085 -->
 
-関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-090、EV-091 -->
+関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-086、EV-087 -->
 
-非推奨にするAPI及びパラメーターは、APIの概要又はパラメーターの項目説明に、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-092、EV-093 -->
+非推奨にするAPI及びパラメーターは、APIの概要又はパラメーターの項目説明に、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-088、EV-089 -->
 
 ## 参考文献
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
+| 3章 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) | JSONの値の型及び検証の規則を定めたJSON Schemaの仕様。 |
 | 3章 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) | HTTPのAPIの設計の実践を示す、Microsoftのアーキテクチャガイド。 |
 | 3章 | [AIP-161: Field masks](https://google.aip.dev/161) | フィールドを“.”で区切ったパスで指定する方法を定めた、GoogleのAPI設計指針。 |
 | 3章 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) | JSONの構文及び型を定めたIETFの標準。 |
-| 3章 | [JSON:API — Latest Specification (v1.1)](https://jsonapi.org/format/) | 関連するリソースをIDで結び付けて送受信するJSONの形式を定めた仕様。 |
-| 3章 | [AIP-122: Resource names](https://google.aip.dev/122) | 他のリソースを名前で参照する方法を定めた、GoogleのAPI設計指針。 |
-| 3章 | [Evans Classification](https://martinfowler.com/bliki/EvansClassification.html) | エンティティ及び値オブジェクトの区別を説明する、Martin Fowlerの記事。 |
 | 1章<br>2章<br>3章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述の情報内容及び構成を定めるIEEEの規格。 |
 | 2章<br>3章 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) | 外部インタフェース一覧、外部インタフェース項目説明及び外部インタフェース処理説明の定義を示す、IPAのガイド。 |
 | 1章<br>3章 | [Definitions](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html) | スレッドセーフなどの用語を定義する、POSIX.1-2024の章。 |
@@ -314,18 +302,14 @@ API、フィールドなどの追加は、同じメジャーバージョンに�
 | EV-077 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | 項目の桁数やバイト数を記述をする。／可変長データか固定長データかの区別を記述する。 |
 | EV-078 | [AIP-161: Field masks](https://google.aip.dev/161) Specifying specific fields | Field masks must permit the specification of specific fields in a defined struct, using the `.` character for traversal. |
 | EV-079 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) 1. Introduction | JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). |
-| EV-080 | [JSON:API — Latest Specification (v1.1)](https://jsonapi.org/format/) Compound Documents | Servers MAY allow responses that include related resources along with the requested primary resources.／In a compound document, all included resources MUST be represented as an array of resource objects in a top-level `included` member. |
-| EV-081 | [Evans Classification](https://martinfowler.com/bliki/EvansClassification.html) | Objects that have a distinct identity that runs through time and different representations. |
-| EV-082 | [AIP-122: Resource names](https://google.aip.dev/122) Fields representing another resource | When a field represents another resource, the field should be of type string and accept the resource name of the other resource. |
-| EV-083 | [JSON:API — Latest Specification (v1.1)](https://jsonapi.org/format/) Compound Documents | A compound document MUST NOT include more than one resource object for each type and id pair. |
-| EV-084 | [Evans Classification](https://martinfowler.com/bliki/EvansClassification.html) | Objects that matter only as the combination of their attributes. Two value objects with the same values for all their attributes are considered equal. |
-| EV-085 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
-| EV-086 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
-| EV-087 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
-| EV-088 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
-| EV-089 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
-| EV-090 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
-| EV-091 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
-| EV-092 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
-| EV-093 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
+| EV-080 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) 6.1.1 | String values MUST be one of the six primitive types ("null", "boolean", "object", "array", "number", or "string"), or "integer" which matches any number with a zero fractional part. |
+| EV-081 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
+| EV-082 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
+| EV-083 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
+| EV-084 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
+| EV-085 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
+| EV-086 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
+| EV-087 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
+| EV-088 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-089 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
 -->

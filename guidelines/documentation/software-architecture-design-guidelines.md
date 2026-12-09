@@ -61,7 +61,7 @@
 
 ### 3.2 記載する項目
 
-ソフトウェアアーキテクチャ設計書には、[表3](#table-3)の項目を記載する。記載先には、[ソフトウェアアーキテクチャ設計書のテンプレート](../../templates/documentation/software-architecture-design.md)の章番号及び見出しを示す。該当しない章、節及び項は削除する。
+ソフトウェアアーキテクチャ設計書には、[表3](#table-3)の項目を記載する。記載先には、[ソフトウェアアーキテクチャ設計書のテンプレート](../../templates/documentation/software-architecture-design.md)の章番号及び見出しを示す。該当しない章、節及び項は削除し、以降の番号を繰り上げる。
 
 <a id="table-3"></a>表3−ソフトウェアアーキテクチャ設計書に記載する項目
 
@@ -71,33 +71,33 @@
 | 構成図 | サブシステム構成、機能分割などの、コンポーネントの位置及び関係をUMLで示す図 | [3.1 構成図](../../templates/documentation/software-architecture-design.md#31-構成図)<!-- EV-014、EV-015 --> |
 | コンポーネント一覧 | コンポーネントID、名称、基本機能及び上位要件 | [3.2 コンポーネント一覧](../../templates/documentation/software-architecture-design.md#32-コンポーネント一覧)<!-- EV-016、EV-006 --> |
 | API | コンポーネント間、及びコンポーネントと外部システムとの間のAPIごとの、API ID、名称、提供元、利用元、概要、及び詳細を記載した文書へのリンク | [4 API](../../templates/documentation/software-architecture-design.md#4-api)<!-- EV-017 --> |
-| 処理説明 | 処理ごとの、概要、前提条件、処理フロー、異常時処理、制約事項及びシーケンス図。処理フローは、データフロー及び制御フローを含む実行の流れをUMLで示す図とし、データ及びその流れと各コンポーネントとの関係が分かるようにする。バッチ処理は、ジョブフローとして記載する。シーケンス図は、コンポーネント間でやりとりするメッセージ及びデータの処理、通知及び格納を、正常な場合、エラーの場合などのケースごとに時系列に示すUMLの図とする。 | [5 処理説明](../../templates/documentation/software-architecture-design.md#5-処理説明)<!-- EV-018、EV-019、EV-020、EV-021、EV-022、EV-023、EV-024、EV-025 --> |
+| 処理説明 | 処理ごとの、概要、前提条件、処理フロー、異常時処理、制約事項及びシーケンス図。処理フローは、文章又はUMLの図で記載する。図を作成する場合は、データフロー及び制御フローを含め、データ及びその流れと各コンポーネントとの関係が分かるようにし、バッチ処理はジョブフローとして記載する。シーケンス図は、コンポーネント間でやりとりするメッセージ及びデータの処理、通知及び格納を、正常な場合、エラーの場合などのケースごとに時系列に示すUMLの図とする。処理フロー及びシーケンス図は、どちらかで足りる場合は他方を削除する。 | [5 処理説明](../../templates/documentation/software-architecture-design.md#5-処理説明)<!-- EV-018、EV-019、EV-020、EV-021、EV-022、EV-023、EV-024、EV-025 --> |
 | 状態遷移 | コンポーネント内部及びコンポーネント間の状態の定義及び状態遷移を示すUMLの状態マシン図 | [6 状態遷移](../../templates/documentation/software-architecture-design.md#6-状態遷移)<!-- EV-026 --> |
-| データモデル | データベース、ファイル、テーブルなどの全てのデータと、データ間の関連を示すER図 | [7.1 データモデル](../../templates/documentation/software-architecture-design.md#71-データモデル)<!-- EV-027、EV-028、EV-029 --> |
-| データ一覧 | データごとの、種類、マスターデータなどの分類、使用目的、保存期間、データ件数及び排他制御 | [7.2 データ一覧](../../templates/documentation/software-architecture-design.md#72-データ一覧)<!-- EV-030、EV-031、EV-032、EV-033 --> |
+| データモデル | データベース、ファイル、テーブルなどの全てのデータと、データ間の関連を示すER図、UMLのクラス図など | [7.1 データモデル](../../templates/documentation/software-architecture-design.md#71-データモデル)<!-- EV-027、EV-028、EV-029 --> |
+| データ一覧 | データごとの、テーブル、コレクション、キーと値のストア、端末内のストレージ、ファイルなどの種類、マスターデータなどの分類、使用目的、保存期間、データ件数及び排他制御。ファイルの場合は、格納場所、形式及び文字コードも記載する。 | [7.2 データ一覧](../../templates/documentation/software-architecture-design.md#72-データ一覧)<!-- EV-030、EV-031、EV-032、EV-033 --> |
 | データ項目 | コードを含む全てのデータ項目の意味 | [7.3 データ項目](../../templates/documentation/software-architecture-design.md#73-データ項目)<!-- EV-030 --> |
 | CRUD | データとコンポーネントとの組み合わせごとの、生成、参照、更新及び削除の対応 | [7.4 CRUD](../../templates/documentation/software-architecture-design.md#74-crud)<!-- EV-034、EV-032 --> |
-| コード一覧 | データ項目に格納する区分、状態などのコードごとの用途及び構造、並びにコード値ごとの意味 | [7.5 コード一覧](../../templates/documentation/software-architecture-design.md#75-コード一覧)<!-- EV-035、EV-036 --> |
+| コード一覧 | データ項目に格納する区分、状態などのコードごとの用途、並びにコード値ごとの意味。桁ごとに意味をもたせるなどの構造をもつコードは、構造も記載する。 | [7.5 コード一覧](../../templates/documentation/software-architecture-design.md#75-コード一覧)<!-- EV-035、EV-036 --> |
 | 設定 | 設定ファイル、環境変数、クラウドサービスの設定などの、設定を格納する場所ごとの、格納場所、形式及び読み込むコンポーネント、並びに設定項目ごとの既定値、設定できる範囲及び反映方法。設定値の決定に検討や調査が必要なものを記載し、他の設計から自明に決まるものは省略してよい。 | [8 設定](../../templates/documentation/software-architecture-design.md#8-設定)<!-- EV-037、EV-038 --> |
-| エラー処理 | 異常及び例外のコード、メッセージ、意味及び対策 | [9 エラー処理](../../templates/documentation/software-architecture-design.md#9-エラー処理)<!-- EV-039 --> |
-| ログ | ログの種類ごとの出力先、出力する内容及びレベル、並びに障害の調査に用いるトレースなどのデータの、格納から取得及び解析までの流れ | [10 ログ](../../templates/documentation/software-architecture-design.md#10-ログ)<!-- EV-040、EV-041 --> |
-| 可用性 | ソフトウェア、ハードウェア、ネットワークなどの障害時の振る舞い、復旧時間及びデータ復旧ポイント、並びにエラーの発生から再起動までの処理の流れ | [11 可用性](../../templates/documentation/software-architecture-design.md#11-可用性)<!-- EV-042、EV-043 --> |
-| 多言語対応 | 複数の言語に対応する方式 | [12 多言語対応](../../templates/documentation/software-architecture-design.md#12-多言語対応)<!-- EV-044 --> |
-| ソフトウェアの更新 | リリース後のソフトウェアの更新方式 | [13 ソフトウェアの更新](../../templates/documentation/software-architecture-design.md#13-ソフトウェアの更新)<!-- EV-045 --> |
-| セキュリティ | 主体認証及びアクセス制御の方式、並びに機密性の高いデータの保管方法、暗号化の方式及びアクセス制限 | [14 セキュリティ](../../templates/documentation/software-architecture-design.md#14-セキュリティ)<!-- EV-046、EV-047 --> |
-| 性能 | 要求される性能を実現する並行処理などの方式、並びに必要な性能、対象条件及び処理シーケンス、見積もり、及び各処理要素の見積もりの根拠 | [15 性能](../../templates/documentation/software-architecture-design.md#15-性能)<!-- EV-048、EV-049、EV-050 --> |
+| セキュリティ | 主体認証及びアクセス制御の方式、並びに機密性の高いデータの保管方法、暗号化の方式及びアクセス制限 | [9 セキュリティ](../../templates/documentation/software-architecture-design.md#9-セキュリティ)<!-- EV-039、EV-040 --> |
+| エラー処理 | 異常及び例外を検出したときの処理、通知及び復帰の方式、並びにコンポーネントに共通する異常及び例外のコード、メッセージ、意味及び対策 | [10 エラー処理](../../templates/documentation/software-architecture-design.md#10-エラー処理)<!-- EV-041、EV-042 --> |
+| ログ | ログの種類ごとの出力先、出力する内容及びレベル、並びに障害の調査に用いるトレースなどのデータの、格納から取得及び解析までの流れ | [11 ログ](../../templates/documentation/software-architecture-design.md#11-ログ)<!-- EV-043、EV-044 --> |
+| 可用性 | ソフトウェア、ハードウェア、ネットワークなどの障害時の振る舞い、復旧時間及びデータ復旧ポイント、並びにエラーの発生から再起動までの処理の流れ | [12 可用性](../../templates/documentation/software-architecture-design.md#12-可用性)<!-- EV-045、EV-046 --> |
+| 性能 | 要求される性能を実現する並行処理などの方式、並びに必要な性能、対象条件及び処理シーケンス、見積もり、及び各処理要素の見積もりの根拠 | [13 性能](../../templates/documentation/software-architecture-design.md#13-性能)<!-- EV-047、EV-048、EV-049 --> |
+| 多言語対応 | 複数の言語に対応する方式 | [14 多言語対応](../../templates/documentation/software-architecture-design.md#14-多言語対応)<!-- EV-050 --> |
+| ソフトウェアの更新 | リリース後のソフトウェアの更新方式 | [15 ソフトウェアの更新](../../templates/documentation/software-architecture-design.md#15-ソフトウェアの更新)<!-- EV-051 --> |
 
 処理説明の各節には、同じ項を同じ順序で設ける。
 
 ### 3.3 コンポーネントの分け方
 
-コンポーネントは、詳細設計を担当者に割り振ることができる粒度まで分ける。<!-- EV-051 -->
+コンポーネントは、詳細設計を担当者に割り振ることができる粒度まで分ける。<!-- EV-052 -->
 
-コンポーネントを分けるときは、保守性、開発効率、テストの効率、信頼性、拡張性及び安全性を考慮する。責務の分け方は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)の[2 責務の分離](../software/software-design-guidelines.md#2-責務の分離)による。<!-- EV-052 -->
+コンポーネントを分けるときは、保守性、開発効率、テストの効率、信頼性、拡張性及び安全性を考慮する。責務の分け方は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)の[2 責務の分離](../software/software-design-guidelines.md#2-責務の分離)による。<!-- EV-053 -->
 
 ### 3.4 性能の見積もり
 
-性能は、最悪条件で見積もる。性能に大きく影響する処理要素は、実測に基づくデータを参考にして見積もる。<!-- EV-053 -->
+性能は、最悪条件で見積もる。性能に大きく影響する処理要素は、実測に基づくデータを参考にして見積もる。<!-- EV-054 -->
 
 ## 4 確認
 
@@ -107,7 +107,7 @@
 
 | 確認する観点 |
 | --- |
-| コンポーネントの機能、コンポーネントの集合としての振る舞い、及びコンポーネント間のAPIが明確で妥当であること。<br>詳細設計ができる水準まで具体化されていること。<br>要件との間でトレーサビリティが取れていること。<!-- EV-054 --> |
+| コンポーネントの機能、コンポーネントの集合としての振る舞い、及びコンポーネント間のAPIが明確で妥当であること。<br>詳細設計ができる水準まで具体化されていること。<br>要件との間でトレーサビリティが取れていること。<!-- EV-055 --> |
 
 ## 参考文献
 
@@ -165,20 +165,21 @@
 | EV-036 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 Step.5 1 D 表5-7 | コード内容定義／コードの値ごとに意味を持たせた場合の、コード値と意味の一覧です |
 | EV-037 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第6章 Step.5 2 A | 実際に動くプログラム（実行モジュール）とそれを生み出すソースコードだけでは動きません。これら以外にも例えば以下のようなものが必要となります。／パラメータファイル、パッケージやクラウドサービスに設定する設定値 |
 | EV-038 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 参考7-6 | これらの設定には、設定値の決定に十分に検討や調査が必要なものから、他の設計により自明で決まるようなものまで様々な難易度のものがあります。／たしかに設定に関する設計書は必要ですが、全ての設定に対して機能の設計等と同じだけ工数がかかることは稀です。 |
-| EV-039 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
-| EV-040 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.4 3 B | 結合テストでは、データベースやファイルへの入出力、ログ出力、暗号化／復号化、同時アクセス・排他制御など、業務目線だけでなくシステム目線の観点についても網羅されているかチェックします。 |
-| EV-041 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
-| EV-042 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.3 3 A | システム方式設計書／情報システムがユーザ数、データ量、リクエスト数、レスポンス等の性能要件やソフトウェア、ハードウェア、ネットワーク等の障害時の振る舞い、復旧時間、データ復旧ポイント等の可用性要件といった非機能要件を満たしていることを確認する。 |
-| EV-043 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ |
-| EV-044 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・他国語対応：複数の外国語に対応するための変化方式 |
-| EV-045 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式 |
-| EV-046 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 表5-21 | 情報セキュリティ対策／主体認証／アクセス制御／ログ取得及びログ管理／当該情報システムに実装する機能や画面に対して、利用者の権限に応じた管理レベルを記載します。 |
-| EV-047 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 | 整理する内容としては、データ名称、個人情報／特定個人情報の有無、保管方法（別の端末には置かない等）、暗号化有無、格付・取扱・アクセス制限設定（人、プログラムから等）、履歴管理（更新、参照者の特定レベル）、運用管理／手順のレベル等です。 |
-| EV-048 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・性能実現方式：要求される機器性能を実現する並行処理制御 |
-| EV-049 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
-| EV-050 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
-| EV-051 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | ソフトウェア・アーキテクチャ設計では、各ソフトウェア詳細設計担当者に割り振れるレベルまで機能ユニットを詳細化する。 |
-| EV-052 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | 保守性、開発効率、テスト効率性、信頼性、拡張性、安全性を考慮する。 |
-| EV-053 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 正確で、最悪条件での性能を見積もるようにする。／・クリティカルな要素は実測に基づくデータを参考にする |
-| EV-054 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.2.1 | ・機能ユニットの機能の明確性・妥当性／・機能ユニットの集合として振る舞いの明確性・妥当性／・機能ユニット間のインタフェースの明確性・妥当性／・具体化レベルと詳細設計の実現可能性／③ソフトウェア要求との対応（トレーサビリティ）が取れているか確認する |
+| EV-039 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 表5-21 | 情報セキュリティ対策／主体認証／アクセス制御／ログ取得及びログ管理／当該情報システムに実装する機能や画面に対して、利用者の権限に応じた管理レベルを記載します。 |
+| EV-040 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第5章 | 整理する内容としては、データ名称、個人情報／特定個人情報の有無、保管方法（別の端末には置かない等）、暗号化有無、格付・取扱・アクセス制限設定（人、プログラムから等）、履歴管理（更新、参照者の特定レベル）、運用管理／手順のレベル等です。 |
+| EV-041 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 異常/例外時のコード、メッセージ、意味、対策などを一覧表として記載する。 |
+| EV-042 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW105） | ・信頼性要求／- システムの異常処理方式／- システムの異常動作モードからの復帰手順や復帰方式 |
+| EV-043 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.4 3 B | 結合テストでは、データベースやファイルへの入出力、ログ出力、暗号化／復号化、同時アクセス・排他制御など、業務目線だけでなくシステム目線の観点についても網羅されているかチェックします。 |
+| EV-044 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・障害調査データ取得方式：動作トレースなどの格納から取得/解析までの流れなど |
+| EV-045 | [DS-120 デジタル・ガバメント推進標準ガイドライン実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第3編第7章 Step.3 3 A | システム方式設計書／情報システムがユーザ数、データ量、リクエスト数、レスポンス等の性能要件やソフトウェア、ハードウェア、ネットワーク等の障害時の振る舞い、復旧時間、データ復旧ポイント等の可用性要件といった非機能要件を満たしていることを確認する。 |
+| EV-046 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・リカバリ方式：エラー発生から再立ち上げまでの制御の流れ |
+| EV-047 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・性能実現方式：要求される機器性能を実現する並行処理制御 |
+| EV-048 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | 定量的に性能を見積もる。／・必要性能/時間：ｘｘ(ms)／・性能実現方式：対象条件とその処理シーケンス／・各処理時間見積もり：各処理要素の見積もりおよび根拠 |
+| EV-049 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 性能条件、メモリ量条件を検討し、性能、メモリ使用量を見積もる。 |
+| EV-050 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・他国語対応：複数の外国語に対応するための変化方式 |
+| EV-051 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW205） | ・出荷後のソフトウェアアップデート方式：フィールド出荷後のソフトウェア更新方式 |
+| EV-052 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | ソフトウェア・アーキテクチャ設計では、各ソフトウェア詳細設計担当者に割り振れるレベルまで機能ユニットを詳細化する。 |
+| EV-053 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.2 | 保守性、開発効率、テスト効率性、信頼性、拡張性、安全性を考慮する。 |
+| EV-054 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.1.5 | 正確で、最悪条件での性能を見積もるようにする。／・クリティカルな要素は実測に基づくデータを参考にする |
+| EV-055 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2 2.2.1 | ・機能ユニットの機能の明確性・妥当性／・機能ユニットの集合として振る舞いの明確性・妥当性／・機能ユニット間のインタフェースの明確性・妥当性／・具体化レベルと詳細設計の実現可能性／③ソフトウェア要求との対応（トレーサビリティ）が取れているか確認する |
 -->
