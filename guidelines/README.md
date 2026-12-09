@@ -37,6 +37,8 @@
 | 文書 | [テスト文書作成ガイドライン](documentation/test-documentation-guidelines.md) | テスト活動で作成するテスト文書の作成方法を示し、テストベースとテストウェアとの間のトレーサビリティを確立及び維持するためのガイドライン。| 技術文書作成ガイドライン、リファレンス文書作成ガイドライン、テストガイドライン<!-- EV-001 --> |
 | 文書 | [UI仕様書及び画面設計書作成ガイドライン](documentation/screen-design-guidelines.md) | UI仕様書及び画面設計書の作成方法を示し、画面の見た目だけでは表せない利用者の操作とシステムの応答とを合意するためのガイドライン。 | 技術文書作成ガイドライン、Web UIガイドライン<!-- EV-002 --> |
 | 文書 | [API仕様書作成ガイドライン](documentation/api-specification-guidelines.md) | API仕様書の作成方法を示し、設計者、実装者、利用者及びテスト担当者の間で拘束力をもつ契約としてAPIを記述するためのガイドライン。 | 技術文書作成ガイドライン<!-- EV-003 --> |
+| 文書 | [ソフトウェアアーキテクチャ設計書作成ガイドライン](documentation/software-architecture-design-guidelines.md) | ソフトウェアアーキテクチャ設計書の作成方法を示し、要件の実現方法を、詳細設計及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-004 --> |
+| 文書 | [ソフトウェア詳細設計書作成ガイドライン](documentation/software-detailed-design-guidelines.md) | ソフトウェア詳細設計書の作成方法を示し、コンポーネントの実現方法を、実装及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-005 --> |
 
 ## 適用手順
 
@@ -56,4 +58,6 @@
 | EV-001 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.4 | テストベースの各要素と関連するテストウェア（例えば、テスト条件、リスク、テストケース）、テスト結果、検出した欠陥との間のトレーサビリティを、テストプロセス全体を通して確立、および維持することが重要である。 |
 | EV-002 | [機能要件の合意形成ガイド 分冊３ 画面編](https://www.ipa.go.jp/archive/files/000004521.pdf) 第１部 2.1 | 発注者と開発者は、画面レイアウトの視覚的表現だけでは記述できないユーザの操作とその操作に対するシステムの応答情報を合意できる。 |
 | EV-003 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.1 | An Interface view description serves as a binding contract among designers, programmers, customers, and testers. |
+| EV-004 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2.1 | ソフトウェア要求仕様書で定義された要求の実現方法（ソフトウェア・アーキテクチャ）を検討し、ソフトウェア・アーキテクチャ設計書としてまとめる。 |
+| EV-005 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェア詳細設計書には、ソフトウェア詳細設計の作業で検討した、プログラムユニットの構成、詳細処理およびプログラムユニット間のインタフェースなどを実装可能なレベルで記載します。 |
 -->

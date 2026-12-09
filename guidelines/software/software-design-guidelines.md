@@ -334,6 +334,12 @@ A → B → A のような循環依存は、モジュール間の境界が崩れ
 
 実装継承では、子クラスが親クラスの内部実装に依存するため、親の内部を変えると子が壊れる。合成では、部品として保持していることだけが両者の関係になり、委譲が依存するのも部品の公開インターフェースに限られるため、部品の内部が変わっても影響を受けない。部品をインターフェース経由で差し替えられるため、テストも容易になる。
 
+### 5.6 APIで送受信するJSONはエンティティをIDで参照する
+
+APIで送受信するJSONは、エンティティを正規化して平らに設計し、関連は埋め込みではなくIDの参照で表す。各オブジェクトは独立した責務とライフサイクルを持つものとして扱い、同じエンティティを重複して表さず、一つの定義を複数の箇所から参照する。入れ子にするのは、金額や住所などの値オブジェクトに限る。同じエンティティの写しが複数あると、片方だけ更新されて食い違う。
+
+通信回数を減らすために関連するエンティティを同じレスポンスに含める場合も、入れ子にせず、JSON:APIの複合文書のように別の配列へ一度だけ含めて、IDで参照する。外部のサービスが形式を定めている場合は、その形式に従う。
+
 ## 6 設計パターン
 
 ### 6.1 オブジェクト生成
@@ -726,6 +732,9 @@ impl UserRepo for InMemoryUserRepo {
 | 5章 | [TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html) | データを取り出して外側で判断せず、操作を持つ側へ依頼する設計を説明する。 |
 | 5章 | [ValueObject](https://martinfowler.com/bliki/ValueObject.html) | 値オブジェクトの性質を説明する。 |
 | 5章 | [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) | 検証結果を型として持ち、不正な値を後段へ持ち込まない設計を説明する。 |
+| 5章 | [JSON:API — Latest Specification (v1.1)](https://jsonapi.org/format/) | 関連するリソースを複合文書に一度だけ含め、IDで参照するJSONの形式。 |
+| 5章 | [AIP-122: Resource names](https://google.aip.dev/122) | 他のリソースを参照するフィールドを、リソース名で表す方法を示すGoogleのAPI設計指針。 |
+| 5章 | [Value Object](https://martinfowler.com/bliki/ValueObject.html) | 値オブジェクトの考え方を説明する。 |
 | 6章 | [Gateway](https://martinfowler.com/eaaCatalog/gateway.html) | 外部システムや外部資源へのアクセスを一つの型へ包む構造を説明する。 |
 | 10章 | [Logs Data Model \| OpenTelemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) | ログの記録項目の標準を定義する。 |
 | 10章 | [Naming \| OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/general/naming/) | テレメトリの命名7章を定義する。 |
