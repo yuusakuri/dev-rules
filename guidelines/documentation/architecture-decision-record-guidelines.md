@@ -105,8 +105,6 @@ ADRは、MADRの次の記法によって記載する。これらの記法は、�
 - 良いとも悪いともいえない論拠は、“中立”として記載する。<!-- EV-015 -->
 - 他のADRへのリンクは、詳細な情報に記載する。<!-- EV-016 -->
 
-ADRの書式は、markdownlintで検査する。設定は、MADRのテンプレートに含まれる`.markdownlint.yml`を用いる。<!-- EV-024 -->
-
 ## 3 確認
 
 ADRを作成した後に、次の事項を確認する。
@@ -162,5 +160,4 @@ ADRを作成した後に、次の事項を確認する。
 | EV-021 | [Use Asterisk as List Marker \| MADR](https://adr.github.io/madr/decisions/0011-use-asterisk-as-list-marker.html) | Chosen option: "Use an asterisk", because an asterisk does not have a meaning of "good" or "bad", whereas a hyphen `-` could be read as indicator of something negative |
 | EV-022 | [Do Not Emphasize Line Headings \| MADR](https://adr.github.io/madr/decisions/0007-do-not-emphasize-line-headings.html) | Chosen option: "Do not emphasize line headings", because 1) these headings always are put at the beginning of a line and followed by a colon. |
 | EV-023 | [Use Curly Braces to Denote Placeholders \| MADR](https://adr.github.io/madr/decisions/0012-use-curly-braces-to-denote-placeholder.html) | Chosen option: "Use curly braces", because comes out best (see below). |
-| EV-024 | [About MADR \| MADR](https://adr.github.io/madr/) Lint ADRs | To notify about inconsistencies, markdownlint has been invented. There is an initial configuration for it at template/.markdownlint. |
 -->
