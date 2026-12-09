@@ -115,7 +115,7 @@ fig_w=$(( (x + w + 3) / 4 + 2 - fig_x )); fig_h=$(( (y + h + 3) / 4 + 2 - fig_y 
 # The page is landscape, so the paper width and height are swapped.
 run pdf pdftocairo -pdf -f 1 -l 1 -x "$fig_x" -y "$fig_y" -W "$fig_w" -H "$fig_h" -paperw "$fig_h" -paperh "$fig_w" input.pdf figure.pdf
 run pdf pdftocairo -svg figure.pdf figure.svg
-grep -q "width=\"${fig_w}\" height=\"${fig_h}\"" "$work/figure.svg" || fail "figure SVG does not match the cropped area"
+grep -Eq "^<svg .*width=\"${fig_w}(pt)?\" height=\"${fig_h}(pt)?\"" "$work/figure.svg" || fail "figure SVG does not match the cropped area"
 run svg --input-file figure.svg --output-file figure.png >/dev/null
 [ "$(long_side figure.png)" -eq 3840 ] || fail "figure PNG long side is not 3840 pixels"
 run pdf pdfimages -all -f 1 -l 1 input.pdf img
