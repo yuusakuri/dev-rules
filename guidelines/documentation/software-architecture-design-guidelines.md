@@ -23,7 +23,7 @@
 | 文書 | 記載する内容 | 作成する単位 |
 | --- | --- | --- |
 | [ソフトウェアアーキテクチャ設計書](../../templates/documentation/software-architecture-design.md) | システム構成、ソフトウェア構成、インターフェース、シーケンス図、処理フロー、状態遷移、データ、ファイル、例外一覧、ログ、可用性、リカバリ方式、性能実現方式、性能見積もり、多言語対応、ソフトウェアの更新方式及び障害調査データの取得方式 | ソフトウェア<!-- EV-001、EV-002 --> |
-| [ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md) | コンポーネント構成、初期化処理を含む詳細処理、状態管理、物理データモデル、データ操作、共通定義及び構成要素間インターフェース | コンポーネント<!-- EV-003、EV-004 --> |
+| [ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md) | コンポーネント構成、初期化処理を含む詳細処理、状態管理、物理データモデル、データ操作、共通定義及び内部API | コンポーネント<!-- EV-003、EV-004 --> |
 
 ソフトウェアアーキテクチャ設計書は、UI仕様書、画面設計書及びAPI仕様書とともに、基本設計の成果物に当たる。ソフトウェア詳細設計書は、詳細設計の成果物に当たる。基本設計は外部設計、詳細設計は内部設計と呼ぶこともある。<!-- EV-005、EV-006、EV-007 -->
 
@@ -42,7 +42,7 @@
 ソフトウェアアーキテクチャ設計書と他の文書とは、次のように分担する。
 
 - [ソフトウェア要求仕様書](../../templates/documentation/software-requirements-specification.md)には、要件を記載する。ソフトウェアアーキテクチャ設計書には要件を繰り返さず、コンポーネントに割り付けた要件の識別子を記載する。<!-- EV-009 -->
-- 外部に提供するAPIの詳細は、[API仕様書](../../templates/documentation/api-specification.md)に記載する。ソフトウェアアーキテクチャ設計書のインターフェースには、API仕様書へのリンクを示す。
+- 外部に提供するAPIの詳細は、[API仕様書](../../templates/documentation/api-specification.md)に記載する。ソフトウェアアーキテクチャ設計書のインターフェースには、API仕様書へのリンクを示す。API仕様書に記載しないコンポーネント間のAPIは、提供元のコンポーネントのソフトウェア詳細設計書の内部APIに記載し、リンクを示す。
 - ユーザーインターフェースは、[UI仕様書](../../templates/documentation/ui-specification.md)及び[画面設計書](../../templates/documentation/screen-design-document.md)に記載し、ソフトウェアアーキテクチャ設計書には記載しない。<!-- EV-010 -->
 - 利害関係者の関心事ごとに、設計をビューに分けて記述する必要がある場合は、[ソフトウェア設計記述書](../../templates/documentation/software-design-description.md)を用いる。<!-- EV-011 -->
 - コンポーネントごとの詳細は、[ソフトウェア詳細設計書](../../templates/documentation/software-detailed-design.md)に記載する。
