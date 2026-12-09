@@ -77,17 +77,20 @@ API仕様書には、契約ファイルでは表せない、処理説明、業�
 
 ### 3.2 API一覧の記載項目
 
-APIの一覧は、[表5](#table-5)の項目で記載する。パラメーターは一覧に記載せず、各APIの章に記載する。<!-- EV-018、EV-032 -->
+APIの一覧は、APIの方式ごとに節を設け、[表5](#table-5)の列で記載する。使わない方式の節は削除する。パラメーターは一覧に記載せず、各APIの節に記載する。<!-- EV-018、EV-032 -->
 
-<a id="table-5"></a>表5−API一覧の記載項目
+<a id="table-5"></a>表5−API一覧の列
 
-| 項目 | 内容 |
+| 方式 | 列 |
 | --- | --- |
-| API名 | APIを特定する名称。各APIの章へのリンクとする。<!-- EV-033 --> |
-| パス | HTTPメソッド及びパス、RPCのメソッド名、メッセージのチャネルなど。関数呼び出しのAPIでは、項目の名称を“関数”とし、関数名を記載する。<!-- EV-032、EV-009 --> |
-| 概要 | APIの目的の要約<!-- EV-033 --> |
+| 関数 | 関数、概要<!-- EV-032、EV-009 --> |
+| REST | API名、HTTPメソッド及びパス、概要<!-- EV-033、EV-032、EV-009 --> |
+| gRPC | メソッド、概要 |
+| メッセージ | メッセージ、宛先、概要 |
 
-本APIから呼び出し元へ送るWebhookなどの通知も、APIとして記載する。通知を受け取った側が返すレスポンスも記載する。<!-- EV-034 -->
+最初の列は、APIを特定する名前とし、各APIの節へのリンクとする。概要には、APIの目的の要約を記載する。<!-- EV-033 -->
+
+本APIから呼び出し元へ送るWebhookなどの通知も、メッセージのAPIとして記載する。通知を受け取った側が返すレスポンスも記載する。<!-- EV-034 -->
 
 ### 3.3 処理説明の記載項目
 
@@ -132,57 +135,87 @@ APIの呼び出し又は事象によって状態が変わるデータがある�
 
 ### 3.6 APIごとの記載項目
 
-APIごとに章を設け、[表9](#table-9)の節で記載する。関数呼び出しのAPIでは、“パス”、“リクエスト”及び“レスポンス”の節の名称を、それぞれ“関数”、“入力”及び“出力”とする。gRPCのAPIでは、“パス”の節の名称を“メソッド”とする。メッセージで通知するAPIでは、“パス”及び“リクエスト”の節の名称を、それぞれ“宛先”及び“メッセージ”とし、“レスポンス”の節を設けない。契約ファイルの記法で書ける事項は、契約ファイルに記載する。<!-- EV-046、EV-047、EV-048、EV-049、EV-050 -->
+APIは、方式ごとに章を設け、APIごとに節を設けて、[表9](#table-9)の項をこの順に設ける。使わない方式の章は削除する。契約ファイルの記法で書ける事項は、契約ファイルに記載する。<!-- EV-046、EV-047、EV-048、EV-049、EV-050 -->
 
-<a id="table-9"></a>表9−APIごとの記載項目
+<a id="table-9"></a>表9−方式ごとの項
 
-| 節 | 内容 |
+| 関数 | REST | gRPC | メッセージ |
+| --- | --- | --- | --- |
+| 概要 | 概要 | 概要 | 概要 |
+| 前提条件 | 前提条件 | 前提条件 | 前提条件 |
+| 関数 | パス | メソッド | 宛先 |
+| 入力 | リクエスト | リクエスト | メッセージ |
+| 出力 | レスポンス | レスポンス | − |
+| エラー | エラー | エラー | エラー |
+| 制約事項 | 制約事項 | 制約事項 | 制約事項 |
+| 例 | 例 | 例 | 例 |
+
+各項には、[表10](#table-10)の内容を記載する。
+
+<a id="table-10"></a>表10−項の内容
+
+| 項 | 内容 |
 | --- | --- |
 | 概要 | APIが提供する機能、及び呼び出しの後に成り立つ条件（事後条件）。データの変更などの副作用も含める。<!-- EV-051、EV-052 --> |
 | 前提条件 | APIを呼び出すために必要な権限、OAuthのスコープなどの、呼び出す前に成り立っている必要がある条件（事前条件）<!-- EV-053、EV-054、EV-055、EV-056 --> |
-| パス | HTTPメソッド及びパスなどの呼び出しの形式。関数呼び出しのAPIでは、関数の宣言、及び利用に必要なヘッダーファイル、ライブラリなど<!-- EV-009、EV-048、EV-049 --> |
-| リクエスト | 引数、パラメーター又はリクエストの本文。入力と出力とを兼ねる引数も含める。入力がない場合は、その旨を記載する。<!-- EV-050、EV-010、EV-057、EV-058 --> |
-| レスポンス | 戻り値、出力引数又はレスポンスの本文、及びその形式。入力と出力とを兼ねる引数も含める。HTTPのAPIでは、成功した場合に返すHTTPステータスコードも記載する。<!-- EV-050、EV-059、EV-011、EV-057、EV-060、EV-061、EV-062 --> |
-| エラー | このAPIで発生するエラーの、エラー一覧の識別子及び発生条件<!-- EV-050、EV-045、EV-063、EV-064 --> |
-| 制約事項 | スレッドセーフ又は非同期シグナル安全であるか、同期か非同期か、呼び出し側が設定するタイムアウトの推奨値及びタイムアウトした場合の対処、べき等であるかどうかなどの制約事項<!-- EV-003、EV-004、EV-065、EV-066、EV-067、EV-068 --> |
-| 例 | 呼び出しのコード、又はリクエスト及びレスポンスの例<!-- EV-069、EV-070 --> |
+| 関数、パス、メソッド及び宛先 | 関数の宣言、及び利用に必要なヘッダーファイル、ライブラリなど。RESTではHTTPメソッド及びパス、gRPCではサービス名を含むメソッド名及びRPCの種類、メッセージではトピック、キュー、WebhookのURLなどの宛先<!-- EV-009、EV-048、EV-049、EV-057、EV-058 --> |
+| 入力、リクエスト及びメッセージ | 引数、パラメーター、リクエストの本文又はメッセージ。入力と出力とを兼ねる引数も含める。入力がない場合は、その旨を記載する。<!-- EV-050、EV-010、EV-059、EV-060 --> |
+| 出力及びレスポンス | 戻り値、出力引数又はレスポンスの本文、及びその形式。入力と出力とを兼ねる引数も含める。HTTPのAPIでは、成功した場合に返すHTTPステータスコードも記載する。<!-- EV-050、EV-061、EV-011、EV-059、EV-062、EV-063、EV-064 --> |
+| エラー | このAPIで発生するエラーの、エラー一覧の識別子及び発生条件。メッセージでは、受け取った側が処理できなかった場合の再送の回数及び間隔<!-- EV-050、EV-045、EV-065、EV-066、EV-067 --> |
+| 制約事項 | スレッドセーフ又は非同期シグナル安全であるか、同期か非同期か、呼び出し側が設定するタイムアウトの推奨値及びタイムアウトした場合の対処、べき等であるかどうかなどの制約事項<!-- EV-003、EV-004、EV-068、EV-069、EV-070、EV-071 --> |
+| 例 | 呼び出しのコード、又はリクエスト及びレスポンスの例<!-- EV-072、EV-073 --> |
 
 ### 3.7 パラメーターの記載項目
 
-リクエスト及びレスポンスのパラメーターには、[表10](#table-10)の属性を記載する。APIの方式によって該当しない属性の列は削除する。<!-- EV-071、EV-019 -->
+パラメーターは、方式及び置く場所ごとに表を分け、最初の列を[表11](#table-11)とし、続けて[表12](#table-12)の列を設ける。出力の表には、既定値の列を設けない。関数の出力の表には、必須の列も設けない。<!-- EV-074、EV-019 -->
 
-<a id="table-10"></a>表10−パラメーターの属性
+<a id="table-11"></a>表11−パラメーターの表の最初の列
 
-| 属性 | 内容 |
+| 方式 | 表 | 最初の列 |
+| --- | --- | --- |
+| 関数 | 入力 | 引数 |
+| 関数 | 出力 | 戻り値又は引数 |
+| REST | パラメーター | パラメーター、及びパス、クエリ、ヘッダー又はクッキーを示す位置<!-- EV-075、EV-076 --> |
+| REST | リクエスト及びレスポンスの本文 | パス |
+| REST | レスポンスのヘッダー | ヘッダー |
+| gRPC | リクエスト及びレスポンス | フィールド、及びフィールド番号<!-- EV-077 --> |
+| メッセージ | ヘッダー | ヘッダー |
+| メッセージ | 本文 | パス |
+
+<a id="table-12"></a>表12−パラメーターの表に続けて設ける列
+
+| 列 | 内容 |
 | --- | --- |
-| 項目名 | データ項目を特定するための名称<!-- EV-072 --> |
-| 識別子 | 契約ファイル又はソースコードでの、フィールド名、引数名などの名前 |
-| 位置 | クエリ、パス、ヘッダー、クッキー、本文などの、項目を置く場所<!-- EV-073、EV-074 --> |
-| 項目説明 | 当該APIでの使い方及び意味<!-- EV-071、EV-072 --> |
-| 必須 | 必須、任意又は条件付きで必須（その条件）<!-- EV-075 --> |
-| 型 | データ項目のデータ型（文字列、整数、真偽値、構造体など）<!-- EV-071、EV-050、EV-076 --> |
+| 項目名 | データ項目を特定するための名称<!-- EV-078 --> |
+| 項目説明 | 当該APIでの使い方及び意味<!-- EV-074、EV-078 --> |
+| 必須 | 必須、任意又は条件付きで必須（その条件）<!-- EV-079 --> |
+| 型 | データ項目のデータ型（文字列、整数、真偽値、構造体など）<!-- EV-074、EV-050、EV-080 --> |
 | 既定値 | 省略した場合に使われる値 |
-| 値域 | 許容する値の範囲、桁数又はバイト数、繰り返す場合の要素数、列挙する値、形式及び単位。値がないこと（null）を許す場合は、その旨も記載する。<!-- EV-071、EV-050、EV-021、EV-077、EV-072 --> |
+| 値域 | 許容する値の範囲、桁数又はバイト数、繰り返す場合の要素数、列挙する値、形式及び単位。値がないこと（null）を許す場合は、その旨も記載する。<!-- EV-074、EV-050、EV-021、EV-081、EV-078 --> |
 
-JSONの項目は、次のように記載する。<!-- EV-078、EV-079、EV-080 -->
+JSONの項目は、次のように記載する。<!-- EV-082、EV-083、EV-084 -->
 
-- 識別子は、“parent”、“parent.child”のような、親の項目からのパスとする。
+- “パス”の列には、JSONでの項目の位置を、“parent”、“parent.child”のような親の項目からたどる形で記載する。この“パス”は、HTTPのパスとは異なる。gRPCの入れ子のメッセージ型のフィールドも、同じ形で記載する。
 - 型は、String、Number、Integer、Boolean、Object、Array又はArray<要素の型>のいずれかとする。Array<要素の型>は、要素の型が決まっている配列を表す。
 
 ## 4 互換性及びバージョン
 
 APIのバージョンは、メジャー、マイナー及びパッチの3つの数で表す。互換性のない変更ではメジャーバージョンを、後方互換性のある機能の追加ではマイナーバージョンを、後方互換性のある不具合の修正ではパッチバージョンを上げる。<!-- EV-023 -->
 
-API、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-081、EV-082、EV-083、EV-084、EV-085 -->
+API、フィールドなどの追加は、同じメジャーバージョンに含める。ただし、既存の入力に、必須の項目を追加しない。既存の要素の削除及び名前の変更、並びに利用者のコードを壊すおそれのある振る舞い又は意味の変更は、互換性を失う変更として扱い、新しいメジャーバージョンで行う。<!-- EV-085、EV-086、EV-087、EV-088、EV-089 -->
 
-関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-086、EV-087 -->
+関数呼び出しのAPIでは、構造体へのメンバーの追加、引数の追加などによって、再コンパイルせずに動作していたプログラムが動作しなくなる場合がある。その変更は、互換性を失う変更として扱う。<!-- EV-090、EV-091 -->
 
-非推奨にするAPI及びパラメーターは、APIの概要又はパラメーターの項目説明に、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-088、EV-089 -->
+非推奨にするAPI及びパラメーターは、APIの概要又はパラメーターの項目説明に、非推奨であること、移行先及び廃止の予定時期を記載する。<!-- EV-092、EV-093 -->
 
 ## 参考文献
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
+| 3章 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) | gRPCのサービス定義、RPCの種類、デッドライン及びメタデータの説明。 |
+| 3章 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) | Protocol Buffersのメッセージ型、フィールド番号などの説明。 |
+| 3章 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) | メッセージ駆動のAPIの宛先及びメッセージを記述する仕様。 |
+| 3章 | [Amazon SQS でのデッドレターキューの使用 - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | 処理できなかったメッセージの再試行及びデッドレターキューの説明。 |
 | 3章 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) | JSONの値の型及び検証の規則を定めたJSON Schemaの仕様。 |
 | 3章 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) | HTTPのAPIの設計の実践を示す、Microsoftのアーキテクチャガイド。 |
 | 3章 | [AIP-161: Field masks](https://google.aip.dev/161) | フィールドを“.”で区切ったパスで指定する方法を定めた、GoogleのAPI設計指針。 |
@@ -279,37 +312,41 @@ API、フィールドなどの追加は、同じメジャーバージョンに�
 | EV-054 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Security Requirement Object | Lists the required security schemes to execute this operation. |
 | EV-055 | [Method: projects.get \| Resource Manager \| Google Cloud Documentation](https://docs.cloud.google.com/resource-manager/reference/rest/v3/projects/get) Authorization scopes | Requires one of the following OAuth scopes: |
 | EV-056 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) | このオペレーションには lambda:InvokeFunction アクションに対するアクセス許可が必要です。 |
-| EV-057 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \param | The \param command has an optional attribute, <dir>, specifying the direction of the parameter. Possible values are "[in]", "[out]", and "[in,out]"; |
-| EV-058 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 要求本文 | このメソッドには、要求本文を指定しません。 |
-| EV-059 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section indicates the possible return values, if any. |
-| EV-060 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 c | 下記一覧記載のフィールドで構成するJSON 形式のデータを返却します。 |
-| EV-061 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
-| EV-062 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) レスポンス要素 | アクションが成功すると、以下の HTTP レスポンスが返されます。 |
-| EV-063 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \exception | Starts an exception description for an exception object with name <exception-object>. |
-| EV-064 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) エラー | すべてのアクションに共通のエラーについては、「共通エラー」を参照してください。 |
-| EV-065 | [attributes(7) - Linux manual page](https://man7.org/linux/man-pages/man7/attributes.7.html) DESCRIPTION | Various function manual pages include a section ATTRIBUTES that describes the safety of calling the function in various contexts. |
-| EV-066 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) | 関数は、同期的に (レスポンスを待って)、または非同期的に呼び出すことが可能です。 |
-| EV-067 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Timeout | 推奨タイムアウト値は各APIで指定されています。／タイムアウトが発生した場合、それは状態が不明な決済として扱ってください。 |
-| EV-068 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
-| EV-069 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
-| EV-070 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | Example of the parameter’s potential value; see Working With Examples. |
-| EV-071 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.1 | 構成する項目の型、桁数、説明などを規定する。 |
-| EV-072 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目を特定するための名称を記述する。／データが繰り返される場合、その繰り返し回数を記述する。／当該システムでの使い方、意味と記述する。 |
-| EV-073 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | The location of the parameter. |
-| EV-074 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.4 | クエリパラメータ、パスパラメータ、ヘッダパラメータ、クッキーパラメータ等を定義する。 |
-| EV-075 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 b | ※ 告示 ID、告示名称のどちらかを必須指定 |
-| EV-076 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目のデータ型（半角英数字、年月日型など）を記述する。 |
-| EV-077 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | 項目の桁数やバイト数を記述をする。／可変長データか固定長データかの区別を記述する。 |
-| EV-078 | [AIP-161: Field masks](https://google.aip.dev/161) Specifying specific fields | Field masks must permit the specification of specific fields in a defined struct, using the `.` character for traversal. |
-| EV-079 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) 1. Introduction | JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). |
-| EV-080 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) 6.1.1 | String values MUST be one of the six primitive types ("null", "boolean", "object", "array", "number", or "string"), or "integer" which matches any number with a zero fractional part. |
-| EV-081 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
-| EV-082 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
-| EV-083 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
-| EV-084 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
-| EV-085 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
-| EV-086 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
-| EV-087 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
-| EV-088 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
-| EV-089 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
+| EV-057 | [Core concepts, architecture and lifecycle \| gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/) Service definition | gRPC lets you define four kinds of service method:／Unary RPCs where the client sends a single request to the server and gets a single response back／Server streaming RPCs where the client sends a request to the server and gets a stream to read a sequence of messages／Client streaming RPCs where the client writes a sequence of messages and sends them to the server／Bidirectional streaming RPCs where both sides send a sequence of messages using a read-write stream. |
+| EV-058 | [3.0.0 \| AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/docs/reference/specification/v3.0.0) Channel Object | The address is typically the "topic name", "routing key", "event type", or "path". |
+| EV-059 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \param | The \param command has an optional attribute, <dir>, specifying the direction of the parameter. Possible values are "[in]", "[out]", and "[in,out]"; |
+| EV-060 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 要求本文 | このメソッドには、要求本文を指定しません。 |
+| EV-061 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section indicates the possible return values, if any. |
+| EV-062 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 c | 下記一覧記載のフィールドで構成するJSON 形式のデータを返却します。 |
+| EV-063 | [ユーザーを取得する - Microsoft Graph v1.0 \| Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-get?view=graph-rest-1.0) 応答 | 成功した場合、このメソッドは 200 OK 応答コードと、応答本文で user オブジェクトを返します。 |
+| EV-064 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) レスポンス要素 | アクションが成功すると、以下の HTTP レスポンスが返されます。 |
+| EV-065 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \exception | Starts an exception description for an exception object with name <exception-object>. |
+| EV-066 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) エラー | すべてのアクションに共通のエラーについては、「共通エラー」を参照してください。 |
+| EV-067 | [Amazon SQS でのデッドレターキューの使用 - Amazon Simple Queue Service](https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) | Amazon SQS は、デッドレターキュー (DLQ) をサポートしています。これは、正常に処理されなかったメッセージをソースキューから送信する先のターゲットキューとなります。／`maxReceiveCount` は、メッセージがデッドレターキューに移動するまでに、コンシューマがソースキューからメッセージを受信できる回数です。 |
+| EV-068 | [attributes(7) - Linux manual page](https://man7.org/linux/man-pages/man7/attributes.7.html) DESCRIPTION | Various function manual pages include a section ATTRIBUTES that describes the safety of calling the function in various contexts. |
+| EV-069 | [Invoke - AWS Lambda](https://docs.aws.amazon.com/ja_jp/lambda/latest/api/API_Invoke.html) | 関数は、同期的に (レスポンスを待って)、または非同期的に呼び出すことが可能です。 |
+| EV-070 | [PreAuth and Capture - PayPay Open Payment API Documentation](https://www.paypay.ne.jp/opa/doc/jp/v1.0/preauth_capture) Timeout | 推奨タイムアウト値は各APIで指定されています。／タイムアウトが発生した場合、それは状態が不明な決済として扱ってください。 |
+| EV-071 | [Web API 設計のベスト プラクティス - Azure Architecture Center \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design) PUT 要求 | PUT 要求は*べき等*である必要があります。 |
+| EV-072 | [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap01.html) Format of Entries | This section gives examples of usage, where appropriate. |
+| EV-073 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | Example of the parameter’s potential value; see Working With Examples. |
+| EV-074 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.1 | 構成する項目の型、桁数、説明などを規定する。 |
+| EV-075 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Parameter Object | The location of the parameter. |
+| EV-076 | [API標準設計ガイド・基礎編（付録：サイト利用規約テンプレート）](https://www.ipa.go.jp/digital/data/jod03a000000a82y-att/api_standard_design_guide.pdf) 2.4 | クエリパラメータ、パスパラメータ、ヘッダパラメータ、クッキーパラメータ等を定義する。 |
+| EV-077 | [Language Guide (proto 3) \| Protocol Buffers Documentation](https://protobuf.dev/programming-guides/proto3/) Assigning Field Numbers | You must give each field in your message definition a number between `1` and `536,870,911` with the following restrictions: |
+| EV-078 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目を特定するための名称を記述する。／データが繰り返される場合、その繰り返し回数を記述する。／当該システムでの使い方、意味と記述する。 |
+| EV-079 | [API仕様書～告示API、中間API編～](https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/0ac7897f-acd6-47c6-a579-48339d4805e0/8849d4f4/20241218_news_laws-digital-hackathon_api-specification-document_02.pdf) 3 b | ※ 告示 ID、告示名称のどちらかを必須指定 |
+| EV-080 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | データ項目のデータ型（半角英数字、年月日型など）を記述する。 |
+| EV-081 | [機能要件の合意形成ガイド 分冊５ 外部インタフェース編](https://www.ipa.go.jp/archive/files/000004513.pdf) 第２部 3.2 | 項目の桁数やバイト数を記述をする。／可変長データか固定長データかの区別を記述する。 |
+| EV-082 | [AIP-161: Field masks](https://google.aip.dev/161) Specifying specific fields | Field masks must permit the specification of specific fields in a defined struct, using the `.` character for traversal. |
+| EV-083 | [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259) 1. Introduction | JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). |
+| EV-084 | [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation) 6.1.1 | String values MUST be one of the six primitive types ("null", "boolean", "object", "array", "number", or "string"), or "integer" which matches any number with a zero fractional part. |
+| EV-085 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | In general, new components (interfaces, methods, messages, fields, enums, or enum values) may be added to existing APIs in the same major version. |
+| EV-086 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Adding components | New required fields must not be added to existing request messages or resources. |
+| EV-087 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Removing or renaming components | Removing a component is a backwards incompatible change. |
+| EV-088 | [AIP-180: Backwards compatibility](https://google.aip.dev/180) Semantic changes | Therefore, APIs must not change visible behavior or semantics in ways that are likely to break reasonable user code, as such changes will be seen as breaking by those users. |
+| EV-089 | [AIP-185: API Versioning](https://google.aip.dev/185) Deprecating API functionality | Deprecations and breaking changes are gated by incorporating them in a new API version. |
+| EV-090 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Definition | A library is binary compatible, if a program linked dynamically to a former version of the library continues running with newer versions of the library without the need to recompile. |
+| EV-091 | [Policies/Binary Compatibility Issues With C++](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) Adding new data members to classes without d-pointer | The biggest problem when writing libraries is, that one cannot safely add data members since this would change the size and layout of every class, struct, or array containing objects of the type, including subclasses. |
+| EV-092 | [Doxygen: Special Commands](https://www.doxygen.nl/manual/commands.html) \deprecated | Starts a paragraph indicating that this documentation block belongs to a deprecated entity. Can be used to describe alternatives, expected life span, etc. |
+| EV-093 | [OpenAPI Specification v3.2.1](https://spec.openapis.org/oas/latest.html) Operation Object | Declares this operation to be deprecated. Consumers SHOULD refrain from usage of the declared operation. |
 -->
