@@ -63,6 +63,8 @@ run mermaid -c mermaid-config.json -i docs/guide.md -o docs/guide.export.md -a d
 grep -q '](./export/' "$work/docs/guide.export.md" || grep -q '](export/' "$work/docs/guide.export.md" || fail "mermaid Markdown was not rewritten"
 
 step "plantuml"
+java_version="$(run_entrypoint plantuml java -version 2>&1)"
+grep -q 'Corretto-21\.' <<<"$java_version" || fail "PlantUML does not use Amazon Corretto 21"
 cat > "$work/docs/diagrams/order-sequence.puml" <<'EOF'
 @startuml
 title 注文の受付

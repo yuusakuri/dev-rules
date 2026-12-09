@@ -20,7 +20,7 @@ PNGは、PlantUMLで直接生成せず、PlantUMLで生成したSVGから変換�
 
 ## 3 変換環境
 
-変換には、dev-rulesの[`docker/plantuml/Dockerfile`](../../docker/plantuml/Dockerfile)で作成するDockerイメージを用いる。イメージには、PlantUML 1.2026.9、PlantUMLがレイアウトに用いるGraphviz、Java実行環境のOpenJDK及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/plantuml/Dockerfile`](../../docker/plantuml/Dockerfile)で作成するDockerイメージを用いる。イメージには、PlantUML 1.2026.9、PlantUMLがレイアウトに用いるGraphviz、Java実行環境のAmazon Corretto 21及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
 docker compose -f docker/compose.yaml build plantuml
