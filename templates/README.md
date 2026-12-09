@@ -9,7 +9,7 @@
 | 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。<!-- EV-001 --> |
 | 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
 | 要件定義 | [ソフトウェア要求仕様書](documentation/software-requirements-specification.md) | ソフトウェアの要件を記載するテンプレート。<!-- EV-004 --> |
-| 設計 | [ソフトウェアアーキテクチャ設計書](documentation/software-architecture-design.md) | 要件の実現方法を、ソフトウェア構成、インターフェース、シーケンス図、処理フロー、データ、ファイル、及びログ、可用性などの方式として記載するテンプレート。<!-- EV-005 --> |
+| 設計 | [ソフトウェアアーキテクチャ設計書](documentation/software-architecture-design.md) | 要件の実現方法を、ソフトウェア構成、API、処理、データ、設定、及びエラー処理、ログ、可用性などの方式として記載するテンプレート。<!-- EV-005 --> |
 | 設計 | [ソフトウェア詳細設計書](documentation/software-detailed-design.md) | コンポーネントの構成要素、処理及び内部APIを、実装できる水準で記載するテンプレート。<!-- EV-006 --> |
 | 設計 | [ソフトウェア設計記述書](documentation/software-design-description.md) | ソフトウェア品目、ソフトウェア構成部品及びそれらのインターフェースの特性を示すテンプレート。<!-- EV-007、EV-008 --> |
 | 設計 | [UI仕様書](documentation/ui-specification.md) | 製品全体に共通する画面一覧、画面遷移及び画面の共通ルールを記載するテンプレート。<!-- EV-009、EV-010、EV-011 --> |
