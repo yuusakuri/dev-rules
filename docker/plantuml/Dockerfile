@@ -11,8 +11,8 @@ RUN apt-get update \
   && apt-get install --no-install-recommends -y java-21-amazon-corretto-jdk \
   && rm -rf /var/lib/apt/lists/*
 
-ADD --checksum=sha256:aa4a1d06f8911c4b842beff4828dd955be431692b631a312d04c0e9fab9581de \
-  https://github.com/plantuml/plantuml/releases/download/v1.2026.9/plantuml-1.2026.9.jar \
+ADD --checksum=sha256:142e5069a773fc7725e339811217f2d81b795ea65098d6fc39f6583ccc2739d4 \
+  https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-gplv2-1.2026.10.jar \
   /opt/plantuml/plantuml.jar
 RUN chmod 644 /opt/plantuml/plantuml.jar
 

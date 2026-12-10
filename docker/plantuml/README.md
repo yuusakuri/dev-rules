@@ -25,7 +25,7 @@ docker compose -f docker/compose.yaml build plantuml
 | 構成要素 | 用途 |
 | --- | --- |
 | Ubuntu 26.04 LTS（`ubuntu:26.04`） | ベースイメージです。 |
-| PlantUML 1.2026.9 | 図の構文を検査し、SVGを生成します。 |
+| PlantUML 1.2026.10（公式GPL v2版） | 図の構文を検査し、SVGを生成します。 |
 | Amazon Corretto 21（`java-21-amazon-corretto-jdk`） | PlantUMLのJava実行環境です。 |
 | Graphviz（`graphviz`） | PlantUMLが図の要素を配置するために使います。 |
 | Noto CJK（`fonts-noto-cjk`） | 日本語を含む文字の描画に使うフォントです。 |
