@@ -47,7 +47,23 @@ docker compose -f docker/compose.yaml build markdown-to-docx
 | `--input-file` | `<input.md>`：変換対象のMarkdownファイル。 |
 | `--output-file` | `<output.docx>`：出力するDOCXファイル。 |
 | `--style` | `docx`：DOCXを最終成果物とする場合の書式。<br>`google-docs`：Googleドキュメントへ取り込む場合の書式。 |
+| `--template` | `pandoc`：Pandocの標準参照文書を使う。<br>`word`：同梱のWord白紙文書を使い、本文書式を継承する。`--style docx`で使用する。指定しない場合は組込みの書式を使う。 |
+| `--reference-doc` | `<reference.docx>`：参照文書を指定する。`--template`を省略した場合は`word`として扱う。入力した参照文書は書き換えない。 |
 | `--without-toc` | 値なし：目次を挿入しない。指定しない場合は目次を挿入する。 |
+
+Wordの白紙文書を参照する場合は、次のように指定する。
+
+```shell
+./dev-rules/docker/markdown-to-docx/run.sh --input-file "<input.md>" --output-file "<output.docx>" --style docx --template word
+```
+
+別のWord文書を使う場合は、`--reference-doc "<reference.docx>"`を加える。本文、表及びリストはMarkdownから生成し、参照文書の本文は取り込まない。参照文書の作成者、最終編集者、編集日時、会社名及び編集識別子は除去し、生成した文書にも作成者及び編集日時を残さない。マクロ、コメント又は外部参照を含む参照文書は受け付けない。
+
+`--template word`では、参照文書の本文、テーマ、用紙及び余白を使う。参照文書にない段落スタイルは本文スタイルを継承し、見出しにはアウトラインの段階と太字を設定する。独自の文字色や表の塗りつぶしを設定しない。白紙文書には全ての見出しやリストの書式が保存されているとは限らないため、Wordで手作業した文書と書式が完全に一致することは保証しない。
+
+`--template pandoc`では、Pandocの標準参照文書を使う。`--reference-doc`を併用した場合は、その参照文書をPandocへ渡す。両方式とも、先頭の`#`をタイトルとし、残りの見出しを一段繰り上げる。例えば`##`は見出し1になる。章の見出しからTOCフィールドを生成し、更新前にも移動できる目次項目を保持する。本文の文書内リンクは通常の文字として出力する。
+
+`--template`を指定しない場合の処理を次に示す。
 
 先頭の`#`見出しをタイトルにし、冒頭のYAMLフロントマターに`subtitle: ...`があればサブタイトルにする。それ以外の見出しは、Markdownの`#`の数と同じ段階の見出しスタイルへ変換する。例えば、`##`は見出し2、`###`は見出し3になる。
 
@@ -73,7 +89,7 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 
 Geminiなどの対話型AIでも、図をSVGとして作成できる。
 
-変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。DOCXを最終成果物とする場合は、生成したDOCXをWordで開き、該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
+変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。`--template word`又は`--template pandoc`では、PNGと同じ場所に同名のSVGがあれば、SVGを文書に埋め込む。SVGの縦横比を保持し、描画に必要なCSSはChromiumで解決して各要素へ保持する。SVGに対応しない表示環境に備えて元のPNGも埋め込み、元のPNGがない場合はSVGからPNGへの変換ガイドラインに従って生成する。`--template`を指定しないDOCXでは、Wordで該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
 
 図をドキュメントの幅に収める場合は、表示サイズを調整する。画像の解像度を下げてはならない。
 
@@ -85,7 +101,7 @@ PNG又はJPEGなどのラスター画像は、元の解像度を保持する。�
 
 ### 4.1 最終的な成果物がDOCXの場合
 
-DOCXを最終成果物とする場合の書式を[表3](#table-3)に示す。
+`--template`を指定しない場合のDOCX向けの書式を[表3](#table-3)に示す。
 
 <a id="table-3"></a>表3−DOCX向けの書式
 
