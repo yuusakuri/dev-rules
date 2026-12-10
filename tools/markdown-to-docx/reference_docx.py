@@ -219,7 +219,7 @@ def transform_node(
 def transform_image(
     content: list[Any], directory: Path, area: tuple[float, float]
 ) -> None:
-    source = Path(content[2][0])
+    source = Path(unquote(content[2][0]))
     if not source.is_absolute():
         source = directory / source
     vector = source.with_suffix(".svg")
@@ -479,6 +479,14 @@ def collect_rasters(value: Json) -> dict[bytes, bytes]:
     return result
 
 
+def extract_title(document: dict[str, Any]) -> None:
+    for index, block in enumerate(document["blocks"]):
+        if block.get("t") == "Header" and block["c"][0] == 1:
+            document["meta"]["title"] = {"t": "MetaInlines", "c": block["c"][2]}
+            document["blocks"].pop(index)
+            return
+
+
 def convert(
     source: Path,
     output: Path,
@@ -522,8 +530,7 @@ def convert(
         raise ValueError(
             "The 目次 heading is generated; remove it or pass --without-toc"
         )
-    if blocks and blocks[0].get("t") == "Header" and blocks[0]["c"][0] == 1:
-        document["meta"]["title"] = {"t": "MetaInlines", "c": blocks.pop(0)["c"][2]}
+    extract_title(document)
     document = cast(
         dict[str, Any],
         transform(

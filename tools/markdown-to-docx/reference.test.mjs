@@ -9,7 +9,7 @@ import JSZip from 'jszip';
 
 const convert = fileURLToPath(new URL('./convert.mjs', import.meta.url));
 const reference = fileURLToPath(new URL('./word-reference.docx', import.meta.url));
-const source = '# 文書名\n\n## 章\n\n本文。 <!-- 根拠: PRIVATE-01 -->\n\n[章](#章)\n\n- 項目\n\n| 名称 | 値 |\n| --- | --- |\n| 項目 | 前半<br>後半 |\n\n![図](figure.png)\n';
+const source = '<!-- template note -->\n\n# 文書名\n\n## 章\n\n本文。 <!-- 根拠: PRIVATE-01 -->\n\n[章](#章)\n\n- 項目\n\n| 名称 | 値 |\n| --- | --- |\n| 項目 | 前半<br>後半 |\n\n![図](my%20image.png)\n';
 const xmlText = (xml) => [...xml.matchAll(/<w:t[^>]*>(.*?)<\/w:t>/gs)].map(m => m[1]).join('');
 
 for (const mode of ['word', 'pandoc']) {
@@ -17,13 +17,15 @@ for (const mode of ['word', 'pandoc']) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-docx-test-'));
     try {
       await fs.writeFile(path.join(directory, 'input.md'), source);
-      await fs.writeFile(path.join(directory, 'figure.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100"><rect width="240" height="100" fill="white"/><text x="5" y="50">Figure</text></svg>');
+      await fs.writeFile(path.join(directory, 'my image.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100"><rect width="240" height="100" fill="white"/><text x="5" y="50">Figure</text></svg>');
       execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--template', mode]);
       const zip = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
       assert.match(await zip.file('[Content_Types].xml').async('string'), /<Types xmlns="http:\/\/schemas.openxmlformats.org\/package\/2006\/content-types"/);
       assert.match(await zip.file('word/_rels/document.xml.rels').async('string'), /<Relationships xmlns="http:\/\/schemas.openxmlformats.org\/package\/2006\/relationships"/);
       const body = await zip.file('word/document.xml').async('string');
       assert.ok(xmlText(body).includes('本文。'));
+      assert.match(body, /w:val="Title"/);
+      assert.ok(!body.includes('template note'));
       assert.ok(xmlText(body).includes('前半後半'));
       assert.ok(xmlText(body).includes('項目'));
       assert.ok(!body.includes('PRIVATE-01'));
