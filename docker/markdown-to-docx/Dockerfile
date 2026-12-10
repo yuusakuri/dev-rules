@@ -1,7 +1,7 @@
 FROM ubuntu:26.04
 
 RUN apt-get update \
-  && apt-get install --no-install-recommends -y ca-certificates curl \
+  && apt-get install --no-install-recommends -y ca-certificates curl pandoc python3 librsvg2-bin \
   && rm -rf /var/lib/apt/lists/*
 
 RUN --mount=type=bind,source=docker/node/install.sh,target=/tmp/install-node.sh \

@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+import JSZip from 'jszip';
+
+const convert = fileURLToPath(new URL('./convert.mjs', import.meta.url));
+const reference = fileURLToPath(new URL('./word-reference.docx', import.meta.url));
+const source = '# 文書名\n\n## 章\n\n本文。 <!-- 根拠: PRIVATE-01 -->\n\n[章](#章)\n\n- 項目\n\n| 名称 | 値 |\n| --- | --- |\n| 項目 | 前半<br>後半 |\n\n![図](figure.png)\n';
+const xmlText = (xml) => [...xml.matchAll(/<w:t[^>]*>(.*?)<\/w:t>/gs)].map(m => m[1]).join('');
+
+for (const mode of ['word', 'pandoc']) {
+  test(`${mode}: content, native TOC and SVG with a raster fallback survive conversion`, async () => {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-docx-test-'));
+    try {
+      await fs.writeFile(path.join(directory, 'input.md'), source);
+      await fs.writeFile(path.join(directory, 'figure.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100"><rect width="240" height="100" fill="white"/><text x="5" y="50">Figure</text></svg>');
+      execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--template', mode]);
+      const zip = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
+      const body = await zip.file('word/document.xml').async('string');
+      assert.ok(xmlText(body).includes('本文。'));
+      assert.ok(xmlText(body).includes('前半後半'));
+      assert.ok(xmlText(body).includes('項目'));
+      assert.ok(!body.includes('PRIVATE-01'));
+      assert.ok(!body.includes('w:anchor='));
+      assert.match(body, /TOC/);
+      assert.match(body, /svgBlip/);
+      assert.ok(Object.keys(zip.files).some(name => name.endsWith('.svg')));
+      assert.ok(Object.keys(zip.files).some(name => name.endsWith('.png')));
+      const metadata = await zip.file('docProps/core.xml').async('string');
+      assert.doesNotMatch(metadata, /<(?:dc:creator|cp:lastModifiedBy|dcterms:created|dcterms:modified)[ >]/);
+      if (mode === 'word') {
+        const styles = await zip.file('word/styles.xml').async('string');
+        assert.match(styles, /w:styleId="Heading1"/);
+        assert.doesNotMatch(styles, /<w:color/);
+        assert.doesNotMatch(body, /<w:shd/);
+        const ref = await JSZip.loadAsync(await fs.readFile(reference));
+        assert.equal(await zip.file('word/theme/theme1.xml').async('string'), await ref.file('word/theme/theme1.xml').async('string'));
+      }
+    } finally { await fs.rm(directory, {recursive: true, force: true}); }
+  });
+}
+
+test('an explicit reference is preserved and its author metadata is not copied', async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-metadata-test-'));
+  try {
+    const zip = await JSZip.loadAsync(await fs.readFile(reference));
+    zip.file('docProps/core.xml', '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>Template Owner</dc:creator><cp:lastModifiedBy>Template Editor</cp:lastModifiedBy></cp:coreProperties>');
+    const ref = path.join(directory, 'custom.docx');
+    await fs.writeFile(ref, await zip.generateAsync({type: 'nodebuffer'}));
+    const before = await fs.readFile(ref);
+    await fs.writeFile(path.join(directory, 'input.md'), '# 文書名\n\n## 章\n\n本文。\n');
+    execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--reference-doc', ref, '--without-toc']);
+    assert.deepEqual(await fs.readFile(ref), before);
+    const result = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
+    assert.doesNotMatch(await result.file('word/document.xml').async('string'), /TOC/);
+    for (const file of Object.values(result.files).filter(file => file.name.endsWith('.xml'))) {
+      assert.doesNotMatch(await file.async('string'), /Template Owner|Template Editor/);
+    }
+  } finally { await fs.rm(directory, {recursive: true, force: true}); }
+});

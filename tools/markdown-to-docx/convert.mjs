@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { decode } from 'html-entities';
 import { marked } from 'marked';
@@ -12,8 +13,8 @@ import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
 
 const args = process.argv.slice(2);
-const usage = 'Usage: node convert.mjs --input-file INPUT.md --output-file OUTPUT.docx [--style docx|google-docs] [--without-toc]';
-const validOptions = new Set(['--input-file', '--output-file', '--style']);
+const usage = 'Usage: node convert.mjs --input-file INPUT.md --output-file OUTPUT.docx [--style docx|google-docs] [--without-toc] [--template pandoc|word] [--reference-doc REFERENCE.docx]';
+const validOptions = new Set(['--input-file', '--output-file', '--style', '--template', '--reference-doc']);
 const validFlags = new Set(['--without-toc']);
 const options = new Map();
 for (let index = 0; index < args.length; index += 1) {
@@ -45,6 +46,17 @@ const outputStat = await fs.stat(outputPath).catch((error) => {
 });
 if (outputStat && sourceStat.dev === outputStat.dev && sourceStat.ino === outputStat.ino) {
   throw new Error('Output file must not refer to the Markdown source');
+}
+const template = options.get('--template') ?? (options.has('--reference-doc') ? 'word' : undefined);
+if (template !== undefined) {
+  if (!['pandoc', 'word'].includes(template) || style !== 'docx') throw new Error(usage);
+  const helper = fileURLToPath(new URL('./reference_docx.py', import.meta.url));
+  const parameters = [helper, '--input-file', sourcePath, '--output-file', outputPath, '--template', template];
+  if (options.has('--reference-doc')) parameters.push('--reference-doc', path.resolve(options.get('--reference-doc')));
+  if (!withToc) parameters.push('--without-toc');
+  const result = spawnSync('python3', parameters, { stdio: 'inherit' });
+  if (result.error) throw result.error;
+  process.exit(result.status ?? 1);
 }
 const profiles = {
   docx: {
