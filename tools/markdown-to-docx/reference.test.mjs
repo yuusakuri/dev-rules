@@ -20,6 +20,8 @@ for (const mode of ['word', 'pandoc']) {
       await fs.writeFile(path.join(directory, 'figure.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100"><rect width="240" height="100" fill="white"/><text x="5" y="50">Figure</text></svg>');
       execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--template', mode]);
       const zip = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
+      assert.match(await zip.file('[Content_Types].xml').async('string'), /<Types xmlns="http:\/\/schemas.openxmlformats.org\/package\/2006\/content-types"/);
+      assert.match(await zip.file('word/_rels/document.xml.rels').async('string'), /<Relationships xmlns="http:\/\/schemas.openxmlformats.org\/package\/2006\/relationships"/);
       const body = await zip.file('word/document.xml').async('string');
       assert.ok(xmlText(body).includes('本文。'));
       assert.ok(xmlText(body).includes('前半後半'));

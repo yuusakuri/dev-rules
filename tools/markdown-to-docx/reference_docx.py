@@ -26,6 +26,12 @@ def tag(name: str) -> str:
 
 
 def xml_bytes(root: ET.Element) -> bytes:
+    # Preserve the default namespace expected by package readers.
+    if root.tag in {
+        "{http://schemas.openxmlformats.org/package/2006/content-types}Types",
+        "{http://schemas.openxmlformats.org/package/2006/relationships}Relationships",
+    }:
+        ET.register_namespace("", root.tag[1:].split("}")[0])
     return cast(bytes, ET.tostring(root, encoding="utf-8", xml_declaration=True))
 
 
