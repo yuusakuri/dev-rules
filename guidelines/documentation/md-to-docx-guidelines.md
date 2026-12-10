@@ -24,21 +24,21 @@ Markdownファイルを正本として扱う。内容を変更する場合は、
 
 ### 3.1 環境
 
-変換には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/markdown-to-docx/Dockerfile`](../../docker/markdown-to-docx/Dockerfile)で作成するDockerイメージを用いる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build markdown-to-docx
 ```
 
 ### 3.2 手順
 
-変換するMarkdownファイルがあるディレクトリで次のコマンドを実行し、DOCXを生成する。
+変換するMarkdownファイルがあるディレクトリに`dev-rules`を配置した場合は、同じディレクトリで次のコマンドを実行し、DOCXを生成する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools markdown-to-docx --input-file "<input.md>" --output-file "<output.docx>" --style docx
+./dev-rules/docker/markdown-to-docx/run.sh --input-file "<input.md>" --output-file "<output.docx>" --style docx
 ```
 
-コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
+コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`markdown-to-docx`のパラメーターを[表1](#table-1)に示す。
 
 <a id="table-1"></a>表1−変換コマンドのパラメーター
 
@@ -69,7 +69,11 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 | PDFに含まれる図 | [PDFからの画像抽出ガイドライン](pdf-image-extraction-guidelines.md) |
 | Webページに含まれる図 | [Webページからの画像取得ガイドライン](web-image-guidelines.md) |
 
-SVGなどのベクター画像は、PNGに変換してからDOCXに埋め込む。Markdownから参照したSVGは、変換ツールがエラーにする。
+最終成果物がDOCXの場合は、PlantUMLなどで作成したUML図をSVGとして出力し、文書に埋め込む。SVGを使うと、図を拡大しても線や文字の輪郭を保てる。
+
+Geminiなどの対話型AIでも、図をSVGとして作成できる。
+
+変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。DOCXを最終成果物とする場合は、生成したDOCXをWordで開き、該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
 
 図をドキュメントの幅に収める場合は、表示サイズを調整する。画像の解像度を下げてはならない。
 

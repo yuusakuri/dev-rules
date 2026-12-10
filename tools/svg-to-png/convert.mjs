@@ -26,7 +26,7 @@ if (path.extname(sourcePath).toLowerCase() !== '.svg' || path.extname(outputPath
 }
 await fs.access(sourcePath);
 
-const browser = await puppeteer.launch({ headless: 'shell' });
+const browser = await puppeteer.launch({ headless: 'shell', args: ['--disable-lcd-text'] });
 try {
   const page = await browser.newPage();
   await page.goto(pathToFileURL(sourcePath).href, { waitUntil: 'load' });

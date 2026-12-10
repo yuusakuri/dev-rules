@@ -1,3 +1,5 @@
 *
+!docker/chromium/*.sh
+!docker/node/*.sh
 !tools/
 tools/**/node_modules/

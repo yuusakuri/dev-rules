@@ -20,10 +20,10 @@ PNGは、PlantUMLで直接生成せず、PlantUMLで生成したSVGから変換�
 
 ## 3 変換環境
 
-変換には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。イメージには、PlantUML 1.2026.9、PlantUMLがレイアウトに用いるGraphviz、Java実行環境のOpenJDK及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/plantuml/Dockerfile`](../../docker/plantuml/Dockerfile)で作成するDockerイメージを用いる。イメージには、PlantUML 1.2026.9、PlantUMLがレイアウトに用いるGraphviz、Java実行環境のAmazon Corretto 21及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build plantuml
 ```
 
 ## 4 ファイルの配置
@@ -60,10 +60,10 @@ API --> 利用者 : 受付番号を返す
 
 ### 6.1 SVGへの変換
 
-プロジェクトのルートで次のコマンドを実行し、`docs/diagrams`の全ての定義ファイルをSVGに変換して`docs/images`へ出力する。コンテナーは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+プロジェクトのルートに`dev-rules`を配置した場合は、同じルートで次のコマンドを実行し、`docs/diagrams`の全ての定義ファイルをSVGに変換して`docs/images`へ出力する。コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools plantuml --check-before-run --charset UTF-8 --svg --output-dir ../images "docs/diagrams/*.puml"
+./dev-rules/docker/plantuml/run.sh --check-before-run --charset UTF-8 --svg --output-dir ../images "docs/diagrams/*.puml"
 ```
 
 `plantuml`のパラメーターを[表2](#table-2)に示す。
@@ -80,10 +80,10 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools plantuml 
 
 ### 6.2 PNGへの変換
 
-[6.1 SVGへの変換](#61-svgへの変換)で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。
+[6.1 SVGへの変換](#61-svgへの変換)で生成したSVGを、[SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md)の方法でPNGに変換する。事前に同ガイドラインの手順で`svg`サービスのイメージを作成する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-png --input-file docs/images/order-sequence.svg --output-file docs/images/order-sequence.png
+./dev-rules/docker/svg/run.sh --input-file docs/images/order-sequence.svg --output-file docs/images/order-sequence.png
 ```
 
 ### 6.3 構文の検査
@@ -93,7 +93,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-pn
 画像を生成せずに構文だけを検査する場合は、`--check-syntax`を用いる。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools plantuml --check-syntax --charset UTF-8 "docs/diagrams/*.puml"
+./dev-rules/docker/plantuml/run.sh --check-syntax --charset UTF-8 "docs/diagrams/*.puml"
 ```
 
 ## 7 確認
