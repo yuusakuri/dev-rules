@@ -7,7 +7,7 @@ import { decode } from 'html-entities';
 import { marked } from 'marked';
 import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, ImageRun,
-  Packer, Paragraph, Table, TableCell, TableLayoutType, TableOfContents, TableRow, TextRun, WidthType,
+  Packer, Paragraph, ShadingType, Table, TableCell, TableLayoutType, TableOfContents, TableRow, TextRun, WidthType,
 } from 'docx';
 import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
@@ -218,7 +218,7 @@ async function imageParagraph(token) {
     const meta = await sharp(data).metadata();
     const scale = Math.min(1, 590 / meta.width, 650 / meta.height);
     if (index) imageRuns.push(new TextRun({ break: 1 }));
-    imageRuns.push(new ImageRun({ data, type: 'png', transformation: { width: Math.round(meta.width * scale), height: Math.round(meta.height * scale) }, altText: { title: img.text ?? '', description: img.text ?? '', name: path.basename(rel) } }));
+    imageRuns.push(new ImageRun({ data, type: 'png', transformation: { width: Math.round(meta.width * scale), height: Math.round(meta.height * scale) }, altText: { id: String(++drawingId), title: img.text ?? '', description: img.text ?? '', name: path.basename(rel) } }));
   }
   return new Paragraph({ children: imageRuns, spacing: { before: 100, after: 100 }, keepNext: true });
 }
@@ -227,11 +227,11 @@ function makeTable(token) {
   const allRows = [token.header, ...token.rows];
   const colCount = token.header.length;
   const rows = allRows.map((cells, rowIndex) => new TableRow({
-    tableHeader: rowIndex === 0,
+    tableHeader: rowIndex === 0 ? true : undefined,
     cantSplit: true,
     children: cells.map((cell, columnIndex) => new TableCell({
       children: [paragraph(cell, { allowEmpty: true, after: 0, runStyle: { bold: rowIndex === 0 }, paragraph: { alignment: token.align?.[columnIndex] ? AlignmentType[token.align[columnIndex].toUpperCase()] : undefined, spacing: { before: 50, after: 50, line: 250 } } })],
-      shading: rowIndex === 0 ? { fill: 'E8EEF5' } : undefined,
+      shading: rowIndex === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF5' } : undefined,
       margins: { top: 70, bottom: 70, left: 75, right: 75 },
     })),
   }));
@@ -245,6 +245,7 @@ function makeTable(token) {
 }
 
 const children = [];
+let drawingId = 0;
 const numberingConfigs = [];
 function appendParagraph(token, options = {}) {
   let before;
@@ -263,7 +264,7 @@ function renderCode(token, indent) {
     children: [new TextRun({ text: line || ' ', font: fontFor(codeFont), size: 22 })],
     spacing: { before: children.at(-1) instanceof Table ? 120 : undefined, after: lineIndex === lines.length - 1 ? 80 : 0, line: 220 },
     indent: indent ? { left: indent } : undefined,
-    shading: { fill: 'F4F4F4' },
+    shading: { type: ShadingType.CLEAR, fill: 'F4F4F4' },
   }));
 }
 
@@ -314,6 +315,7 @@ function appendToc() {
   appendParagraph(marked.lexer('## 目次')[0], { after: 150, paragraph: { style: 'TOCHeading', keepNext: true } });
   // The TOC field lists Heading 2 paragraphs; the cache is shown until Word updates the field.
   children.push(new TableOfContents('目次', {
+    beginDirty: false,
     hyperlink: true,
     headingStyleRange: '2-2',
     cachedEntries: chapterHeadings.map((token) => ({ title: plainText(token.tokens), level: 2 })),
@@ -352,7 +354,7 @@ for (const [index, token] of tokens.entries()) {
 }
 
 const doc = new Document({
-  features: { updateFields: true },
+  features: { updateFields: false },
   styles: {
     default: {
       document: { run: { font: fontFor(normalFont), size: normalSize, color: textColor }, paragraph: { spacing: { after: 120 } } },

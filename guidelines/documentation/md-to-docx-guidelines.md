@@ -69,6 +69,10 @@ Wordの白紙文書を参照する場合は、次のように指定する。
 
 最初の`##`見出しの前に、目次専用のスタイルを設定した“目次”の見出しと、TOCフィールドとを挿入する。このフィールドは、章に用いる見出し2から目次を生成する。フィールドを更新する前の表示用に、見出し2を目次の項目として出力する。Markdownに“目次”の`##`見出しがある場合は、目次が重複するため変換を中止する。
 
+文書を開いたときのフィールドの自動更新は指定しない。目次は生成済みの項目を表示し、本文を編集した場合はWordの目次の更新操作で反映する。図は文書内に埋め込み、外部ファイルから内容を読み込むフィールドや画像へのリンクを設けない。参考文献などのWebページへのリンクは、そのまま保持する。
+
+変換処理又は参照文書を変更した場合は、MicrosoftのOpen XML SDKの`OpenXmlValidator`で生成したDOCXを検証する。XMLを解析できることに加え、要素の順序、属性の値、識別子の重複及びパッケージ内の参照を確認する。Wordのオンライン版で開けることは、利用するOneDrive又はSharePoint上でも確認し、SDKの検証だけで確認済みとして扱わない。
+
 Googleドキュメントが必要な場合は、生成したDOCXをGoogleドライブにアップロードし、Googleドキュメント形式に変換する。
 
 ### 3.3 図の形式及び解像度
@@ -146,3 +150,5 @@ Googleドキュメント向けの書式を[表4](#table-4)に示す。DOCXを生
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 3章 | [Google ドライブにファイルやフォルダをアップロードする - パソコン - Google ドライブ ヘルプ](https://support.google.com/drive/answer/2424368?hl=ja) | DOCXのアップロードとGoogleドキュメント形式への変換を説明する文書。 |
+| 3章 | [UpdateFieldsOnOpen Class - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.updatefieldsonopen) | 文書を開いたときにフィールドを自動更新する設定を説明する文書。 |
+| 3章 | [How to: Validate a word processing document - Microsoft Learn](https://learn.microsoft.com/en-us/office/open-xml/word/how-to-validate-a-word-processing-document) | Open XML SDKによるDOCXの検証方法を説明する文書。 |
