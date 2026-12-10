@@ -29,7 +29,7 @@ Wordの白紙文書の本文書式を継承する場合は、`--template word`�
 | Ubuntu 26.04 LTS（`ubuntu:26.04`） | ベースイメージです。 |
 | [`markdown-to-docx`](../../tools/markdown-to-docx/convert.mjs) | Markdownの見出し、表、画像などをDOCXに変換します。 |
 | Node.js 22.24.0 | `markdown-to-docx`の実行環境です。 |
-| Pandoc、Python 3、librsvg | 参照文書を使ったDOCX生成、個人情報の除去及びSVGのPNG代替画像の生成に使用します。 |
+| Pandoc、Python 3、Chrome for Testing、Puppeteer | 参照文書を使ったDOCX生成、個人情報の除去、SVGの書式の解決及びPNG代替画像の生成に使用します。 |
 | `docx` 9.6.1 | DOCXファイルを生成します。 |
 | `marked` 17.0.5 | Markdownを解析します。 |
 | `html-entities` 2.6.0 | `&amp;`などの文字参照を文字に戻します。 |

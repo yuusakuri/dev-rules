@@ -6,8 +6,10 @@ import argparse
 import copy
 import json
 import io
+import hashlib
 import re
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -90,19 +92,34 @@ def write_archive(target: Path, parts: dict[str, bytes]) -> None:
             archive.writestr(name, data)
 
 
+def canonical_style_names(generated: bytes) -> dict[str, str]:
+    result = {
+        "normal": "Normal",
+        "defaultparagraphfont": "DefaultParagraphFont",
+        "normaltable": "TableNormal",
+        "nolist": "NoList",
+    }
+    for style in ET.fromstring(generated).findall("w:style", NS):
+        name = style.find("w:name", NS)
+        if name is not None:
+            result[re.sub(r"\s+", "", name.get(tag("val"), "").lower())] = style.get(
+                tag("styleId"), ""
+            )
+    return result
+
+
 def word_styles(reference: bytes, generated: bytes) -> bytes:
     root = ET.fromstring(reference)
     # Word localizes built-in style IDs. Pandoc's writer uses their English IDs.
-    known = {
-        "Normal": "Normal",
-        "Default Paragraph Font": "DefaultParagraphFont",
-        "Normal Table": "TableNormal",
-        "No List": "NoList",
-    }
+    known = canonical_style_names(generated)
     aliases = {}
     for style in root.findall("w:style", NS):
         name = style.find("w:name", NS)
-        canonical = known.get(name.get(tag("val"), "")) if name is not None else None
+        canonical = (
+            known.get(re.sub(r"\s+", "", name.get(tag("val"), "").lower()))
+            if name is not None
+            else None
+        )
         if canonical:
             aliases[style.get(tag("styleId"), "")] = canonical
             style.set(tag("styleId"), canonical)
@@ -175,7 +192,12 @@ def image_dimensions(source: Path) -> tuple[float, float]:
         )
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return int.from_bytes(data[16:20]), int.from_bytes(data[20:24])
-    return (1, 1)
+    helper = Path(__file__).with_name("image-dimensions.mjs")
+    result = subprocess.run(
+        ["node", str(helper), str(source)], capture_output=True, check=True
+    )
+    size = json.loads(result.stdout)
+    return float(size["width"]), float(size["height"])
 
 
 def transform(value: Json, directory: Path, area: tuple[float, float]) -> Json:
@@ -234,7 +256,10 @@ def transform_image(
     target_width = min(area[0], area[1] * width / height)
     content[0][2] = [
         [key, val] for key, val in content[0][2] if key not in {"width", "height"}
-    ] + [["width", f"{target_width:.4f}in"]]
+    ] + [
+        ["width", f"{target_width:.4f}in"],
+        ["height", f"{target_width * height / width:.4f}in"],
+    ]
 
 
 def apply_word_reference(target: Path, reference: dict[str, bytes]) -> None:
@@ -307,12 +332,23 @@ def scrub_output(target: Path) -> None:
 def rasterize(vector: bytes, rasters: dict[bytes, bytes]) -> bytes:
     if vector in rasters:
         return rasters[vector]
-    return subprocess.run(
-        ["rsvg-convert", "--format=png", "--dpi-x=300", "--dpi-y=300"],
-        input=vector,
-        capture_output=True,
-        check=True,
-    ).stdout
+    with tempfile.TemporaryDirectory(prefix="svg-fallback-") as directory:
+        source, output = Path(directory) / "figure.svg", Path(directory) / "figure.png"
+        source.write_bytes(vector)
+        helper = Path(__file__).parent.parent / "svg-to-png" / "convert.mjs"
+        subprocess.run(
+            [
+                "node",
+                str(helper),
+                "--input-file",
+                str(source),
+                "--output-file",
+                str(output),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        return output.read_bytes()
 
 
 def add_svg_fallbacks(target: Path, rasters: dict[bytes, bytes]) -> None:
@@ -440,7 +476,7 @@ def cache_toc(target: Path) -> None:
         ET.SubElement(properties, tag("pStyle"), {tag("val"): "TOC1"})
         paragraph.insert(0, properties)
         link = ET.SubElement(paragraph, tag("hyperlink"), {tag("anchor"): anchor})
-        ET.SubElement(ET.SubElement(link, tag("r")), tag("t")).text = title
+        ET.SubElement(ET.SubElement(link, tag("r")), tag("t")).text = title  # noqa: V101 - ElementTree serializes this attribute.
     ET.SubElement(
         ET.SubElement(paragraph, tag("r")), tag("fldChar"), {tag("fldCharType"): "end"}
     )
@@ -479,12 +515,70 @@ def collect_rasters(value: Json) -> dict[bytes, bytes]:
     return result
 
 
+def prepare_svg_images(
+    document: Json, directory: Path, rasters: dict[bytes, bytes]
+) -> None:
+    jobs: list[dict[str, str | float]] = []
+    replacements: list[tuple[bytes, Path]] = []
+
+    def visit(value: Json) -> None:
+        if isinstance(value, list):
+            for child in value:
+                visit(child)
+        elif isinstance(value, dict):
+            content: Any = value.get("c")
+            if (
+                value.get("t") == "Image"
+                and Path(content[2][0]).suffix.lower() == ".svg"
+            ):
+                source = Path(content[2][0])
+                data = source.read_bytes()
+                target = directory / (hashlib.sha256(data).hexdigest() + ".svg")
+                width, height = image_dimensions(source)
+                jobs.append(
+                    {
+                        "source": str(source),
+                        "target": str(target),
+                        "width": width,
+                        "height": height,
+                    }
+                )
+                replacements.append((data, target))
+                content[2][0] = str(target)
+            for child in value.values():
+                visit(child)
+
+    visit(document)
+    if jobs:
+        helper = Path(__file__).parent.parent / "svg-to-png" / "prepare-docx-svg.mjs"
+        subprocess.run(
+            ["node", str(helper)], input=json.dumps(jobs).encode(), check=True
+        )
+        for data, target in replacements:
+            if data in rasters:
+                rasters[target.read_bytes()] = rasters[data]
+
+
 def extract_title(document: dict[str, Any]) -> None:
     for index, block in enumerate(document["blocks"]):
         if block.get("t") == "Header" and block["c"][0] == 1:
             document["meta"]["title"] = {"t": "MetaInlines", "c": block["c"][2]}
             document["blocks"].pop(index)
             return
+
+
+def run_writer(args: list[str], document: dict[str, Any]) -> None:
+    writer = subprocess.run(
+        args, input=json.dumps(document).encode(), capture_output=True, check=True
+    )
+    for warning in writer.stderr.decode(errors="replace").splitlines():
+        # The SVG fallback is produced below with Chromium rather than librsvg.
+        if (
+            warning.startswith("[WARNING] Could not convert image")
+            and "rsvg-convert" in warning
+        ):
+            continue
+        sys.stderr.write(warning + "\n")
 
 
 def convert(
@@ -494,7 +588,10 @@ def convert(
     reference_path: Path | None,
     with_toc: bool,
 ) -> None:
-    if reference_path and reference_path.resolve() == output.resolve():
+    if reference_path and (
+        reference_path.resolve() == output.resolve()
+        or (output.exists() and reference_path.samefile(output))
+    ):
         raise ValueError("Output must not overwrite the reference document")
     reference = (
         sanitized_parts(
@@ -546,6 +643,8 @@ def convert(
     document["meta"]["toc-title"] = {"t": "MetaString", "c": "目次"}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="reference-docx-") as work:
+        rasters = collect_rasters(document)
+        prepare_svg_images(document, Path(work), rasters)
         generated = Path(work) / "output.docx"
         args = [
             "pandoc",
@@ -567,10 +666,10 @@ def convert(
             ref = Path(work) / "reference.docx"
             write_archive(ref, sanitized_parts(reference_path))
             args += ["--reference-doc", str(ref)]
-        subprocess.run(args, input=json.dumps(document).encode(), check=True)
+        run_writer(args, document)
         if reference:
             apply_word_reference(generated, reference)
-        add_svg_fallbacks(generated, collect_rasters(document))
+        add_svg_fallbacks(generated, rasters)
         if with_toc:
             cache_toc(generated)
         scrub_output(generated)

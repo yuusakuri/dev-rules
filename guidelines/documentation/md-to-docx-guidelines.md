@@ -89,7 +89,7 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 
 Geminiなどの対話型AIでも、図をSVGとして作成できる。
 
-変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。`--template word`又は`--template pandoc`では、PNGと同じ場所に同名のSVGがあれば、SVGを文書に埋め込む。SVGに対応しない表示環境に備えてPNGも埋め込む。`--template`を指定しないDOCXでは、Wordで該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
+変換ツールに渡すMarkdownでは、SVGから変換したPNGを参照する。`--template word`又は`--template pandoc`では、PNGと同じ場所に同名のSVGがあれば、SVGを文書に埋め込む。SVGの縦横比を保持し、描画に必要なCSSはChromiumで解決して各要素へ保持する。SVGに対応しない表示環境に備えて元のPNGも埋め込み、元のPNGがない場合はSVGからPNGへの変換ガイドラインに従って生成する。`--template`を指定しないDOCXでは、Wordで該当する図をSVGに差し替える。Googleドキュメントに取り込む場合は、PNGを埋め込んだDOCXを用いる。
 
 図をドキュメントの幅に収める場合は、表示サイズを調整する。画像の解像度を下げてはならない。
 
