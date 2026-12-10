@@ -14,9 +14,9 @@
 
 ### 1.3 用語及び定義
 
-本書で用いる主な用語及び定義は、表1による。
+本書で用いる主な用語及び定義は、[表1](#table-1)による。
 
-表1−用語及び定義
+<a id="table-1"></a>表1−用語及び定義
 
 | 用語 | 定義 |
 | --- | --- |
@@ -47,9 +47,9 @@
 
 失敗が繰り返される場合は、エージェントに不足しているツール、規則、ひな形又は資料を特定し、リポジトリへ追加する。
 
-失敗ごとのハーネスの変更は、表2による。
+失敗ごとのハーネスの変更は、[表2](#table-2)による。
 
-表2−失敗ごとのハーネスの変更
+<a id="table-2"></a>表2−失敗ごとのハーネスの変更
 
 | 発生した失敗 | 変更 |
 | --- | --- |
@@ -61,13 +61,13 @@
 
 実行を保証する必要がある規則は、フック及び検査で強制する。プロジェクト指示又はスキルに書いた要求だけでは、実行したことを確認できないためである。
 
-規則の種類ごとの置き場所は、表3による。
+規則の種類ごとの置き場所は、[表3](#table-3)による。
 
-表3−規則の種類ごとの置き場所
+<a id="table-3"></a>表3−規則の種類ごとの置き場所
 
 | 規則の種類 | 置き場所 |
 | --- | --- |
-| 判断の目安、手順、規約の意図（例：見積書は結論から書く） | プロジェクト指示、スキル |
+| 判断の目安<br>手順<br>規約の意図（例：見積書は結論から書く） | プロジェクト指示<br>スキル |
 | 毎回同じ処理を実行する（例：ファイルの変更後に `prettier --write` を実行する） | フック |
 | 成果物が規約を満たしていることを確認する（例：`tsc --noEmit` が通るまで完了にしない） | 検査 |
 
@@ -77,9 +77,9 @@
 
 各規則には、事前に実施方法を伝えるガイド及び事後に結果を検査するセンサーを用意する。両方を組み合わせ、作業前に手順を示すとともに、実施後の違反を検出する。
 
-ガイド及びセンサーの例は、表4による。
+ガイド及びセンサーの例は、[表4](#table-4)による。
 
-表4−ガイド及びセンサーの例
+<a id="table-4"></a>表4−ガイド及びセンサーの例
 
 | 規則 | ガイド | センサー |
 | --- | --- | --- |
@@ -109,13 +109,13 @@ Anthropicのアプリケーション開発のハーネスでは、Claude Sonnet 
 
 構成要素は、作業に必要な情報を必要な時点で渡す方式から選ぶ。常に読み込む情報は全ての作業の費用及び精度に影響するため、特定の作業だけで必要な情報は、その作業を開始するときに読み込む。
 
-構成要素は、表5による。
+構成要素は、[表5](#table-5)による。
 
-表5−構成要素
+<a id="table-5"></a>表5−構成要素
 
 | 構成要素 | 目的 | コンテキストへの影響 | Claude Code | Codex |
 | --- | --- | --- | --- | --- |
-| プロジェクト指示 | 全ての作業で必要な事実及び規則を伝える。 | 常に入る。 | `CLAUDE.md`。`AGENTS.md` も読み込める。 | `AGENTS.md`、`AGENTS.override.md` |
+| プロジェクト指示 | 全ての作業で必要な事実及び規則を伝える。 | 常に入る。 | `CLAUDE.md`。`AGENTS.md` も読み込める。 | `AGENTS.md`<br>`AGENTS.override.md` |
 | 範囲を限定した指示 | 特定のディレクトリ又はファイルの種類だけに適用する規則を伝える。 | 該当する範囲で入る。 | `.claude/rules/*.md`（`paths` で対象を限定する）、サブディレクトリの `CLAUDE.md` | サブディレクトリの `AGENTS.md` |
 | スキル | 手順、参照資料及び確認の方法を必要な場合に読み込む。 | 説明だけが常に入り、本体は使用する場合に入る。 | `.claude/skills/<名前>/SKILL.md` | `.agents/skills/<名前>/SKILL.md` |
 | サブエージェント | 独立したコンテキストで作業させ、要約だけを受け取る。 | 主のコンテキストには結果だけが入る。 | `.claude/agents/*.md` | `.codex/agents/*.toml` |
@@ -123,13 +123,13 @@ Anthropicのアプリケーション開発のハーネスでは、Claude Sonnet 
 | フック | 定めた時点で処理を必ず実行する。 | 出力を返した場合だけ入る。 | `.claude/settings.json` の `hooks` | `.codex/hooks.json` |
 | 検査 | 成果物を検査し、修正を促す。 | 失敗の出力だけが入る。 | フック又は定期的な処理から実行する。 | フック又は定期的な処理から実行する。 |
 
-実行の起動、反復及び停止の仕組みは、9章 ループの設計による。
+実行の起動、反復及び停止の仕組みは、[9章 ループの設計](#9-ループの設計)による。
 
 ### 3.2 構成要素を追加するきっかけを定めておく
 
-表6のきっかけが発生した場合に、対応する構成要素を追加する。
+[表6](#table-6)のきっかけが発生した場合に、対応する構成要素を追加する。
 
-表6−構成要素を追加するきっかけ
+<a id="table-6"></a>表6−構成要素を追加するきっかけ
 
 | きっかけ | 追加する構成要素 | 例 |
 | --- | --- | --- |
@@ -149,9 +149,9 @@ Anthropicのアプリケーション開発のハーネスでは、Claude Sonnet 
 
 ### 4.2 全ての作業で必要な事実だけを書く
 
-プロジェクト指示には、表7の事項を書く。
+プロジェクト指示には、[表7](#table-7)の事項を書く。
 
-表7−プロジェクト指示に書く事項
+<a id="table-7"></a>表7−プロジェクト指示に書く事項
 
 | 書く事項 | 例 |
 | --- | --- |
@@ -182,9 +182,9 @@ Claude Code及びCodexの両方で使用するリポジトリでは、プロジ�
 
 複数の手順からなる作業、参照資料及びチームの基準は、スキルにする。スキルの説明には、どの作業で使用するかを具体的に書く。説明が曖昧だと、エージェントは必要なスキルを使用しないか、誤ったスキルを使用する。
 
-スキルの説明の例は、表8による。
+スキルの説明の例は、[表8](#table-8)による。
 
-表8−スキルの説明の例
+<a id="table-8"></a>表8−スキルの説明の例
 
 | 説明の良否 | 例 |
 | --- | --- |
@@ -195,9 +195,9 @@ Claude Code及びCodexの両方で使用するリポジトリでは、プロジ�
 
 作業の完了前に行う確認を、手順としてスキルに書く。確認の手順には、実行するコマンド、確認する結果及び失敗した場合の対応を書き、全ての手順を通過するまで完了を報告させない。完了の報告には、実行したコマンド及び出力を証拠として含めさせる。
 
-確認のスキルの例は、表9による。
+確認のスキルの例は、[表9](#table-9)による。
 
-表9−確認のスキルの例
+<a id="table-9"></a>表9−確認のスキルの例
 
 | スキル | 手順 |
 | --- | --- |
@@ -219,9 +219,9 @@ Anthropicの例では、単独のエージェントは20分及び9ドルでゲ�
 
 評価エージェントが甘い判定をする場合は、評価の記録を読み、人の判断と異なる箇所を手順及び基準へ反映する。主観的な基準には、点数の内訳を付けた評価の例を与える。
 
-評価の基準は、項目及び合格のしきい値で書き、一つでもしきい値を下回る場合は差し戻す。Anthropicは、画面のデザインの評価エージェントに表10の項目を使用し、モデルが既定で苦手な上の2項目の重みを高くした。
+評価の基準は、項目及び合格のしきい値で書き、一つでもしきい値を下回る場合は差し戻す。Anthropicは、画面のデザインの評価エージェントに[表10](#table-10)の項目を使用し、モデルが既定で苦手な上の2項目の重みを高くした。
 
-表10−デザインの評価の項目
+<a id="table-10"></a>表10−デザインの評価の項目
 
 | 項目 | 確認すること |
 | --- | --- |
@@ -242,9 +242,9 @@ Anthropicの例では、単独のエージェントは20分及び9ドルでゲ�
 
 エージェントが成果物を確認するためのツールを用意し、プロジェクト指示又はスキルで使用方法を示す。
 
-結果の確認に用いるツールは、表11による。
+結果の確認に用いるツールは、[表11](#table-11)による。
 
-表11−結果の確認に用いるツール
+<a id="table-11"></a>表11−結果の確認に用いるツール
 
 | ツール | 例 |
 | --- | --- |
@@ -260,9 +260,9 @@ Anthropicの例では、単独のエージェントは20分及び9ドルでゲ�
 
 ツールの出力は、必要な情報だけを短く返す。エラーの出力には、違反した規則及び修正の方法を含める。長い出力はファイルへ保存し、要約及び保存先を返す。
 
-ツールの出力の例は、表12による。
+ツールの出力の例は、[表12](#table-12)による。
 
-表12−ツールの出力の例
+<a id="table-12"></a>表12−ツールの出力の例
 
 | 出力の良否 | 例 |
 | --- | --- |
@@ -283,16 +283,16 @@ Anthropicの例では、単独のエージェントは20分及び9ドルでゲ�
 
 成果物の形式、表記、参照先及び数値の整合を確認する速い検査は、ファイルの変更後のフックで実行し、結果をエージェントへ返す。
 
-成果物ごとの検査は、表13による。
+成果物ごとの検査は、[表13](#table-13)による。
 
-表13−成果物ごとの検査
+<a id="table-13"></a>表13−成果物ごとの検査
 
 | 成果物 | 速い検査 | 重い検査 |
 | --- | --- | --- |
-| プログラム | フォーマッター、ESLint、`tsc --noEmit`、変更したファイルのテスト | 全てのテスト、ミューテーションテスト、依存の方向の検査 |
-| 文書 | markdownlint、リンク切れ、用語の表記の検査 | 全文書の用語の統一、仕様との照合、評価エージェントのレビュー |
-| データ | スキーマの検証、必須の項目の欠損の検査 | 移行元との件数及び合計の照合、重複の検査 |
-| 集計レポート | 全部門の行の有無、合計の再計算 | 会計システムの総額との照合、前月比の異常値の確認 |
+| プログラム | フォーマッター<br>ESLint<br>`tsc --noEmit`<br>変更したファイルのテスト | 全てのテスト<br>ミューテーションテスト<br>依存の方向の検査 |
+| 文書 | markdownlint<br>リンク切れ<br>用語の表記の検査 | 全文書の用語の統一<br>仕様との照合<br>評価エージェントのレビュー |
+| データ | スキーマの検証<br>必須の項目の欠損の検査 | 移行元との件数及び合計の照合、重複の検査 |
+| 集計レポート | 全部門の行の有無<br>合計の再計算 | 会計システムの総額との照合<br>前月比の異常値の確認 |
 
 ### 7.2 重い検査は区切りで実行する
 
@@ -316,9 +316,9 @@ LLMによるレビュー又は評価を検査に使用する場合は、評価�
 
 長い作業では、コンテキストの圧縮又はセッションの切り替えで、それまでの経緯が失われる。作業の計画、進捗、未完了の項目及び判断の理由は、リポジトリのファイル、変更履歴又は課題トラッカーへ残す。例えば、Ralphループは、毎回同じ `PROMPT.md` を渡し、残りの項目を `fix_plan.md` で引き継ぐ。
 
-進捗を残すファイルは、表14による。
+進捗を残すファイルは、[表14](#table-14)による。
 
-表14−進捗を残すファイル
+<a id="table-14"></a>表14−進捗を残すファイル
 
 | ファイル | 内容 |
 | --- | --- |
@@ -347,9 +347,9 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 反復ごとに新しいコンテキストで開始するか、同じセッションを継続するかを決定する。
 
-コンテキストの扱いの方式は、表15による。
+コンテキストの扱いの方式は、[表15](#table-15)による。
 
-表15−コンテキストの扱いの方式
+<a id="table-15"></a>表15−コンテキストの扱いの方式
 
 | 方式 | 利点 | 注意点 |
 | --- | --- | --- |
@@ -368,11 +368,11 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 ### 9.1 ループを作成する前に構成要素を全て定める
 
-ループの中でエージェントに与える指示、ツール及び検査は、2章 指示及び検査の設計原則〜7章 検査による。
+ループの中でエージェントに与える指示、ツール及び検査は、[2章 指示及び検査の設計原則](#2-指示及び検査の設計原則)〜[7章 検査](#7-検査)による。
 
-ループは、表16の構成要素を全て定めてから実行する。定めていない構成要素があるループは、停止しない、誤った結果で停止する、又は同じ失敗を繰り返す。
+ループは、[表16](#table-16)の構成要素を全て定めてから実行する。定めていない構成要素があるループは、停止しない、誤った結果で停止する、又は同じ失敗を繰り返す。
 
-表16−ループの構成要素
+<a id="table-16"></a>表16−ループの構成要素
 
 | 構成要素 | 定める事項 | 例：毎朝のバグ報告の仕分け |
 | --- | --- | --- |
@@ -392,31 +392,31 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 ### 9.3 トリガー及び停止条件で型を選ぶ
 
-ループは、起動する時点及び終了を判定する方法を選んで構成する。表17は、代表的な構成を比較したものである。定期実行するゴールベースのループのように、起動方式と終了方式とを組み合わせてもよい。
+ループは、起動する時点及び終了を判定する方法を選んで構成する。[表17](#table-17)は、代表的な構成を比較したものである。定期実行するゴールベースのループのように、起動方式と終了方式とを組み合わせてもよい。
 
-表17−ループの型
+<a id="table-17"></a>表17−ループの型
 
 | 型 | トリガー | 停止条件 | エージェントに任せる処理又は判断 | 適する作業 | 例 |
 | --- | --- | --- | --- | --- | --- |
-| ターンベース | 人の指示 | エージェントが完了したか、追加の情報が必要と判断する。 | 手順の実行及び検証 | 短い作業、探索、判断を伴う作業 | “いいねボタンを追加し、テストを通して報告する”。人が結果を見て次を指示する。 |
+| ターンベース | 人の指示 | エージェントが完了したか、追加の情報が必要と判断する。 | 手順の実行及び検証 | 短い作業<br>探索<br>判断を伴う作業 | “いいねボタンを追加し、テストを通して報告する”。人が結果を見て次を指示する。 |
 | ゴールベース | 人が完了の条件を与える。 | 完了の条件を満たすか、上限に達する。 | 完了の判定及び再試行 | 完了を機械的に確認できる作業 | “トップページのLighthouseの性能スコアを90以上にする。5回試して届かなければ止める” |
-| 時間ベース | 一定の間隔 | 人が取り消すか、対象の作業が終了する。 | 時刻に応じた起動 | 定期的な確認、外部の変化への対応 | “5分ごとにプルリクエストを確認し、レビューの指摘と失敗したCIに対応する”“毎週月曜の8時に先週の売上を集計して共有する” |
+| 時間ベース | 一定の間隔 | 人が取り消すか、対象の作業が終了する。 | 時刻に応じた起動 | 定期的な確認<br>外部の変化への対応 | “5分ごとにプルリクエストを確認し、レビューの指摘と失敗したCIに対応する”“毎週月曜の8時に先週の売上を集計して共有する” |
 | イベント駆動 | 問い合わせの到着、ファイルの追加、外部のサービスからの通知などのイベント | 個々の作業は完了の条件で終了する。ループ自体は人が停止するまで継続する。 | イベントに応じた起動 | 定型化した反復する作業 | “フィードバックのチャンネルに届いたバグ報告を毎時確認し、分類、修正案の作成、報告者への回答案の作成を行う” |
-| 期限付きの最適化 | 人が目標及び終了時刻を与える。 | 終了時刻に達する。 | 改善案の選択及び反復 | 評価で数値を測れる目標を、期限まで改善し続ける作業 | “明朝9時まで、負荷試験のスコアを上げ続ける” |
+| 期限付きの最適化 | 人が目標及び終了時刻を与える。 | 終了時刻に達する。 | 改善案の選択及び反復 | 評価で数値を測れる目標を<br>期限まで改善し続ける作業 | “明朝9時まで、負荷試験のスコアを上げ続ける” |
 
 ### 9.4 ツールの機能を型に対応させる
 
-型に対応するツールの機能は、表18による。
+型に対応するツールの機能は、[表18](#table-18)による。
 
-表18−型に対応するツールの機能
+<a id="table-18"></a>表18−型に対応するツールの機能
 
 | 型 | Claude Code | Codex | ツールの機能を使用しない場合 |
 | --- | --- | --- | --- |
 | ターンベース | 通常の対話及び検証の手順を書いたスキル | 通常の対話及び検証の手順を書いたスキル | なし |
-| ゴールベース | `/goal`、Stopフック | `/goal`、Stopフック | 外側のスクリプトが非対話モードのエージェントを繰り返し起動し、検証のコマンドの終了コードで停止する。 |
-| 時間ベース | セッション内の `/loop`、Desktop スケジュールタスク、クラウドスケジュールタスク（`/schedule`）、GitHub Actionsの `schedule` | アプリのスケジュールタスク、Codex GitHub Action及び `schedule` | cronなどから非対話モードのエージェントを起動する。 |
+| ゴールベース | `/goal`<br>Stopフック | `/goal`<br>Stopフック | 外側のスクリプトが非対話モードのエージェントを繰り返し起動し、検証のコマンドの終了コードで停止する。 |
+| 時間ベース | セッション内の `/loop`<br>Desktop スケジュールタスク<br>クラウドスケジュールタスク（`/schedule`）<br>GitHub Actionsの `schedule` | アプリのスケジュールタスク、Codex GitHub Action及び `schedule` | cronなどから非対話モードのエージェントを起動する。 |
 | イベント駆動 | クラウドスケジュールタスクのGitHub及びAPIのトリガー、Claude Code GitHub Actions、チャネル | イベントで起動するスケジュールタスク（Gmail、Slack、GitHub）、Codex GitHub Action | Webhookを受けて、非対話モードのエージェント又はSDKを起動する。 |
-| 期限付きの最適化 | 起動スクリプト、Stopフック、評価のCLI | 起動スクリプト、Stopフック、評価のCLI | [エージェントハーネス](../../templates/agent-harness/README.md)のテンプレートを使用する。 |
+| 期限付きの最適化 | 起動スクリプト<br>Stopフック<br>評価のCLI | 起動スクリプト<br>Stopフック<br>評価のCLI | [エージェントハーネス](../../templates/agent-harness/README.md)のテンプレートを使用する。 |
 
 ループの制御を自分のプログラムに組み込む場合は、Claude CodeはAgent SDK（Python、TypeScript）、CodexはCodex SDK（TypeScript、Python）を使用する。
 
@@ -424,9 +424,9 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 ### 10.1 完了は機械的な証拠で判定する
 
-完了は、エージェントの報告ではなく、コマンドの終了コード、数値又は件数で判定する。完了の条件は、表19のように確認できる形にして与える。
+完了は、エージェントの報告ではなく、コマンドの終了コード、数値又は件数で判定する。完了の条件は、[表19](#table-19)のように確認できる形にして与える。
 
-表19−完了の条件の例
+<a id="table-19"></a>表19−完了の条件の例
 
 | 曖昧な依頼 | 確認できる完了の条件 | 確認する方法 |
 | --- | --- | --- |
@@ -446,9 +446,9 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 検証の方法によって、エージェントが誤った完了を報告した場合に停止できるかが異なる。無人で実行するループには、外側から強制する方法を使用する。
 
-検証の方法は、表20による。
+検証の方法は、[表20](#table-20)による。
 
-表20−検証の方法
+<a id="table-20"></a>表20−検証の方法
 
 | 方法 | 判定する者 | 強制の強さ | 例 |
 | --- | --- | --- | --- |
@@ -465,14 +465,14 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 読みやすさ又はデザインのように機械で確認できない目標は、ループで完了を判定しない。確認できる部分だけをループに任せ、残りは、人又は評価の基準で較正した評価エージェントが判定する。
 
-主観的な目標の分担は、表21による。
+主観的な目標の分担は、[表21](#table-21)による。
 
-表21−主観的な目標の分担
+<a id="table-21"></a>表21−主観的な目標の分担
 
 | 目標 | ループに任せる部分 | 人又は評価エージェントが判定する部分 |
 | --- | --- | --- |
-| 提案書を読みやすくする | 必須の見出しの有無、1文の長さの上限、用語の統一、リンク切れ | 論旨が顧客の課題に答えているか。 |
-| 画面のデザインを整える | コントラスト比、コンソールのエラー、画面の幅ごとの表示の崩れ | 全体の印象及び独自性。 |
+| 提案書を読みやすくする | 必須の見出しの有無<br>1文の長さの上限<br>用語の統一<br>リンク切れ | 論旨が顧客の課題に答えているか。 |
+| 画面のデザインを整える | コントラスト比<br>コンソールのエラー<br>画面の幅ごとの表示の崩れ | 全体の印象及び独自性。 |
 
 ### 10.4 揺れのある数値は複数回の計測で比較する
 
@@ -484,15 +484,15 @@ Anthropicは、200件を超える機能からなるアプリケーションの�
 
 ### 11.1 全ての自律ループに上限を設ける
 
-全ての自律ループに、完了の条件及び表22の上限を少なくとも一つ設ける。完了の条件を満たせない場合も、反復を打ち切ることが可能になる。
+全ての自律ループに、完了の条件及び[表22](#table-22)の上限を少なくとも一つ設ける。完了の条件を満たせない場合も、反復を打ち切ることが可能になる。
 
-表22−反復の上限
+<a id="table-22"></a>表22−反復の上限
 
 | 上限 | Claude Code | Codex |
 | --- | --- | --- |
-| 回数 | 非対話モードの `--max-turns 20`、Agent SDKの `maxTurns`、`/goal` の条件の“20ターンで止める” | `/goal` の条件の“20ターンで止める” |
+| 回数 | 非対話モードの `--max-turns 20`<br>Agent SDKの `maxTurns`<br>`/goal` の条件の“20ターンで止める” | `/goal` の条件の“20ターンで止める” |
 | 費用 | 非対話モードの `--max-budget-usd 5.00`、Agent SDKの `maxBudgetUsd` | `/goal` のトークンの予算 |
-| 時間 | 起動スクリプトの終了時刻、ジョブのタイムアウトの30分 | 起動スクリプトの終了時刻、ジョブのタイムアウトの30分 |
+| 時間 | 起動スクリプトの終了時刻<br>ジョブのタイムアウトの30分 | 起動スクリプトの終了時刻<br>ジョブのタイムアウトの30分 |
 | 期間 | セッション内の `/loop` は7日で失効する。 | スケジュールタスクを人が停止する。 |
 
 上限に達して停止した場合は、達成できなかった事項及び現在の状態を人へ通知する。
@@ -511,9 +511,9 @@ StopフックでClaude Codeの停止を阻止する場合は、入力の `stop_h
 
 ### 11.4 トークンの使用量を管理する
 
-トークンの使用量の対策は、表23による。
+トークンの使用量の対策は、[表23](#table-23)による。
 
-表23−トークンの使用量の対策
+<a id="table-23"></a>表23−トークンの使用量の対策
 
 | 対策 | 内容 | 例 |
 | --- | --- | --- |
@@ -543,9 +543,9 @@ StopフックでClaude Codeの停止を阻止する場合は、入力の `stop_h
 
 新しいループは、次の段階を順に進める。前の段階で、検出の精度及び誤りの頻度を一定の期間計測してから、次の段階へ移る。
 
-自律の段階は、表24による。
+自律の段階は、[表24](#table-24)による。
 
-表24−自律の段階
+<a id="table-24"></a>表24−自律の段階
 
 | 段階 | ループが行うこと | 人が行うこと | 例：バグ報告の仕分け | 次へ進む目安 |
 | --- | --- | --- | --- | --- |
@@ -565,9 +565,9 @@ StopフックでClaude Codeの停止を阻止する場合は、入力の `stop_h
 
 検証の手順をスキルに書き、全ての手順を通過するまで完了を報告させない。手順のいずれかが失敗した場合は、修正して最初の手順から再試行させる。指示には、対象、症状及び完了の状態を書く。
 
-指示の例は、表25による。
+指示の例は、[表25](#table-25)による。
 
-表25−指示の例
+<a id="table-25"></a>表25−指示の例
 
 | 指示の良否 | 例 |
 | --- | --- |
@@ -576,9 +576,9 @@ StopフックでClaude Codeの停止を阻止する場合は、入力の `stop_h
 
 ### 14.2 ゴールベースのループ
 
-完了の条件には、表26の事項を書く。
+完了の条件には、[表26](#table-26)の事項を書く。
 
-表26−完了の条件に書く事項
+<a id="table-26"></a>表26−完了の条件に書く事項
 
 | 事項 | 例：認証の修正 | 例：月次レポート |
 | --- | --- | --- |
@@ -593,9 +593,9 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 実行の場所及び端末の状態への依存を確認して選ぶ。
 
-実行の場所は、表27による。
+実行の場所は、[表27](#table-27)による。
 
-表27−実行の場所
+<a id="table-27"></a>表27−実行の場所
 
 | 実行の場所 | 端末の電源 | ローカルのファイル | 用途 |
 | --- | --- | --- | --- |
@@ -609,9 +609,9 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 イベントごとに、一つの作業とその完了の条件とを対応させる。同じイベントが短時間に大量に届いた場合に備えて、処理する件数の上限を定める。
 
-イベントごとの作業は、表28による。
+イベントごとの作業は、[表28](#table-28)による。
 
-表28−イベントごとの作業
+<a id="table-28"></a>表28−イベントごとの作業
 
 | イベント | 作業 | 完了の条件 | 上限 |
 | --- | --- | --- | --- |
@@ -621,9 +621,9 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 ### 14.5 期限付きの最適化のループ
 
-評価で数値を測れる目標を、終了時刻まで改善し続ける場合は、表29の仕組みを用意する。[エージェントハーネス](../../templates/agent-harness/README.md)のテンプレートは、これらをClaude Code及びCodexの両方で実装している。
+評価で数値を測れる目標を、終了時刻まで改善し続ける場合は、[表29](#table-29)の仕組みを用意する。[エージェントハーネス](../../templates/agent-harness/README.md)のテンプレートは、これらをClaude Code及びCodexの両方で実装している。
 
-表29−期限付きの最適化の仕組み
+<a id="table-29"></a>表29−期限付きの最適化の仕組み
 
 | 仕組み | 内容 |
 | --- | --- |
@@ -641,18 +641,18 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 エージェントの失敗は、原因を分類し、対応する構成要素を変更する。
 
-失敗の原因ごとの変更は、表30による。
+失敗の原因ごとの変更は、[表30](#table-30)による。
 
-表30−失敗の原因ごとの変更
+<a id="table-30"></a>表30−失敗の原因ごとの変更
 
 | 失敗の原因 | 変更する構成要素 | 例 |
 | --- | --- | --- |
-| 誤ったコマンド又はツールを使用した。 | プロジェクト指示、ツール | テストを全件で実行し続けた → 1ファイルだけのコマンドを書く。 |
+| 誤ったコマンド又はツールを使用した。 | プロジェクト指示<br>ツール | テストを全件で実行し続けた → 1ファイルだけのコマンドを書く。 |
 | 手順を飛ばした、順序を誤った。 | スキル | 照合の前にレポートを完了とした → 照合を手順に含める。 |
 | 誤りが検出されずに残った。 | 検査 | 税込と税抜の取り違えが残った → 会計の総額との照合を加える。 |
-| 必要な知識がなかった。 | リポジトリの資料、スキル | 会議で決めた締め日を知らなかった → 決定を文書にして参照する。 |
+| 必要な知識がなかった。 | リポジトリの資料<br>スキル | 会議で決めた締め日を知らなかった → 決定を文書にして参照する。 |
 | 準備又は起動の方法を調査するのに時間を使用した。 | 環境の準備のコマンド | セッションごとに起動の方法を調査した → `init.sh` を用意する。 |
-| 自分の成果物を誤って合格とした。 | 別のコンテキストの評価エージェント、検査 | ユニットテストだけで機能を完了とした → 画面を操作して確認する評価エージェントを置く。 |
+| 自分の成果物を誤って合格とした。 | 別のコンテキストの評価エージェント<br>検査 | ユニットテストだけで機能を完了とした → 画面を操作して確認する評価エージェントを置く。 |
 
 ### 15.2 ハーネスの変更をレビューする
 
@@ -670,9 +670,9 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 反復ごとに、実行のID、開始及び終了の時刻、対象、結果、検証の出力、人へ引き継いだ件数及び使用したトークンの量を記録する。
 
-反復ごとの記録の項目は、表31による。
+反復ごとの記録の項目は、[表31](#table-31)による。
 
-表31−反復ごとの記録の項目
+<a id="table-31"></a>表31−反復ごとの記録の項目
 
 | 項目 | 例 |
 | --- | --- |
@@ -685,7 +685,7 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 ### 15.6 失敗をハーネス及びループの改善につなげる
 
-ループが停止しなかった場合、誤った結果で停止した場合、又は同じ失敗を繰り返した場合は、記録から原因を特定し、停止条件、検証又はハーネスの構成要素のいずれかを変更する。ハーネスの構成要素の変更は、15.1 失敗の原因に対応する構成要素を修正するによる。
+ループが停止しなかった場合、誤った結果で停止した場合、又は同じ失敗を繰り返した場合は、記録から原因を特定し、停止条件、検証又はハーネスの構成要素のいずれかを変更する。ハーネスの構成要素の変更は、[15.1 失敗の原因に対応する構成要素を修正する](#151-失敗の原因に対応する構成要素を修正する)による。
 
 新しいループは、本番と同じ形の小さな対象（例：1 000ファイルのうちの3ファイル）で予行し、停止する位置及び過剰に実行する位置を確認してから広げる。
 
@@ -713,38 +713,38 @@ Claude Codeの `/goal` の判定用のモデルは、会話に表れた内容だ
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 1章、2章、7章 | [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) | 利用者が追加するハーネスをガイド及びセンサーに分けて整理した記事。 |
-| 2章、4章、5章、10章、11章、14章 | [Claude Code のベストプラクティス - Claude Code Docs](https://code.claude.com/docs/ja/best-practices) | Claude Codeの指示、フック及びレビューの依頼の方法を示す文書。 |
+| 1章<br>2章<br>7章 | [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) | 利用者が追加するハーネスをガイド及びセンサーに分けて整理した記事。 |
+| 2章<br>4章<br>5章<br>10章<br>11章<br>14章 | [Claude Code のベストプラクティス - Claude Code Docs](https://code.claude.com/docs/ja/best-practices) | Claude Codeの指示、フック及びレビューの依頼の方法を示す文書。 |
 | 5章 | [Building verification loops in Claude Code with skills \| Claude by Anthropic](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) | 確認の手順をスキルにする方法を示す記事。 |
-| 1章、5章、9章、11章 | [Loop engineering: Getting started with loops \| Claude by Anthropic](https://claude.com/blog/getting-started-with-loops) | ループをトリガー及び停止条件で四つの型に分け、型ごとの機能を示す記事。 |
+| 1章<br>5章<br>9章<br>11章 | [Loop engineering: Getting started with loops \| Claude by Anthropic](https://claude.com/blog/getting-started-with-loops) | ループをトリガー及び停止条件で四つの型に分け、型ごとの機能を示す記事。 |
 | 5章 | [How Anthropic teams use Claude Code \| Claude by Anthropic](https://claude.com/blog/how-anthropic-teams-use-claude-code) | Anthropicの各チームのClaude Codeの利用の例を示す記事。 |
 | 2章 | [My AI Adoption Journey – Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) | エージェントの失敗のたびに、指示又はツールを追加して同じ失敗を防ぐことを示す。 |
-| 2章、4章、6章、7章 | [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) | AGENTS.md、リンター及び定期的な修正によるハーネスの構成を示す記事。 |
-| 2章、5章、10章、11章 | [Harness design for long-running apps \ Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 長時間のアプリケーション開発を支えるハーネスの設計を説明する記事。 |
-| 3章、5章 | [Claude Code を拡張する - Claude Code Docs](https://code.claude.com/docs/ja/features-overview) | Claude Codeの拡張機能の使い分け及びコンテキストへの影響を示す文書。 |
-| 3章、4章 | [Claude があなたのプロジェクトを記憶する方法 - Claude Code Docs](https://code.claude.com/docs/ja/memory) | CLAUDE.mdの読み込みの範囲並びに `paths` 及び `@` による指定を定義する。 |
-| 3章、4章 | [Custom instructions with AGENTS.md \| ChatGPT Learn](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | CodexがAGENTS.mdを探索する範囲、結合の順序及び大きさの上限を定義する。 |
-| 3章、5章 | [Claude をスキルで拡張する - Claude Code Docs](https://code.claude.com/docs/ja/skills) | Claude Codeのスキルの置き場所及び説明による選択を定義する。 |
-| 3章、5章 | [Build skills \| ChatGPT Learn](https://learn.chatgpt.com/docs/build-skills) | Codexのスキルの置き場所及び形式を定義する。 |
-| 3章、5章、12章 | [カスタムサブエージェントの作成 - Claude Code Docs](https://code.claude.com/docs/ja/sub-agents) | Claude Codeのサブエージェントの定義及びツールの指定の方法を定義する。 |
-| 3章、5章 | [Subagents \| ChatGPT Learn](https://learn.chatgpt.com/docs/agent-configuration/subagents) | Codexのサブエージェントの定義を示す。 |
-| 3章、7章、8章、11章 | [hooks でアクションを自動化する - Claude Code Docs](https://code.claude.com/docs/ja/hooks-guide) | Claude Codeのフックのイベント及び設定方法を定めたリファレンス。 |
-| 3章、7章 | [Hooks \| ChatGPT Learn](https://learn.chatgpt.com/docs/hooks) | Codexのフックのイベント及び設定方法を示す文書。 |
-| 6章、8章 | [Effective context engineering for AI agents \ Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | コンテキストを有限の資源として扱う設計の方法を示す記事。 |
+| 2章<br>4章<br>6章<br>7章 | [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) | AGENTS.md、リンター及び定期的な修正によるハーネスの構成を示す記事。 |
+| 2章<br>5章<br>10章<br>11章 | [Harness design for long-running apps \ Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 長時間のアプリケーション開発を支えるハーネスの設計を説明する記事。 |
+| 3章<br>5章 | [Claude Code を拡張する - Claude Code Docs](https://code.claude.com/docs/ja/features-overview) | Claude Codeの拡張機能の使い分け及びコンテキストへの影響を示す文書。 |
+| 3章<br>4章 | [Claude があなたのプロジェクトを記憶する方法 - Claude Code Docs](https://code.claude.com/docs/ja/memory) | CLAUDE.mdの読み込みの範囲並びに `paths` 及び `@` による指定を定義する。 |
+| 3章<br>4章 | [Custom instructions with AGENTS.md \| ChatGPT Learn](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | CodexがAGENTS.mdを探索する範囲、結合の順序及び大きさの上限を定義する。 |
+| 3章<br>5章 | [Claude をスキルで拡張する - Claude Code Docs](https://code.claude.com/docs/ja/skills) | Claude Codeのスキルの置き場所及び説明による選択を定義する。 |
+| 3章<br>5章 | [Build skills \| ChatGPT Learn](https://learn.chatgpt.com/docs/build-skills) | Codexのスキルの置き場所及び形式を定義する。 |
+| 3章<br>5章<br>12章 | [カスタムサブエージェントの作成 - Claude Code Docs](https://code.claude.com/docs/ja/sub-agents) | Claude Codeのサブエージェントの定義及びツールの指定の方法を定義する。 |
+| 3章<br>5章 | [Subagents \| ChatGPT Learn](https://learn.chatgpt.com/docs/agent-configuration/subagents) | Codexのサブエージェントの定義を示す。 |
+| 3章<br>7章<br>8章<br>11章 | [hooks でアクションを自動化する - Claude Code Docs](https://code.claude.com/docs/ja/hooks-guide) | Claude Codeのフックのイベント及び設定方法を定めたリファレンス。 |
+| 3章<br>7章 | [Hooks \| ChatGPT Learn](https://learn.chatgpt.com/docs/hooks) | Codexのフックのイベント及び設定方法を示す文書。 |
+| 6章<br>8章 | [Effective context engineering for AI agents \ Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | コンテキストを有限の資源として扱う設計の方法を示す記事。 |
 | 8章 | [Effective harnesses for long-running agents \ Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | セッションをまたいで作業を引き継ぐ方法を示す記事。 |
-| 1章、10章、13章 | [Loop Engineering \| AddyOsmani.com](https://addyosmani.com/blog/loop-engineering/) | エージェントへ指示を出すシステムとしてのループの構成要素を示す記事。 |
-| 10章、11章 | [ループエンジニアリング — Claude Code で自律ループを作ってみる \| DevelopersIO](https://dev.classmethod.jp/articles/loop-engineering-claude-code-autonomous/) | 検証の方法を強制の強さで分類し、上限及び費用の管理を示す記事。 |
+| 1章<br>10章<br>13章 | [Loop Engineering \| AddyOsmani.com](https://addyosmani.com/blog/loop-engineering/) | エージェントへ指示を出すシステムとしてのループの構成要素を示す記事。 |
+| 10章<br>11章 | [ループエンジニアリング — Claude Code で自律ループを作ってみる \| DevelopersIO](https://dev.classmethod.jp/articles/loop-engineering-claude-code-autonomous/) | 検証の方法を強制の強さで分類し、上限及び費用の管理を示す記事。 |
 | 8章 | [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/) | 同じ指示で新しいコンテキストのエージェントを繰り返し起動するループを示す記事。 |
 | 10章 | [Building effective AI agents \ Anthropic](https://www.anthropic.com/engineering/building-effective-agents) | 生成及び評価を繰り返すワークフローなどの構成を示す記事。 |
-| 9章、14章 | [Claude をゴールに向かって動作させ続ける - Claude Code Docs](https://code.claude.com/docs/ja/goal) | Claude Codeの `/goal` の完了の条件及び判定用のモデルの動作を定義する。 |
-| 9章、14章 | [Follow a goal \| ChatGPT use cases](https://learn.chatgpt.com/docs/use-cases/follow-goals) | Codexの `/goal` で一つの目標と停止条件を与える方法を示す。 |
-| 9章、11章 | [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) | Codexの目標の一時停止、再開及び予算による停止を示す。 |
-| 9章、14章 | [スケジュールに従ってプロンプトを実行する - Claude Code Docs](https://code.claude.com/docs/ja/scheduled-tasks) | Claude Codeの `/loop` 及びスケジュールの実行場所の比較を定義する。 |
-| 9章、14章 | [スケジュールタスクで作業を自動化する - Claude Code Docs](https://code.claude.com/docs/ja/routines) | Claude Codeのクラウドスケジュールタスクのトリガーを定義する。 |
-| 9章、12章 | [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/ja/github-actions) | GitHub ActionsでClaude Codeを起動する方法を示す文書。 |
+| 9章<br>14章 | [Claude をゴールに向かって動作させ続ける - Claude Code Docs](https://code.claude.com/docs/ja/goal) | Claude Codeの `/goal` の完了の条件及び判定用のモデルの動作を定義する。 |
+| 9章<br>14章 | [Follow a goal \| ChatGPT use cases](https://learn.chatgpt.com/docs/use-cases/follow-goals) | Codexの `/goal` で一つの目標と停止条件を与える方法を示す。 |
+| 9章<br>11章 | [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) | Codexの目標の一時停止、再開及び予算による停止を示す。 |
+| 9章<br>14章 | [スケジュールに従ってプロンプトを実行する - Claude Code Docs](https://code.claude.com/docs/ja/scheduled-tasks) | Claude Codeの `/loop` 及びスケジュールの実行場所の比較を定義する。 |
+| 9章<br>14章 | [スケジュールタスクで作業を自動化する - Claude Code Docs](https://code.claude.com/docs/ja/routines) | Claude Codeのクラウドスケジュールタスクのトリガーを定義する。 |
+| 9章<br>12章 | [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/ja/github-actions) | GitHub ActionsでClaude Codeを起動する方法を示す文書。 |
 | 9章 | [Agent SDK の概要 - Claude Code Docs](https://code.claude.com/docs/ja/agent-sdk/overview) | Claude Codeのエージェントのループを自分のプログラムから制御するAgent SDKを示す。 |
 | 11章 | [CLI リファレンス - Claude Code Docs](https://code.claude.com/docs/ja/cli-reference) | 非対話モードの回数の上限（`--max-turns`）及び費用の上限（`--max-budget-usd`）を定義する。 |
-| 9章、14章 | [Scheduled tasks \| ChatGPT Learn](https://learn.chatgpt.com/docs/automations) | Codexのスケジュールタスクの種類、イベントのトリガー及び実行の場所を定義する。 |
+| 9章<br>14章 | [Scheduled tasks \| ChatGPT Learn](https://learn.chatgpt.com/docs/automations) | Codexのスケジュールタスクの種類、イベントのトリガー及び実行の場所を定義する。 |
 | 9章 | [Codex GitHub Action \| ChatGPT Learn](https://learn.chatgpt.com/docs/github-action) | GitHub ActionsでCodexを起動する方法を示す。 |
 | 9章 | [Codex SDK \| ChatGPT Learn](https://learn.chatgpt.com/docs/codex-sdk) | Codexのエージェントを自分のプログラムから制御するSDKを示す。 |
 | 8章 | [Claude Code をプログラムで実行する - Claude Code Docs](https://code.claude.com/docs/ja/headless) | Claude Codeの非対話モードでの実行及びセッションの再開を示す。 |

@@ -14,7 +14,7 @@
 
 Mermaidを正本として扱う。図を変更する場合は、Mermaidを修正して画像を再生成する。生成した画像は直接編集しない。
 
-ラベルの文字は、SVGの`text`要素で描画する。Mermaidは、既定ではラベルをHTMLで描画し、SVG内に`foreignObject`要素を出力する。`foreignObject`の中身は、多くのSVG表示環境及び変換ツールで描画されず、ラベルの文字が欠落する。このため、6章 設定ファイルの設定でHTMLラベルを無効にする。
+ラベルの文字は、SVGの`text`要素で描画する。Mermaidは、既定ではラベルをHTMLで描画し、SVG内に`foreignObject`要素を出力する。`foreignObject`の中身は、多くのSVG表示環境及び変換ツールで描画されず、ラベルの文字が欠落する。このため、[6章 設定ファイル](#6-設定ファイル)の設定でHTMLラベルを無効にする。
 
 ## 3 変換環境
 
@@ -26,9 +26,9 @@ docker compose -f docker/compose.yaml build mermaid
 
 ## 4 ファイルの配置
 
-ファイルの配置を表1に示す。
+ファイルの配置を[表1](#table-1)に示す。
 
-表1−ファイルの配置
+<a id="table-1"></a>表1−ファイルの配置
 
 | パス | 内容 |
 | --- | --- |
@@ -39,7 +39,7 @@ docker compose -f docker/compose.yaml build mermaid
 
 ## 5 図の定義
 
-図の定義には、`accTitle`で図の題名を、`accDescr`で図の内容の説明を記述する。これらは、SVGの`title`要素及び`desc`要素になり、7.3 Markdown内のコードブロックの変換の変換では画像の代替テキストになる。
+図の定義には、`accTitle`で図の題名を、`accDescr`で図の内容の説明を記述する。これらは、SVGの`title`要素及び`desc`要素になり、[7.3 Markdown内のコードブロックの変換](#73-markdown内のコードブロックの変換)の変換では画像の代替テキストになる。
 
 次の例は、注文処理の流れを示すフローチャートの定義である。
 
@@ -74,9 +74,9 @@ flowchart LR
 ./dev-rules/docker/mermaid/run.sh -c mermaid-config.json -i docs/diagrams/order-flow.mmd -o docs/images/order-flow.svg
 ```
 
-スクリプトが実行する`mmdc`のパラメーターを表2に示す。
+スクリプトが実行する`mmdc`のパラメーターを[表2](#table-2)に示す。
 
-表2−変換コマンドのパラメーター
+<a id="table-2"></a>表2−変換コマンドのパラメーター
 
 | パラメーター | 指定値と説明 |
 | --- | --- |
@@ -112,9 +112,9 @@ Markdownに`mermaid`のコードブロックで図を記述した場合は、Mar
 
 ## 8 確認
 
-変換後に、表3の項目を確認する。
+変換後に、[表3](#table-3)の項目を確認する。
 
-表3−確認項目
+<a id="table-3"></a>表3−確認項目
 
 | 項目 | 確認方法 |
 | --- | --- |

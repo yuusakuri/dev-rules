@@ -14,9 +14,9 @@
 
 ### 1.3 用語及び定義
 
-本書で用いる主な用語及び定義は、表1による。
+本書で用いる主な用語及び定義は、[表1](#table-1)による。
 
-表1−用語及び定義
+<a id="table-1"></a>表1−用語及び定義
 
 | 用語 | 定義 |
 | --- | --- |
@@ -75,6 +75,6 @@
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 1章 | [Explanation - Diátaxis](https://diataxis.fr/explanation/) | 技術文書の4分類のうち、理解を目的とする解説の性質及び書き方を示した文書。 |
-| 2章、3章、4章、5章 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) | 読者に伝わる公用文の表記、用語、文体及び構成の考え方を示した文化審議会の建議及びその解説。 |
-| 2章、4章 | [ISO 24495-1:2023 - Plain language — Part 1: Governing principles and guidelines](https://www.iso.org/standard/78907.html) | プレインランゲージの四つの原則と、原則ごとの指針を定めた国際規格。 |
+| 2章<br>3章<br>4章<br>5章 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) | 読者に伝わる公用文の表記、用語、文体及び構成の考え方を示した文化審議会の建議及びその解説。 |
+| 2章<br>4章 | [ISO 24495-1:2023 - Plain language — Part 1: Governing principles and guidelines](https://www.iso.org/standard/78907.html) | プレインランゲージの四つの原則と、原則ごとの指針を定めた国際規格。 |
 | 4章 | [Federal Plain Language Guidelines](https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf) | 米国連邦政府の文書をプレインランゲージで書く方法と、読者による評価の方法を示したガイドライン。 |

@@ -14,9 +14,9 @@
 
 ### 2.1 環境の要点
 
-環境の要点は、表1による。
+環境の要点は、[表1](#table-1)による。
 
-表1−環境の要点
+<a id="table-1"></a>表1−環境の要点
 
 | 項目 | 規則 |
 | --- | --- |
@@ -32,18 +32,18 @@
 
 開発、検証用スクリプトを実行ポリシーによって停止させずに実行するため、次のいずれかを満たす。
 
-実行ポリシーは、表2による。
+実行ポリシーは、[表2](#table-2)による。
 
-表2−実行ポリシー
+<a id="table-2"></a>表2−実行ポリシー
 
 | 設定 | 説明 |
 | --- | --- |
 | `Bypass` | すべてのスクリプトを警告や確認なしで実行可能。 |
 | `RemoteSigned` | ローカルで作成したスクリプトは実行可能。インターネットから取得したスクリプトは、信頼された発行元によって署名されている場合に実行可能。 |
 
-実行ポリシーは、表3による。
+実行ポリシーは、[表3](#table-3)による。
 
-表3−実行ポリシー
+<a id="table-3"></a>表3−実行ポリシー
 
 | 設定方法 | 実行例 |
 | --- | --- |
@@ -108,9 +108,9 @@ C#プロジェクトを含むリポジトリでは、ビルド時に .NET SDK �
 
 ### 3.2 製品コード
 
-製品コードは、表4による。
+製品コードは、[表4](#table-4)による。
 
-表4−製品コード
+<a id="table-4"></a>表4−製品コード
 
 | パス | 用途 |
 | --- | --- |
@@ -131,9 +131,9 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 ### 3.3 テストコード
 
-テストコードは、表5による。
+テストコードは、[表5](#table-5)による。
 
-表5−テストコード
+<a id="table-5"></a>表5−テストコード
 
 | パス | 用途 |
 | --- | --- |
@@ -144,9 +144,9 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 ### 3.4 開発と検証の設定
 
-開発と検証の設定は、表6による。
+開発と検証の設定は、[表6](#table-6)による。
 
-表6−開発と検証の設定
+<a id="table-6"></a>表6−開発と検証の設定
 
 | パス | 用途 |
 | --- | --- |
@@ -161,9 +161,9 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 ### 3.5 生成物
 
-生成物は、表7による。
+生成物は、[表7](#table-7)による。
 
-表7−生成物
+<a id="table-7"></a>表7−生成物
 
 | パス | 用途 |
 | --- | --- |
@@ -175,9 +175,9 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 ### 4.1 PowerShellソース
 
-PowerShellソースは、表8による。
+PowerShellソースは、[表8](#table-8)による。
 
-表8−PowerShellソース
+<a id="table-8"></a>表8−PowerShellソース
 
 | 項目 | 規則 |
 | --- | --- |
@@ -197,9 +197,9 @@ PowerShellソースは、表8による。
 
 ### 4.2 C#ソース
 
-C#ソースは、表9による。
+C#ソースは、[表9](#table-9)による。
 
-表9−C#ソース
+<a id="table-9"></a>表9−C#ソース
 
 | 項目 | 規則 |
 | --- | --- |
@@ -222,9 +222,9 @@ C#ソースは、表9による。
 
 モジュールマニフェストには主に以下の内容を記載する。
 
-記載項目は、表10による。
+記載項目は、[表10](#table-10)による。
 
-表10−記載項目
+<a id="table-10"></a>表10−記載項目
 
 | 項目 | 規則 |
 | --- | --- |
@@ -280,9 +280,9 @@ RequiredAssemblies = @(
 
 ModuleBuilder によるビルドでは、以下の処理が行われる。
 
-PowerShellモジュールの生成は、表11による。
+PowerShellモジュールの生成は、[表11](#table-11)による。
 
-表11−PowerShellモジュールの生成
+<a id="table-11"></a>表11−PowerShellモジュールの生成
 
 | 項目 | ModuleBuilder の動作 |
 | --- | --- |
@@ -333,9 +333,9 @@ C#プロジェクトのビルドに必要な `dotnet` コマンドが存在し�
 
 ## 7 命名
 
-命名は、表12による。
+命名は、[表12](#table-12)による。
 
-表12−命名
+<a id="table-12"></a>表12−命名
 
 | 項目 | 規則 | 例 |
 | --- | --- | --- |
@@ -379,9 +379,9 @@ function Get-MyModuleMonitor {
 
 PowerShell で一般的な概念には、一般的なパラメーター名を使用する。
 
-パラメーター名は、表13による。
+パラメーター名は、[表13](#table-13)による。
 
-表13−パラメーター名
+<a id="table-13"></a>表13−パラメーター名
 
 | パラメーター名 | 用途 |
 | --- | --- |
@@ -422,9 +422,9 @@ PowerShell で一般的な概念には、一般的なパラメーター名を使
 
 入力値の制約の判定は、パラメーターの検証属性を積極的に使用する。
 
-検証は、表14による。
+検証は、[表14](#table-14)による。
 
-表14−検証
+<a id="table-14"></a>表14−検証
 
 | 検証内容 | 属性 | 例 |
 | --- | --- | --- |
@@ -481,9 +481,9 @@ if ($PSBoundParameters.ContainsKey('Limit')) {
 
 公開関数が複数の対象を1件ずつ同じ方法で処理でき、他の PowerShell コマンドの出力をそのまま入力として利用できる場合は、パイプライン入力を受け取れるようにする。
 
-パイプライン入力は、表15による。
+パイプライン入力は、[表15](#table-15)による。
 
-表15−パイプライン入力
+<a id="table-15"></a>表15−パイプライン入力
 
 | 属性 | 用途 |
 | --- | --- |
@@ -492,9 +492,9 @@ if ($PSBoundParameters.ContainsKey('Limit')) {
 
 ### 9.2 パイプライン処理
 
-パイプライン処理は、表16による。
+パイプライン処理は、[表16](#table-16)による。
 
-表16−パイプライン処理
+<a id="table-16"></a>表16−パイプライン処理
 
 | ブロック | 実行タイミング | 用途 |
 | --- | --- | --- |
@@ -565,9 +565,9 @@ function Measure-MyModuleValue {
 
 コマンドの出力から一部だけを取り出す場合は、出力を変数へ受けてから配列化やインデックス参照、ドット参照で取り出さず、パイプラインの中で `Select-Object` を使って取り出す。
 
-コマンド出力の取り出しは、表17による。
+コマンド出力の取り出しは、[表17](#table-17)による。
 
-表17−コマンド出力の取り出し
+<a id="table-17"></a>表17−コマンド出力の取り出し
 
 | 取り出す対象 | 使用するもの |
 | --- | --- |
@@ -598,9 +598,9 @@ function Measure-MyModuleValue {
 
 ### 10.2 メッセージ出力
 
-メッセージ出力は、表18による。
+メッセージ出力は、[表18](#table-18)による。
 
-表18−メッセージ出力
+<a id="table-18"></a>表18−メッセージ出力
 
 | 内容 | 使用するもの |
 | --- | --- |
@@ -631,9 +631,9 @@ $json = $value | ConvertTo-Json -Depth 10
 
 終了エラーと非終了エラーは、現在の入力だけを処理できないのか、後続の入力も含めて関数を継続できないのかで使い分ける。
 
-エラーの種類は、表19による。
+エラーの種類は、[表19](#table-19)による。
 
-表19−エラーの種類
+<a id="table-19"></a>表19−エラーの種類
 
 | 状況 | 規則 |
 | --- | --- |
@@ -710,9 +710,9 @@ function Set-MyModuleMonitorInternal {
 
 ### 12.2 保護と結果出力
 
-保護と結果出力は、表20による。
+保護と結果出力は、[表20](#table-20)による。
 
-表20−保護と結果出力
+<a id="table-20"></a>表20−保護と結果出力
 
 | パラメーター | 規則 |
 | --- | --- |
@@ -727,9 +727,9 @@ function Set-MyModuleMonitorInternal {
 
 外部実行ファイルの実行方法は、以下の表のように用途別で選ぶ。
 
-実行方法の選択は、表21による。
+実行方法の選択は、[表21](#table-21)による。
 
-表21−実行方法の選択
+<a id="table-21"></a>表21−実行方法の選択
 
 | 実行方法 | 用途 | 出力先 | 作業ディレクトリ | プロセス制御 |
 | --- | --- | --- | --- | --- |
@@ -771,9 +771,9 @@ if ($LASTEXITCODE -ne 0) {
 
 標準出力は成功ストリームへ、標準エラーはエラーストリームへ流れる。標準出力を公開 API の出力として扱う場合は、必要に応じて解析し、構造化オブジェクトへ変換する。
 
-標準出力と標準エラーは、表22による。
+標準出力と標準エラーは、[表22](#table-22)による。
 
-表22−標準出力と標準エラー
+<a id="table-22"></a>表22−標準出力と標準エラー
 
 | 記述 | 用途 | 説明 |
 | --- | --- | --- |
@@ -788,9 +788,9 @@ if ($LASTEXITCODE -ne 0) {
 
 `ProcessStartInfo.Arguments` は一つの文字列であるため、値ごとの配列から対象プログラムの引数解析規則に従って引用した文字列を組み立てる。`CommandLineToArgvW` の規則で解析する実行ファイルには、次のように引用する。
 
-引数は、表23による。
+引数は、[表23](#table-23)による。
 
-表23−引数
+<a id="table-23"></a>表23−引数
 
 | 対象 | 引用方法 |
 | --- | --- |
@@ -865,9 +865,9 @@ if ($process.ExitCode -ne 0) {
 
 `.cmd` / `.bat` への引数は、実行方法にかかわらず生のコマンドライン文字列として `cmd.exe` の解析を通る。通常の実行ファイル向けの引数引用をそのまま適用せず、値が正確かつ安全に渡せることを確認する。
 
-バッチファイルの引数は、表24による。
+バッチファイルの引数は、[表24](#table-24)による。
 
-表24−バッチファイルの引数
+<a id="table-24"></a>表24−バッチファイルの引数
 
 | `cmd.exe` の解析規則 | 影響 |
 | --- | --- |
@@ -948,9 +948,9 @@ if (-not [MyModule.NativeMethods]::CloseHandle($Handle)) {
 
 ### 14.1 パス
 
-パスは、表25による。
+パスは、[表25](#table-25)による。
 
-表25−パス
+<a id="table-25"></a>表25−パス
 
 | 項目 | 規則 |
 | --- | --- |
@@ -968,9 +968,9 @@ Windows PowerShell 5.1 の `-Encoding UTF8` は UTF-8（BOMあり）であり、
 
 非 ASCII 文字を含む UTF-8（BOMなし）が必要な場合は、用途に応じて .NET Framework の API を使用し、`[System.Text.UTF8Encoding]::new($false)` を明示する。
 
-エンコーディングは、表26による。
+エンコーディングは、[表26](#table-26)による。
 
-表26−エンコーディング
+<a id="table-26"></a>表26−エンコーディング
 
 | 用途 | API | 例 |
 | --- | --- | --- |
@@ -992,9 +992,9 @@ Windows PowerShell 5.1 の `-Encoding UTF8` は UTF-8（BOMあり）であり、
 
 ZIP アーカイブの展開には `Expand-Archive` を使用せず、`[System.IO.Compression.ZipFile]` を使用する。
 
-アーカイブの展開は、表27による。
+アーカイブの展開は、[表27](#table-27)による。
 
-表27−アーカイブの展開
+<a id="table-27"></a>表27−アーカイブの展開
 
 | 問題 | 内容 |
 | --- | --- |
@@ -1015,9 +1015,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 Windows PowerShell 5.1 の Web 処理は、用途によって使用するコマンド又はライブラリを分ける。
 
-Web 要求の要点は、表28による。
+Web 要求の要点は、[表28](#table-28)による。
 
-表28−Web 要求の要点
+<a id="table-28"></a>表28−Web 要求の要点
 
 | 用途 | 使用するもの |
 | --- | --- |
@@ -1109,9 +1109,9 @@ foreach ($path in $paths) {
 
 ### 16.1 変数スコープ
 
-変数スコープは、表29による。
+変数スコープは、[表29](#table-29)による。
 
-表29−変数スコープ
+<a id="table-29"></a>表29−変数スコープ
 
 | 状態 | スコープ |
 | --- | --- |
@@ -1120,9 +1120,9 @@ foreach ($path in $paths) {
 
 ### 16.2 レイアウト
 
-レイアウトは、表30による。
+レイアウトは、[表30](#table-30)による。
 
-表30−レイアウト
+<a id="table-30"></a>表30−レイアウト
 
 | 項目 | 規則 |
 | --- | --- |
@@ -1192,9 +1192,9 @@ Get-ChildItem -Path $Path | Out-Null
 
 Markdown では、実行するコードと実行結果を別々のコードブロックに記載する。
 
-ヘルプは、表31による。
+ヘルプは、[表31](#table-31)による。
 
-表31−ヘルプ
+<a id="table-31"></a>表31−ヘルプ
 
 | セクション | 規則 |
 | --- | --- |
@@ -1284,9 +1284,9 @@ MyModule.Monitor
 
 PowerShellコードの構文チェックには `System.Management.Automation.Language.Parser` を使用し、各メソッドの解析エラー件数が0件であることを確認する。
 
-構文チェックは、表32による。
+構文チェックは、[表32](#table-32)による。
 
-表32−構文チェック
+<a id="table-32"></a>表32−構文チェック
 
 | 対象 | メソッド |
 | --- | --- |
@@ -1297,9 +1297,9 @@ PowerShellコードの構文チェックには `System.Management.Automation.Lan
 
 PowerShellコードの静的解析で使用するツールと検査対象を次の表に示す。
 
-静的解析は、表33による。
+静的解析は、[表33](#table-33)による。
 
-表33−静的解析
+<a id="table-33"></a>表33−静的解析
 
 | 目的 | 対象 | ツール |
 | --- | --- | --- |
@@ -1352,22 +1352,22 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 ### 21.5 tidy
 
-tidy の役割は、[テストガイドライン](../software/testing-guidelines.md)の8章 tidyによる。
+tidy の役割は、[テストガイドライン](../software/testing-guidelines.md)の[8章 tidy](../software/testing-guidelines.md#8-tidy)による。
 
 tidy では、ビルド済みマニフェスト、公開関数の Help 及び配布モジュールの構成を検査する。
 
-tidy は、表34による。
+tidy は、[表34](#table-34)による。
 
-表34−tidy
+<a id="table-34"></a>表34−tidy
 
 | 項目 | 検証 |
 | --- | --- |
 | マニフェスト | ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` に対して `Test-ModuleManifest` を実行し、成功することを確認する。 |
 | Help | すべての公開関数に必要な Help が存在する。 |
 
-C#アセンブリを配布するモジュールの tidy は、表35による。
+C#アセンブリを配布するモジュールの tidy は、[表35](#table-35)による。
 
-表35−C#アセンブリを配布するモジュールの tidy
+<a id="table-35"></a>表35−C#アセンブリを配布するモジュールの tidy
 
 | 項目 | 検証 |
 | --- | --- |
@@ -1386,9 +1386,9 @@ C#プロジェクトを含む場合は、`run.ps1 ci` の前に Windows ラン�
 
 `run.ps1` は処理をサブコマンド単位で実行できるようにする。引数を指定しない場合は、利用可能なサブコマンドと使用方法を表示する。
 
-CIは、表36による。
+CIは、[表36](#table-36)による。
 
-表36−CI
+<a id="table-36"></a>表36−CI
 
 | サブコマンド | 処理 |
 | --- | --- |
@@ -1403,9 +1403,9 @@ CIは、表36による。
 
 `.\run.ps1 ci` では次の順に検証する。
 
-CIは、表37による。
+CIは、[表37](#table-37)による。
 
-表37−CI
+<a id="table-37"></a>表37−CI
 
 | 順序 | 処理 |
 | --- | --- |
@@ -1451,29 +1451,29 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 2章、5章 | [about_PowerShell_Editions - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_editions?view=powershell-5.1) | PowerShell のエディションの違いを示す。 |
-| 2章、18章、20章、22章 | [PSScriptAnalyzer module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview?view=ps-modules) | コードを検査するモジュールの使い方を示す。 |
-| 2章、21章、22章 | [Quick Start \| Pester](https://pester.dev/docs/v5/quick-start) | テストフレームワークの使い方を示す。 |
-| 2章、3章、6章 | [ModuleBuilder](https://github.com/PoshCode/ModuleBuilder) | ソースを単一のスクリプトモジュールへ統合するビルドの方法を示す。 |
-| 2章、3章、6章、13章 | [.NET SDK overview - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/sdk) | C#プロジェクトのビルドに使用する SDK の構成を示す。 |
-| 3章、5章 | [Understanding a Windows PowerShell Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/developer/module/understanding-a-windows-powershell-module?view=powershell-5.1) | モジュールの仕組みを示す。 |
-| 3章、13章 | [MSBuild project file schema reference - Visual Studio (Windows) \| Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-project-file-schema-reference?view=vs-2022) | `.csproj` の記述形式を定義する。 |
-| 3章、6章 | [Artifacts output layout - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/sdk/artifacts-output) | ビルド成果物を `artifacts/` へ出力するレイアウトを示す。 |
-| 6章、21章 | [PSReadLine.build.ps1 - PowerShell/PSReadLine](https://github.com/PowerShell/PSReadLine/blob/master/PSReadLine.build.ps1) | ビルドスクリプトの実装例を示す。 |
+| 2章<br>5章 | [about_PowerShell_Editions - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_editions?view=powershell-5.1) | PowerShell のエディションの違いを示す。 |
+| 2章<br>18章<br>20章<br>22章 | [PSScriptAnalyzer module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview?view=ps-modules) | コードを検査するモジュールの使い方を示す。 |
+| 2章<br>21章<br>22章 | [Quick Start \| Pester](https://pester.dev/docs/v5/quick-start) | テストフレームワークの使い方を示す。 |
+| 2章<br>3章<br>6章 | [ModuleBuilder](https://github.com/PoshCode/ModuleBuilder) | ソースを単一のスクリプトモジュールへ統合するビルドの方法を示す。 |
+| 2章<br>3章<br>6章<br>13章 | [.NET SDK overview - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/sdk) | C#プロジェクトのビルドに使用する SDK の構成を示す。 |
+| 3章<br>5章 | [Understanding a Windows PowerShell Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/developer/module/understanding-a-windows-powershell-module?view=powershell-5.1) | モジュールの仕組みを示す。 |
+| 3章<br>13章 | [MSBuild project file schema reference - Visual Studio (Windows) \| Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-project-file-schema-reference?view=vs-2022) | `.csproj` の記述形式を定義する。 |
+| 3章<br>6章 | [Artifacts output layout - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/sdk/artifacts-output) | ビルド成果物を `artifacts/` へ出力するレイアウトを示す。 |
+| 6章<br>21章 | [PSReadLine.build.ps1 - PowerShell/PSReadLine](https://github.com/PowerShell/PSReadLine/blob/master/PSReadLine.build.ps1) | ビルドスクリプトの実装例を示す。 |
 | 22章 | [setup-dotnet - GitHub Actions](https://github.com/actions/setup-dotnet) | GitHub Actions のランナーへ .NET SDK を導入する方法を示す。 |
-| 4章、13章、14章 | [about_Character_Encoding - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1) | PowerShell が使用する文字コードを示す。 |
+| 4章<br>13章<br>14章 | [about_Character_Encoding - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1) | PowerShell が使用する文字コードを示す。 |
 | 14章 | [Import-PowerShellDataFile (Microsoft.PowerShell.Utility) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-powershelldatafile?view=powershell-5.1) | `.psd1` をハッシュテーブルとして読み込む方法を示す。 |
-| 5章、23章 | [about_Module_Manifests - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests?view=powershell-5.1) | マニフェストの項目を定義する。 |
+| 5章<br>23章 | [about_Module_Manifests - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests?view=powershell-5.1) | マニフェストの項目を定義する。 |
 | 5章 | [New-ModuleManifest (Microsoft.PowerShell.Core) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/new-modulemanifest?view=powershell-5.1) | マニフェストを生成するコマンドのパラメーターを示す。 |
 | 7章 | [Get-Verb (Microsoft.PowerShell.Core) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-verb?view=powershell-5.1) | 承認済みの動詞を示す。 |
 | 7章 | [Strongly Encouraged Development Guidelines - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/strongly-encouraged-development-guidelines?view=powershell-5.1) | コマンドの設計で推奨される事項を示す。 |
-| 8章、9章 | [about_Functions_Advanced_Parameters - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-5.1) | パラメーターの宣言方法を示す。 |
+| 8章<br>9章 | [about_Functions_Advanced_Parameters - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-5.1) | パラメーターの宣言方法を示す。 |
 | 8章 | [about_Functions_Advanced - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced?view=powershell-5.1) | `[CmdletBinding()]` を使用した高度な関数の仕組みを示す。 |
 | 8章 | [about_Functions_OutputTypeAttribute - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_outputtypeattribute?view=powershell-5.1) | `[OutputType()]` の使い方を示す。 |
-| 8章、10章 | [Everything you wanted to know about PSCustomObject - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-pscustomobject?view=powershell-5.1) | `[PSCustomObject]` の使い方を示す。 |
+| 8章<br>10章 | [Everything you wanted to know about PSCustomObject - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-pscustomobject?view=powershell-5.1) | `[PSCustomObject]` の使い方を示す。 |
 | 8章 | [ProxyCommand.Create Method (System.Management.Automation) \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.proxycommand.create?view=powershellsdk-7.4.0) | 既存のコマンドと同じパラメーターを持つ関数のひな形を生成する方法を示す。 |
-| 9章、10章 | [about_Pipelines - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-gb/powershell/module/microsoft.powershell.core/about/about_pipelines?view=powershell-5.1) | パイプラインの処理順序を示す。 |
-| 10章、11章 | [about_Output_Streams - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams?view=powershell-5.1) | PowerShell の出力ストリームを定義する。 |
+| 9章<br>10章 | [about_Pipelines - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-gb/powershell/module/microsoft.powershell.core/about/about_pipelines?view=powershell-5.1) | パイプラインの処理順序を示す。 |
+| 10章<br>11章 | [about_Output_Streams - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams?view=powershell-5.1) | PowerShell の出力ストリームを定義する。 |
 | 10章 | [about_Return - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-5.1) | `return` の動作を示す。 |
 | 10章 | [about_Format.ps1xml - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-sg/powershell/module/microsoft.powershell.core/about/about_format.ps1xml?view=powershell-5.1) | 表示形式を定義するファイルの記述方法を示す。 |
 | 11章 | [about_Error_Handling - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-5.1) | PowerShell のエラー処理を示す。 |
@@ -1500,14 +1500,14 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 15章 | [AngleSharp](https://github.com/AngleSharp/AngleSharp) | HTML を解析するライブラリの使用方法を示す。 |
 | 16章 | [about_Scopes - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scopes?view=powershell-5.1) | 変数のスコープを定義する。 |
 | 16章 | [about_Parsing - PowerShell \| Microsoft Learn](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-5.1) | バッククォートによる行継続を避ける理由を示す。 |
-| 16章、17章 | [PowerShell ドキュメントのスタイル ガイド - PowerShell \| Microsoft Learn](https://learn.microsoft.com/ja-jp/powershell/scripting/community/contributing/powershell-style-guide?view=powershell-7.6) | PowerShell ドキュメントに載せるコード例の書き方を定める。 |
+| 16章<br>17章 | [PowerShell ドキュメントのスタイル ガイド - PowerShell \| Microsoft Learn](https://learn.microsoft.com/ja-jp/powershell/scripting/community/contributing/powershell-style-guide?view=powershell-7.6) | PowerShell ドキュメントに載せるコード例の書き方を定める。 |
 | 16章 | [about_Splatting - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-5.1) | ハッシュテーブルでパラメーターをまとめて渡す方法を示す。 |
 | 16章 | [about_Comparison_Operators - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-5.1) | 比較演算子の動作を示す。 |
 | 17章 | [about_Comment_Based_Help - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help?view=powershell-5.1) | コメントベースのヘルプの書き方を定義する。 |
 | 18章 | [Invoke-Formatter (PSScriptAnalyzer) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-formatter?view=ps-modules) | 設定に従ってコードを整形するコマンドの使用方法を示す。 |
 | 19章 | [Parser Class (System.Management.Automation.Language) \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.language.parser?view=powershellsdk-7.4.0) | PowerShell コードの構文を解析する方法を示す。 |
 | 20章 | [Invoke-ScriptAnalyzer (PSScriptAnalyzer) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-scriptanalyzer?view=ps-modules) | 静的解析を実行するコマンドの使い方を示す。 |
-| 5章、20章 | [PSScriptAnalyzer rules and recommendations - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations?view=ps-modules) | 静的解析の既定のルールを示す。 |
+| 5章<br>20章 | [PSScriptAnalyzer rules and recommendations - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations?view=ps-modules) | 静的解析の既定のルールを示す。 |
 | 20章 | [PSCodeHealth](https://pscodehealth.readthedocs.io/en/latest/) | コードの品質指標を計測するモジュールの使用方法を示す。 |
 | 21章 | [Unit Testing within Modules \| Pester](https://pester.dev/docs/usage/modules/) | `InModuleScope` でモジュール内部の関数を検証する方法を示す。 |
 | 21章 | [Mocking with Pester \| Pester](https://pester.dev/docs/usage/mocking) | `Mock` の使い方を示す。 |
@@ -1515,7 +1515,7 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 21章 | [Test Double - Martin Fowler](https://martinfowler.com/bliki/TestDouble.html) | Test Double の種類を説明する。 |
 | 22章 | [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | ワークフローファイルへ記述できる要素を定義する。 |
 | 2章 | [Install a package manager for PowerShell - PowerShell \| Microsoft Learn](https://learn.microsoft.com/powershell/gallery/powershellget/update-powershell-51) | Windows PowerShell 5.1 へ PSResourceGet を導入する手順を示す。 |
-| 2章、23章 | [Microsoft.PowerShell.PSResourceGet Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x) | モジュールを管理するコマンドを示す。 |
+| 2章<br>23章 | [Microsoft.PowerShell.PSResourceGet Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x) | モジュールを管理するコマンドを示す。 |
 
 <!--
 根拠表
