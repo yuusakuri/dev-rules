@@ -27,7 +27,8 @@ for (const mode of ['word', 'pandoc']) {
       assert.ok(xmlText(body).includes('前半後半'));
       assert.ok(xmlText(body).includes('項目'));
       assert.ok(!body.includes('PRIVATE-01'));
-      assert.ok(!body.includes('w:anchor='));
+      assert.equal((body.match(/w:anchor=/g) ?? []).length, 1);
+      assert.match(body, /w:val="TOC1"/);
       assert.match(body, /TOC/);
       assert.match(body, /svgBlip/);
       assert.ok(Object.keys(zip.files).some(name => name.endsWith('.svg')));

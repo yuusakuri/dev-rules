@@ -406,6 +406,65 @@ def image_raster(vector: Path) -> dict[bytes, bytes]:
     return {vector.read_bytes(): raster}
 
 
+def toc_entries(body: ET.Element) -> list[tuple[str, str]]:
+    entries: list[tuple[str, str]] = []
+    anchor = ""
+    for child in body:
+        if child.tag == tag("bookmarkStart"):
+            anchor = child.get(tag("name"), "")
+        style = child.find("w:pPr/w:pStyle", NS)
+        if style is not None and style.get(tag("val")) == "Heading1":
+            entries.append((anchor, "".join(child.itertext()).strip()))
+    return entries
+
+
+def cache_toc(target: Path) -> None:
+    with ZipFile(target) as archive:
+        parts = {name: archive.read(name) for name in archive.namelist()}
+    root = ET.fromstring(parts["word/document.xml"])
+    container = root.find(".//w:sdtContent", NS)
+    body = root.find("w:body", NS)
+    if container is None or body is None:
+        return
+    entries = toc_entries(body)
+    field = container.find("w:p[2]", NS)
+    if field is None or not entries:
+        return
+    for parent in field.iter():
+        for child in list(parent):
+            if child.tag == tag("fldChar") and child.get(tag("fldCharType")) == "end":
+                parent.remove(child)
+    for index, (anchor, title) in enumerate(entries):
+        paragraph = field if index == 0 else ET.SubElement(container, tag("p"))
+        properties = ET.Element(tag("pPr"))
+        ET.SubElement(properties, tag("pStyle"), {tag("val"): "TOC1"})
+        paragraph.insert(0, properties)
+        link = ET.SubElement(paragraph, tag("hyperlink"), {tag("anchor"): anchor})
+        ET.SubElement(ET.SubElement(link, tag("r")), tag("t")).text = title
+    ET.SubElement(
+        ET.SubElement(paragraph, tag("r")), tag("fldChar"), {tag("fldCharType"): "end"}
+    )
+    parts["word/document.xml"] = xml_bytes(root)
+    settings = ET.fromstring(parts["word/settings.xml"])
+    update = settings.find("w:updateFields", NS)
+    if update is None:
+        update = ET.SubElement(settings, tag("updateFields"))
+    update.set(tag("val"), "true")
+    parts["word/settings.xml"] = xml_bytes(settings)
+    styles = ET.fromstring(parts["word/styles.xml"])
+    if not any(
+        style.get(tag("styleId")) == "TOC1" for style in styles.findall("w:style", NS)
+    ):
+        style = ET.Element(
+            tag("style"), {tag("styleId"): "TOC1", tag("type"): "paragraph"}
+        )
+        ET.SubElement(style, tag("name"), {tag("val"): "toc 1"})
+        ET.SubElement(style, tag("basedOn"), {tag("val"): "Normal"})
+        styles.append(style)
+    parts["word/styles.xml"] = xml_bytes(styles)
+    write_archive(target, parts)
+
+
 def collect_rasters(value: Json) -> dict[bytes, bytes]:
     result: dict[bytes, bytes] = {}
     if isinstance(value, dict):
@@ -505,6 +564,8 @@ def convert(
         if reference:
             apply_word_reference(generated, reference)
         add_svg_fallbacks(generated, collect_rasters(document))
+        if with_toc:
+            cache_toc(generated)
         scrub_output(generated)
         output.write_bytes(generated.read_bytes())
 
