@@ -149,10 +149,10 @@ def inherited_style(original: ET.Element) -> ET.Element:
         properties = ET.SubElement(style, tag("pPr"))
         match = re.fullmatch(r"Heading(\d)", identity)
         if match:
+            ET.SubElement(properties, tag("keepNext"))
             ET.SubElement(
                 properties, tag("outlineLvl"), {tag("val"): str(int(match[1]) - 1)}
             )
-            ET.SubElement(properties, tag("keepNext"))
         if identity.startswith("Heading") or identity in {"Title", "TOCHeading"}:
             ET.SubElement(ET.SubElement(style, tag("rPr")), tag("b"))
     elif kind == "character":
@@ -303,11 +303,49 @@ def apply_page_geometry(root: ET.Element, reference_body: bytes) -> None:
     for section in root.findall(".//w:sectPr", NS):
         for key in ("pgSz", "pgMar", "docGrid"):
             current = section.find("w:" + key, NS)
+            position = section_setting_position(section, key)
             if current is not None:
                 section.remove(current)
             setting = reference_section.find("w:" + key, NS)
             if setting is not None:
-                section.append(copy.deepcopy(setting))
+                section.insert(position, copy.deepcopy(setting))
+
+
+def section_setting_position(section: ET.Element, key: str) -> int:
+    # CT_SectPr is a sequence; replacing page geometry must retain its order.
+    order = (
+        "headerReference",
+        "footerReference",
+        "footnotePr",
+        "endnotePr",
+        "type",
+        "pgSz",
+        "pgMar",
+        "paperSrc",
+        "pgBorders",
+        "lnNumType",
+        "pgNumType",
+        "cols",
+        "formProt",
+        "vAlign",
+        "noEndnote",
+        "titlePg",
+        "textDirection",
+        "bidi",
+        "rtlGutter",
+        "docGrid",
+        "printerSettings",
+        "sectPrChange",
+    )
+    ranks = {tag(name): index for index, name in enumerate(order)}
+    return next(
+        (
+            index
+            for index, child in enumerate(section)
+            if ranks.get(child.tag, len(order)) >= order.index(key)
+        ),
+        len(section),
+    )
 
 
 def scrub_output(target: Path) -> None:
@@ -326,6 +364,15 @@ def scrub_output(target: Path) -> None:
             }:
                 root.remove(child)
         parts[name] = xml_bytes(root)
+    settings = ET.fromstring(parts["word/settings.xml"])
+    for update in settings.findall("w:updateFields", NS):
+        settings.remove(update)
+    parts["word/settings.xml"] = xml_bytes(settings)
+    body = ET.fromstring(parts["word/document.xml"])
+    for field in body.findall(".//w:fldChar", NS):
+        if field.get(tag("fldCharType")) == "begin":
+            field.set(tag("dirty"), "false")
+    parts["word/document.xml"] = xml_bytes(body)
     write_archive(target, parts)
 
 
@@ -481,12 +528,6 @@ def cache_toc(target: Path) -> None:
         ET.SubElement(paragraph, tag("r")), tag("fldChar"), {tag("fldCharType"): "end"}
     )
     parts["word/document.xml"] = xml_bytes(root)
-    settings = ET.fromstring(parts["word/settings.xml"])
-    update = settings.find("w:updateFields", NS)
-    if update is None:
-        update = ET.SubElement(settings, tag("updateFields"))
-    update.set(tag("val"), "true")
-    parts["word/settings.xml"] = xml_bytes(settings)
     styles = ET.fromstring(parts["word/styles.xml"])
     if not any(
         style.get(tag("styleId")) == "TOC1" for style in styles.findall("w:style", NS)
