@@ -359,7 +359,38 @@ def section_setting_position(section: ET.Element, key: str) -> int:
     )
 
 
-def scrub_output(target: Path) -> None:
+def table_grid(styles: bytes) -> ET.Element | None:
+    root = ET.fromstring(styles)
+    return root.find("w:style[@w:styleId='Table']/w:tblPr/w:tblBorders", NS)
+
+
+def apply_table_grid(body: ET.Element, borders: ET.Element) -> None:
+    following = {
+        tag(name)
+        for name in (
+            "shd", "tblLayout", "tblCellMar", "tblLook",
+            "tblCaption", "tblDescription", "tblPrChange",
+        )
+    }
+    for table in body.findall(".//w:tbl", NS):
+        properties = table.find("w:tblPr", NS)
+        if properties is None:
+            properties = ET.Element(tag("tblPr"))
+            table.insert(0, properties)
+        for existing in properties.findall("w:tblBorders", NS):
+            properties.remove(existing)
+        index = next(
+            (i for i, child in enumerate(properties) if child.tag in following),
+            len(properties),
+        )
+        properties.insert(index, copy.deepcopy(borders))
+    # The explicit table grid also applies to cells with Pandoc's border overrides.
+    for cell in body.findall(".//w:tcPr", NS):
+        for existing in cell.findall("w:tcBorders", NS):
+            cell.remove(existing)
+
+
+def scrub_output(target: Path, borders: ET.Element) -> None:
     with ZipFile(target) as archive:
         parts = {name: archive.read(name) for name in archive.namelist()}
     for name in ("docProps/app.xml", "docProps/custom.xml"):
@@ -384,6 +415,7 @@ def scrub_output(target: Path) -> None:
     for field in body.findall(".//w:fldChar", NS):
         if field.get(tag("fldCharType")) == "begin":
             field.set(tag("dirty"), "false")
+    apply_table_grid(body, borders)
     parts["word/document.xml"] = xml_bytes(body)
     write_archive(target, parts)
 
@@ -641,7 +673,8 @@ def convert(
     reference_path: Path | None,
     with_toc: bool,
 ) -> None:
-    reference_file = reference_path or Path(__file__).with_name(f"{template}-reference.docx")
+    bundled_reference = Path(__file__).with_name(f"{template}-reference.docx")
+    reference_file = reference_path or bundled_reference
     if reference_file.resolve() == output.resolve() or (
         output.exists() and reference_file.samefile(output)
     ):
@@ -651,6 +684,12 @@ def convert(
         reference["word/styles.xml"] = word_styles(
             reference["word/styles.xml"], pandoc_reference()["word/styles.xml"]
         )
+    borders = table_grid(reference["word/styles.xml"])
+    if borders is None and reference_path is not None:
+        with ZipFile(bundled_reference) as archive:
+            borders = table_grid(archive.read("word/styles.xml"))
+    if borders is None:
+        raise ValueError("The reference document must define table borders")
     result = subprocess.run(
         ["pandoc", "--from", "gfm+yaml_metadata_block", "--to", "json", str(source)],
         check=True,
@@ -712,7 +751,7 @@ def convert(
         add_svg_fallbacks(generated, rasters)
         if with_toc:
             cache_toc(generated)
-        scrub_output(generated)
+        scrub_output(generated, borders)
         output.write_bytes(generated.read_bytes())
 
 
