@@ -77,14 +77,16 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 
 ### 3.3 図の形式及び解像度
 
+文書に用いる図の記法は、[技術文書作成ガイドラインの「図」](technical-document-guidelines.md#15-図)に従って選ぶ。
+
 図を画像に変換又は取得する方法は、[表2](#table-2)のガイドラインによる。
 
 <a id="table-2"></a>表2−図の画像化に用いるガイドライン
 
 | 図 | ガイドライン |
 | --- | --- |
-| Mermaid | [Mermaid図の画像変換ガイドライン](mermaid-image-guidelines.md) |
 | PlantUML | [PlantUML図の画像変換ガイドライン](plantuml-image-guidelines.md) |
+| Mermaid | [Mermaid図の画像変換ガイドライン](mermaid-image-guidelines.md) |
 | SVG | [SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md) |
 | PDFに含まれる図 | [PDFからの画像抽出ガイドライン](pdf-image-extraction-guidelines.md) |
 | Webページに含まれる図 | [Webページからの画像取得ガイドライン](web-image-guidelines.md) |

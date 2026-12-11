@@ -72,6 +72,8 @@ git submodule add https://github.com/yuusakuri/dev-rules.git dev-rules
 
 ## 図及び文書の変換ツール
 
+文書の図は原則としてPlantUMLで作成する。一つの文書で使う図の記法は、[技術文書作成ガイドラインの「図」](guidelines/documentation/technical-document-guidelines.md#15-図)に従って統一する。
+
 DockerとDocker Composeを使う。各用途のイメージはUbuntu 26.04を使用し、用途ごとのディレクトリに`Dockerfile`と実行スクリプトを置く。複数のイメージで同じ層を使う場合、Dockerはその層を1回だけ保存する。MermaidとSVGのイメージは、Ubuntu、Node.js及びブラウザーの層を共有する。
 
 | Composeサービス | 実行スクリプト | 用途 |
