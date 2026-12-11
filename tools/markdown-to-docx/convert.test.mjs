@@ -9,6 +9,10 @@ import JSZip from 'jszip';
 import sharp from 'sharp';
 
 const converter = fileURLToPath(new URL('./convert.mjs', import.meta.url));
+const builtinFormats = [
+  ['default', []],
+  ['pandoc-google-doc', ['--template', 'pandoc-google-doc']],
+];
 const markdown = `# 空白の確認
 
 説明。 <!-- 根拠: TEST-01 -->
@@ -40,8 +44,8 @@ Inline \`code \` <!-- 根拠 -->
 
 const decodeXml = (text) => text.replace(/&(amp|lt|gt|quot|apos);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" })[entity]);
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: heading levels match Markdown and the chapter TOC`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: heading levels match Markdown and the chapter TOC`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-headings-'));
     try {
       const source = path.join(directory, 'input.md');
@@ -63,7 +67,7 @@ subtitle: 副題
 
 # 別の最上位見出し
 `);
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const paragraphs = [...xml.matchAll(/<w:p(?:\s[^>]*)?>(.*?)<\/w:p>/gs)].map((match) => ({
@@ -84,18 +88,28 @@ subtitle: 副題
       assert.ok(order.indexOf('Subtitle') < order.indexOf('TOCHeading') && order.indexOf('TOCHeading') < order.indexOf('Heading2'));
       const styles = await archive.file('word/styles.xml').async('string');
       assert.match(styles, /w:styleId="Heading6"[^]*?<w:rFonts[^>]*w:eastAsia="Yu Gothic"/);
+      const heading2 = /<w:style\b[^>]*w:styleId="Heading2"[^>]*>[\s\S]*?<\/w:style>/.exec(styles)?.[0] ?? '';
+      const [font, size] = preset === 'pandoc-google-doc' ? ['Arial', 32] : ['Aptos Display', 28];
+      assert.ok(heading2.includes(`w:ascii="${font}"`));
+      assert.ok(heading2.includes(`<w:sz w:val="${size}"`));
+      const metadata = await archive.file('docProps/core.xml').async('string');
+      assert.doesNotMatch(metadata, /<(?:dc:creator|cp:lastModifiedBy|dcterms:created|dcterms:modified)[ >]/);
+      if (preset === 'pandoc-google-doc') {
+        const reference = await JSZip.loadAsync(await fs.readFile(new URL('./pandoc-google-doc-reference.docx', import.meta.url)));
+        assert.equal(styles, await reference.file('word/styles.xml').async('string'));
+      }
     } finally {
       await fs.rm(directory, { recursive: true, force: true });
     }
   });
 
-  test(`${style}: --without-toc omits the TOC`, async () => {
+  test(`${preset}: --without-toc omits the TOC`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-toc-'));
     try {
       const source = path.join(directory, 'input.md');
       const output = path.join(directory, 'output.docx');
       await fs.writeFile(source, '# 文書名\n\n## 章\n');
-      execFileSync(process.execPath, [converter, '--input-file', source, '--without-toc', '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--without-toc', '--output-file', output, ...formatArgs]);
       const xml = await (await JSZip.loadAsync(await fs.readFile(output))).file('word/document.xml').async('string');
       assert.ok(!xml.includes('TOCHeading'));
       assert.doesNotMatch(xml, /TOC[^<]*\\o/);
@@ -104,14 +118,14 @@ subtitle: 副題
     }
   });
 
-  test(`${style}: a hand-written 目次 chapter is rejected`, async () => {
+  test(`${preset}: a hand-written 目次 chapter is rejected`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-toc-'));
     try {
       const source = path.join(directory, 'input.md');
       const output = path.join(directory, 'output.docx');
       await fs.writeFile(source, '# 文書名\n\n## 目次\n\n- [章](#章)\n\n## 章\n');
       assert.throws(
-        () => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style], { stdio: 'pipe' }),
+        () => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs], { stdio: 'pipe' }),
         /The 目次 heading is generated/,
       );
     } finally {
@@ -119,13 +133,13 @@ subtitle: 副題
     }
   });
 
-  test(`${style}: comment separators do not become trailing spaces`, async () => {
+  test(`${preset}: comment separators do not become trailing spaces`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-whitespace-'));
     try {
       const source = path.join(directory, 'input.md');
       const output = path.join(directory, 'output.docx');
       await fs.writeFile(source, markdown);
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const paragraphs = [...xml.matchAll(/<w:p(?:\s[^>]*)?>(.*?)<\/w:p>/gs)].map((match) => ({
@@ -170,8 +184,8 @@ function bodyBlocks(xml) {
 
 const textOf = (xml) => [...xml.matchAll(/<w:t(?:\s[^>]*)?>(.*?)<\/w:t>/gs)].map((part) => decodeXml(part[1])).join('');
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: invisible metadata does not add paragraphs or break anchor references`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: invisible metadata does not add paragraphs or break anchor references`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-metadata-'));
     try {
       const source = path.join(directory, 'input.md');
@@ -216,7 +230,7 @@ for (const style of ['docx', 'google-docs']) {
 | 最後 | 本文 |
 `);
       await sharp({ create: { width: 2, height: 2, channels: 3, background: '#000' } }).png().toFile(path.join(directory, 'image.png'));
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style, '--without-toc']);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs, '--without-toc']);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const blocks = bodyBlocks(xml);
@@ -231,19 +245,19 @@ for (const style of ['docx', 'google-docs']) {
       assert.equal((xml.match(/<w:drawing\b/g) ?? []).length, 1);
       assert.doesNotMatch(xml, /TEST-0|section-alias|bookmarkStart|w:anchor=/);
       await fs.writeFile(source, '# 文書名\n\n[不明](#does-not-exist)\n');
-      assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style], { stdio: 'pipe' }), /Unresolved internal links/);
+      assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs], { stdio: 'pipe' }), /Unresolved internal links/);
     } finally {
       await fs.rm(directory, { recursive: true, force: true });
     }
   });
 
-  test(`${style}: distinct adjacent tables retain only their required separator`, async () => {
+  test(`${preset}: distinct adjacent tables retain only their required separator`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-tables-'));
     try {
       const source = path.join(directory, 'input.md');
       const output = path.join(directory, 'output.docx');
       await fs.writeFile(source, '# 文書名\n\n| 一つ目 |\n| --- |\n| 値 |\n\n<!-- 表の間のコメント -->\n\n| 二つ目 |\n| --- |\n| 値 |\n');
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const blocks = bodyBlocks(await archive.file('word/document.xml').async('string'));
       assert.deepEqual(blocks.map((block) => block.tag), ['w:p', 'w:tbl', 'w:p', 'w:tbl', 'w:sectPr']);
@@ -262,14 +276,14 @@ test('rejects SVG images so vector figures are converted to PNG first', async ()
     const source = path.join(directory, 'input.md');
     const output = path.join(directory, 'output.docx');
     await fs.writeFile(source, '# 図\n\n![横長](figure.svg)\n');
-    assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', 'docx'], { stdio: 'pipe' }), /Convert SVG to PNG before embedding: figure\.svg/);
+    assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output], { stdio: 'pipe' }), /Convert SVG to PNG before embedding: figure\.svg/);
   } finally {
     await fs.rm(directory, { recursive: true, force: true });
   }
 });
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: PNG keeps its pixels and only the display size fits the page`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: PNG keeps its pixels and only the display size fits the page`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-raster-'));
     try {
       const sizes = [[3840, 1920], [1920, 3840], [80, 40]];
@@ -279,7 +293,7 @@ for (const style of ['docx', 'google-docs']) {
       const source = path.join(directory, 'input.md');
       const output = path.join(directory, 'output.docx');
       await fs.writeFile(source, '# 図\n\n![横長](0.png)\n\n![縦長](1.png)\n\n![小さい画像](2.png)\n');
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const rels = await archive.file('word/_rels/document.xml.rels').async('string');
@@ -304,8 +318,8 @@ for (const style of ['docx', 'google-docs']) {
   });
 }
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: code examples keep their content without spacer paragraphs around tables`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: code examples keep their content without spacer paragraphs around tables`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-code-spacing-'));
     try {
       const source = path.join(directory, 'input.md');
@@ -336,11 +350,12 @@ last
 end
 \`\`\`
 `);
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const blocks = bodyBlocks(xml);
-      const codeLines = blocks.filter((block) => block.tag === 'w:p' && /<w:shd\b/.test(block.xml));
+      const codeStyle = preset === 'pandoc-google-doc' ? /<w:pStyle w:val="SourceCode"/ : /<w:shd\b/;
+      const codeLines = blocks.filter((block) => block.tag === 'w:p' && codeStyle.test(block.xml));
       assert.deepEqual(codeLines.map((block) => textOf(block.xml)), ['  first  ', ' ', 'last', 'end']);
       const blankParagraphs = blocks.filter((block) => block.tag === 'w:p' && !textOf(block.xml).trim());
       assert.deepEqual(blankParagraphs, [codeLines[1]], 'Only an empty line in the code may produce an empty body paragraph');
@@ -361,8 +376,8 @@ end
   });
 }
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: literal text, link formatting, and nested code are kept`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: literal text, link formatting, and nested code are kept`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-content-'));
     try {
       const source = path.join(directory, 'input.md');
@@ -398,7 +413,7 @@ for (const style of ['docx', 'google-docs']) {
 ![空白を含む名前](my%20image.png)
 `);
       await sharp({ create: { width: 2, height: 2, channels: 3, background: '#fff' } }).png().toFile(path.join(directory, 'my image.png'));
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       const paragraphs = bodyBlocks(xml).filter((block) => block.tag === 'w:p');
@@ -408,22 +423,27 @@ for (const style of ['docx', 'google-docs']) {
       }
       const link = xml.match(/<w:hyperlink\b[^>]*>([^]*?)<\/w:hyperlink>/)[1];
       assert.match(link, /<w:b\/>[^]*?太字/);
-      assert.match(link, /w:ascii="Consolas|w:ascii="Roboto Mono/);
-      assert.equal((link.match(/<w:rStyle w:val="Hyperlink"\/>/g) ?? []).length, 3);
+      if (preset === 'pandoc-google-doc') {
+        assert.match(link, /<w:rStyle w:val="InlineCodeLink"\/>/);
+        assert.equal((link.match(/<w:rStyle w:val="Hyperlink"\/>/g) ?? []).length, 2);
+      } else {
+        assert.match(link, /w:ascii="Consolas"/);
+        assert.equal((link.match(/<w:rStyle w:val="Hyperlink"\/>/g) ?? []).length, 3);
+      }
       const listCode = paragraphs.find((block) => textOf(block.xml) === 'echo list');
       assert.match(listCode.xml, /<w:ind w:left="400"/);
-      assert.match(listCode.xml, /<w:shd\b/);
+      assert.match(listCode.xml, preset === 'pandoc-google-doc' ? /<w:pStyle w:val="SourceCode"/ : /<w:shd\b/);
       assert.equal((xml.match(/<w:drawing\b/g) ?? []).length, 1);
       await fs.writeFile(source, '# 文書名\n\n- 項目\n\n  | 表 |\n  | --- |\n  | 値 |\n');
-      assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style], { stdio: 'pipe' }), /Unsupported Markdown table inside a list/);
+      assert.throws(() => execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs], { stdio: 'pipe' }), /Unsupported Markdown table inside a list/);
     } finally {
       await fs.rm(directory, { recursive: true, force: true });
     }
   });
 }
 
-for (const style of ['docx', 'google-docs']) {
-  test(`${style}: traceability comments never reach the document`, async () => {
+for (const [preset, formatArgs] of builtinFormats) {
+  test(`${preset}: traceability comments never reach the document`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-comments-'));
     try {
       const source = path.join(directory, 'input.md');
@@ -458,7 +478,7 @@ TRACE-15
 -->
 本文
 `);
-      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, '--style', style]);
+      execFileSync(process.execPath, [converter, '--input-file', source, '--output-file', output, ...formatArgs]);
       const archive = await JSZip.loadAsync(await fs.readFile(output));
       const xml = await archive.file('word/document.xml').async('string');
       assert.doesNotMatch(xml, /TRACE-|&lt;!--|--&gt;/);

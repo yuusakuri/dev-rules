@@ -4,6 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { decode } from 'html-entities';
+import JSZip from 'jszip';
+import xml from 'xml-js';
 import { marked } from 'marked';
 import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, ImageRun,
@@ -13,8 +15,9 @@ import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
 
 const args = process.argv.slice(2);
-const usage = 'Usage: node convert.mjs --input-file INPUT.md --output-file OUTPUT.docx [--style docx|google-docs] [--without-toc] [--template pandoc|word] [--reference-doc REFERENCE.docx]';
-const validOptions = new Set(['--input-file', '--output-file', '--style', '--template', '--reference-doc']);
+const usage = 'Usage: node convert.mjs --input-file INPUT.md --output-file OUTPUT.docx [--template word|pandoc-word|pandoc-google-doc] [--without-toc]';
+const validOptions = new Set(['--input-file', '--output-file', '--template']);
+const templates = new Set(['word', 'pandoc-word', 'pandoc-google-doc']);
 const validFlags = new Set(['--without-toc']);
 const options = new Map();
 for (let index = 0; index < args.length; index += 1) {
@@ -32,8 +35,8 @@ for (let index = 0; index < args.length; index += 1) {
 const withToc = !options.has('--without-toc');
 const sourceArg = options.get('--input-file');
 const outputArg = options.get('--output-file');
-const style = options.get('--style') ?? 'docx';
-if (!sourceArg || !outputArg || !['docx', 'google-docs'].includes(style)) throw new Error(usage);
+const template = options.get('--template');
+if (!sourceArg || !outputArg || (template !== undefined && !templates.has(template))) throw new Error(usage);
 const sourcePath = path.resolve(sourceArg);
 const outputPath = path.resolve(outputArg);
 if (path.extname(sourcePath).toLowerCase() !== '.md' || path.extname(outputPath).toLowerCase() !== '.docx' || sourcePath === outputPath) {
@@ -47,37 +50,61 @@ const outputStat = await fs.stat(outputPath).catch((error) => {
 if (outputStat && sourceStat.dev === outputStat.dev && sourceStat.ino === outputStat.ino) {
   throw new Error('Output file must not refer to the Markdown source');
 }
-const template = options.get('--template') ?? (options.has('--reference-doc') ? 'word' : undefined);
-if (template !== undefined) {
-  if (!['pandoc', 'word'].includes(template) || style !== 'docx') throw new Error(usage);
+if (template === 'word' || template === 'pandoc-word') {
   const helper = fileURLToPath(new URL('./reference_docx.py', import.meta.url));
   const parameters = [helper, '--input-file', sourcePath, '--output-file', outputPath, '--template', template];
-  if (options.has('--reference-doc')) parameters.push('--reference-doc', path.resolve(options.get('--reference-doc')));
   if (!withToc) parameters.push('--without-toc');
   const result = spawnSync('python3', parameters, { stdio: 'inherit' });
   if (result.error) throw result.error;
   process.exit(result.status ?? 1);
 }
-const profiles = {
-  docx: {
-    normalFont: 'Aptos', headingFont: 'Aptos Display', codeFont: 'Consolas',
-    normalSize: 24, titleSize: 56, subtitleSize: 28,
-    heading1Size: 32, heading2Size: 28, heading3Size: 24, heading4Size: 24, heading5Size: 22, heading6Size: 22,
-  },
-  'google-docs': {
-    normalFont: 'Arial', headingFont: 'Arial', codeFont: 'Roboto Mono',
-    normalSize: 22, titleSize: 52, subtitleSize: 30,
-    heading1Size: 40, heading2Size: 32, heading3Size: 28, heading4Size: 24, heading5Size: 22, heading6Size: 22,
-  },
-};
-const {
-  normalFont, headingFont, codeFont, normalSize, titleSize, subtitleSize,
-  heading1Size, heading2Size, heading3Size, heading4Size, heading5Size, heading6Size,
-} = profiles[style];
+const useGoogleReference = template === 'pandoc-google-doc';
+let referenceTable;
+const packageOverrides = [{
+  path: 'docProps/core.xml',
+  data: '<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"/>',
+}];
+if (useGoogleReference) {
+  const referenceFile = new URL('./pandoc-google-doc-reference.docx', import.meta.url);
+  const referenceStat = await fs.stat(referenceFile);
+  if (outputStat && referenceStat.dev === outputStat.dev && referenceStat.ino === outputStat.ino) {
+    throw new Error('Output must not overwrite the reference document');
+  }
+  const reference = await JSZip.loadAsync(await fs.readFile(referenceFile));
+  const styles = reference.file('word/styles.xml');
+  if (!styles) throw new Error('The Google Docs reference document must contain Word styles');
+  const stylesXml = await styles.async('string');
+  packageOverrides.push({ path: 'word/styles.xml', data: stylesXml });
+  referenceTable = readTableStyle(stylesXml);
+}
 const fontFor = (name) => ({ ascii: name, hAnsi: name, eastAsia: 'Yu Gothic' });
+const normalFont = 'Aptos';
+const headingFont = 'Aptos Display';
+const codeTypography = { font: fontFor('Consolas'), size: 22 };
 const textColor = '202124';
+const heading2Size = 28;
 const border = { style: BorderStyle.SINGLE, size: 4, color: '808080' };
 const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
+
+function readTableStyle(stylesXml) {
+  const styles = xml.xml2js(stylesXml, { compact: true })['w:styles']['w:style'];
+  const table = styles.find((style) => style._attributes['w:styleId'] === 'MarkdownTable');
+  if (!table) throw new Error('The Google Docs reference document must contain the Markdown Table style');
+  const properties = table['w:tblPr'];
+  const borderNames = { top: 'top', bottom: 'bottom', left: 'left', right: 'right', insideHorizontal: 'insideH', insideVertical: 'insideV' };
+  const tableBorders = Object.fromEntries(Object.entries(borderNames).map(([name, element]) => {
+    const attrs = properties['w:tblBorders'][`w:${element}`]._attributes;
+    return [name, { style: attrs['w:val'], size: Number(attrs['w:sz'] ?? 0), color: attrs['w:color'] }];
+  }));
+  const margins = Object.fromEntries(['top', 'bottom', 'left', 'right'].map((edge) => [
+    edge, Number(properties['w:tblCellMar'][`w:${edge}`]._attributes['w:w']),
+  ]));
+  const conditions = [table['w:tblStylePr']].flat();
+  const firstRow = conditions.find((condition) => condition?._attributes['w:type'] === 'firstRow');
+  const shading = firstRow['w:tcPr']['w:shd']._attributes;
+  // Write the template's table formatting explicitly for importers that ignore table styles.
+  return { borders: tableBorders, margins, headerShading: { type: shading['w:val'], fill: shading['w:fill'] } };
+}
 
 const decodeText = (text) => decode(String(text ?? '')).replace(/\u00a0/g, ' ');
 const cleanText = (text) => decodeText(String(text ?? '').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]+>/g, ''));
@@ -150,7 +177,8 @@ function inlineRuns(tokens, style = {}) {
         runs.push(...inlineRuns(token.tokens, style));
       } else {
         const resolved = /^[a-z][a-z0-9+.-]*:/i.test(token.href) ? token.href : new URL(token.href, pathToFileURL(sourcePath)).href;
-        runs.push(new ExternalHyperlink({ link: resolved, children: inlineRuns(token.tokens, { font: fontFor(normalFont), ...style, style: 'Hyperlink' }) }));
+        const typography = useGoogleReference ? {} : { font: fontFor(normalFont) };
+        runs.push(new ExternalHyperlink({ link: resolved, children: inlineRuns(token.tokens, { ...typography, ...style, style: 'Hyperlink' }) }));
       }
       continue;
     }
@@ -160,7 +188,10 @@ function inlineRuns(tokens, style = {}) {
       continue;
     }
     if (token.type === 'codespan') {
-      runs.push(new TextRun({ ...style, text: token.text, font: fontFor(codeFont), size: 22 }));
+      const typography = useGoogleReference
+        ? { style: style.style === 'Hyperlink' ? 'InlineCodeLink' : 'InlineCode' }
+        : codeTypography;
+      runs.push(new TextRun({ ...style, text: token.text, ...typography }));
       continue;
     }
     if (token.type === 'br') { runs.push(new TextRun({ break: 1 })); continue; }
@@ -231,8 +262,8 @@ function makeTable(token) {
     cantSplit: true,
     children: cells.map((cell, columnIndex) => new TableCell({
       children: [paragraph(cell, { allowEmpty: true, after: 0, runStyle: { bold: rowIndex === 0 }, paragraph: { alignment: token.align?.[columnIndex] ? AlignmentType[token.align[columnIndex].toUpperCase()] : undefined, spacing: { before: 50, after: 50, line: 250 } } })],
-      shading: rowIndex === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF5' } : undefined,
-      margins: { top: 70, bottom: 70, left: 75, right: 75 },
+      shading: rowIndex === 0 ? referenceTable?.headerShading ?? { type: ShadingType.CLEAR, fill: 'E8EEF5' } : undefined,
+      margins: referenceTable?.margins ?? { top: 70, bottom: 70, left: 75, right: 75 },
     })),
   }));
   return new Table({
@@ -240,7 +271,9 @@ function makeTable(token) {
     width: { size: 100, type: WidthType.PERCENTAGE },
     columnWidths: Array(colCount).fill(Math.floor(9800 / colCount)),
     layout: TableLayoutType.AUTOFIT,
-    borders,
+    style: useGoogleReference ? 'MarkdownTable' : undefined,
+    tableLook: useGoogleReference ? { firstRow: true } : undefined,
+    borders: referenceTable?.borders ?? borders,
   });
 }
 
@@ -261,10 +294,10 @@ function appendParagraph(token, options = {}) {
 function renderCode(token, indent) {
   const lines = token.text.split('\n');
   for (const [lineIndex, line] of lines.entries()) children.push(new Paragraph({
-    children: [new TextRun({ text: line || ' ', font: fontFor(codeFont), size: 22 })],
+    children: [new TextRun({ text: line || ' ', ...(useGoogleReference ? {} : codeTypography) })],
     spacing: { before: children.at(-1) instanceof Table ? 120 : undefined, after: lineIndex === lines.length - 1 ? 80 : 0, line: 220 },
     indent: indent ? { left: indent } : undefined,
-    shading: { type: ShadingType.CLEAR, fill: 'F4F4F4' },
+    ...(useGoogleReference ? { style: 'SourceCode' } : { shading: { type: ShadingType.CLEAR, fill: 'F4F4F4' } }),
   }));
 }
 
@@ -355,19 +388,19 @@ for (const [index, token] of tokens.entries()) {
 
 const doc = new Document({
   features: { updateFields: false },
-  styles: {
+  styles: useGoogleReference ? undefined : {
     default: {
-      document: { run: { font: fontFor(normalFont), size: normalSize, color: textColor }, paragraph: { spacing: { after: 120 } } },
-      title: { run: { font: fontFor(headingFont), size: titleSize, bold: true, color: textColor }, paragraph: { spacing: { after: 240 } } },
-      heading1: { run: { font: fontFor(headingFont), size: heading1Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
+      document: { run: { font: fontFor(normalFont), size: 24, color: textColor }, paragraph: { spacing: { after: 120 } } },
+      title: { run: { font: fontFor(headingFont), size: 56, bold: true, color: textColor }, paragraph: { spacing: { after: 240 } } },
+      heading1: { run: { font: fontFor(headingFont), size: 32, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
       heading2: { run: { font: fontFor(headingFont), size: heading2Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
-      heading3: { run: { font: fontFor(headingFont), size: heading3Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
-      heading4: { run: { font: fontFor(headingFont), size: heading4Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
-      heading5: { run: { font: fontFor(headingFont), size: heading5Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
-      heading6: { run: { font: fontFor(headingFont), size: heading6Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
+      heading3: { run: { font: fontFor(headingFont), size: 24, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
+      heading4: { run: { font: fontFor(headingFont), size: 24, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
+      heading5: { run: { font: fontFor(headingFont), size: 22, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
+      heading6: { run: { font: fontFor(headingFont), size: 22, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
     },
     paragraphStyles: [
-      { id: 'Subtitle', name: 'Subtitle', basedOn: 'Normal', next: 'Normal', run: { font: fontFor(headingFont), size: subtitleSize, color: textColor }, paragraph: { spacing: { after: 180 } } },
+      { id: 'Subtitle', name: 'Subtitle', basedOn: 'Normal', next: 'Normal', run: { font: fontFor(headingFont), size: 28, color: textColor }, paragraph: { spacing: { after: 180 } } },
       { id: 'TOCHeading', name: 'TOC Heading', basedOn: 'Normal', next: 'Normal', run: { font: fontFor(headingFont), size: heading2Size, bold: true, color: textColor }, paragraph: { spacing: { before: 220, after: 120 }, keepNext: true } },
     ],
   },
@@ -375,5 +408,5 @@ const doc = new Document({
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, right: 850, bottom: 850, left: 850 } } }, children }],
 });
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
-await fs.writeFile(outputPath, await Packer.toBuffer(doc));
-console.log(JSON.stringify({ sourcePath, outputPath, style, blocks: tokens.length, tables: tokens.filter((t) => t.type === 'table').length, images: tokens.reduce((count, token) => count + (token.type === 'paragraph' ? token.tokens?.filter((part) => part.type === 'image').length ?? 0 : 0), 0) }));
+await fs.writeFile(outputPath, await Packer.toBuffer(doc, undefined, packageOverrides));
+console.log(JSON.stringify({ sourcePath, outputPath, template: template ?? null, blocks: tokens.length, tables: tokens.filter((t) => t.type === 'table').length, images: tokens.reduce((count, token) => count + (token.type === 'paragraph' ? token.tokens?.filter((part) => part.type === 'image').length ?? 0 : 0), 0) }));

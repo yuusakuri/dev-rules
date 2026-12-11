@@ -9,15 +9,16 @@ import JSZip from 'jszip';
 import sharp from 'sharp';
 
 const convert = fileURLToPath(new URL('./convert.mjs', import.meta.url));
+const helper = fileURLToPath(new URL('./reference_docx.py', import.meta.url));
 const reference = fileURLToPath(new URL('./word-reference.docx', import.meta.url));
 const source = '<!-- template note -->\n\n# 文書名\n\n## 章\n\n本文。 <!-- 根拠: PRIVATE-01 -->\n\n[章](#章)\n\n- 項目\n\n| 名称 | 値 |\n| --- | --- |\n| 項目 | 前半<br>後半 |\n\n![図](my%20image.png)\n';
 const xmlText = (xml) => [...xml.matchAll(/<w:t[^>]*>(.*?)<\/w:t>/gs)].map(m => m[1]).join('');
 
-for (const mode of ['word', 'pandoc']) {
+for (const mode of ['word', 'pandoc-word']) {
   test(`${mode}: content, native TOC and SVG with a raster fallback survive conversion`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-docx-test-'));
     try {
-      await fs.writeFile(path.join(directory, 'input.md'), source);
+      await fs.writeFile(path.join(directory, 'input.md'), source + '\n行内の `inline`。\n\n```javascript\nconst value = 1;\n```\n');
       await fs.writeFile(path.join(directory, 'my image.svg'), '<svg id="fig" xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 240 100"><style>#fig .edge {fill:none;stroke:red} #fig text {text-anchor:middle}</style><path class="edge" d="M0 0 L100 50 L200 0"/><text x="120" y="50">Figure</text></svg>');
       execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--template', mode]);
       const zip = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
@@ -45,13 +46,42 @@ for (const mode of ['word', 'pandoc']) {
       assert.ok(Object.keys(zip.files).some(name => name.endsWith('.png')));
       const metadata = await zip.file('docProps/core.xml').async('string');
       assert.doesNotMatch(metadata, /<(?:dc:creator|cp:lastModifiedBy|dcterms:created|dcterms:modified)[ >]/);
+      const application = await zip.file('docProps/app.xml').async('string');
+      assert.doesNotMatch(application, /<(?:\w+:)?(?:Company|Manager|Template|HyperlinkBase)[ >]/);
+      const styles = await zip.file('word/styles.xml').async('string');
       if (mode === 'word') {
-        const styles = await zip.file('word/styles.xml').async('string');
         assert.match(styles, /w:styleId="Heading1"/);
         assert.doesNotMatch(styles, /<w:color/);
         assert.doesNotMatch(body, /<w:shd/);
         const ref = await JSZip.loadAsync(await fs.readFile(reference));
         assert.equal(await zip.file('word/theme/theme1.xml').async('string'), await ref.file('word/theme/theme1.xml').async('string'));
+      } else {
+        const ref = await JSZip.loadAsync(await fs.readFile(new URL('./pandoc-word-reference.docx', import.meta.url)));
+        const referenceStyles = await ref.file('word/styles.xml').async('string');
+        for (const [name, font, size] of [
+          ['Normal', 'Aptos', 24],
+          ['Title', 'Aptos Display', 56],
+          ['Subtitle', 'Aptos Display', 28],
+          ['Heading1', 'Aptos Display', 32],
+          ['Heading2', 'Aptos Display', 28],
+          ['Heading3', 'Aptos Display', 24],
+          ['Heading4', 'Aptos Display', 24],
+          ['Heading5', 'Aptos Display', 22],
+          ['Heading6', 'Aptos Display', 22],
+          ['VerbatimChar', 'Consolas', 22],
+        ]) {
+          const pattern = new RegExp(`<w:style\\b[^>]*w:styleId="${name}"[^>]*>[\\s\\S]*?</w:style>`);
+          for (const xml of [referenceStyles, styles]) {
+            const style = pattern.exec(xml)?.[0] ?? '';
+            assert.ok(style.includes(`w:ascii="${font}"`), `${name}: font`);
+            assert.ok(style.includes('w:eastAsia="Yu Gothic"'), `${name}: Japanese font`);
+            assert.ok(style.includes(`<w:sz w:val="${size}"`), `${name}: size`);
+          }
+        }
+        for (const code of ['inline', 'const value = 1;']) {
+          const runs = [...body.matchAll(/<w:r(?:\s[^>]*)?>[\s\S]*?<\/w:r>/g)];
+          assert.ok(runs.some(([run]) => run.includes('w:val="VerbatimChar"') && xmlText(run) === code), code);
+        }
       }
     } finally { await fs.rm(directory, {recursive: true, force: true}); }
   });
@@ -68,7 +98,7 @@ test('an explicit reference is preserved and its author metadata is not copied',
     await fs.writeFile(ref, await zip.generateAsync({type: 'nodebuffer'}));
     const before = await fs.readFile(ref);
     await fs.writeFile(path.join(directory, 'input.md'), '# 文書名\n\n## 章\n\n本文。\n');
-    execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--reference-doc', ref, '--without-toc']);
+    execFileSync('python3', [helper, '--input-file', path.join(directory, 'input.md'), '--output-file', path.join(directory, 'out.docx'), '--template', 'word', '--reference-doc', ref, '--without-toc']);
     assert.deepEqual(await fs.readFile(ref), before);
     const result = await JSZip.loadAsync(await fs.readFile(path.join(directory, 'out.docx')));
     assert.doesNotMatch(await result.file('word/document.xml').async('string'), /TOC/);
@@ -81,7 +111,7 @@ test('an explicit reference is preserved and its author metadata is not copied',
   } finally { await fs.rm(directory, {recursive: true, force: true}); }
 });
 
-for (const mode of ['word', 'pandoc']) {
+for (const mode of ['word', 'pandoc-word']) {
   test(`${mode}: tall JPEGs keep their proportions within the page`, async () => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'reference-jpeg-'));
     try {
@@ -105,7 +135,7 @@ test('a hard-linked output cannot overwrite the reference', async () => {
     const before = await fs.readFile(ref);
     await fs.link(ref, output);
     await fs.writeFile(path.join(directory, 'in.md'), '# Title\n\nText\n');
-    assert.throws(() => execFileSync(process.execPath, [convert, '--input-file', path.join(directory, 'in.md'), '--output-file', output, '--reference-doc', ref], {stdio: 'pipe'}));
+    assert.throws(() => execFileSync('python3', [helper, '--input-file', path.join(directory, 'in.md'), '--output-file', output, '--template', 'word', '--reference-doc', ref], {stdio: 'pipe'}));
     assert.deepEqual(await fs.readFile(ref), before);
   } finally { await fs.rm(directory, {recursive: true, force: true}); }
 });

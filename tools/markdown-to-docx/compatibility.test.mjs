@@ -24,13 +24,19 @@ with ZipFile(sys.argv[1]) as z:
         'dirtyFields':[n.get('{'+W+'}dirty','false') for n in body.findall('.//w:fldChar',ns)],
         'fields':[n.text for n in body.findall('.//w:instrText',ns)],
         'headers':[n.get('{'+W+'}val','on') for n in body.findall('.//w:tblHeader',ns)],
+        'tableBorders':[
+            {edge.tag.rsplit('}',1)[-1]: [edge.get('{'+W+'}val'), edge.get('{'+W+'}sz')]
+             for edge in table.findall('w:tblPr/w:tblBorders/*',ns)}
+            for table in body.findall('.//w:tbl',ns)
+        ],
+        'cellBorderOverrides':len(body.findall('.//w:tcBorders',ns)),
         'shading':[n.get('{'+W+'}val') for n in body.findall('.//w:shd',ns)],
         'drawingIds':[n.get('id') for n in body.findall('.//wp:docPr',ns)],
         'externalResources':[n.get('Target') for name,r in roots.items() if name.endswith('.rels') for n in r if n.get('TargetMode')=='External' and not n.get('Type','').endswith('/hyperlink')],
     }))
 `;
 
-for (const mode of ['builtin', 'word', 'pandoc']) {
+for (const mode of ['builtin', 'word', 'pandoc-word', 'pandoc-google-doc']) {
   test(`${mode}: Office settings, properties and embedded images are valid`, async () => {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-office-'));
     try {
@@ -47,6 +53,11 @@ for (const mode of ['builtin', 'word', 'pandoc']) {
       assert.ok(doc.fields.every(value => value.trim().startsWith('TOC ')));
       assert.deepEqual(doc.externalResources, []);
       assert.ok(doc.headers.length > 0 && doc.headers.every(value => ['on', '1', 'true'].includes(value)));
+      const borders = Object.fromEntries(
+        ['top', 'bottom', 'left', 'right', 'insideH', 'insideV'].map(edge => [edge, ['single', '4']]),
+      );
+      assert.deepEqual(doc.tableBorders, [borders]);
+      assert.equal(doc.cellBorderOverrides, 0);
       assert.ok(doc.shading.every(value => value === 'clear'));
       assert.equal(doc.drawingIds.length, 2);
       assert.equal(new Set(doc.drawingIds).size, 2);
@@ -60,7 +71,7 @@ for (const mode of ['builtin', 'word', 'pandoc']) {
   });
 }
 
-for (const mode of ['word', 'pandoc']) {
+for (const mode of ['word', 'pandoc-word']) {
   test(`${mode}: an empty TOC does not request a field refresh`, async () => {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-empty-toc-'));
     try {
