@@ -72,17 +72,7 @@
 
 文書の作成順序を[図1](#figure-1)に示す。
 
-```mermaid
-flowchart TD
-    PLAN["テスト計画書"] --> MODEL["テストモデル仕様書"]
-    MODEL --> CASE["テストケース仕様書"]
-    CASE --> EXEC["テスト実行"]
-    EXEC --> LOG["テスト結果記録"]
-    EXEC --> DEFECT["欠陥レポート"]
-    EXEC --> STATUS["テスト進捗レポート"]
-    LOG --> REPORT["テスト完了レポート"]
-    DEFECT --> REPORT
-```
+![テスト文書の作成順序](images/test-document-order.svg)
 
 <a id="figure-1"></a>図1−テスト文書の作成順序
 

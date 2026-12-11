@@ -83,8 +83,8 @@ Googleドキュメントが必要な場合は、生成したDOCXをGoogleドラ�
 
 | 図 | ガイドライン |
 | --- | --- |
-| Mermaid | [Mermaid図の画像変換ガイドライン](mermaid-image-guidelines.md) |
 | PlantUML | [PlantUML図の画像変換ガイドライン](plantuml-image-guidelines.md) |
+| Mermaid | [Mermaid図の画像変換ガイドライン](mermaid-image-guidelines.md) |
 | SVG | [SVGからPNGへの変換ガイドライン](svg-to-png-guidelines.md) |
 | PDFに含まれる図 | [PDFからの画像抽出ガイドライン](pdf-image-extraction-guidelines.md) |
 | Webページに含まれる図 | [Webページからの画像取得ガイドライン](web-image-guidelines.md) |
