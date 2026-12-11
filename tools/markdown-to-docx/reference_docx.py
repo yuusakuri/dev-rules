@@ -67,11 +67,12 @@ def sanitize_part(name: str, data: bytes) -> bytes:
     if name.startswith("docProps/") and name.endswith(".xml"):
         root = ET.fromstring(data)
         for child in list(root):
-            if name == "docProps/core.xml" or child.tag.rsplit("}", 1)[-1] in {
+            if name in {"docProps/core.xml", "docProps/custom.xml"} or child.tag.rsplit("}", 1)[-1] in {
                 "Company",
                 "Manager",
                 "TotalTime",
                 "HyperlinkBase",
+                "Template",
             }:
                 root.remove(child)
         return xml_bytes(root)
@@ -90,6 +91,16 @@ def write_archive(target: Path, parts: dict[str, bytes]) -> None:
     with ZipFile(target, "w", ZIP_DEFLATED) as archive:
         for name, data in parts.items():
             archive.writestr(name, data)
+
+
+def pandoc_reference() -> dict[str, bytes]:
+    default = subprocess.run(
+        ["pandoc", "--print-default-data-file", "reference.docx"],
+        capture_output=True,
+        check=True,
+    )
+    with ZipFile(io.BytesIO(default.stdout)) as archive:
+        return {name: archive.read(name) for name in archive.namelist()}
 
 
 def canonical_style_names(generated: bytes) -> dict[str, str]:
@@ -351,10 +362,11 @@ def section_setting_position(section: ET.Element, key: str) -> int:
 def scrub_output(target: Path) -> None:
     with ZipFile(target) as archive:
         parts = {name: archive.read(name) for name in archive.namelist()}
-    for name in ("docProps/core.xml", "docProps/custom.xml"):
-        if name not in parts:
-            continue
-        root = ET.fromstring(parts[name])
+    for name in ("docProps/app.xml", "docProps/custom.xml"):
+        if name in parts:
+            parts[name] = sanitize_part(name, parts[name])
+    if "docProps/core.xml" in parts:
+        root = ET.fromstring(parts["docProps/core.xml"])
         for child in list(root):
             if child.tag.rsplit("}", 1)[-1] not in {
                 "title",
@@ -363,7 +375,7 @@ def scrub_output(target: Path) -> None:
                 "keywords",
             }:
                 root.remove(child)
-        parts[name] = xml_bytes(root)
+        parts["docProps/core.xml"] = xml_bytes(root)
     settings = ET.fromstring(parts["word/settings.xml"])
     for update in settings.findall("w:updateFields", NS):
         settings.remove(update)
@@ -629,18 +641,16 @@ def convert(
     reference_path: Path | None,
     with_toc: bool,
 ) -> None:
-    if reference_path and (
-        reference_path.resolve() == output.resolve()
-        or (output.exists() and reference_path.samefile(output))
+    reference_file = reference_path or Path(__file__).with_name(f"{template}-reference.docx")
+    if reference_file.resolve() == output.resolve() or (
+        output.exists() and reference_file.samefile(output)
     ):
         raise ValueError("Output must not overwrite the reference document")
-    reference = (
-        sanitized_parts(
-            reference_path or Path(__file__).with_name("word-reference.docx")
+    reference = sanitized_parts(reference_file)
+    if template == "word":
+        reference["word/styles.xml"] = word_styles(
+            reference["word/styles.xml"], pandoc_reference()["word/styles.xml"]
         )
-        if template == "word"
-        else None
-    )
     result = subprocess.run(
         ["pandoc", "--from", "gfm+yaml_metadata_block", "--to", "json", str(source)],
         check=True,
@@ -648,16 +658,6 @@ def convert(
     )
     document = json.loads(result.stdout)
     validate_anchors(document)
-    if reference:
-        default = subprocess.run(
-            ["pandoc", "--print-default-data-file", "reference.docx"],
-            capture_output=True,
-            check=True,
-        )
-        with ZipFile(io.BytesIO(default.stdout)) as archive:
-            reference["word/styles.xml"] = word_styles(
-                reference["word/styles.xml"], archive.read("word/styles.xml")
-            )
     blocks = document["blocks"]
     if with_toc and any(
         block.get("t") == "Header"
@@ -672,7 +672,9 @@ def convert(
     document = cast(
         dict[str, Any],
         transform(
-            document, source.parent, page_area(reference) if reference else (6, 8)
+            document,
+            source.parent,
+            page_area(reference) if template == "word" else (6, 8),
         ),
     )
     # Markdown comments and attributes are not document metadata.
@@ -699,16 +701,13 @@ def convert(
         ]
         if with_toc:
             args += ["--toc", "--toc-depth=1"]
-        if reference:
-            ref = Path(work) / "reference.docx"
-            write_archive(ref, reference)
-            args += ["--reference-doc", str(ref)]
-        elif reference_path:
-            ref = Path(work) / "reference.docx"
-            write_archive(ref, sanitized_parts(reference_path))
-            args += ["--reference-doc", str(ref)]
+        if template == "pandoc-word":
+            args += ["--no-highlight"]
+        ref = Path(work) / "reference.docx"
+        write_archive(ref, reference)
+        args += ["--reference-doc", str(ref)]
         run_writer(args, document)
-        if reference:
+        if template == "word":
             apply_word_reference(generated, reference)
         add_svg_fallbacks(generated, rasters)
         if with_toc:
@@ -721,7 +720,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-file", type=Path, required=True)
     parser.add_argument("--output-file", type=Path, required=True)
-    parser.add_argument("--template", choices=("pandoc", "word"), required=True)
+    parser.add_argument("--template", choices=("pandoc-word", "word"), required=True)
     parser.add_argument("--reference-doc", type=Path)
     parser.add_argument("--without-toc", action="store_true")
     args = parser.parse_args()

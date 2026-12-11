@@ -15,10 +15,16 @@ docker compose -f docker/compose.yaml build markdown-to-docx
 入力ファイルがあるディレクトリで実行します。次の例は、そのディレクトリの直下に`dev-rules`を配置した場合です。
 
 ```shell
-./dev-rules/docker/markdown-to-docx/run.sh --input-file document.md --output-file document.docx --style docx
+./dev-rules/docker/markdown-to-docx/run.sh --input-file document.md --output-file document.docx
 ```
 
-Wordの白紙文書の本文書式を継承する場合は、`--template word`を加えます。別の参照文書は`--reference-doc reference.docx`で指定します。Pandocの標準参照文書は`--template pandoc`で選びます。これらのオプションは`--style docx`で使用します。指定しない場合は、組込みの書式で変換します。
+書式を選ぶ場合は、`--template`に次のいずれかを指定します。省略すると、組込みのDOCX書式を使います。
+
+| 指定値 | 適用する書式 |
+| --- | --- |
+| `word` | 同梱のWord白紙文書の書式。 |
+| `pandoc-word` | Word向けの書式を保存した同梱の参照DOCX。Pandocで変換します。 |
+| `pandoc-google-doc` | Googleドキュメント向けの書式を保存した同梱の参照DOCX。Googleドキュメントへの取込みに合わせた変換処理を使います。 |
 
 参照文書の作成者、最終編集者などの個人情報は、参照文書の読込み時と成果物の生成時に除去します。元の参照文書は書き換えません。
 
@@ -35,7 +41,8 @@ Wordの白紙文書の本文書式を継承する場合は、`--template word`�
 | `html-entities` 2.6.0 | `&amp;`などの文字参照を文字に戻します。 |
 | `sharp` 0.35.5 | 埋め込む画像の寸法を取得し、PNGに変換します。 |
 | `yaml` 2.8.3 | Markdownの先頭にあるYAMLのメタデータを読み取ります。 |
-| `jszip` 3.10.2 | テストで生成したDOCXの内容を検査します。 |
+| `jszip` 3.10.2 | 参照DOCXの書式の読込みと生成したDOCXの検査に使います。 |
+| `xml-js` 1.6.11 | 参照DOCXの表の書式を読み取ります。 |
 | `ca-certificates`、`curl` | ビルド時にNode.jsとpnpmの配布ファイルをHTTPSで取得します。 |
 
 JavaScriptの依存関係は、ビルド時にpnpm 10.28.2でインストールします。

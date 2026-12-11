@@ -31,7 +31,10 @@ docker compose -f "$compose" build
 
 step "unit tests"
 run_entrypoint svg node --test /opt/dev-rules/tools/svg-to-png/convert.test.mjs
-run_entrypoint markdown-to-docx node --test /opt/dev-rules/tools/markdown-to-docx/convert.test.mjs
+run_entrypoint markdown-to-docx node --test \
+  /opt/dev-rules/tools/markdown-to-docx/convert.test.mjs \
+  /opt/dev-rules/tools/markdown-to-docx/reference.test.mjs \
+  /opt/dev-rules/tools/markdown-to-docx/compatibility.test.mjs
 
 step "mermaid"
 mkdir -p "$work/docs/diagrams" "$work/docs/images"
@@ -126,10 +129,10 @@ run pdf magick img-000.png img-001.png -compose CopyOpacity -composite badge-out
 step "markdown-to-docx"
 cp "$work/docs/images/order-sequence.png" "$work/docs/order.png"
 printf '# 注文\n\n![注文の受付](order.png)\n' > "$work/docs/doc.md"
-run markdown-to-docx --input-file docs/doc.md --output-file docs/doc.docx --style docx >/dev/null
+run markdown-to-docx --input-file docs/doc.md --output-file docs/doc.docx >/dev/null
 [ -s "$work/docs/doc.docx" ] || fail "DOCX was not written"
 printf '# 注文\n\n![注文の受付](images/order-sequence.svg)\n' > "$work/docs/svg.md"
-if run markdown-to-docx --input-file docs/svg.md --output-file docs/svg.docx --style docx >/dev/null 2>&1; then
+if run markdown-to-docx --input-file docs/svg.md --output-file docs/svg.docx >/dev/null 2>&1; then
   fail "markdown-to-docx accepted an SVG image"
 fi
 

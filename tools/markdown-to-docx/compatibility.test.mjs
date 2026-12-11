@@ -30,7 +30,7 @@ with ZipFile(sys.argv[1]) as z:
     }))
 `;
 
-for (const mode of ['builtin', 'word', 'pandoc']) {
+for (const mode of ['builtin', 'word', 'pandoc-word']) {
   test(`${mode}: Office settings, properties and embedded images are valid`, async () => {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-office-'));
     try {
@@ -60,7 +60,7 @@ for (const mode of ['builtin', 'word', 'pandoc']) {
   });
 }
 
-for (const mode of ['word', 'pandoc']) {
+for (const mode of ['word', 'pandoc-word']) {
   test(`${mode}: an empty TOC does not request a field refresh`, async () => {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'docx-empty-toc-'));
     try {
