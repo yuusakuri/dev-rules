@@ -29,8 +29,8 @@
 C4は、ソフトウェアの構造を詳しさの異なる図に分けて表す方法です。
 C4でいうコンテナは、アプリケーションやデータ保存先を表し、Dockerのコンテナーに限りません。<!-- EV-004、EV-005 -->
 
-ソフトウェアの構成図は、C4モデルを基に、C4-PlantUMLで記述します。
-システム全体と外部との関係にはシステムコンテキスト図、アプリケーションやデータ保存先の構成にはコンテナ図を使用し、内部の責務まで説明する場合にコンポーネント図を用意します。<!-- EV-004、EV-023、EV-024、EV-025、EV-026 -->
+ソフトウェアの構成図は、C4モデルの範囲、詳しさ及び責務の分け方を参考にし、PlantUMLの標準記法で記述します。C4-PlantUMLなどの外部ライブラリ、組込みライブラリのマクロ及びテーマは読み込みません。
+システム全体と外部との関係にはシステムコンテキスト図、アプリケーションやデータ保存先の構成にはコンテナ図を使用し、内部の責務まで説明する場合にコンポーネント図を用意します。<!-- EV-004、EV-024、EV-025、EV-026 -->
 
 C4の全ての段階の図を一律に作成せず、読者の確認に必要な段階を選びます。
 クラスや操作の詳細は、構成を示す図から分け、コードレベルの図として必要な範囲を示します。<!-- EV-003、EV-004 -->
@@ -65,16 +65,17 @@ C4の構成図は、同じ図で説明する要素の詳しさをそろえます
 要素は、関係線を記述する前に定義します。
 表示名には読者が理解できる名称を付け、結線には`as`で指定した短い識別名を使用すると、表示名を修正しても関係を追跡できます。<!-- EV-006 -->
 
-識別名は、役割を表す英数字とアンダースコアで記述します。
-C4-PlantUMLのマクロでは、第1引数に同じ役割の識別名を指定します。<!-- EV-008 -->
+識別名は、役割を表す英数字とアンダースコアで記述します。<!-- EV-010 -->
 
 C4の要素には、名称、要素の種類及び主要な責務の短い説明を記載します。
 コンテナとコンポーネントには使用する技術も記載し、説明文を短くする際も、要素の役割を判断するための情報を残します。<!-- EV-028 -->
 
-次の抜粋は、サインインの受付を担当する要素を、コンポーネント図で定義しています。<!-- EV-008 -->
+構成図の要素は平面の長方形で表し、立体的なノードや容器を模した形は使用しません。境界は長方形の枠で示します。クラス図などでは、説明する関係に合う標準のUML記法を使用します。
+
+次の抜粋は、受付を担当するコンポーネントを標準記法で定義しています。
 
 ```plantuml
-Component(sign, "Sign In Controller", "MVC Rest Controller", "Allows users to sign in to the internet banking system")
+rectangle "RequestHandler\nコンポーネント\nSwift\n要求を受け付ける" as request_handler
 ```
 
 ### 3.2 矢印とラベルを一致させる
@@ -99,11 +100,7 @@ C4の構成図では、関係線を単方向で記述します。
 題名には、図の種類と対象範囲を記載します。
 図だけを参照した場合も、何を説明しているかを判断できるようにします。<!-- EV-009 -->
 
-C4の構成図には、形、色、線及び略語の意味を説明する凡例を付けます。
-`SHOW_LEGEND()`は、全ての要素と関係の定義後、`@enduml`の直前に記述します。<!-- EV-009、EV-029 -->
-
-`SHOW_LEGEND()`は、それまでに図で使用された要素や関係の種類と設定から凡例を生成します。
-先頭で呼び出すと、後から定義する内容が凡例に反映されません。<!-- EV-029 -->
+構成図で線種又は略語を使い分ける場合は、`legend`と`endlegend`で意味を説明します。凡例は全ての要素と関係の定義後に記載します。名称、要素の種類、責務及び技術は、各要素の表示から読み取れるようにします。
 
 シーケンス図などでは、色、線又は略語の意味に補足が必要な場合に、`legend`と`endlegend`で凡例を付けます。
 標準記法だけを使用した単純な図で読み方が明らかな場合は、凡例を省略できます。<!-- EV-006、EV-012 -->
@@ -116,13 +113,13 @@ C4の構成図には、形、色、線及び略語の意味を説明する凡例
 ### 4.1 全体の方向をそろえ、個別の配置指定を抑える
 
 構成図では、最初に全体の進行方向をそろえ、自動配置で描画します。
-通常のPlantUMLでは`top to bottom direction`又は`left to right direction`、C4-PlantUMLでは`LAYOUT_TOP_DOWN()`又は`LAYOUT_LEFT_RIGHT()`を使用します。<!-- EV-010、EV-013 -->
+`top to bottom direction`又は`left to right direction`を使用します。<!-- EV-010 -->
 
-線の交差や読み順に問題が残る場合は、要素の分割やラベルの長さを先に見直します。
-その後、必要な箇所だけに方向指定を加え、配置を改善しない指定は取り除きます。<!-- EV-002、EV-013 -->
+線が要素内の文字又は関係線のラベルに重ならないようにします。線の交差や読み順に問題が残る場合は、要素の分割やラベルの長さを先に見直します。
+その後、必要な箇所だけに方向指定を加え、配置を改善しない指定は取り除きます。<!-- EV-002、EV-010 -->
 
 個別の方向指定は、まず1〜2箇所を目安に調整します。
-`-left-`や`-up-`、C4-PlantUMLの方向付き`Rel_`や`Lay_`を各要素へ一律に指定すると、配置の制約が増え、他の要素を修正した際の調整も増えます。<!-- EV-013 -->
+`-left-`や`-up-`を各要素へ一律に指定すると、配置の制約が増え、他の要素を修正した際の調整も増えます。<!-- EV-010 -->
 
 シーケンス図では、参加者の宣言順で左右の並びを整えます。
 構成図の進行方向の設定を流用せず、処理を開始する参加者からメッセージを追える並びにします。<!-- EV-006 -->
@@ -151,7 +148,7 @@ C4の構成図には、形、色、線及び略語の意味を説明する凡例
 ファイルの配置と画像の名前は、[PlantUML図の画像変換ガイドラインの4章 ファイルの配置](plantuml-image-guidelines.md#4-ファイルの配置)に従います。
 共有する要素の定義は、図の定義ファイルと分け、内容が分かる名前のファイルに配置します。<!-- EV-016 -->
 
-共有ファイルは、`!include`で読み込みます。
+同じリポジトリで管理する共有ファイルだけを、`!include`で読み込みます。外部のURLや標準ライブラリ名を指定してコードを取り込みません。
 一つのファイルの一部分だけを再利用する場合は、`!startsub`と`!endsub`で範囲に名前を付け、`!includesub`でその部分を読み込みます。<!-- EV-016 -->
 
 次の抜粋は、`BASIC`という同じ名前の二つの部分を、一つのファイル内に定義しています。<!-- EV-017 -->
@@ -174,11 +171,10 @@ D -> D : stuff4
 
 ### 5.2 既定の見た目を使用する
 
-スタイルは原則指定せず、PlantUML又はC4-PlantUMLの既定の見た目を使用します。
-C4-PlantUMLの既定の配色もそのまま使用します。<!-- EV-029 -->
+スタイルは原則指定せず、PlantUMLの既定の見た目を使用します。
 
 文字や線を読み取れない場合、又は文書で書式が指定されている場合に限り、必要な設定を調整します。
-PlantUMLでは`<style>`による記法、C4-PlantUMLでは専用の設定マクロを使用し、複数の図に適用する設定は共有ファイルへまとめます。<!-- EV-016、EV-018、EV-030 -->
+`<style>`による記法を使用し、複数の図に適用する設定は共有ファイルへまとめます。<!-- EV-016、EV-018 -->
 
 色で意味を区別する場合は、図の中と図の間で同じ意味に同じ色を使用します。
 名称や形も併用すると、色の違いを判別しにくい場合も意味を読み取れます。<!-- EV-009 -->
@@ -202,27 +198,19 @@ C4の要素の種類、主要な責務、使用する技術や、コンテナ間
 既定のフォントで必要な文字を表示できない場合、又は文書でフォントが指定されている場合に限り、`FontName`を指定します。
 その場合は、指定するフォントを描画環境に用意します。<!-- EV-019、EV-020 -->
 
-## 6 外部ライブラリと描画環境の版を固定する
+## 6 描画環境の版を固定する
 
-外部ライブラリをURLで読み込む場合は、リリースタグ又はコミットを固定します。
-`main`や`master`など継続して更新される参照先を使用すると、図の定義を修正していなくても表示が変化することがあります。<!-- EV-021 -->
+PlantUML、配置を計算するエンジン及びフォントを含む描画環境の版を固定します。図の定義を修正していない場合も、描画環境によって表示が変化することがあります。<!-- EV-010、EV-019 -->
 
-AWS Icons for PlantUMLなどのアイコンは、図で使用するサービスの定義だけを読み込みます。
-特定の製品を識別する必要がある場合に使用し、役割だけを説明する図では、通常の要素やライブラリの簡略表示を選びます。<!-- EV-021、EV-022 -->
-
-C4-PlantUMLの組込みライブラリを使用する場合は、PlantUMLの版と組み合わせて管理します。
-PlantUML、配置を計算するエンジン及びフォントを含む描画環境をそろえると、作成者ごとの表示の差を抑えられます。<!-- EV-013、EV-019、EV-023 -->
-
-図の内容を修正する場合は、`.puml`ファイルを修正して画像を再生成します。
-共有スタイルやライブラリの版を修正した場合も、それらを読み込む図を再生成して確認します。<!-- EV-016 -->
+図の内容を修正する場合は、`.puml`ファイルを修正して画像を再生成します。同じリポジトリの共有定義又は描画環境の版を修正した場合も、対象の図を再生成して確認します。<!-- EV-016 -->
 
 ## 7 図と定義ファイルを確認する
 
 構文検査に成功した後、図を実際の掲載サイズで確認します。
-構文が正しくても、文字の欠落や関係の読み違いを招く配置が残ることがあるためです。<!-- EV-007、EV-013 -->
+構文が正しくても、文字の欠落や関係の読み違いを招く配置が残ることがあるためです。<!-- EV-007、EV-010 -->
 
 読みにくい箇所がある場合は、文字列、図の分割及び配置を見直し、定義ファイルを修正して再生成します。
-構文検査と画像の確認を繰り返し、文字と関係線を無理なく読めることを確認します。<!-- EV-002、EV-007、EV-013、EV-016 -->
+構文検査と画像の確認を繰り返し、文字と関係線を無理なく読めることを確認します。<!-- EV-002、EV-007、EV-010、EV-016 -->
 
 確認する項目を[表2](#table-2)に示します。
 
@@ -232,16 +220,16 @@ PlantUML、配置を計算するエンジン及びフォントを含む描画環
 | --- | --- |
 | 説明する範囲 | 題名と内容が一致し、一つの処理場面又は構成の詳しさに焦点が合っています。<!-- EV-002、EV-004、EV-009 --> |
 | 図の分割 | 異常系や内部の詳細を分離し、中心となる説明を追えます。<!-- EV-002、EV-003 --> |
-| 要素 | 表示名と役割が分かり、他の図と同じ対象に同じ表示名を使用しています。<!-- EV-007、EV-009 --> |
-| C4の記載内容 | 図の段階と対象範囲が合い、要素の種類、主要な責務及び必要な技術を示しています。<!-- EV-004、EV-028 --> |
+| 要素 | 平面の形と標準記法を使用し、外部ライブラリやテーマを読み込んでいません。表示名と役割が分かり、他の図と同じ対象に同じ表示名を使用しています。<!-- EV-007、EV-009 --> |
+| 構成図の記載内容 | 図の段階と対象範囲が合い、要素の種類、主要な責務及び必要な技術を示しています。<!-- EV-004、EV-028 --> |
 | 文字列 | 名称、説明及びラベルの重複や長い記述を整理し、必要な意味を短い表現で示しています。<!-- EV-002、EV-009、EV-028 --> |
-| 関係線 | 矢印の方向とラベルが一致し、必要な通信方式を示しています。<!-- EV-009、EV-011 --> |
+| 関係線 | 矢印の方向とラベルが一致し、必要な通信方式を示しています。線が要素内の文字又はラベルに重なっていません。<!-- EV-009、EV-011 --> |
 | 記法 | 活性化、生成、破棄、分岐及び並行処理を、意図に合う記法で表しています。<!-- EV-006、EV-011 --> |
-| 凡例 | 必要な凡例から記号の意味を読み取れ、C4の構成図では全ての要素と関係の定義後に`SHOW_LEGEND()`を記述しています。<!-- EV-009、EV-029 --> |
-| 配置 | 必要な箇所だけに方向指定を加え、関係線と文字を掲載サイズで追えます。<!-- EV-007、EV-013 --> |
-| 見た目 | 原則として、PlantUML又はC4-PlantUMLの既定のスタイルと、描画環境の既定のフォントを使用しています。<!-- EV-019、EV-020、EV-029 --> |
+| 凡例 | 必要な凡例から記号の意味を読み取れ、全ての要素と関係の定義後に凡例を記述しています。<!-- EV-009 --> |
+| 配置 | 必要な箇所だけに方向指定を加え、関係線と文字を掲載サイズで追えます。<!-- EV-007、EV-010 --> |
+| 見た目 | 原則として、PlantUMLの既定のスタイルと、描画環境の既定のフォントを使用しています。<!-- EV-019、EV-020 --> |
 | ファイル | 図と再利用する定義の修正箇所が分かり、参照先が存在します。<!-- EV-015、EV-016 --> |
-| 描画環境 | 外部参照と描画環境の版を固定し、日本語が正しく表示されています。<!-- EV-019、EV-020、EV-021、EV-023 --> |
+| 描画環境 | 外部のコードを読み込まず、描画環境の版を固定し、日本語が正しく表示されています。<!-- EV-019、EV-020 --> |
 
 ## 参考文献
 
@@ -261,12 +249,9 @@ PlantUML、配置を計算するエンジン及びフォントを含む描画環
 | 3章<br>7章 | [Messages in UML diagrams](https://www.ibm.com/docs/en/dma?topic=diagrams-messages-in-uml) | UMLの同期呼び出し、非同期送信及び応答の意味と表記を説明します。 |
 | 4章 | [Interaction Operators \| Enterprise Architect User Guide](https://sparxsystems.com/enterprise_architect_user_guide/17.0/modeling_languages/interactionoperators.html) | 並行処理や割込みを許さない区間を表す記法を説明します。 |
 | 3章 | [General and common command to handle graphic layout in diagrams.](https://plantuml.com/commons) | 題名や凡例などの図に付ける情報の記法を説明します。 |
-| 3章<br>4章<br>5章<br>6章<br>7章 | [C4-PlantUML/LayoutOptions.md at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/LayoutOptions.md) | C4-PlantUMLの配置、凡例及び方向指定の考え方を説明します。 |
-| 3章 | [C4-PlantUML/samples/C4_Component Diagram Sample - bigbankplc.puml at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/samples/C4_Component%20Diagram%20Sample%20-%20bigbankplc.puml) | コンポーネント図の要素と識別名の記述例を示します。 |
 | 4章 | [チームで機能設計するためのPlantUML標準化 \| フューチャー技術ブログ](https://future-architect.github.io/articles/20200203/) | チームで必要な記法を選び、図を簡潔にする運用を説明します。 |
 | 5章<br>6章<br>7章 | [Use the preprocessor](https://plantuml.com/ja/preprocessing) | ファイル及び一部分の読み込みによる定義の再利用方法を説明します。 |
 | 5章<br>7章 | [PlantUML \| GitLab Docs](https://docs.gitlab.com/administration/integration/plantuml/) | 図を独立したファイルで管理し、GitLabの文書へ埋め込む方法を説明します。 |
-| 5章 | [C4-PlantUML/README.md at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/README.md) | C4-PlantUMLの要素や関係の見た目を調整するマクロを説明します。 |
 | 5章 | [PlantUML Styles: Modern CSS-like Styling for Diagrams](https://plantuml.com/style) | CSSに似たスタイル記法で図の外観を指定する方法を説明します。 |
 | 5章<br>6章<br>7章 | [Changing colors and fonts](https://plantuml.com/ja/skinparam) | フォントの環境依存性を説明します。 |
 | 5章<br>7章 | [Which fonts are available ?](https://plantuml.com/ja/font) | 利用できるフォントと文字の表示を確認する方法を説明します。 |
@@ -290,12 +275,10 @@ PlantUML、配置を計算するエンジン及びフォントを含む描画環
 | EV-005 | [Container \| C4 model](https://c4model.com/abstractions/container) Container | something in which components live.／many software developers now associate the term “container” with Docker. |
 | EV-006 | [シーケンス図の構文と機能](https://plantuml.com/ja/sequence-diagram) 参加者の宣言、メッセージ、参照、ページ分割、ライフラインの活性化と破棄 | `as`／`->>`／`newpage`／`alt/else`／`par`／`critical`／`ref over`／`activate`／`deactivate`／`create`／`destroy` |
 | EV-007 | [Review checklist \| C4 model](https://c4model.com/diagrams/checklist) General、Elements | Do you understand what the diagram scope is?／Does every element have a name? |
-| EV-008 | [C4-PlantUML/samples/C4_Component Diagram Sample - bigbankplc.puml at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/samples/C4_Component%20Diagram%20Sample%20-%20bigbankplc.puml) 要素定義 | `sign`／`Sign In Controller` |
 | EV-009 | [Notation \| C4 model](https://c4model.com/diagrams/notation) Diagrams、Relationships、Colours | diagram type and scope／key/legend／unidirectional relationship／technology/protocol explicitly labelled／Uses／colour coding |
 | EV-010 | [クラス図の構文と機能](https://plantuml.com/ja/class-diagram) クラス間の関係、図の向き | 階層内のクラスの特殊化／全体なくして部分は存在しない／部分は全体から独立して存在できる／`left to right direction` |
 | EV-011 | [Messages in UML diagrams](https://www.ibm.com/docs/en/dma?topic=diagrams-messages-in-uml) Message type | A line with an open arrowhead／the source object sends the message and immediately continues with the next step. |
 | EV-012 | [General and common command to handle graphic layout in diagrams.](https://plantuml.com/commons) Legend the diagram | `legend right`／`endlegend` |
-| EV-013 | [C4-PlantUML/LayoutOptions.md at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/LayoutOptions.md) Overall Guidance、Layout options | fewest possible directed／Graphviz／`LAYOUT_TOP_DOWN()`／`LAYOUT_LEFT_RIGHT()` |
 | EV-014 | [チームで機能設計するためのPlantUML標準化 \| フューチャー技術ブログ](https://future-architect.github.io/articles/20200203/) あえてルール化しなかったもの | ライフラインの活性化と破壊はシンプル化のため、あえて使いません。／こちらも必要に応じてやりましょう。 |
 | EV-015 | [PlantUML \| GitLab Docs](https://docs.gitlab.com/administration/integration/plantuml/) Include diagram files | maintain complex diagrams in dedicated files, or to reuse diagrams.／`::include{file=diagram.puml}` |
 | EV-016 | [Use the preprocessor](https://plantuml.com/ja/preprocessing) ファイルやURLのインクルード、部分的なインポート | このファイルに変更があった場合、インクルード先のすべてのダイアグラムに変更が及びます。／`!startsub NAME`／`!endsub`／`!includesub file1.puml!BASIC` |
@@ -311,6 +294,4 @@ PlantUML、配置を計算するエンジン及びフォントを含む描画環
 | EV-026 | [Component diagram \| C4 model](https://c4model.com/diagrams/component) Scope、Primary elements、Supporting elements | A single container.／Components within the container in scope.／Containers (within the software system in scope) plus people and software systems |
 | EV-027 | [Interaction Operators \| Enterprise Architect User Guide](https://sparxsystems.com/enterprise_architect_user_guide/17.0/modeling_languages/interactionoperators.html) Interaction Operator | Indicate that operands operate in parallel.／Indicate a sequence that cannot be interrupted by other processing. |
 | EV-028 | [Notation \| C4 model](https://c4model.com/diagrams/notation) Elements | type of every element／short description／key responsibilities／technology explicitly specified |
-| EV-029 | [C4-PlantUML/LayoutOptions.md at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/LayoutOptions.md) LAYOUT_WITH_LEGEND() or SHOW_LEGEND | `SHOW_LEGEND()` has to be last call in the diagram／only relevant elements are listed／C4-PlantUML uses colors |
-| EV-030 | [C4-PlantUML/README.md at f998c46833daac592f3283ff08d7b8cd7e1558fb · plantuml-stdlib/C4-PlantUML · GitHub](https://github.com/plantuml-stdlib/C4-PlantUML/blob/f998c46833daac592f3283ff08d7b8cd7e1558fb/README.md) Custom schema definitions | `UpdateElementStyle`／This call updates the default style of the elements (component, ...) and creates no additional legend entry. |
 -->
