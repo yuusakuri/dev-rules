@@ -18,6 +18,7 @@
 │   ├── implementation/       # 技術固有の実装ガイドライン
 │   ├── ui/                   # UIデザインガイドライン
 │   ├── ai/                   # AIエージェントの運用のガイドライン
+│   ├── project-management/   # PMOによるプロジェクト管理のガイドライン
 │   └── documentation/        # 文書作成のガイドライン
 ├── templates/
 │   ├── README.md             # テンプレート一覧
