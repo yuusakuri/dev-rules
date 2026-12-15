@@ -82,6 +82,12 @@ DockerとDocker Composeを使う。各用途のイメージはUbuntu 26.04を使
 | [`svg`](docker/svg/README.md) | `docker/svg/run.sh` | SVGをPNGに変換する。 |
 | [`markdown-to-docx`](docker/markdown-to-docx/README.md) | `docker/markdown-to-docx/run.sh` | Markdownを編集可能なDOCXに変換する。 |
 
+長時間かかるコマンドの完了は、[`wait-cli`](tools/wait-cli/README.md)で待つ。プロセス名の検索ではなく、CLIが起動したコマンドの終了を直接待つため、待機処理自身を誤って検出しない。
+
+```shell
+python3 tools/wait-cli/wait.py --timeout 900 -- docker/test.sh
+```
+
 dev-rulesのルートで、必要なサービスを指定してイメージを作成する。例えば、SVGをPNGに変換する場合は、次のコマンドを実行する。
 
 ```shell
