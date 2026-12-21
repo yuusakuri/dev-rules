@@ -35,7 +35,7 @@
 | プロジェクト管理 | [リスク管理表](documentation/risk-register.md) | リスクの優先度、対応策、ステータス及び状況を記録するテンプレート。<!-- EV-038、EV-039 --> |
 | プロジェクト管理 | [変更要求書](documentation/change-request.md) | 変更内容、変更理由及び影響を記載し、変更の承認を申請するテンプレート。<!-- EV-040、EV-041 --> |
 | プロジェクト管理 | [変更管理簿](documentation/change-log.md) | 変更要求と、その評価、決定及び反映状況を記録するテンプレート。<!-- EV-041、EV-042 --> |
-| プロジェクト管理 | [議事録](documentation/meeting-minutes.md) | 会議の決定事項及びアクションアイテムを記録するテンプレート。<!-- EV-043、EV-044 --> |
+| プロジェクト管理 | [議事録](documentation/meeting-minutes.md) | 会議の決定事項及び対応事項を記録するテンプレート。<!-- EV-043、EV-044 --> |
 | ハーネス | [エージェントハーネス](agent-harness/README.md) | 評価コマンドで測れる目標に向けて、Claude Code又はCodexを終了時刻まで自律で改善させるハーネスのテンプレート。 |
 
 <!--
