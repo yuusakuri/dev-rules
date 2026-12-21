@@ -26,13 +26,13 @@
 | テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-025 --> |
 | テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-026 --> |
 | プロジェクト管理 | [プロジェクト管理計画書](documentation/project-management-plan.md) | プロジェクトを実施し、監視し、管理する方法として、管理の対象ごとの手法、手順及び遵守事項を記載するテンプレート。<!-- EV-027、EV-028 --> |
-| プロジェクト管理 | [WBS](documentation/work-breakdown-structure.md) | プロジェクトの目標の達成に必要な作業を階層的に分割し、担当、予定期間、完了基準及び出来高計画値を記載するテンプレート。<!-- EV-029、EV-030 --> |
+| プロジェクト管理 | [WBS](documentation/work-breakdown-structure.md) | プロジェクトの目標の達成に必要な作業を階層的に分割し、担当、予定期間及び完了基準を記載するテンプレート。<!-- EV-029、EV-030 --> |
 | プロジェクト管理 | [成果物一覧](documentation/deliverable-list.md) | 工程ごとの成果物と、そのレビュー及び承認の状況を記録するテンプレート。<!-- EV-031 --> |
 | プロジェクト管理 | [プロジェクト進捗報告書](documentation/project-status-report.md) | 進捗、コスト、品質、課題及びリスクの状況を定期的に報告するテンプレート。<!-- EV-032、EV-033 --> |
 | プロジェクト管理 | [レビュー記録票](documentation/review-record.md) | レビューの実施内容、指摘及び指摘への対応を記録するテンプレート。<!-- EV-034 --> |
 | プロジェクト管理 | [工程完了判定書](documentation/phase-completion-report.md) | 工程の終了条件の達成状況と、後続する工程に進むかの判定結果を記録するテンプレート。<!-- EV-035、EV-036 --> |
 | プロジェクト管理 | [課題管理表](documentation/issue-log.md) | 解決すべき事項を一元的に記録し、対応状況を追跡するテンプレート。<!-- EV-037 --> |
-| プロジェクト管理 | [リスク管理表](documentation/risk-register.md) | リスクの発生確率、影響度、対応策及び状況を記録するテンプレート。<!-- EV-038、EV-039 --> |
+| プロジェクト管理 | [リスク管理表](documentation/risk-register.md) | リスクの優先度、対応策、ステータス及び状況を記録するテンプレート。<!-- EV-038、EV-039 --> |
 | プロジェクト管理 | [変更要求書](documentation/change-request.md) | 変更の内容、理由及び影響を記載し、変更の承認を申請するテンプレート。<!-- EV-040、EV-041 --> |
 | プロジェクト管理 | [変更管理簿](documentation/change-log.md) | 変更要求と、その評価、決定及び反映の状況を記録するテンプレート。<!-- EV-041、EV-042 --> |
 | プロジェクト管理 | [議事録](documentation/meeting-minutes.md) | 会議の決定事項及び対応事項を記録するテンプレート。<!-- EV-043、EV-044 --> |

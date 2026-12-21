@@ -25,7 +25,7 @@
 
 ### 1.3 上位文書
 
-次に掲げる上位文書は、本書に引用されることによって、その一部又は全部が本書の要求事項を構成している。
+上位文書は、表1による。
 
 <a id="table-1"></a>表1−上位文書
 
@@ -51,30 +51,30 @@
 
 <a id="table-3"></a>表3−マイルストーン
 
-| マイルストーン | 予定日 | 達成の条件 |
+| マイルストーン | 予定日 | 完了基準 |
 | --- | --- | --- |
 | <要件定義の完了など> | <YYYY-MM-DD> | <成果物の承認など><!-- EV-005、EV-006 --> |
 
 ## 3 作業
 
-<!-- 作業は、工程、主な成果物、機能などを単位として階層的に分割する。出来高計画値の合計は、計画総コストと一致させる。進捗率は、プロジェクト管理計画書の進捗率の計上基準に従って記入する。 [根拠：EV-003、EV-007、EV-008] -->
+<!-- 作業は、工程、主な成果物、機能などを単位として階層的に分割する。進捗率は、プロジェクト管理計画書の進捗率の計上基準に従って記入する。 [根拠：EV-003、EV-007] -->
 
 作業は、[表4](#table-4)による。
 
 <a id="table-4"></a>表4−作業
 
-| WBS番号 | 作業名 | 成果物 | 担当 | 開始予定日 | 完了予定日 | 先行作業 | 完了基準 | 出来高計画値 | 進捗率 | 完了日 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <1> | <工程名> | | | <YYYY-MM-DD> | <YYYY-MM-DD> | | | <下位の作業の合計> | <下位の作業から算出> | |
-| <1.1> | <作業名> | <成果物> | <担当> | <YYYY-MM-DD> | <YYYY-MM-DD> | <先行する作業のWBS番号> | <完了基準> | <出来高計画値> | <進捗率> | <YYYY-MM-DD><!-- EV-004、EV-006、EV-009 --> |
+| WBS番号 | 作業名 | 成果物 | 担当 | 開始予定日 | 完了予定日 | 先行作業 | 完了基準 | 進捗率 | 完了日 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <1> | <工程名> | | | <YYYY-MM-DD> | <YYYY-MM-DD> | | | <下位の作業から算出> | |
+| <1.1> | <作業名> | <成果物> | <担当> | <YYYY-MM-DD> | <YYYY-MM-DD> | <先行する作業のWBS番号> | <完了基準> | <進捗率> | <YYYY-MM-DD><!-- EV-004、EV-006、EV-007 --> |
 
 ## 4 クリティカルパス
 
-<クリティカルパス上の作業のWBS番号><!-- EV-010 -->
+<クリティカルパス上の作業のWBS番号><!-- EV-008 -->
 
 ## 5 WBS辞書
 
-<!-- 作業名だけでは内容が伝わらない作業について記載する。 [根拠：EV-011] -->
+<!-- 作業名だけでは内容が伝わらない作業について記載する。 [根拠：EV-009] -->
 
 WBS辞書は、[表5](#table-5)による。
 
@@ -82,7 +82,13 @@ WBS辞書は、[表5](#table-5)による。
 
 | WBS番号 | 作業の内容 | 備考 |
 | --- | --- | --- |
-| <WBS番号> | <作業の内容> | <備考><!-- EV-011 --> |
+| <WBS番号> | <作業の内容> | <備考><!-- EV-009 --> |
+
+## 変更履歴
+
+| 版 | 日付 | 変更内容 |
+| --- | --- | --- |
+| <版> | <YYYY-MM-DD> | <該当する章番号及び要点> |
 
 <!--
 根拠表
@@ -97,14 +103,7 @@ WBS辞書は、[表5](#table-5)による。
 | EV-004 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 図7-7 | WBS番号／作業名／実施主体／開始日／完了日／完了基準 |
 | EV-005 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E | スケジュールは、「マイルストーンを明確にする」「概略のスケジュールを立てる」「詳細な作業ごとに、作業にかかる時間と作業間の依存関係を検討し、作業順を決める」という３段階で組み立てられます。 |
 | EV-006 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.23 | 期間，マイルストーン及びネットワークを表現するための相互依存関係を特定する論理的な順序の中で活動をスケジュールする。 |
-| EV-007 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F (1) | 出来高計画値（ＰＶ）の合計は計画総コスト(ＢＡＣ:Budget At Completion)と必ず一致するように設定します。 |
-| EV-008 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E | 進捗率は、定量的に判断できるように事前に基準を定めましょう。 |
-| EV-009 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F | ＷＢＳにより詳細化した各作業項目に出来高計画値（ＰＶ：Planned Value）を設定し、プロジェクトの進捗を出来高実績値(ＥＶ：Earned Value)として定量化するＥＶＭを用いることで、作業状況を客観的な統一尺度で可視化及び一元管理し、 |
-| EV-010 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E 注記 | クリティカル・パスとは、アクティビティの最長経路。この経路に必要な期間が、プロジェクトの最短所要時間となる。クリティカル・パス上のアクティビティが遅延した場合、プロジェクト期間に影響を与えるため、注意が必要。 |
-| EV-011 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.12 | 主要なアウトプット／− WBS辞書 |
+| EV-007 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E | 進捗率は、定量的に判断できるように事前に基準を定めましょう。 |
+| EV-008 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E 注記 | クリティカル・パスとは、アクティビティの最長経路。この経路に必要な期間が、プロジェクトの最短所要時間となる。クリティカル・パス上のアクティビティが遅延した場合、プロジェクト期間に影響を与えるため、注意が必要。 |
+| EV-009 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.12 | 主要なアウトプット／− WBS辞書 |
 -->
-## 変更履歴
-
-| 版 | 日付 | 変更内容 |
-| --- | --- | --- |
-| <版> | <YYYY-MM-DD> | <該当する章番号及び要点> |
