@@ -44,11 +44,11 @@ EVMの指標は、[表2](#table-2)による。
 | --- | --- | --- | --- |
 | 出来高計画値（PV） | <累計値> | <累計値> | <評価><!-- EV-007 --> |
 | 出来高実績値（EV） | <累計値> | <累計値> | <評価><!-- EV-007 --> |
-| 投入実績値（AC） | <累計値> | <累計値> | <評価><!-- EV-007 --> |
-| スケジュール効率指数（SPI） | <EV÷PV> | <値> | <評価><!-- EV-008 --> |
-| コスト効率指数（CPI） | <EV÷AC> | <値> | <評価><!-- EV-009 --> |
-| 予測総コスト（EAC） | <BAC÷CPI> | <値> | <評価><!-- EV-010 --> |
-| 残コスト（ETC） | <EAC−AC> | <値> | <評価><!-- EV-011 --> |
+| 投入実績値（AC） | <作業中の作業を含む累計値> | <累計値> | <評価><!-- EV-008 --> |
+| スケジュール効率指数（SPI） | <EV÷PV> | <値> | <評価><!-- EV-009 --> |
+| コスト効率指数（CPI） | <EV÷AC> | <値> | <評価><!-- EV-010 --> |
+| 予測総コスト（EAC） | <BAC÷CPI> | <値> | <評価><!-- EV-011 --> |
+| 残コスト（ETC） | <EAC−AC> | <値> | <評価><!-- EV-012 --> |
 
 ### 3.2 遅延している作業
 
@@ -58,7 +58,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | WBS番号 | 作業名 | 遅延の理由 | 対策 | クリティカルパスへの影響 |
 | --- | --- | --- | --- | --- |
-| <WBS番号> | <作業名> | <理由> | <対策> | <あり又はなし。ありの場合は完了予定日への影響><!-- EV-012、EV-013 --> |
+| <WBS番号> | <作業名> | <理由> | <対策> | <あり又はなし。ありの場合は完了予定日への影響><!-- EV-013、EV-014 --> |
 
 ## 4 品質
 
@@ -68,7 +68,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | 指標 | 対象 | 基準値 | 実績値 | 評価 |
 | --- | --- | --- | --- | --- |
-| <指摘密度、信頼度成長曲線など> | <対象の成果物又は工程> | <基準値> | <実績値> | <評価><!-- EV-005、EV-014、EV-015 --> |
+| <指摘密度、信頼度成長曲線など> | <対象の成果物又は工程> | <基準値> | <実績値> | <評価><!-- EV-005、EV-015、EV-016 --> |
 
 ## 5 課題
 
@@ -78,7 +78,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | 優先度 | 発生数 | 解決数 | 未解決数 | 解決率 |
 | --- | --- | --- | --- | --- |
-| <優先度> | <件数> | <件数> | <件数> | <解決数÷発生数><!-- EV-016 --> |
+| <優先度> | <件数> | <件数> | <件数> | <解決数÷発生数><!-- EV-017 --> |
 
 重要な課題は、[表6](#table-6)による。
 
@@ -86,7 +86,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | 課題番号 | 課題 | 対応状況 | 期限 | 支援を求める事項 |
 | --- | --- | --- | --- | --- |
-| <課題番号> | <課題> | <対応状況> | <YYYY-MM-DD> | <エスカレーションする事項><!-- EV-016、EV-017 --> |
+| <課題番号> | <課題> | <対応状況> | <YYYY-MM-DD> | <エスカレーションする事項><!-- EV-017、EV-018 --> |
 
 ## 6 リスク
 
@@ -96,7 +96,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | リスク番号 | リスク | 新規又は変化 | 優先度 | 対応状況 |
 | --- | --- | --- | --- | --- |
-| <リスク番号> | <リスク> | <新規又は変化> | <優先度> | <対応状況><!-- EV-018 --> |
+| <リスク番号> | <リスク> | <新規又は変化> | <優先度> | <対応状況><!-- EV-019 --> |
 
 ## 7 変更
 
@@ -106,7 +106,7 @@ EVMの指標は、[表2](#table-2)による。
 
 | 変更要求番号 | 変更の概要 | 決定 | 計画への影響 |
 | --- | --- | --- | --- |
-| <変更要求番号> | <変更の概要> | <評価中、承認又は棄却> | <影響><!-- EV-019、EV-020 --> |
+| <変更要求番号> | <変更の概要> | <評価中、承認又は棄却> | <影響><!-- EV-020、EV-021 --> |
 
 ## 8 次の報告期間の予定
 
@@ -116,7 +116,7 @@ EVMの指標は、[表2](#table-2)による。
 
 <!-- 報告の内容から導いた結論と、意思決定や支援を求める事項を記載する。 [根拠：EV-001] -->
 
-<結論及び要請事項><!-- EV-004、EV-021 -->
+<結論及び要請事項><!-- EV-004、EV-022 -->
 
 ## 変更履歴
 
@@ -138,18 +138,19 @@ EVMの指標は、[表2](#table-2)による。
 | EV-005 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.4 1 A | プロジェクトの目標の達成度合い／経費の計画と実績／作業進捗の計画と実績／品質の管理基準に対する実績 |
 | EV-006 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E | スケジュールは、「マイルストーンを明確にする」「概略のスケジュールを立てる」「詳細な作業ごとに、作業にかかる時間と作業間の依存関係を検討し、作業順を決める」という３段階で組み立てられます。 |
 | EV-007 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 注記 | ＰＶとは、計画時に見積もった出来高値のこと。／ＥＶとは、進捗把握時までに完了した作業の出来高値のこと。／ＡＣとは、進捗把握時までに完了した作業に投入したコストのこと。 |
-| EV-008 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 当月までの累計の出来高計画値（ＰＶ）に対する累計の出来高実績値（ＥＶ）の比率を記載する。／ＳＰＩが１を下回っている場合は、スケジュール遅延が起きていることを示す。 |
-| EV-009 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 当月までの累計の投入実績値（ＡＣ）に対する累計の出来高実績値（ＥＶ）の比率を記載する。／ＣＰＩが１を下回っている場合は、作業効率が下がっていることを示す。 |
-| EV-010 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 差異が今までと同様に推移する場合は、計画総コスト（ＢＡＣ）をコスト効率指数（ＣＰＩ）で除算することにより、完了時に予測される総コストについて算定することができる。 |
-| EV-011 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 予測総コスト（ＥＡＣ）と投入実績値（ＡＣ）の差を記載する。 |
-| EV-012 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E 注記 | クリティカル・パスとは、アクティビティの最長経路。この経路に必要な期間が、プロジェクトの最短所要時間となる。クリティカル・パス上のアクティビティが遅延した場合、プロジェクト期間に影響を与えるため、注意が必要。 |
-| EV-013 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.24 | スケジュールの管理の目的は，スケジュールの差異を監視して，適切な処置をとることである。 |
-| EV-014 | [ITプロジェクトの「見える化」総集編](https://www.ipa.go.jp/files/000005136.pdf) 図表4-3 Q2 | ドキュメント・ページ数当たりの指摘事項数＝レビュー時の指摘事項数/ページ数 |
-| EV-015 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.4 2 A | 信頼度成長曲線を用いれば「品質に問題がない」と言えるわけではないことに注意してください。／これらの指標値は水準の中に収まらない対象に着目し、プロセス上の問題を洗い出すために利用するものです。 |
-| EV-016 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 1 A 表7-6 | 課題の発生数、解決数、解決率を確認し、滞りなく課題が解決できているかを確認し、解決が滞っている課題があれば、対策などを検討する。 |
-| EV-017 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.2 5 C | 各ステークホルダーとの折衝状況や発生課題を管理し、解決が困難な課題についてはＰＪＭＯからエスカレーション（上位者への情報連携）を行い、関係する組織の責任者との折衝を行います。 |
-| EV-018 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.31 | これは，特定したリスクの追跡，新たなリスクの特定及び分析，コンティンジェンシ計画の発動条件の監視及びリスク対応の有効性を評価しながらのリスク対応の進捗をレビューすることによって達成する。／プロジェクトリスクは，プロジェクトライフサイクルを通じて定期的に，新たなリスクが出現したとき又はマイルストーンに到達したときに評価することが望ましい。 |
-| EV-019 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.6 | 変更の管理の目的は，プロジェクト及び成果物に加えられる変更を管理し，次の実施の前に，これらの変更の受け入れ又は棄却を公式にすることである。／プロジェクトを通じて，変更要求を変更登録簿に記録し，その変更による便益，スコープ，資源，時間，コスト，品質及びリスクの観点から評価し，影響を査定し，実施に先だって承認を得ることが必要である。 |
-| EV-020 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.5 表5 | 主要なインプット／− プロジェクト計画／− 進捗データ／− 品質管理測定値／− リスク登録簿／− 懸案事項ログ／主要なアウトプット／− 変更要求／− 進捗報告書 |
-| EV-021 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.3 2 A | 問題の大きさに応じて、自府省の幹部職員に状況を伝達し、幹部レベルでの問題対応を図ることが必要になります。／常日頃からプロジェクトの計画内容、進捗状況、重要課題を関係する幹部職員が把握できるように進めていく必要があります。 |
+| EV-008 | [Earned Value Management Tutorial Module 5: EVMS Concepts and Methods](https://www.energy.gov/sites/prod/files/maprod/documents/EVMModule5.pdf) p.20、p.64 | Actual Cost (AC), also called actual expenditures, is the cost incurred for executing work on a project.／Cumulative AC is the sum of the actual cost for activities performed to date.／In this case, the % complete is 40%. The EV for this activity, as of 1/31, is $6,608.／The Actual Cost (AC) as derived from the accounting system is $6,250. |
+| EV-009 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 当月までの累計の出来高計画値（ＰＶ）に対する累計の出来高実績値（ＥＶ）の比率を記載する。／ＳＰＩが１を下回っている場合は、スケジュール遅延が起きていることを示す。 |
+| EV-010 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 当月までの累計の投入実績値（ＡＣ）に対する累計の出来高実績値（ＥＶ）の比率を記載する。／ＣＰＩが１を下回っている場合は、作業効率が下がっていることを示す。 |
+| EV-011 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 差異が今までと同様に推移する場合は、計画総コスト（ＢＡＣ）をコスト効率指数（ＣＰＩ）で除算することにより、完了時に予測される総コストについて算定することができる。 |
+| EV-012 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 表7-9 | 予測総コスト（ＥＡＣ）と投入実績値（ＡＣ）の差を記載する。 |
+| EV-013 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 E 注記 | クリティカル・パスとは、アクティビティの最長経路。この経路に必要な期間が、プロジェクトの最短所要時間となる。クリティカル・パス上のアクティビティが遅延した場合、プロジェクト期間に影響を与えるため、注意が必要。 |
+| EV-014 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.24 | スケジュールの管理の目的は，スケジュールの差異を監視して，適切な処置をとることである。 |
+| EV-015 | [ITプロジェクトの「見える化」総集編](https://www.ipa.go.jp/files/000005136.pdf) 図表4-3 Q2 | ドキュメント・ページ数当たりの指摘事項数＝レビュー時の指摘事項数/ページ数 |
+| EV-016 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.4 2 A | 信頼度成長曲線を用いれば「品質に問題がない」と言えるわけではないことに注意してください。／これらの指標値は水準の中に収まらない対象に着目し、プロセス上の問題を洗い出すために利用するものです。 |
+| EV-017 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 1 A 表7-6 | 課題の発生数、解決数、解決率を確認し、滞りなく課題が解決できているかを確認し、解決が滞っている課題があれば、対策などを検討する。 |
+| EV-018 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.2 5 C | 各ステークホルダーとの折衝状況や発生課題を管理し、解決が困難な課題についてはＰＪＭＯからエスカレーション（上位者への情報連携）を行い、関係する組織の責任者との折衝を行います。 |
+| EV-019 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.31 | これは，特定したリスクの追跡，新たなリスクの特定及び分析，コンティンジェンシ計画の発動条件の監視及びリスク対応の有効性を評価しながらのリスク対応の進捗をレビューすることによって達成する。／プロジェクトリスクは，プロジェクトライフサイクルを通じて定期的に，新たなリスクが出現したとき又はマイルストーンに到達したときに評価することが望ましい。 |
+| EV-020 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.6 | 変更の管理の目的は，プロジェクト及び成果物に加えられる変更を管理し，次の実施の前に，これらの変更の受け入れ又は棄却を公式にすることである。／プロジェクトを通じて，変更要求を変更登録簿に記録し，その変更による便益，スコープ，資源，時間，コスト，品質及びリスクの観点から評価し，影響を査定し，実施に先だって承認を得ることが必要である。 |
+| EV-021 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.5 表5 | 主要なインプット／− プロジェクト計画／− 進捗データ／− 品質管理測定値／− リスク登録簿／− 懸案事項ログ／主要なアウトプット／− 変更要求／− 進捗報告書 |
+| EV-022 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.3 2 A | 問題の大きさに応じて、自府省の幹部職員に状況を伝達し、幹部レベルでの問題対応を図ることが必要になります。／常日頃からプロジェクトの計画内容、進捗状況、重要課題を関係する幹部職員が把握できるように進めていく必要があります。 |
 -->
