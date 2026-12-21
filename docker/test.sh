@@ -30,6 +30,7 @@ step "build"
 docker compose -f "$compose" build
 
 step "unit tests"
+python3 -m unittest discover -s "$root/tools/wait-cli" -p 'test_*.py' -v
 run_entrypoint svg node --test /opt/dev-rules/tools/svg-to-png/convert.test.mjs
 run_entrypoint markdown-to-docx node --test \
   /opt/dev-rules/tools/markdown-to-docx/convert.test.mjs \
