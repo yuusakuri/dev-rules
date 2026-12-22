@@ -26,7 +26,7 @@
 | テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-025 --> |
 | テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-026 --> |
 | プロジェクト管理 | [プロジェクト管理計画書](documentation/project-management-plan.md) | プロジェクトを実施し、監視し、管理する方法として、管理の対象ごとの手法、手順及び遵守事項を記載するテンプレート。<!-- EV-027、EV-028 --> |
-| プロジェクト管理 | [WBS](documentation/work-breakdown-structure.md) | プロジェクトの目標の達成に必要な作業を階層的に分割し、担当、予定期間及び完了条件を記載するテンプレート。<!-- EV-029、EV-030 --> |
+| プロジェクト管理 | [WBS](documentation/work-breakdown-structure.md) | プロジェクトの目標の達成に必要な作業を階層的に分割し、担当者、予定期間及び完了条件を記載するテンプレート。<!-- EV-029、EV-030 --> |
 | プロジェクト管理 | [成果物一覧](documentation/deliverable-list.md) | 工程ごとの成果物と、そのレビュー及び承認の状況を記録するテンプレート。<!-- EV-031 --> |
 | プロジェクト管理 | [プロジェクト進捗報告書](documentation/project-status-report.md) | 進捗、コスト、品質、課題及びリスクの状況を定期的に報告するテンプレート。<!-- EV-032、EV-033 --> |
 | プロジェクト管理 | [レビュー記録票](documentation/review-record.md) | レビューの実施内容、指摘及び指摘への対応を記録するテンプレート。<!-- EV-034 --> |
