@@ -25,16 +25,16 @@
 | テスト | [テスト進捗レポート](documentation/test-status-report.md) | テストの継続的なコントロールを支援する情報を報告するテンプレート。<!-- EV-024 --> |
 | テスト | [テスト完了レポート](documentation/test-completion-report.md) | テストの特定の段階を要約し、その後のテストのための情報を提供するテンプレート。<!-- EV-025 --> |
 | テスト | [テストチャーター](documentation/test-charter.md) | テストセッションのゴール及び目的を記述するテンプレート。<!-- EV-026 --> |
-| プロジェクト管理 | [プロジェクト管理計画書](documentation/project-management-plan.md) | プロジェクトを実施し、監視し、管理する方法として、管理の対象ごとの手法、手順及び遵守事項を記載するテンプレート。<!-- EV-027、EV-028 --> |
+| プロジェクト管理 | [プロジェクトマネジメント計画書](documentation/project-management-plan.md) | プロジェクトを実施し、監視し、管理する方法を、管理の対象ごとの役割、責任及び手順として記載するテンプレート。<!-- EV-027、EV-028 --> |
 | プロジェクト管理 | [WBS](documentation/work-breakdown-structure.md) | プロジェクトの目標の達成に必要な作業を階層的に分割し、担当者、予定期間及び完了条件を記載するテンプレート。<!-- EV-029、EV-030 --> |
 | プロジェクト管理 | [成果物一覧](documentation/deliverable-list.md) | 工程ごとの成果物と、そのレビュー及び承認の状況を記録するテンプレート。<!-- EV-031 --> |
-| プロジェクト管理 | [プロジェクト進捗報告書](documentation/project-status-report.md) | 進捗、コスト、品質、課題及びリスクの状況を定期的に報告するテンプレート。<!-- EV-032、EV-033 --> |
-| プロジェクト管理 | [レビュー記録票](documentation/review-record.md) | レビューの実施内容、指摘及び指摘への対応を記録するテンプレート。<!-- EV-034 --> |
-| プロジェクト管理 | [工程完了判定書](documentation/phase-completion-report.md) | 工程の終了条件の達成状況と、後続する工程に進むかの判定結果を記録するテンプレート。<!-- EV-035、EV-036 --> |
-| プロジェクト管理 | [課題管理表](documentation/issue-log.md) | 解決すべき事項を一元的に記録し、対応状況を追跡するテンプレート。<!-- EV-037 --> |
+| プロジェクト管理 | [プロジェクト進捗報告書](documentation/project-status-report.md) | 進捗、コスト、品質、課題及びリスクの状況を定期的に報告するテンプレート。<!-- EV-032 --> |
+| プロジェクト管理 | [レビュー記録票](documentation/review-record.md) | レビューの実施内容、指摘及び指摘への対応を記録するテンプレート。<!-- EV-033 --> |
+| プロジェクト管理 | [工程完了報告書](documentation/phase-completion-report.md) | 工程の終了基準の達成状況と、後続する工程に引き継ぐリスク及び課題を記録するテンプレート。<!-- EV-034、EV-035 --> |
+| プロジェクト管理 | [課題管理表](documentation/issue-log.md) | 解決すべき事項を記録し、発見から完了まで対応状況を追跡するテンプレート。<!-- EV-036、EV-037 --> |
 | プロジェクト管理 | [リスク管理表](documentation/risk-register.md) | リスクの優先度、対応策、ステータス及び状況を記録するテンプレート。<!-- EV-038、EV-039 --> |
 | プロジェクト管理 | [変更要求書](documentation/change-request.md) | 変更内容、変更理由及び影響を記載し、変更の承認を申請するテンプレート。<!-- EV-040、EV-041 --> |
-| プロジェクト管理 | [変更管理簿](documentation/change-log.md) | 変更要求と、その評価、決定及び反映状況を記録するテンプレート。<!-- EV-041、EV-042 --> |
+| プロジェクト管理 | [変更登録簿](documentation/change-log.md) | 変更要求と、その評価、決定及び反映状況を記録するテンプレート。<!-- EV-041、EV-042 --> |
 | プロジェクト管理 | [議事録](documentation/meeting-minutes.md) | 会議の決定事項及び対応事項を記録するテンプレート。<!-- EV-043、EV-044 --> |
 | ハーネス | [エージェントハーネス](agent-harness/README.md) | 評価コマンドで測れる目標に向けて、Claude Code又はCodexを終了時刻まで自律で改善させるハーネスのテンプレート。 |
 
@@ -72,21 +72,21 @@
 | EV-025 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト完了レポートは、テストの特定の段階（テストレベル、テストサイクル、イテレーションなど）を要約し、その後のテストのための情報を提供することができる。 |
 | EV-026 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E3%83%86%E3%82%B9%E3%83%88%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BF%E3%83%BC&exact_matches_first=true) “テストチャーター” | テストセッションのゴールや目的を記述したドキュメント。 |
 | EV-027 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.3 | プロジェクトマネジメント計画は，どのようにプロジェクトを実施し，監視し，管理するのかを定義した一つ又は複数の文書の集合である。 |
-| EV-028 | [デジタル・ガバメント推進標準ガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/54d8725e/20260715_resources_standard_guidelines_guideline_01.pdf) 第３編第２章２．2) | プロジェクト管理要領には、プロジェクトを遂行する際に、ＰＪＭＯがプロジェクトを管理する手法、手順、遵守事項等を明確に記載するものとし、少なくとも次のアからケまでに掲げる事項について記載するものとする。 |
+| EV-028 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.3 | 典型的には，プロジェクトマネジメント計画は，リスク，課題，変更管理，スケジュール，コスト，コミュニケーション，構成管理，品質，健康，環境，安全並びにその他の対象に関するマネジメントの役割，責任，組織及び手順を必要に応じて定義する。 |
 | EV-029 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.12 | WBSの作成の目的は，プロジェクトの目標を達成するために完了する必要のある作業を表すための，階層的分割の枠組みを提供することである。／WBSは，例えば，プロジェクトフェーズ，主な成果物，対象及び機能別に体系化することができる。 |
-| EV-030 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.3 2 F 図7-7 | WBS番号／作業名／実施主体／開始日／完了日／完了基準 |
+| EV-030 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.17 | このプロセスには，プロジェクトの責任及び権限の割当てが含まれる。これらの責任及び権限は，WBSの適切なレベルで定義してもよい。 |
 | EV-031 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 3.3 | プロジェクトライフサイクルの各フェーズは，既定の成果物をもつことが望ましい。これらの成果物は，スポンサ，顧客及びその他のステークホルダの要求事項を満たすように，プロジェクト期間を通して定期的にレビューすることが望ましい。 |
 | EV-032 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.5 表5 | 主要なインプット／− プロジェクト計画／− 進捗データ／− 品質管理測定値／− リスク登録簿／− 懸案事項ログ／主要なアウトプット／− 変更要求／− 進捗報告書 |
-| EV-033 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第２章 Step.4 1 A | プロジェクトの目標の達成度合い／経費の計画と実績／作業進捗の計画と実績／品質の管理基準に対する実績 |
-| EV-034 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.2 | すべての不正について、そのステータス、オーナー、必要なアクションを決めるべきである。／終了基準に達すれば、作業成果物を受け入れることができる。レビュー結果はレポートする。 |
-| EV-035 | [デジタル・ガバメント推進標準ガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/54d8725e/20260715_resources_standard_guidelines_guideline_01.pdf) 第３編第７章１．2) ウ | 設計・開発の作業、工程を定め、その管理手法や完了判定基準等について記載し、次工程に進むときには、工程ごとに完了判定を実施するものとする。 |
-| EV-036 | [工程レビュー実施手順書等](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/3c0dd24c/20230331_resources_standard_guidelines_glossary_01.zip) 工程レビュー実施手順書 2.(2)ウ | 了承：後続する工程に進むことを了承する。／条件付き了承：不備やリスクがあり注意が必要であるものの、対応策を期限までに実施することを条件に、後続する工程に進むことを了承する。確認された不備やリスクについては、後続する工程において継続的に状況を確認する必要がある。／要改善：レビューを行った結果、プロジェクト計画の内容に大幅な見直し（サービスの延期や停止、スコープの変更、投資の追加等）が必要と判断された場合は、早急に府省内において改善計画を作成し、プロジェクト計画の改定を行う。 |
-| EV-037 | [デジタル・ガバメント推進標準ガイドライン 各種テンプレート](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip) プロジェクト管理要領テンプレート例 第６章 | 問題、課題、情報セキュリティインシデント、リスク顕在化時の対応等、解決すべき事項については一元的に管理することが望ましい。 |
+| EV-033 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.2 | すべての不正について、そのステータス、オーナー、必要なアクションを決めるべきである。／終了基準に達すれば、作業成果物を受け入れることができる。レビュー結果はレポートする。 |
+| EV-034 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | テスト完了レポートは、テストの特定の段階（テストレベル、テストサイクル、イテレーションなど）を要約し、その後のテストのための情報を提供することができる。 |
+| EV-035 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.1.3 | 開始基準では、ある活動を行うための事前条件を定義する。／終了基準では、活動の完了を宣言するために何を達成しなければならないかを定義する。 |
+| EV-036 | [ITプロジェクトの「見える化」総集編](https://www.ipa.go.jp/files/000005136.pdf) 図表1-6 | 課題管理表／進捗報告書／スケジュール／バグ票 |
+| EV-037 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.5 | 最低限、欠陥マネジメントプロセスには、個々の不正を発見から終結まで処理するためのワークフローと、その分類のためのルールが含まれる。 |
 | EV-038 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.28 表28 | 主要なアウトプット／− リスク登録簿 |
-| EV-039 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.29 | このプロセスは，各リスクの発生確率及びそのリスクが発生した場合にプロジェクトの目標に及ぼす結果の推定を含む。 |
-| EV-040 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.6 表6 | 主要なインプット／− プロジェクト計画／− 変更要求／主要なアウトプット／− 承認された変更／− 変更登録簿 |
+| EV-039 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.29 | このプロセスは，各リスクの発生確率及びそのリスクが発生した場合にプロジェクトの目標に及ぼす結果の推定を含む。リスクは，期間，主要なステークホルダのリスク許容度などほかの要因を考慮した評価に従って優先順位を定める。 |
+| EV-040 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 2.4 | プロジェクトに対して変更の提案を定義する文書。 |
 | EV-041 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.6 | 変更の管理の目的は，プロジェクト及び成果物に加えられる変更を管理し，次の実施の前に，これらの変更の受け入れ又は棄却を公式にすることである。／プロジェクトを通じて，変更要求を変更登録簿に記録し，その変更による便益，スコープ，資源，時間，コスト，品質及びリスクの観点から評価し，影響を査定し，実施に先だって承認を得ることが必要である。 |
-| EV-042 | [デジタル・ガバメント推進標準ガイドライン 各種テンプレート](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip) プロジェクト管理要領テンプレート例 第７章３． | 変更管理の対象名／日付／緊急度／変更の原因／変更内容／責任者 |
-| EV-043 | [デジタル・ガバメント推進標準ガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/54d8725e/20260715_resources_standard_guidelines_guideline_01.pdf) 第３編第２章２．2) イ | ステークホルダーとの情報共有方法や合意形成方法等として、ステークホルダー間の連絡調整に関する方法、会議体の種類や開催頻度、合意形成手順、議事録管理等の具体的内容について記載する。 |
-| EV-044 | [デジタル・ガバメント推進標準ガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/54d8725e/20260715_resources_standard_guidelines_guideline_01.pdf) 第３編第７章１．2) ア | 特に、ＰＪＭＯと設計・開発事業者との仕様における認識の相違が生じないよう、ＰＪＭＯが議事録の正確性を確認し、修正する手順も併せて盛り込むものとする。 |
+| EV-042 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 4.3.6 表6 | 主要なインプット／− プロジェクト計画／− 変更要求／主要なアウトプット／− 承認された変更／− 変更登録簿 |
+| EV-043 | [アクション アイテム: ミーティングのタスクを追跡する方法](https://www.atlassian.com/ja/work-management/project-collaboration/team-meetings/action-items) アクション アイテムとは | アクション アイテムとは、ミーティングや議論、意志決定プロセスの最中やその後に担当者に割り当てられる、具体的なタスクや次のステップのことです。指名された担当者に明確な責任と完了期限を割り当てることで、その場の発言を、責任の所在がはっきりした実作業へと落とし込みます。 |
+| EV-044 | [アクション アイテム: ミーティングのタスクを追跡する方法](https://www.atlassian.com/ja/work-management/project-collaboration/team-meetings/action-items) ミーティング後にアクション アイテムを管理するためのベスト プラクティス | アジェンダが送信される前に、前回のセッションのアクション アイテムのうち、未完了のものを確認します。未解決のアイテムは消されるのではなく、持ち越されるべきです。／時間が経つほど、要約の正確性は低下します。 |
 -->

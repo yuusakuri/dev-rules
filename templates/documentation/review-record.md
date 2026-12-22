@@ -50,7 +50,7 @@
 
 | 重大度 | 指摘件数 | 指摘密度 |
 | --- | --- | --- |
-| <重大度> | <件数> | <件数÷ページ数><!-- EV-003、EV-008 --> |
+| <重大度> | <件数> | <件数÷ページ数><!-- EV-003 --> |
 
 ## 5 結果
 
@@ -72,5 +72,4 @@
 | EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.4 | 必要な形式的レベルは、従う SDLC、開発プロセスの成熟度、レビューされる作業成果物の重要性と複雑度、法的または規制上の要件、および監査証跡の必要性などの要因に依存する。 |
 | EV-006 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.5 | 明確な目的と測定可能な終了基準を定義する。参加者の評価は、決して目的にしてはならない |
 | EV-007 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.2.2 | すべての不正について、そのステータス、オーナー、必要なアクションを決めるべきである。／終了基準に達すれば、作業成果物を受け入れることができる。レビュー結果はレポートする。 |
-| EV-008 | [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf) 第３編第７章 Step.4 2 A | 信頼度成長曲線を用いれば「品質に問題がない」と言えるわけではないことに注意してください。／これらの指標値は水準の中に収まらない対象に着目し、プロセス上の問題を洗い出すために利用するものです。 |
 -->
