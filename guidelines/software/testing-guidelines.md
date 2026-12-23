@@ -8,7 +8,7 @@
 
 ### 1.2 範囲
 
-本書は、テスト対象、テストケースの選定方法及び検証内容を規定する。本書は、[ソフトウェア設計ガイドライン](software-design-guidelines.md)を前提とする。
+本書は、テスト対象、テストケースの選定方法、検証内容及びテストを実行する頻度を規定する。本書は、[ソフトウェア設計ガイドライン](software-design-guidelines.md)を前提とする。
 
 ### 1.3 用語及び定義
 
@@ -273,7 +273,9 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 ブラックボックステスト技法でテストケースを作成して実行した後に、ホワイトボックスカバレッジを測定する。<!-- EV-117 -->
 
-ホワイトボックスカバレッジの基準は、[表11](#table-11)から一つだけ選び、100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118 -->
+ホワイトボックスカバレッジを要求する場合は、基準を[表11](#table-11)から一つだけ選び、リスクに基づいて決めた範囲に対して100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118、EV-116 -->
+
+プロジェクト全体のカバレッジを一律に100 %へ近づけることは、目標にしない。誤った安心感を生み、価値の低いテストの実行時間及び保守の費用を増やすためである。カバレッジが下がっていないことは、変更したコードのカバレッジで確認する。<!-- EV-181、EV-182 -->
 
 <a id="table-11"></a>表11−ホワイトボックスカバレッジの基準
 
@@ -353,6 +355,8 @@ Test Doubleの種類は、[表13](#table-13)による。
 
 依存先には、実物の実装を優先する。実物の実装を使うと、その全てのコードがテストで実行されるため、テストが現実的になり、テスト対象が正しく動作していることへの確信が高まる。<!-- EV-151、EV-152、EV-153 -->
 
+実物の実装を優先するのは、実物の実装が高速かつ決定的で、その依存関係が単純な場合である。実物の実装が遅い場合、結果が安定しない場合、又は実物の実装が必要とする依存先を全て構築するのが難しい場合は、Test Doubleを使う。どちらとも決めがたい場合は、遅すぎて使えなくなるまでは実物の実装を使う。<!-- EV-185、EV-186、EV-187、EV-184、EV-188 -->
+
 実物の実装を使えない場合は、Fakeを使う。特定の値を返してテスト対象を目的の状態にする場合、及び実物の実装やFakeでは発生させられない戻り値又はエラーを再現する場合は、Stubを使う。<!-- EV-154、EV-155、EV-156 -->
 
 SpyとMockは、呼び出しを記録又は判定するため、インタラクションを検証する場合に使う。<!-- EV-149、EV-150 -->
@@ -368,6 +372,52 @@ SpyとMockは、呼び出しを記録又は判定するため、インタラク�
 tidyでは、例えば、コードの書式、ファイル名、依存関係のライセンス、ソースツリーへ混入したバイナリ及びドキュメントの不足を検査する。<!-- EV-161 -->
 
 tidyの配置及び実行方法は、[リポジトリガイドライン](../development/repository-guidelines.md)の[表1](../development/repository-guidelines.md#table-1)による。
+
+## 9 テストの実行時間及び実行頻度
+
+### 9.1 テストを規模で分類する
+
+テストの規模は、テストレベルとは別に、テストが使用できる資源で分類する。テストに求める最も重要な性質は、テストの範囲にかかわらず、速さと決定性とである。テストの規模の例を[表14](#table-14)に示す。<!-- EV-162、EV-163 -->
+
+<a id="table-14"></a>表14−テストの規模の例
+
+| 規模 | 使用できる資源 | 既定のタイムアウトの例 |
+| --- | --- | --- |
+| small | 単一のプロセス。スリープ、I/O及びその他のブロッキング呼び出しをしない。 | 60秒<!-- EV-164、EV-165 --> |
+| medium | 単一のマシン。複数のプロセス、スレッド、及びlocalhostへのネットワーク呼び出しを含むブロッキング呼び出しを使用できる。 | 300秒<!-- EV-166、EV-165 --> |
+| large | 複数のマシン。localhostの制限をもたない。 | 900秒<!-- EV-167、EV-165 --> |
+
+注記 既定のタイムアウトは、テストケースごとではなく、テストターゲット全体に与える時間である。
+
+ユニットテストは、高速かつ確実にする。目安として、依存先をもたないユニットテストの1件当たりの平均実行時間を60ミリ秒未満、依存先をもつユニットテストの1件当たりの平均実行時間を400ミリ秒未満とし、どのテストケースも2秒を超えないようにする。<!-- EV-168、EV-169 -->
+
+### 9.2 変更ごとのCIでは高速で確実なテストだけを実行する
+
+プルリクエスト、コミットなどの変更ごとに実行するCIでは、高速で確実なテストだけを実行する。変更ごとのCIは、10分以内に完了することを目安とする。<!-- EV-170、EV-171 -->
+
+実行時間が長いテスト、外部のネットワーク又はサービスに依存するテスト、及び結果が安定しないテストは、変更ごとのCIから除き、マージ後、定期実行、リリース前又は手動で実行する。<!-- EV-172、EV-173、EV-174 -->
+
+変更ごとのCIから除くテストには、テストフレームワークのタグなどで印を付け、既定の実行から除外する。除外したテストを実行する時点及び手順を決め、どこからも実行されないテストを残さない。<!-- EV-175、EV-176、EV-177 -->
+
+全てのテストを変更ごとに実行する費用が大きい場合は、変更の影響を受けるテストを選んで実行してもよい。<!-- EV-178 -->
+
+### 9.3 実行時間に見合わないテストを作らない
+
+テストの性質には、互いに干渉するものがある。例えば、テストを本番の振る舞いに近づけるほど、テストは遅くなる。速さと本番の振る舞いの予測性との釣り合いは、リスクに応じて決める。<!-- EV-179 -->
+
+次のテストは、実行時間に見合う価値を生まないため、作成しない。
+
+a) 下位のテストレベルで検証済みの振る舞いを、上位のテストレベルで重ねて検証するテスト。上位のテストレベルのテストは、健全性の確認に使用し、欠陥を見つける主な手段にしない。<!-- EV-013、EV-014、EV-180 -->
+
+b) カバレッジの値を上げるためだけに加える、価値の低いテスト。<!-- EV-181 -->
+
+c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目的で選ぶ)の条件を満たさないのに実物のまま使うテスト。<!-- EV-186 -->
+
+ユニットテストでは、スリープしない。<!-- EV-164 -->
+
+### 9.4 不安定なテストを放置しない
+
+結果が安定しないテストは、失敗の調査に時間を費やさせ、テストへの信頼を失わせる。結果が安定しないテストは、変更ごとのCIから除き、原因を修正するか、非決定的な依存先をTest Doubleに置き換える。<!-- EV-183、EV-189、EV-174、EV-184 -->
 
 ## 参考文献
 
@@ -385,18 +435,26 @@ tidyの配置及び実行方法は、[リポジトリガイドライン](../deve
 | 5章 | [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) | 状態検証と振る舞い検証との違いを説明する。 |
 | 5章 | [Google Testing Blog: Testing on the Toilet: Testing State vs. Testing Interactions](https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html) | 状態の検証を既定とする理由を示す。 |
 | 2章<br>6章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
-| 5章<br>7章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針を示す。 |
+| 5章<br>7章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針と、実物の実装を使うかを実行時間、決定性及び依存先の構築で判断する方法を示す。 |
+| 9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) | テストの規模の定義、上位のテストレベルのテストの役割及び不安定なテストの費用を示す。 |
+| 9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) | 変更ごとに実行するテストと、マージ後に実行するテストとの分け方を示す。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleの応答が実物の外部サービスの応答と一致することを確かめる契約テストを説明する。 |
 | 2章<br>5章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 2章 | [JUnit – Frequently Asked Questions](https://junit.org/junit4/faq.html) | JUnitの使い方及びテストの書き方に関するよくある質問に回答する。 |
-| 4章 | [Code Coverage Best Practices](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html) | コードカバレッジの使い方の指針を示す。 |
-| 2章<br>3章<br>4章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストと品質保証との関係、テストレベルの名称及び焦点、テストピラミッド並びにデシジョンテーブルテストを説明したJSTQBのシラバス。 |
+| 4章<br>9章 | [Code Coverage Best Practices](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html) | コードカバレッジの使い方と目標値の決め方の指針を示す。 |
+| 2章<br>3章<br>4章<br>9章 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) | テストと品質保証との関係、テストレベルの名称及び焦点、テストピラミッド並びにデシジョンテーブルテストを説明したJSTQBのシラバス。 |
 | 3章<br>4章<br>5章<br>7章 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search) | ソフトウェアテストの用語の定義を示したISTQBの用語集。日本語版はJSTQBが翻訳しており、CC BY 4.0で提供されている。 |
 | 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
 | 4章 | [技術文書作成ガイドライン](../documentation/technical-document-guidelines.md) | 表の空欄の書き方を含む、技術文書の書き方の規則。 |
 | 4章 | [デシジョンテーブル(決定表)とは｜概要・目的と作り方３ステップ\| Qbook](https://www.qbook.jp/column/663.html) | デシジョンテーブルの目的、作り方及び簡略化の方法を説明する、バルテスの記事。 |
 | 8章 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) | Rustプロジェクトの構成、方針及びドキュメントを検査するtidyの検査項目と実行方法を説明する。 |
+| 9章 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) | テストの規模と既定のタイムアウトとの対応を示す。 |
+| 9章 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) | ユニットテストの実行時間の目安と、信頼できないテストの費用を示す。 |
+| 9章 | [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) | 10分のビルドの目安と、遅いテストを後段のビルドで実行するデプロイメントパイプラインを説明する。 |
+| 9章 | [Controlling How Tests Are Run - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-02-running-tests.html) | 時間のかかるテストを通常の実行から除き、必要なときに実行する方法を示す。 |
+| 9章 | [Tags \| Pester](https://pester.dev/docs/usage/tags) | タグを使って遅いテスト及び不安定なテストを実行から除外する方法を示す。 |
+| 9章 | [TestDesiderata \| Optimize the value of your tests by choosing how to tradeoff among various valuable properties.](https://testdesiderata.com/) | テストに望まれる性質と、性質どうしの干渉を説明する。 |
 
 <!--
 根拠表
@@ -566,4 +624,32 @@ tidyの配置及び実行方法は、[リポジトリガイドライン](../deve
 | EV-159 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) 第2段落 | A good way to deal with this is to continue to run your own tests against the double, but in addition to periodically run a separate set of contract tests. |
 | EV-160 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy | Tidy is the Rust project's custom internal linter and a crucial part of our testing and continuous integration (CI) infrastructure. It is designed to enforce a consistent style and formatting across the entire codebase, but its role extends beyond simple linting. Tidy also helps with infrastructure, policy, and documentation, ensuring the project remains organized, functional, and... tidy. |
 | EV-161 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy Checks | `style`: Check to enforce various stylistic guidelines on the Rust codebase.／`filenames`: Check to prevent invalid characters in file names.／`bins`: Prevent stray binaries from being checked into the source tree.／`deps` / `extdeps`: Check for valid licenses and sources for external dependencies.／`error_codes`: Check to ensure error codes are properly documented and tested. |
+| EV-162 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | in brief, small tests run in a single process, medium tests run on a single machine, and large tests run wherever they want |
+| EV-163 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | the most important qualities we want from our test suite are speed and determinism, regardless of the scope of the test |
+| EV-164 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Small tests | The other important constraints on small tests are that they aren’t allowed to sleep, perform I/O operations, or make any other blocking calls. |
+| EV-165 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) Role of the test runner | The whole test target (not individual methods or tests) is given a limited amount of time to run to completion.／Tests which do not explicitly specify a timeout have one implied based on the test’s size as follows:／small: short (60)／medium: moderate (300)／large: long (900) |
+| EV-166 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Medium tests | Medium tests can span multiple processes, use threads, and can make blocking calls, including network calls, to localhost. |
+| EV-167 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Large tests | Large tests remove the localhost restriction imposed on medium tests, allowing the test and the system being tested to span across multiple machines. |
+| EV-168 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) Unit test guidelines | Set strict guidelines for L0 and L1 unit tests. These tests need to be very fast and reliable. |
+| EV-169 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) Unit test guidelines | For example, average execution time per L0 test in an assembly should be less than 60 milliseconds.／The average execution time per L1 test in an assembly should be less than 400 milliseconds.／No test at this level should exceed 2 seconds. |
+| EV-170 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) Presubmit versus post-submit | Our general rule of thumb is: only fast, reliable ones. |
+| EV-171 | [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) Keep the Build Fast | For most projects, however, the XP guideline of a ten minute build is perfectly within reason. |
+| EV-172 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) Presubmit versus post-submit | On post-submit, you can accept longer times and some instability, as long as you have proper mechanisms to deal with it. |
+| EV-173 | [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) Keep the Build Fast | Since the secondary build may be much slower, it may not run after every commit. |
+| EV-174 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) Presubmit versus post-submit | we don’t want to run unreliable tests on presubmit |
+| EV-175 | [Controlling How Tests Are Run - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-02-running-tests.html) Ignoring Tests Unless Specifically Requested | Sometimes a few specific tests can be very time-consuming to execute, so you might want to exclude them during most runs of `cargo test`. |
+| EV-176 | [Tags \| Pester](https://pester.dev/docs/usage/tags) Tags | You can then use `-TagFilter` and `-ExcludeTagFilter` to run just the tests that you want.／Some of the tests are slow, some are flaky, and some only work on Linux. |
+| EV-177 | [Controlling How Tests Are Run - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-02-running-tests.html) Ignoring Tests Unless Specifically Requested | When you’re at a point where it makes sense to check the results of the `ignored` tests and you have time to wait for the results, you can run `cargo test -- --ignored` instead. |
+| EV-178 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) Why presubmit isn’t enough | The main reason is that it’s too expensive.／selected based on a model that predicts their likelihood of detecting a failure |
+| EV-179 | [TestDesiderata \| Optimize the value of your tests by choosing how to tradeoff among various valuable properties.](https://testdesiderata.com/) Test Desiderata | Some properties interfere with each other. Making tests more predictive of production behavior makes them slower. |
+| EV-180 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Scope | Larger tests act as sanity checks as the product develops; they should not be viewed as a primary method for catching bugs. |
+| EV-181 | [Code Coverage Best Practices](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html) 箇条書きの第3項目 | Focusing on getting the number as close as possible to 100% leads to a false sense of security. It could also be wasteful, burning machine cycles and creating technical debt from low-value tests that now need to be maintained. |
+| EV-182 | [Code Coverage Best Practices](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html) 箇条書きの第10項目 | While project wide goals above 90% are most likely not worth it, per-commit coverage goals of 99% are reasonable, and 90% is a good lower threshold. |
+| EV-183 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Case Study: Flaky Tests Are Expensive | Each investigation takes time away from something more productive that your team could be doing.／Our experience suggests that as you approach 1% flakiness, the tests begin to lose value. |
+| EV-184 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Determinism | But if flakiness happens often, it might be time to replace a real implementation with a test double |
+| EV-185 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) How to Decide When to Use a Real Implementation | A real implementation is preferred if it is fast, deterministic, and has simple dependencies. |
+| EV-186 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Execution time | As a result, a test double can be very useful when the real implementation is slow. |
+| EV-187 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Execution time | For borderline situations, it is often simpler to use a real implementation until it becomes too slow to use |
+| EV-188 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Dependency construction | When using a real implementation, you need to construct all of its dependencies. |
+| EV-189 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) Aim for test reliability | An unreliable test is organizationally expensive to maintain. |
 -->
