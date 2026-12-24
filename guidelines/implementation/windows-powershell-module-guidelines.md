@@ -1342,9 +1342,9 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 ### 21.3 ユニットテスト
 
-入力、出力、分岐、検証、パラメーターセット、パイプライン、エラー経路、内部ロジックを検証する。外部依存は `Mock` などで分離する。
+入力、出力、分岐、検証、パラメーターセット、パイプライン、エラー経路、内部ロジックを検証する。外部依存のうち、実行が遅い依存先、結果が安定しない依存先、及び構築が難しい依存先は、[テストガイドライン](../software/testing-guidelines.md)の[7.2](../software/testing-guidelines.md#72-実物を優先し代わりはテストの目的で選ぶ)により、`Mock` などで置き換える。
 
-内部関数を検証する場合は、`InModuleScope` などを使用してビルド済みモジュールのスコープ内から検証する。
+内部関数は、[テストガイドライン](../software/testing-guidelines.md)の[6.2](../software/testing-guidelines.md#62-private関数は公開されたapiを通して検証する)により、公開関数を通して検証する。公開関数を通すと準備が過大になる場合に限り、`InModuleScope` などを使用してビルド済みモジュールのスコープ内から内部関数を検証してもよい。
 
 ### 21.4 統合テスト
 
@@ -1377,6 +1377,14 @@ C#アセンブリを配布するモジュールの tidy は、[表35](#table-35)
 | DLLの読み込み元 | 読み込まれたアセンブリの実体が配布モジュール内のDLLである。 |
 | 実行時依存関係 | DLLが必要とする依存アセンブリを解決できる。 |
 | テスト成果物 | テスト専用DLLが配布モジュールへ混入していない。 |
+
+### 21.6 変更ごとのCIから除くテスト
+
+変更ごとのCIで実行するテストの選び方は、[テストガイドライン](../software/testing-guidelines.md)の[9章](../software/testing-guidelines.md#9-テストの実行時間及び実行頻度)による。
+
+外部のネットワーク又はサービスに接続するテスト、実行時間の長いテスト、結果が安定しないテスト、及び管理者権限などの特定の環境を必要とするテストには、Pesterのタグを付ける。`run.ps1 test <TestType>` は、これらのタグを付けたテストを既定ではPesterの `Filter.ExcludeTag` で除外し、タグを指定した場合だけ実行する。
+
+除外したテストは、GitHub Actionsの `schedule` 又は `workflow_dispatch` で実行するワークフロー、リリース前の手順などで実行し、どこからも実行されないテストを残さない。
 
 ## 22 CI
 
@@ -1412,7 +1420,7 @@ CIは、[表37](#table-37)による。
 | 1 | ソースのファイル構成と、拡張子ごとのエンコーディング、BOM、改行コード、ASCII-only規則を検査する。PowerShellソースに対して、Windows PowerShell 5.1パーサー、フォーマット、静的解析を検査する。 |
 | 2 | `.\run.ps1 build` と同じ処理でモジュールと実行時C#アセンブリを生成する。配布する `.ps1`、`.psm1`、`.psd1`、`.ps1xml` をUTF-8（BOMなし）かつLFへ変換する。 |
 | 3 | 生成物を Windows PowerShell 5.1 のパーサーで検査し、エンコーディング、BOM、改行コード、ASCII-only、マニフェストを検査する。マニフェストが参照するファイルがすべて存在することを確認し、新しい Windows PowerShell 5.1 プロセスで `output/<ModuleName>/<ModuleName>.psd1` をインポートする。 |
-| 4 | 必要なテスト専用C#アセンブリを生成し、`.\run.ps1 test all` と同じテストを実行する。 |
+| 4 | 必要なテスト専用C#アセンブリを生成し、`.\run.ps1 test all` と同じテストを実行する。[21.6](#216-変更ごとのciから除くテスト)で既定の実行から除外したテストは実行しない。 |
 | 5 | `output/<ModuleName>/<ModuleName>.psd1` と `output/<ModuleName>/<ModuleName>.psm1` の存在を確認する。検査対象は実際の配布構成から取得し、`data/`、`formats/`、`types/` の実行時ファイルを含める。 |
 
 ## 23 PowerShell Gallery
@@ -1511,6 +1519,7 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 20章 | [PSCodeHealth](https://pscodehealth.readthedocs.io/en/latest/) | コードの品質指標を計測するモジュールの使用方法を示す。 |
 | 21章 | [Unit Testing within Modules \| Pester](https://pester.dev/docs/usage/modules/) | `InModuleScope` でモジュール内部の関数を検証する方法を示す。 |
 | 21章 | [Mocking with Pester \| Pester](https://pester.dev/docs/usage/mocking) | `Mock` の使い方を示す。 |
+| 21章 | [Tags \| Pester](https://pester.dev/docs/usage/tags) | タグを使ってテストを実行から除外する方法を示す。 |
 | 21章 | [Best practices for writing unit tests - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices) | Unit Test の設計で推奨される事項を示す。 |
 | 21章 | [Test Double - Martin Fowler](https://martinfowler.com/bliki/TestDouble.html) | Test Double の種類を説明する。 |
 | 22章 | [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | ワークフローファイルへ記述できる要素を定義する。 |
