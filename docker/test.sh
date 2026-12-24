@@ -160,5 +160,23 @@ grep -q 'MonaspaceNeon-Regular' <<<"$fonts" || fail "PDF code is not in the code
 COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx --body-font serif >/dev/null
 fonts="$(run pdf pdffonts docs/fonts.pdf)"
 grep -q 'NotoSerifCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the serif font"
+python3 - "$work/docs/symbols.docx" <<'EOF'
+import sys
+import zipfile
+
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+R = "http://schemas.openxmlformats.org"
+with zipfile.ZipFile(sys.argv[1], "w") as docx:
+    docx.writestr("[Content_Types].xml", f'''<Types xmlns="{R}/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>''')
+    docx.writestr("_rels/.rels", f'''<Relationships xmlns="{R}/package/2006/relationships">
+<Relationship Id="r1" Type="{R}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>''')
+    docx.writestr("word/document.xml", f'''<w:document xmlns:w="{W}"><w:body><w:p>
+<w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr><w:t>&#xF0FC;</w:t></w:r>
+<w:r><w:sym w:font="Wingdings" w:char="F0FE"/></w:r></w:p></w:body></w:document>''')
+EOF
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/symbols.docx >/dev/null
+[ "$(run pdf pdftotext docs/symbols.pdf - | tr -d '[:space:]')" = "✓🗹" ] || fail "PDF lost the symbols"
 
 echo "OK"

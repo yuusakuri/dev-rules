@@ -11,6 +11,7 @@ STYLES = f"""<w:styles xmlns:w="{NS}">
 <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:asciiTheme="minorHAnsi" w:eastAsiaTheme="minorEastAsia"/><w:sz w:val="21"/></w:rPr></w:rPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:styleId="1"><w:name w:val="heading 1"/><w:rPr><w:rFonts w:asciiTheme="majorHAnsi"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="sub"><w:name w:val="Chapter"/><w:basedOn w:val="1"/></w:style>
+<w:style w:type="character" w:styleId="mark"><w:name w:val="Mark"/><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr></w:style>
 <w:style w:type="character" w:styleId="ic"><w:name w:val="Inline Code"/></w:style>
 </w:styles>"""
 
@@ -90,9 +91,36 @@ class SetDocxFontsTest(unittest.TestCase):
         self.assertEqual(level.find(W + "lvlText").get(W + "val"), "•")
         self.assertEqual(level.find(f"{W}rPr/{W}rFonts").get(W + "ascii"), convert.SANS)
 
-    def test_keeps_symbol_font_text(self):
-        docx = self.convert(paragraph("\uf0fc", rpr='<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/>'))
-        self.assertEqual(self.run_fonts(docx), [("Wingdings", None)])
+    def test_replaces_symbol_font_text(self):
+        direct = '<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/>'
+        docx = self.convert(
+            paragraph("\uf0fc済", rpr=direct)
+            + paragraph("\uf0e0", rpr='<w:rStyle w:val="mark"/>')
+            + paragraph("\uf061", rpr='<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/>')
+            + '<w:p><w:r><w:t>前</w:t><w:sym w:font="Wingdings" w:char="F0FE"/><w:t>後</w:t></w:r></w:p>'
+        )
+        self.assertEqual("".join(read_part(docx).itertext()), "✓済🡪α前🗹後")
+        body, symbol = (convert.SANS, convert.SANS), ("Noto Sans Symbols2", "Noto Sans Symbols2")
+        self.assertEqual(self.run_fonts(docx), [symbol, body, symbol, body, body, symbol, body])
+
+    def test_keeps_the_symbol_font_of_unknown_symbols(self):
+        docx = self.convert(
+            paragraph("\uf0ff", rpr='<w:rStyle w:val="mark"/>')
+            + '<w:p><w:r><w:sym w:font="Webdings" w:char="F061"/></w:r></w:p>'
+        )
+        self.assertEqual(self.run_fonts(docx)[0][0], "Wingdings")
+        self.assertEqual(read_part(docx).find(f".//{W}sym").get(W + "font"), "Webdings")
+
+    def test_keeps_text_of_a_run_that_overrides_a_symbol_style(self):
+        docx = self.convert(paragraph("abc", rpr='<w:rStyle w:val="mark"/><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>'))
+        self.assertEqual("".join(read_part(docx).itertext()), "abc")
+        self.assertEqual(self.run_fonts(docx), [(convert.SANS, convert.SANS)])
+
+    def test_uses_the_outline_level_of_a_paragraph(self):
+        docx = self.convert(
+            paragraph("見出し", '<w:outlineLvl w:val="0"/>') + paragraph("本文", '<w:outlineLvl w:val="9"/>'), convert.SERIF
+        )
+        self.assertEqual(self.run_fonts(docx), [(convert.SANS, convert.SANS), (convert.SERIF, convert.SERIF)])
 
     def test_rejects_a_file_without_a_document(self):
         output = io.BytesIO()

@@ -2,13 +2,16 @@
 """Reads a DOCX from stdin, sets its fonts, and writes the PDF made by Gotenberg to stdout."""
 
 import argparse
+import copy
 import io
+import itertools
 import sys
 import urllib.error
 import urllib.request
 import uuid
 import zipfile
 
+import symbols
 from lxml import etree
 
 GOTENBERG_URL = "http://localhost:3000/forms/libreoffice/convert"
@@ -16,14 +19,13 @@ SANS = "Noto Sans CJK JP"
 SERIF = "Noto Serif CJK JP"
 CODE = "Monaspace Neon"
 
+XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 CODE_FONT_WORDS = ("mono", "consolas", "courier", "menlo", "monaco", "cascadia", "source code")
 CODE_STYLE_WORDS = ("code", "preformatted", "verbatim", "コード")
 HEADING_STYLE_WORDS = ("heading", "title", "見出し", "表題")
 SYMBOL_FONTS = ("symbol", "wingdings", "webdings")
-# Private-use characters that symbol fonts use for list bullets.
-BULLETS = {"\uf0b7": "•", "\uf0a7": "▪", "\uf0d8": "➢", "\uf0fc": "✓", "\uf06c": "●", "\uf06e": "■"}
 
 
 class Fonts:
@@ -50,8 +52,14 @@ def set_fonts(rpr, fonts):
 
 
 def latin_font(rpr):
+    """Returns the font name, "" for a theme font, or None if no font is set."""
     rfonts = None if rpr is None else rpr.find(W + "rFonts")
-    return None if rfonts is None else rfonts.get(W + "ascii") or rfonts.get(W + "hAnsi")
+    if rfonts is None:
+        return None
+    if rfonts.get(W + "asciiTheme") or rfonts.get(W + "hAnsiTheme"):
+        return ""
+    names = [name for name in (rfonts.get(W + "ascii"), rfonts.get(W + "hAnsi")) if name]
+    return next(filter(is_symbol_font, names), names[0] if names else None)
 
 
 def is_code_font(name):
@@ -60,6 +68,12 @@ def is_code_font(name):
 
 def is_symbol_font(name):
     return name is not None and name.lower().startswith(SYMBOL_FONTS)
+
+
+def is_heading_level(ppr):
+    """Whether the outline level is a heading. Level 9 means body text."""
+    level = None if ppr is None else ppr.find(W + "outlineLvl")
+    return level is not None and level.get(W + "val") != "9"
 
 
 def read_style_kinds(styles):
@@ -75,12 +89,29 @@ def read_style_kinds(styles):
         font = latin_font(style.find(W + "rPr"))
         if any(word in name for word in CODE_STYLE_WORDS) or is_code_font(font):
             return "code"
-        if any(word in name for word in HEADING_STYLE_WORDS) or style.find(f"{W}pPr/{W}outlineLvl") is not None:
+        if any(word in name for word in HEADING_STYLE_WORDS) or is_heading_level(style.find(W + "pPr")):
             return "heading"
         parent = style.find(W + "basedOn")
         return None if parent is None else kind(parent.get(W + "val"), (*seen, style_id))
 
     return {style_id: kind(style_id) for style_id in by_id}
+
+
+def read_style_fonts(styles):
+    """Returns {style ID: font name | None}, following w:basedOn."""
+    by_id = {style.get(W + "styleId"): style for style in styles.iter(W + "style")}
+
+    def font(style_id, seen=()):
+        style = by_id.get(style_id)
+        if style is None or style_id in seen:
+            return None
+        name = latin_font(style.find(W + "rPr"))
+        if name is not None:
+            return name
+        parent = style.find(W + "basedOn")
+        return None if parent is None else font(parent.get(W + "val"), (*seen, style_id))
+
+    return {style_id: font(style_id) for style_id in by_id}
 
 
 def set_style_fonts(styles, kinds, fonts):
@@ -93,27 +124,76 @@ def set_style_fonts(styles, kinds, fonts):
                 set_fonts(rpr, getattr(fonts, kind))
 
 
-def set_text_fonts(part, kinds, fonts):
-    def style_kind(properties, tag):
-        style = None if properties is None else properties.find(W + tag)
-        return None if style is None else kinds.get(style.get(W + "val"))
+def replace_symbols(run, font):
+    """Replaces symbols with Unicode text and splits the run by display font.
 
-    for paragraph in part.iter(W + "p"):
-        ppr = paragraph.find(W + "pPr")
-        paragraph_kind = style_kind(ppr, "pStyle")
-        if ppr is not None and ppr.find(W + "rPr") is not None:
-            set_fonts(ppr.find(W + "rPr"), getattr(fonts, paragraph_kind or "body"))
-    for run in part.iter(W + "r"):
-        rpr = run.find(W + "rPr")
-        if is_symbol_font(latin_font(rpr)):
+    Word writes a symbol as text in a symbol font or as w:sym. Returns [(display font | None, run)],
+    or None if text in the symbol font cannot be converted.
+    """
+    pieces = []
+    for child in run:
+        converted = None
+        if child.tag == W + "sym":
+            converted = symbols.to_unicode(chr(int(child.get(W + "char"), 16)), child.get(W + "font"))
+        elif child.tag == W + "t" and is_symbol_font(font):
+            converted = symbols.to_unicode(child.text or "", font)
+            if converted is None:
+                return None
+        if converted is None:
+            if child.tag != W + "rPr":
+                pieces.append((None, child))
             continue
+        for name, value in converted:
+            text = etree.Element(W + "t", {XML_SPACE: "preserve"})
+            text.text = value
+            pieces.append((name, text))
+    runs = []
+    for name, group in itertools.groupby(pieces, lambda piece: piece[0]):
+        part = etree.Element(run.tag, run.attrib)
+        part.append(copy.deepcopy(run.find(W + "rPr")))
+        part.extend([element for _, element in group])
+        runs.append((name, part))
+    if not runs:
+        return [(None, run)]
+    for _, part in runs:
+        run.addprevious(part)
+    run.getparent().remove(run)
+    return runs
+
+
+def set_text_fonts(part, kinds, style_fonts, fonts):
+    def style_id(properties, tag):
+        style = None if properties is None else properties.find(W + tag)
+        return None if style is None else style.get(W + "val")
+
+    def paragraph_kind(ppr):
+        return kinds.get(style_id(ppr, "pStyle")) or ("heading" if is_heading_level(ppr) else "body")
+
+    for ppr in part.iter(W + "pPr"):
+        if ppr.find(W + "rPr") is not None:
+            set_fonts(ppr.find(W + "rPr"), getattr(fonts, paragraph_kind(ppr)))
+    for run in list(part.iter(W + "r")):
+        rpr = run.find(W + "rPr")
         if rpr is None:
             rpr = etree.Element(W + "rPr")
             run.insert(0, rpr)
         paragraph = next(run.iterancestors(W + "p"), None)
-        paragraph_kind = None if paragraph is None else style_kind(paragraph.find(W + "pPr"), "pStyle")
-        run_kind = "code" if is_code_font(latin_font(rpr)) else style_kind(rpr, "rStyle")
-        set_fonts(rpr, getattr(fonts, run_kind or paragraph_kind or "body"))
+        ppr = None if paragraph is None else paragraph.find(W + "pPr")
+        run_style = style_id(rpr, "rStyle")
+        names = (latin_font(rpr), style_fonts.get(run_style), style_fonts.get(style_id(ppr, "pStyle")))
+        font = next((name for name in names if name is not None), None)
+        run_kind = "code" if is_code_font(latin_font(rpr)) else kinds.get(run_style)
+        kind_fonts = getattr(fonts, run_kind or paragraph_kind(ppr))
+        if run.find(W + "sym") is None and not is_symbol_font(font):
+            set_fonts(rpr, kind_fonts)
+            continue
+        runs = replace_symbols(run, font)
+        if runs is None:
+            # Gotenberg reports this font as missing instead of showing wrong characters.
+            set_fonts(rpr, (font, fonts.body[1]))
+            continue
+        for display_font, symbol_run in runs:
+            set_fonts(symbol_run.find(W + "rPr"), kind_fonts if display_font is None else (display_font, display_font))
 
 
 def set_numbering_fonts(numbering, fonts):
@@ -122,10 +202,16 @@ def set_numbering_fonts(numbering, fonts):
         if rpr is None or rpr.find(W + "rFonts") is None:
             continue
         text = level.find(W + "lvlText")
-        if is_symbol_font(latin_font(rpr)) and text is not None:
-            value = text.get(W + "val", "")
-            text.set(W + "val", "".join(BULLETS.get(c, "•" if "\uf000" <= c <= "\uf0ff" else c) for c in value))
-        set_fonts(rpr, fonts.body)
+        font = latin_font(rpr)
+        display_font = None
+        value = "" if text is None else text.get(W + "val", "")
+        # "%1" stands for a number, so it is not a symbol.
+        if is_symbol_font(font) and value and "%" not in value:
+            # A bullet without a Unicode equivalent only marks an item, so any bullet will do.
+            converted = symbols.to_unicode(value, font) or [(None, "•")]
+            display_font = converted[0][0]
+            text.set(W + "val", "".join(item[1] for item in converted))
+        set_fonts(rpr, fonts.body if display_font is None else (display_font, display_font))
 
 
 def set_drawing_fonts(part, fonts):
@@ -148,13 +234,14 @@ def set_docx_fonts(docx, fonts):
             raise ValueError("word/document.xml is missing")
         styles = parts.get("word/styles.xml")
         kinds = {} if styles is None else read_style_kinds(styles)
+        style_fonts = {} if styles is None else read_style_fonts(styles)
         for name, part in parts.items():
             if name == "word/styles.xml":
                 set_style_fonts(part, kinds, fonts)
             elif name == "word/numbering.xml":
                 set_numbering_fonts(part, fonts)
             else:
-                set_text_fonts(part, kinds, fonts)
+                set_text_fonts(part, kinds, style_fonts, fonts)
             set_drawing_fonts(part, fonts)
         for item in source.infolist():
             part = parts.get(item.filename)
