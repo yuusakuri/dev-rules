@@ -35,7 +35,7 @@
 | 文書 | [Mermaid図の画像変換ガイドライン](documentation/mermaid-image-guidelines.md) | MermaidをSVG又はPNGに変換するガイドライン。 | 技術文書作成ガイドライン |
 | 文書 | [SVGからPNGへの変換ガイドライン](documentation/svg-to-png-guidelines.md) | SVGをPNGに変換するガイドライン。 | なし |
 | 文書 | [PDFからの画像抽出ガイドライン](documentation/pdf-image-extraction-guidelines.md) | PDFの図を、ベクター画像はSVGとして、埋め込み画像は元の画素のまま抽出するガイドライン。 | なし |
-| 文書 | [WordからPDFへの変換ガイドライン](documentation/word-to-pdf-guidelines.md) | Docker上のGotenbergでDOCXの書体を設定してPDFに変換し、出力を確認するガイドライン。 | なし |
+| 文書 | [WordからPDFへの変換ガイドライン](documentation/word-to-pdf-guidelines.md) | WordのDOCXをPDFに変換するガイドライン。 | なし |
 | 文書 | [Webページからの画像取得ガイドライン](documentation/web-image-guidelines.md) | Webページの画像を、提供元が配布する画像ファイルから取得するガイドライン。 | なし |
 | 文書 | [READMEガイドライン](documentation/readme-guidelines.md) | リポジトリのREADMEの記載方法を定めるガイドライン。 | リポジトリガイドライン |
 | 文書 | [テスト文書作成ガイドライン](documentation/test-documentation-guidelines.md) | テスト活動で作成するテスト文書の作成方法を示し、テストベースとテストウェアとの間のトレーサビリティを確立及び維持するためのガイドライン。| 技術文書作成ガイドライン、リファレンス文書作成ガイドライン、テストガイドライン<!-- EV-001 --> |

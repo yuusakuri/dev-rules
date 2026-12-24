@@ -6,7 +6,13 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 compose="$root/docker/compose.yaml"
 # Docker Desktop alternatives such as Colima share only the home directory, so work inside the repository.
 work="$(mktemp -d "$root/.docker-test.XXXXXX")"
-trap '[ -n "${KEEP:-}" ] || rm -rf "$work"' EXIT
+# A separate project keeps the test from stopping a word-to-pdf service that is in use.
+word_to_pdf_project=dev-rules-tools-test
+cleanup() {
+  COMPOSE_PROJECT_NAME=$word_to_pdf_project docker compose -f "$compose" down >/dev/null 2>&1 || true
+  [ -n "${KEEP:-}" ] || rm -rf "$work"
+}
+trap cleanup EXIT
 
 run() {
   local service="$1"
@@ -36,6 +42,8 @@ run_entrypoint markdown-to-docx node --test \
   /opt/dev-rules/tools/markdown-to-docx/convert.test.mjs \
   /opt/dev-rules/tools/markdown-to-docx/reference.test.mjs \
   /opt/dev-rules/tools/markdown-to-docx/compatibility.test.mjs
+docker compose -f "$compose" run --rm --no-deps -T --workdir /opt/dev-rules/tools/word-to-pdf \
+  --env PYTHONDONTWRITEBYTECODE=1 --entrypoint python3 word-to-pdf -m unittest -v test_convert
 
 step "mermaid"
 mkdir -p "$work/docs/diagrams" "$work/docs/images"
@@ -136,5 +144,21 @@ printf '# 注文\n\n![注文の受付](images/order-sequence.svg)\n' > "$work/do
 if run markdown-to-docx --input-file docs/svg.md --output-file docs/svg.docx >/dev/null 2>&1; then
   fail "markdown-to-docx accepted an SVG image"
 fi
+
+step "word-to-pdf"
+if COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/doc.docx >/dev/null 2>&1; then
+  fail "word-to-pdf ran without the service"
+fi
+COMPOSE_PROJECT_NAME=$word_to_pdf_project docker compose -f "$compose" up --detach --wait word-to-pdf >/dev/null
+printf '# 見出し\n\n## 章の題名\n\n本文と`code`\n' > "$work/docs/fonts.md"
+run markdown-to-docx --input-file docs/fonts.md --output-file docs/fonts.docx >/dev/null
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx >/dev/null
+fonts="$(run pdf pdffonts docs/fonts.pdf)"
+grep -q 'NotoSansCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the sans font"
+grep -q 'MonaspaceNeon-Regular' <<<"$fonts" || fail "PDF code is not in the code font"
+[ "$(run pdf pdftotext docs/fonts.pdf - | grep -c '章の題名')" -eq 2 ] || fail "PDF lost the table of contents"
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx --body-font serif >/dev/null
+fonts="$(run pdf pdffonts docs/fonts.pdf)"
+grep -q 'NotoSerifCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the serif font"
 
 echo "OK"

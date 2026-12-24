@@ -37,3 +37,15 @@ services:
     build:
       context: ..
       dockerfile: docker/markdown-to-docx/Dockerfile
+
+  word-to-pdf:
+    image: dev-rules-tools-word-to-pdf
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: docker/word-to-pdf/Dockerfile
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:3000/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
