@@ -27,6 +27,7 @@
 | 文書 | [ソフトウェア要求仕様書作成ガイドライン](documentation/software-requirements-specification-guidelines.md) | ソフトウェア要求仕様書の要件及び品質特性の記載方法を定めるガイドライン。 | 技術文書作成ガイドライン |
 | 文書 | [リファレンス文書作成ガイドライン](documentation/reference-guidelines.md) | リファレンス文書の作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン |
 | 文書 | [解説文書作成ガイドライン](documentation/explanation-guidelines.md) | 解説文書の作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン |
+| 文書 | [HTML資料作成ガイドライン](documentation/html-document-guidelines.md) | HTMLによる資料の作成方法を定めるガイドライン。 | 解説文書作成ガイドライン |
 | 文書 | [手順書作成ガイドライン](documentation/how-to-guidelines.md) | 手順書の作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン |
 | 文書 | [MarkdownからDOCXへの変換ガイドライン](documentation/md-to-docx-guidelines.md) | MarkdownからDOCXへの変換ガイドライン。Googleドキュメントへの変換も扱う。 | Markdown記述ガイドライン |
 | 文書 | [PlantUML作成ガイドライン](documentation/plantuml-guidelines.md) | PlantUMLで読みやすく保守しやすい設計図を作成する考え方と記述方法を説明するガイドライン。 | 技術文書作成ガイドライン、解説文書作成ガイドライン |
