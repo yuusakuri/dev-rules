@@ -102,7 +102,7 @@ PRの作成後に変更を追加する場合も、既存のコミットのタイ
 
 PRのタイトルと説明は、レビュー担当者に変更の全体を示すために記載する。<!-- EV-041、EV-042 -->
 
-タイトルは、[2.4 コミットメッセージ](#24-コミットメッセージ)の1行目と同じ形式で記載し、ほかの情報を読まなくても変更の範囲が分かるようにする。PRに含まれるコミットが一つの場合は、そのコミットのタイトルを使用する。<!-- EV-043、EV-044 -->
+タイトルは、[2.4 コミットメッセージ](#24-コミットメッセージ)の1行目と同じ形式で記載し、他の情報を読まなくても変更の範囲が分かるようにする。PRに含まれるコミットが一つの場合は、そのコミットのタイトルを使用する。<!-- EV-043、EV-044 -->
 
 説明には、少なくとも次の見出しを設け、それぞれの事項を記載する。<!-- EV-031、EV-041、EV-045、EV-046 -->
 
@@ -112,7 +112,7 @@ PRのタイトルと説明は、レビュー担当者に変更の全体を示す
 
 次の見出しは、該当する場合に設ける。<!-- EV-047、EV-050 -->
 
-- “変更による影響”の見出しには、利用者又はほかの開発者への影響と、移行などの必要な対応を記載する。<!-- EV-047、EV-051、EV-052、EV-053 -->
+- “変更による影響”の見出しには、利用者又は他の開発者への影響と、移行などの必要な対応を記載する。<!-- EV-047、EV-051、EV-052、EV-053 -->
 - “未解決の課題”の見出しには、残っている課題又は制約を記載する。<!-- EV-050、EV-054 -->
 
 [表1](#table-1)の場合は、対応する事項も、関連する見出しに記載する。<!-- EV-042、EV-045 -->
@@ -143,7 +143,7 @@ PRのタイトルと説明は、レビュー担当者に変更の全体を示す
 
 ### 2.8 マージの条件
 
-PRは、次の条件をすべて満たしてからマージする。<!-- EV-003、EV-069 -->
+PRは、次の条件を全て満たしてからマージする。<!-- EV-003、EV-069 -->
 
 - フォーマットチェック及び全テストを通過している。<!-- EV-069、EV-070 -->
 - 静的解析（lint）で、エラー及び警告が検出されていない。<!-- EV-070、EV-071 -->
@@ -158,7 +158,7 @@ PRは、Merge commitでマージする。[2.5 コミットの整理](#25-コミ�
 
 PR全体が一つの論理的な変更であり、細かい修正コミットを整理できない場合は、Squash and mergeを使用してもよい。この場合は、GitHubが自動で入力したコミットメッセージを、[2.4 コミットメッセージ](#24-コミットメッセージ)の形式に書き直す。<!-- EV-081、EV-082、EV-083、EV-084、EV-085 -->
 
-マージコミットを作らないためのRebase and mergeは、使用しない。<!-- EV-086 -->
+Rebase and mergeは、使用しない。コミットが作り直され、実施済みのテストの多くが無効になるおそれがあるからである。<!-- EV-086 -->
 
 ### 2.10 Issueの本文とコメント
 
@@ -279,7 +279,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-049 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 1.4.1 | 実際のテスト結果は、期待結果と比較する。テスト結果を記録する。 |
 | EV-050 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.3.2 | 未解決のリスク、修正されなかった欠陥 |
 | EV-051 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | Describe user-visible impact. |
-| EV-052 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) RELNOTE_MISSPELL_MSG | The Relnote: stanza is free-form and should describe what developers need to |
+| EV-052 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) RELNOTE_MISSPELL_MSG | The Relnote: stanza is free-form and should describe what developers need to know about your change. |
 | EV-053 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch formatting and changelogs | If internal APIs are changed, detail those changes and how other developers should respond. |
 | EV-054 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) Body is Informative | If there are any shortcomings to the approach, they should be mentioned. |
 | EV-055 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | In case your patch fixes a bug, use the ‘Closes:’ tag with a URL referencing the report |
@@ -313,7 +313,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-083 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) squash マージのマージメッセージ | スカッシュしてマージすると、 GitHub は編集できる既定のコミット メッセージを生成します。 |
 | EV-084 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) FAQ | Git で squash ベースのワークフローを使用する場合は、主要メンテナがマージ時にコミットメッセージをクリーンアップすることができる |
 | EV-085 | [Contributing To Vite - vitejs/vite](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) Pull Request Review Workflow | Use 'Squash and Merge'／Edit commit message to follow convention |
-| EV-086 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) Merging | any rebasing of branches to avoid merges will, most likely, lead to trouble. |
+| EV-086 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) Rebasing、Merging | reparenting a patch series (or making significant history modifications) changes the environment in which it was developed and, likely, invalidates much of the testing that was done.／any rebasing of branches to avoid merges will, most likely, lead to trouble. |
 | EV-087 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Regularly update the issue description with the latest information and its current status, especially when important decisions were made during the discussion. The issue description should be the single source of truth. |
 | EV-088 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Start with a Merge Request | If your comment or answer contains separate topics, write separate comments for each, so others can address topics independently using the Reply to comment button. |
 | EV-089 | [Issues workflow - GitLab Docs](https://docs.gitlab.com/development/contributing/issue_workflow/) Regression issues | the intended workflow is to post one note with a reference to an issue describing the regression, and then to update that note with a reference to the merge request that fixes it as it becomes available. |
