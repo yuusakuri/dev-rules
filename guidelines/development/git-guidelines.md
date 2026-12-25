@@ -55,9 +55,9 @@ Test: <how the change was tested>
 - 1行目には、タイトルとして、変更の種類（`<type>`）、対象範囲（`<scope>`）及び概要（`<summary>`）を、合わせて50文字以内で記載する。対象範囲は、省略してもよい。概要は命令形で記載し、末尾にピリオドを付けない。<!-- EV-014、EV-015、EV-016、EV-017 -->
 - 2行目は、空白行にする。<!-- EV-018 -->
 - 3行目以降には、本文（`<body>`）として、変更によって解決する問題と、その解決方法を記載する。前提条件や背景情報など、他の開発者が同じ機能に取り組む際に重要となる情報も記載する。変更点が複数ある場合は、`-`始まりの箇条書きで列挙してもよい。タイトルだけで変更の内容と理由が分かる場合は、本文を省略してもよい。<!-- EV-013、EV-019 -->
-- 本文は、1行が72文字以内となるように、改行を入れて折り返す（ハードラップ）。<!-- EV-020、EV-021、EV-022 -->
-- 改行は、単語の区切りに入れる。区切りとみなすのは空白であり、`/`、`-`などの記号は区切りとみなさない。ただし、単語の間に空白を入れない日本語では、日本語の文字と文字の間も区切りとみなす。<!-- EV-023、EV-024、EV-025 -->
-- 長いURLのように、途中に区切りがない文字列は、72文字を超える場合でも改行せず、1行のまま記載する。途中で改行すると、URLをリンクとして開けなくなるからである。<!-- EV-024、EV-026、EV-027、EV-028、EV-029 -->
+- 本文は、1行が72文字以内となるように、改行を入れて折り返す（ハードラップ）。<!-- EV-020、EV-021 -->
+- 改行は、単語の区切りに入れる。区切りとみなすのは空白であり、`/`、`-`などの記号は区切りとみなさない。ただし、単語の間に空白を入れない日本語では、日本語の文字と文字の間も区切りとみなす。<!-- EV-022、EV-023、EV-024 -->
+- 長いURLのように、途中に区切りがない文字列は、72文字を超える場合でも改行せず、1行のまま記載する。途中で改行すると、URLをリンクとして開けなくなるからである。<!-- EV-023、EV-025、EV-026、EV-027、EV-028、EV-029 -->
 - 末尾には、変更に関する情報をタグとして記載してもよい。タグは、`<名前>: <値>`の形式で1行に一つずつ記載し、本文との間に空白行を入れる。<!-- EV-030 -->
 - タグのうち、`Test:`タグは、記載することを推奨する。変更をどのように検証したかを、実行したコマンド又は手動で確認した内容で記載する。検証方法が複数ある場合は、`Test:`タグを複数記載する。<!-- EV-031、EV-032 -->
 
@@ -155,11 +155,11 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | コミットのamendの方法と用途を示す。 |
 | 2章 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) | 平易な英語の書き方を示す。 |
 | 2章 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | 変更の説明の書き方と、提出前の見直しを示す。 |
-| 2章 | [EditorConfig Properties](https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties) | ハードラップする文字数の設定を示す。 |
-| 2章 | [options.txt - Vim](https://github.com/vim/vim/blob/master/runtime/doc/options.txt) | 1行の文字数の上限を超える行を、空白の後で改行する動作を示す。 |
-| 2章 | [change.txt - Vim](https://github.com/vim/vim/blob/master/runtime/doc/change.txt) | 日本語などの、単語の間に空白を入れない文章を改行する位置を示す。 |
-| 2章 | [MD013 - Line length - markdownlint](https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md) | 1行の文字数の検査で、長いURLなどの空白がない文字列を例外とすることを示す。 |
+| 2章 | [Git - pretty-formats Documentation](https://git-scm.com/docs/pretty-formats) | Gitがコミットメッセージを表示する形式と、折り返しの指定方法を示す。 |
+| 2章 | [utf8.c - Git](https://github.com/git/git/blob/master/utf8.c) | Gitがコミットメッセージなどを折り返す位置を決める処理。 |
+| 2章 | [UAX #14: Unicode Line Breaking Algorithm](https://www.unicode.org/reports/tr14/) | 日本語などの文字ごとに、改行できる位置を定義する。 |
 | 2章 | [scripts/checkpatch.pl - Linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/scripts/checkpatch.pl) | Linuxカーネルのパッチの検査に使用するスクリプト。コミットメッセージの1行の文字数と、その制限から除く行を示す。 |
+| 2章 | [max-line-length.ts - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/%40commitlint/ensure/src/max-line-length.ts) | commitlintが、URLを含む行を1行の文字数の制限から除く処理。 |
 | 2章 | [Rules - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/docs/reference/rules.md) | Conventional Commitsに従うコミットメッセージの検査ツールの規則。本文の1行の文字数の制限から除く行を示す。 |
 | 2章 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) | プルリクエストのマージ方法の違いを示す。 |
 | 2章 | [リポジトリについて - GitHubドキュメント](https://docs.github.com/ja/repositories/creating-and-managing-repositories/about-repositories) | 公開リポジトリを閲覧できる利用者の範囲を示す。 |
@@ -196,10 +196,10 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-019 | [Git - Contributing to a Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) Commit Guidelines | - Bullet points are okay, too／- Typically a hyphen or asterisk is used for the bullet |
 | EV-020 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) コミットメッセージの3行目 | 最大 72 文字でハードラップします。 |
 | EV-021 | [Git - Contributing to a Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) Commit Guidelines | Wrap it to about 72 characters or so. |
-| EV-022 | [EditorConfig Properties](https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties) max_line_length | Forces hard line wrapping after the amount of characters specified. |
-| EV-023 | [options.txt - Vim](https://github.com/vim/vim/blob/master/runtime/doc/options.txt) 'textwidth' | A longer line will be broken after white space to get this width. |
-| EV-024 | [MD013 - Line length - markdownlint](https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md) | This rule has an exception when there is no whitespace beyond the configured line length. This allows you to include items such as long URLs without being forced to break them in the middle.／there is often no way to split such lines without breaking the URL.／This line is okay because there are-no-spaces-beyond-that-length |
-| EV-025 | [change.txt - Vim](https://github.com/vim/vim/blob/master/runtime/doc/change.txt) fo-table | Also break at a multibyte character above 255. This is useful for Asian text where every character is a word on its own. |
+| EV-022 | [Git - pretty-formats Documentation](https://git-scm.com/docs/pretty-formats) %w | switch line wrapping, like the -w option of git-shortlog[1]. |
+| EV-023 | [utf8.c - Git](https://github.com/git/git/blob/master/utf8.c) strbuf_add_wrapped_text | if (!c \|\| isspace(c)) {／if (w <= width \|\| !space) { |
+| EV-024 | [UAX #14: Unicode Line Breaking Algorithm](https://www.unicode.org/reports/tr14/) ID: Ideographic | lines can ordinarily break before and after and between pairs of ideographic characters. |
+| EV-025 | [max-line-length.ts - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/%40commitlint/ensure/src/max-line-length.ts) | // Allow an exception for long lines which contain URLs／const URL_REGEX = /\bhttps?:\/\/\S+/; |
 | EV-026 | [Dist build.prop files in soong - platform/build/soong](https://android.googlesource.com/platform/build/soong/+/e24abbf548b0f3e19d9833ee4995df9b3e6b8ffd) コミットメッセージ | Equivalent to this make code:／https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/main.mk;l=1605;drc=c0d44d45d83e1bcfec51f61c93ebfde8dbfc64d0 |
 | EV-027 | [libprocessgroup: memcg default version 1 -> 2 - platform/system/core](https://android.googlesource.com/platform/system/core/+/5fa48a84b53aa60d76ba85dd449d470128b48742) コミットメッセージ | [1] https://source.android.com/docs/core/perf/cgroups#per-api-level-task-profiles |
 | EV-028 | [scripts/checkpatch.pl - Linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/scripts/checkpatch.pl) COMMIT_LOG_LONG_LINE | # Check for line lengths > 75 in commit log, warn once／$line =~ /^\s*(?:Fixes:\|https?:\|$link_tags_search\|$signature_tags)/i \|\|／# A Fixes:, link or signature tag line |
