@@ -1,0 +1,23 @@
+@startuml
+title テスト文書の作成順序
+top to bottom direction
+skinparam shadowing false
+
+rectangle "テスト計画書" as plan
+rectangle "テストモデル仕様書" as model
+rectangle "テストケース仕様書" as cases
+rectangle "テスト実行" as execution
+rectangle "テスト結果記録" as log
+rectangle "欠陥レポート" as defects
+rectangle "テスト進捗レポート" as status
+rectangle "テスト完了レポート" as report
+
+plan --> model
+model --> cases
+cases --> execution
+execution --> log
+execution --> defects
+execution --> status
+log --> report
+defects --> report
+@enduml
