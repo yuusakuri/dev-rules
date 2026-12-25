@@ -56,7 +56,8 @@ Test: <how the change was tested>
 - 2行目は、空白行にする。<!-- EV-018 -->
 - 3行目以降には、本文（`<body>`）として、変更によって解決する問題と、その解決方法を記載する。前提条件や背景情報など、他の開発者が同じ機能に取り組む際に重要となる情報も記載する。変更点が複数ある場合は、`-`始まりの箇条書きで列挙してもよい。タイトルだけで変更の内容と理由が分かる場合は、本文を省略してもよい。<!-- EV-013、EV-019 -->
 - 本文は、1行を72文字以内とする。URLなどの途中で改行できないものを除いて、超える前に改行する。<!-- EV-020、EV-021、EV-022、EV-023、EV-024、EV-025 -->
-- 末尾には、`Test:`タグを記載することを推奨する。直前に空白行を入れ、変更をどのように検証したかを、実行したコマンド又は手動で確認した内容で記載する。検証方法が複数ある場合は、タグを複数記載する。<!-- EV-026、EV-027、EV-028 -->
+- 末尾には、変更に関する情報をタグとして記載してもよい。タグは、`<名前>: <値>`の形式で1行に一つずつ記載し、本文との間に空白行を入れる。<!-- EV-026 -->
+- タグのうち、`Test:`タグは、記載することを推奨する。変更をどのように検証したかを、実行したコマンド又は手動で確認した内容で記載する。検証方法が複数ある場合は、`Test:`タグを複数記載する。<!-- EV-027、EV-028 -->
 
 コミットメッセージを英語で記載する場合は、平易な語彙を使用する。<!-- EV-029 -->
 
@@ -71,7 +72,7 @@ docs(readme): update setup instructions
 chore(deps): upgrade dependency version
 ```
 
-本文と`Test:`タグを含むコミットメッセージの例を次に示す。<!-- EV-013、EV-026 -->
+本文と`Test:`タグを含むコミットメッセージの例を次に示す。<!-- EV-013、EV-027 -->
 
 ```
 fix(auth): correct token expiration check
@@ -193,8 +194,8 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-023 | [scripts/checkpatch.pl - Linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/scripts/checkpatch.pl) COMMIT_LOG_LONG_LINE | # Check for line lengths > 75 in commit log, warn once／$line =~ /^\s*(?:Fixes:\|https?:\|$link_tags_search\|$signature_tags)/i \|\|／# A Fixes:, link or signature tag line |
 | EV-024 | [Rules - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/docs/reference/rules.md) body-max-line-length | `body` lines have `value` or less characters, contain a URL, or are a trailer with an email address |
 | EV-025 | [Git - Contributing to a Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) Commit Guidelines | Wrap it to about 72 characters or so. |
-| EV-026 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) TEST_MSG | The Test: stanza is free-form and should describe how you tested your change.／Test: make test-art／Test: manual - took a photo |
-| EV-027 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) 仕様 | ひとつ以上のフッターを、本文の下の 1 行の空行に続けて書くことができる (MAY)。 |
+| EV-026 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) 仕様 | ひとつ以上のフッターを、本文の下の 1 行の空行に続けて書くことができる (MAY)。／それぞれのフッターは、ひとつの単語トークン、それに続く :<space> か <space># によるセパレータ、そして文字列の値から構成されなければならない (MUST) |
+| EV-027 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) TEST_MSG | The Test: stanza is free-form and should describe how you tested your change.／Test: make test-art／Test: manual - took a photo |
 | EV-028 | [Delete SDM and SDC files on a successful dexopt. - platform/art](https://android.googlesource.com/platform/art/+/9126e6fb2137d43bf6363e82b38bbd3edf428f2c) コミットメッセージ | Test: atest ArtServiceTests／Test: atest art_standalone_artd_tests |
 | EV-029 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) Use simpler words and shorter sentences | Use a simple word. |
 | EV-030 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) 概要 | fix: や feat: 以外の 型 も許されています。たとえば @commitlint/config-conventional (これは Angular の規約 が基になっています) は build:, chore:, ci:,docs:, style:, refactor:, perf:, test:, などを推奨しています。 |
