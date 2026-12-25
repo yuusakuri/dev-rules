@@ -18,11 +18,7 @@
 
 注記2 本書に従って技術文書を作成するためのひな形として、[技術文書テンプレート](../../templates/documentation/technical-document.md)がある。
 
-### 1.3 背景
-
-本書は、JIS Z 8301 : 2019 規格票の様式及び作成方法、ISO/IEC Directives, Part 2、ISO 24495-1:2023及び公用文作成の考え方（文化審議会建議）を参考に作成した。
-
-### 1.4 用語及び定義
+### 1.3 用語及び定義
 
 本書で用いる主な用語及び定義は、[表1](#table-1)による。
 
@@ -1204,13 +1200,13 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
 | 1章〜16章 | [JIS Z 8301 : 2019 規格票の様式及び作成方法](https://kikakurui.com/z8/Z8301-2019-01.html) | 規格票の様式及び作成方法を定めた日本産業規格。 |
-| 1章<br>5章 | [ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml) | ISO及びIECの文書の構成及び作成方法を定めた規則。 |
-| 1章<br>2章<br>4章<br>11章<br>12章<br>15章 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) | 読者に伝わる公用文の表記、用語、文体及び構成の考え方を示した文化審議会の建議及びその解説。 |
 | 1章<br>2章<br>4章<br>11章<br>12章<br>15章 | [ISO 24495-1:2023 - Plain language — Part 1: Governing principles and guidelines](https://www.iso.org/standard/78907.html) | プレインランゲージの四つの原則と、原則ごとの指針を定めた国際規格。 |
+| 2章<br>4章<br>11章<br>12章<br>15章 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) | 読者に伝わる公用文の表記、用語、文体及び構成の考え方を示した文化審議会の建議及びその解説。 |
 | 2章<br>12章<br>15章 | [DS-680.2 ウェブコンテンツガイドライン](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/a02f877e/20250930_web_content_guidelines.pdf) | 府省のウェブサイトで用いるプレインランゲージ、インクルーシブランゲージ及びやさしい日本語の指針を含むデジタル庁のガイドライン。 |
 | 2章<br>4章<br>11章<br>12章<br>15章 | [Federal Plain Language Guidelines](https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf) | 米国連邦政府の文書をプレインランゲージで書く方法と、読者による評価の方法を示したガイドライン。 |
 | 2章<br>4章<br>11章 | [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) | 認知障害及び学習障害のある人が利用可能なコンテンツの設計目標と設計パターンを示したW3Cの文書。 |
 | 4章 | [送り仮名の付け方 本文 通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html) | 複合の語の送り仮名の付け方を定めた内閣告示の通則。 |
+| 5章 | [ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml) | ISO及びIECの文書の構成及び作成方法を定めた規則。 |
 | 7章<br>8章<br>10章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述書の内容及び構成を定めた規格。 |
 
 <!--
