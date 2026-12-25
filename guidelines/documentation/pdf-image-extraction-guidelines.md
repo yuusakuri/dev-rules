@@ -4,9 +4,9 @@
 
 ### 1.1 目的
 
-本書の目的は、PDFに含まれる画像を元の品質を保ったままコマンドラインで抽出することである。
+本書は、PDFから抽出する画像の品質の安定化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、PDFに含まれる図を抽出する場合に適用する。
 
@@ -20,8 +20,8 @@ PDFの図には、線及び文字をPDFの描画命令で描いたベクター�
 
 | 図の種類 | 抽出方法 | 抽出結果 |
 | --- | --- | --- |
-| ベクター画像 | 図の範囲をPDFとして切り出し、SVGに変換する（[4.2](#42-ベクター画像の抽出)参照）。 | ベクター形式を保持したSVG。 |
-| ラスター画像 | PDFに埋め込まれた画像のデータを取り出し、透過情報がある場合はアルファチャンネルとして合成する（[4.3](#43-ラスター画像の抽出)参照）。 | PDFに埋め込まれた画素数のままの画像。 |
+| ベクター画像 | 図の範囲をPDFとして切り出し、SVGに変換する（[4.2 ベクター画像の抽出](#42-ベクター画像の抽出)参照）。 | ベクター形式を保持したSVG。 |
+| ラスター画像 | PDFに埋め込まれた画像のデータを取り出し、透過情報がある場合はアルファチャンネルとして合成する（[4.3 ラスター画像の抽出](#43-ラスター画像の抽出)参照）。 | PDFに埋め込まれた画素数のままの画像。 |
 
 ベクター画像は、ベクター形式を保持して抽出する。ラスター画像は、元の解像度を保持する。低解像度の画像を拡大して高精細な図として扱ってはならない。
 
@@ -39,22 +39,22 @@ PDFの図には、線及び文字をPDFの描画命令で描いたベクター�
 
 ## 3 抽出環境
 
-抽出には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。イメージには、PopplerのCLI及びImageMagick 7が含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+抽出には、dev-rulesの[`docker/pdf/Dockerfile`](../../docker/pdf/Dockerfile)で作成するDockerイメージを用いる。イメージには、PopplerのCLI及びImageMagick 7が含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build pdf
 ```
 
-[4章](#4-抽出手順)の各コマンドは、PDFがあるディレクトリで、次の`<command>`に置き換えて実行する。コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
+[4章 抽出手順](#4-抽出手順)の各コマンドは、PDFがあるディレクトリから実行する。次の例は、そのディレクトリに`dev-rules`を配置した場合である。`<command>`には、各手順に示すコマンドと引数を指定する。コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools <command>
+./dev-rules/docker/pdf/run.sh <command>
 ```
 
-例えば、[4.1](#41-図の種類の判別)の一覧表示は次のコマンドになる。
+例えば、[4.1 図の種類の判別](#41-図の種類の判別)の一覧表示は次のコマンドになる。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools pdfimages -list -f <page> -l <page> <input.pdf>
+./dev-rules/docker/pdf/run.sh pdfimages -list -f <page> -l <page> <input.pdf>
 ```
 
 ## 4 抽出手順
@@ -69,7 +69,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools pdfimages
 pdfimages -list -f <page> -l <page> <input.pdf>
 ```
 
-図の位置に、図の大きさの画像が一覧にある場合はラスター画像として[4.3](#43-ラスター画像の抽出)によって抽出する。一覧にない場合はベクター画像として[4.2](#42-ベクター画像の抽出)によって抽出する。一覧の`type`が`smask`の行は、直前の`image`の行の画像の透過情報であり、図の本体ではない。
+図の位置に、図の大きさの画像が一覧にある場合はラスター画像として[4.3 ラスター画像の抽出](#43-ラスター画像の抽出)によって抽出する。一覧にない場合はベクター画像として[4.2 ベクター画像の抽出](#42-ベクター画像の抽出)によって抽出する。一覧の`type`が`smask`の行は、直前の`image`の行の画像の透過情報であり、図の本体ではない。
 
 ### 4.2 ベクター画像の抽出
 
@@ -132,9 +132,9 @@ SVGでは、文字は字形の輪郭を表すパスとして出力される。�
 pdfimages -all -f <page> -l <page> <input.pdf> <prefix>
 ```
 
-`-all` を指定すると、JPEGで埋め込まれた画像はJPEGのまま、その他の多くの画像はPNGとして、再圧縮せずに出力される。出力されるファイルの名前は、`<prefix>-000.jpg` のように、`<prefix>` に画像の番号を付けたものになる。4.1の一覧の`num`の列が、画像の番号に対応する。
+`-all` を指定すると、JPEGで埋め込まれた画像はJPEGのまま、その他の多くの画像はPNGとして、再圧縮せずに出力される。出力されるファイルの名前は、`<prefix>-000.jpg` のように、`<prefix>` に画像の番号を付けたものになる。[4.1 図の種類の判別](#41-図の種類の判別)の一覧の`num`の列が、画像の番号に対応する。
 
-透過情報（4.1の一覧の`smask`の行）は、本体とは別のグレースケールの画像として出力される。本体の画像の透過する部分の色は定まっておらず、黒になる場合が多い。透過情報がある画像を本体だけで用いると、背景が黒くなり、黒い文字及び線が見えなくなる。透過情報がある画像は、4.3.2によって合成する。
+透過情報（[4.1 図の種類の判別](#41-図の種類の判別)の一覧の`smask`の行）は、本体とは別のグレースケールの画像として出力される。本体の画像の透過する部分の色は定まっておらず、黒になる場合が多い。透過情報がある画像を本体だけで用いると、背景が黒くなり、黒い文字及び線が見えなくなる。透過情報がある画像は、[4.3.2 透過情報の合成](#432-透過情報の合成)によって合成する。
 
 抽出した画像の画素数を変えず、非可逆圧縮の形式に変換しない。
 
@@ -166,7 +166,7 @@ magick <mask.png> -resize '<width>x<height>!' <mask-resized.png>
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 2章 | [Poppler](https://poppler.freedesktop.org/) | PDFを描画するライブラリー及びCLIを提供するPopplerの公式サイト。 |
+| 2章 | [Poppler](https://poppler.freedesktop.org/) | PDFを描画するライブラリ及びCLIを提供するPopplerの公式サイト。 |
 | 4章 | [pdftocairo(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdftocairo.1.en.html) | ページの範囲を切り出してPDF、SVG及びPNGに変換するコマンドの説明。ベクター出力での範囲の単位及び配置を説明する。 |
 | 4章 | [pdfimages(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdfimages.1.en.html) | PDFに埋め込まれた画像を一覧表示及び抽出するコマンドの説明。 |
 | 4章 | [pdftotext(1) — poppler-utils — Debian trixie — Debian Manpages](https://manpages.debian.org/trixie/poppler-utils/pdftotext.1.en.html) | ページ内の語の座標を出力するコマンドの説明。 |

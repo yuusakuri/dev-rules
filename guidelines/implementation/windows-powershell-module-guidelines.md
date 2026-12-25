@@ -4,9 +4,9 @@
 
 ### 1.1 目的
 
-本書の目的は、Windows PowerShellモジュールの実装及び検証の手順を統一し、品質を安定させることである。
+本書は、Windows PowerShellモジュールの開発における作業効率の向上及び品質の安定化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、Windows PowerShell 5.1向けモジュールの実装について規定する。本書は、[ソフトウェア設計ガイドライン](../software/software-design-guidelines.md)と[リポジトリガイドライン](../development/repository-guidelines.md)を前提とする。
 
@@ -137,9 +137,9 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 
 | パス | 用途 |
 | --- | --- |
-| `tests/unit/` | Unit Test。 |
-| `tests/integration/` | OS や外部コンポーネントとの Integration Test。 |
-| `tests/contract/` | ビルド済みマニフェストと公開関数の Help の Contract Test。 |
+| `tests/unit/` | ユニットテスト。 |
+| `tests/integration/` | OS や外部コンポーネントとの統合テスト。 |
+| `tests/tidy/` | ビルド済みマニフェスト、公開関数の Help 及び配布モジュールの構成を検査する tidy。 |
 | `tests/<ModuleName>.<Purpose>/` | Pesterテストから読み込むテスト専用C#プロジェクト。Pesterの `Mock` やPowerShellコードだけでは適切に表現できないテスト用実装がある場合だけ配置する。 |
 
 ### 3.4 開発と検証の設定
@@ -469,7 +469,7 @@ if ($PSBoundParameters.ContainsKey('Limit')) {
 
 追加した同名関数は通常のコマンド解決で隠す。元のCmdletを実行できるモジュール修飾名をHelpに記載する。
 
-Contract Testでは追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
+統合テストでは、追加した同名関数が優先されること、元のCmdletがモジュール修飾名で呼び出せること、元のCmdletとパラメーター名が一致することを確認する。
 
 ### 8.12 スクリプトブロック
 
@@ -808,7 +808,7 @@ if ($LASTEXITCODE -ne 0) {
 
 出力を捕捉する場合は、`RedirectStandardOutput` と `RedirectStandardError` をそれぞれ指定し、実行結果では両者を区別する。リダイレクトしない場合、出力はコンソールへ表示される。
 
-標準出力と標準エラーの両方をリダイレクトして同期的に順番に読み取ると、子プロセスが一方のストリームのバッファを満たして待機し、デッドロックする。少なくとも一方のストリームを非同期で読み取り、読み取りを開始してから `WaitForExit()` を呼び出す。
+標準出力と標準エラーの両方をリダイレクトして同期的に順番に読み取ると、子プロセスが一方のストリームのバッファーを満たして待機し、デッドロックする。少なくとも一方のストリームを非同期で読み取り、読み取りを開始してから `WaitForExit()` を呼び出す。
 
 ```powershell
 $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
@@ -938,7 +938,7 @@ if (-not [MyModule.NativeMethods]::CloseHandle($Handle)) {
 
 ハンドルとアンマネージドメモリは `try/finally` で解放し、秘密値を含むメモリはゼロクリアしてから解放する。PowerShell 側は C#アセンブリが公開する型を呼び出し、メモリ確保、ポインター操作、構造体変換などの低レベル処理は可能な限り C# 側へ閉じ込める。
 
-状態変更関数では `ShouldProcess()` の承認後に Windows API 呼び出しを行う。Unit Test では呼び出し境界を `Mock` し、`-WhatIf` を指定した呼び出しで Windows API が呼び出されていないことを確認する。
+状態変更関数では `ShouldProcess()` の承認後に Windows API 呼び出しを行う。ユニットテストでは呼び出し境界を `Mock` し、`-WhatIf` を指定した呼び出しで Windows API が呼び出されていないことを確認する。
 
 ### 13.8 関数の責務
 
@@ -1301,12 +1301,12 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 <a id="table-33"></a>表33−静的解析
 
-| 目的 | 検査対象 | ツール |
+| 目的 | 対象 | ツール |
 | --- | --- | --- |
-| PowerShellの構文エラーを防ぐ。 | 製品コード、テストコード、設定スクリプト。 | `System.Management.Automation.Language.Parser` の `ParseFile()` 又は `ParseInput()` |
-| 承認済み動詞、エイリアス、危険な構文、未使用要素などを検出する。 | 製品コード、テストコード。 | PSScriptAnalyzerの `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1` |
-| 関数の複雑度とネスト深度を抑える。 | PowerShellの関数。 | PSCodeHealthの `Invoke-PSCodeHealth` と `Test-PSCodeHealthCompliance` |
-| コードの書式を統一する。 | フォーマット対象のPowerShellファイル。 | PSScriptAnalyzerの `Invoke-Formatter` |
+| 構文エラーを含む、コードの実際の又は潜在的な欠陥を検出する。 | 製品コード、テストコード及び設定スクリプト。 | `System.Management.Automation.Language.Parser` の `ParseFile()` 又は `ParseInput()`<!-- EV-001 --> |
+| コードの実際の又は潜在的な欠陥を検出し、コーディング標準への準拠を検証する。 | 製品コード及びテストコードの、承認されていない動詞、エイリアス、危険な構文、未使用要素など。 | PSScriptAnalyzerの `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1`<!-- EV-001、EV-002 --> |
+| 構造的に複雑度が高い部分を検出し、保守性を向上させる。 | PowerShellの関数の複雑度及びネストの深さ。 | PSCodeHealthの `Invoke-PSCodeHealth` と `Test-PSCodeHealthCompliance`<!-- EV-003、EV-004 --> |
+| インデントなどの書式に関するコーディング標準への準拠を検証し、可読性を上げる。 | フォーマット対象のPowerShellファイル。 | PSScriptAnalyzerの `Invoke-Formatter`<!-- EV-002、EV-005 --> |
 
 次の設定例は、PSScriptAnalyzerで検査する重大度と除外ルールを指定する。
 
@@ -1330,9 +1330,9 @@ PowerShellコードの静的解析で使用するツールと検査対象を次�
 
 ### 21.1 テストの要点
 
-テストには Pester を使用する。Unit Test、Integration Test、Contract Test は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
+テストには Pester を使用する。ユニットテスト、統合テスト及び tidy は、ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` をインポートして実施する。
 
-状態変更を行う公開関数では、Unit Test 又は Integration Test の該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
+状態変更を行う公開関数では、ユニットテスト又は統合テストの該当箇所で `-WhatIf` によって状態変更が実行されないことを確認する。
 
 ### 21.2 テスト専用C#プロジェクト
 
@@ -1340,43 +1340,51 @@ PowerShellコマンドの振る舞いを置き換える場合は、Pesterの `Mo
 
 `run.ps1 test <TestType>` は、対象テストが必要とするC#プロジェクトをテスト実行前にビルドする。テストを実行する各PowerShellプロセスが読み込めるターゲットフレームワークを指定し、DLLを `artifacts/bin/<ProjectName>/<TargetFramework>/` から読み込む。
 
-### 21.3 Unit Test
+### 21.3 ユニットテスト
 
-入力、出力、分岐、検証、パラメーターセット、パイプライン、エラー経路、内部ロジックを検証する。外部依存は `Mock` などで分離する。
+入力、出力、分岐、検証、パラメーターセット、パイプライン、エラー経路、内部ロジックを検証する。外部依存のうち、実行が遅い依存先、結果が安定しない依存先、及び構築が難しい依存先は、[テストガイドライン](../software/testing-guidelines.md)の[7.2](../software/testing-guidelines.md#72-実物を優先し代わりはテストの目的で選ぶ)により、`Mock` などで置き換える。
 
-内部関数を検証する場合は、`InModuleScope` などを使用してビルド済みモジュールのスコープ内から検証する。
+内部関数は、[テストガイドライン](../software/testing-guidelines.md)の[6.2](../software/testing-guidelines.md#62-private関数は公開されたapiを通して検証する)により、公開関数を通して検証する。公開関数を通すと準備が過大になる場合に限り、`InModuleScope` などを使用してビルド済みモジュールのスコープ内から内部関数を検証してもよい。
 
-### 21.4 Integration Test
+### 21.4 統合テスト
 
-ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、Integration Test で検証する。
+ファイルシステム、レジストリ、サービス、Windows API、外部実行ファイル、外部モジュールとの連携を検証する。Windows API 呼び出しが実際に成功することは、統合テストで検証する。
 
-### 21.5 Contract Test
+### 21.5 tidy
 
-Contract Test では、ビルド済みマニフェストと公開関数の Help を検証する。
+tidy の役割は、[テストガイドライン](../software/testing-guidelines.md)の[8章 tidy](../software/testing-guidelines.md#8-tidy)による。
 
-Contract Testは、[表34](#table-34)による。
+tidy では、ビルド済みマニフェスト、公開関数の Help 及び配布モジュールの構成を検査する。
 
-<a id="table-34"></a>表34−Contract Test
+tidy は、[表34](#table-34)による。
+
+<a id="table-34"></a>表34−tidy
 
 | 項目 | 検証 |
 | --- | --- |
 | マニフェスト | ビルド済みの `output/<ModuleName>/<ModuleName>.psd1` に対して `Test-ModuleManifest` を実行し、成功することを確認する。 |
 | Help | すべての公開関数に必要な Help が存在する。 |
 
-C#アセンブリを配布するモジュールでは、次もあわせて検証する。
+C#アセンブリを配布するモジュールの tidy は、[表35](#table-35)による。
 
-Contract Testは、[表35](#table-35)による。
-
-<a id="table-35"></a>表35−Contract Test
+<a id="table-35"></a>表35−C#アセンブリを配布するモジュールの tidy
 
 | 項目 | 検証 |
 | --- | --- |
 | DLL配置 | `RequiredAssemblies` が参照するDLLが配布モジュール内に存在する。 |
-| モジュール読込 | ビルド済みマニフェストをインポートできる。 |
-| 型の読込 | モジュールのインポート後に、DLLが公開する代表的な型を解決できる。 |
-| DLLの読込元 | 読み込まれたアセンブリの実体が配布モジュール内のDLLである。 |
+| モジュール読み込み | ビルド済みマニフェストをインポートできる。 |
+| 型の読み込み | モジュールのインポート後に、DLLが公開する代表的な型を解決できる。 |
+| DLLの読み込み元 | 読み込まれたアセンブリの実体が配布モジュール内のDLLである。 |
 | 実行時依存関係 | DLLが必要とする依存アセンブリを解決できる。 |
 | テスト成果物 | テスト専用DLLが配布モジュールへ混入していない。 |
+
+### 21.6 変更ごとのCIから除くテスト
+
+変更ごとのCIで実行するテストの選び方は、[テストガイドライン](../software/testing-guidelines.md)の[9章](../software/testing-guidelines.md#9-テストの実行時間及び実行頻度)による。
+
+外部のネットワーク又はサービスに接続するテスト、実行時間の長いテスト、結果が安定しないテスト、及び管理者権限などの特定の環境を必要とするテストには、Pesterのタグを付ける。`run.ps1 test <TestType>` は、これらのタグを付けたテストを既定ではPesterの `Filter.ExcludeTag` で除外し、タグを指定した場合だけ実行する。
+
+除外したテストは、GitHub Actionsの `schedule` 又は `workflow_dispatch` で実行するワークフロー、リリース前の手順などで実行し、どこからも実行されないテストを残さない。
 
 ## 22 CI
 
@@ -1395,10 +1403,10 @@ CIは、[表36](#table-36)による。
 | `.\run.ps1 format` | `Invoke-Formatter` と `PSScriptFormatterSettings.psd1` を使用してソースを整形する。 |
 | `.\run.ps1 analyze` | `Invoke-ScriptAnalyzer` と `PSScriptAnalyzerSettings.psd1` を使用して静的解析する。 |
 | `.\run.ps1 build` | `src/<ModuleName>/build.psd1` を使用して ModuleBuilder の `Build-Module` を実行し、配布モジュールと実行時C#アセンブリを生成する。 |
-| `.\run.ps1 test unit` | Unit Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test integration` | Integration Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test contract` | Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
-| `.\run.ps1 test all` | Unit Test、Integration Test、Contract Test を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test unit` | ユニットテストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test integration` | 統合テストを実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test tidy` | tidy を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
+| `.\run.ps1 test all` | ユニットテスト、統合テスト及び tidy を実行する。必要な配布成果物とテスト専用C#アセンブリは、テスト実行前に生成する。 |
 | `.\run.ps1 ci` | CI の一連の検証を実行する。 |
 
 `.\run.ps1 ci` では次の順に検証する。
@@ -1412,7 +1420,7 @@ CIは、[表37](#table-37)による。
 | 1 | ソースのファイル構成と、拡張子ごとのエンコーディング、BOM、改行コード、ASCII-only規則を検査する。PowerShellソースに対して、Windows PowerShell 5.1パーサー、フォーマット、静的解析を検査する。 |
 | 2 | `.\run.ps1 build` と同じ処理でモジュールと実行時C#アセンブリを生成する。配布する `.ps1`、`.psm1`、`.psd1`、`.ps1xml` をUTF-8（BOMなし）かつLFへ変換する。 |
 | 3 | 生成物を Windows PowerShell 5.1 のパーサーで検査し、エンコーディング、BOM、改行コード、ASCII-only、マニフェストを検査する。マニフェストが参照するファイルがすべて存在することを確認し、新しい Windows PowerShell 5.1 プロセスで `output/<ModuleName>/<ModuleName>.psd1` をインポートする。 |
-| 4 | 必要なテスト専用C#アセンブリを生成し、`.\run.ps1 test all` と同じテストを実行する。 |
+| 4 | 必要なテスト専用C#アセンブリを生成し、`.\run.ps1 test all` と同じテストを実行する。[21.6](#216-変更ごとのciから除くテスト)で既定の実行から除外したテストは実行しない。 |
 | 5 | `output/<ModuleName>/<ModuleName>.psd1` と `output/<ModuleName>/<ModuleName>.psm1` の存在を確認する。検査対象は実際の配布構成から取得し、`data/`、`formats/`、`types/` の実行時ファイルを含める。 |
 
 ## 23 PowerShell Gallery
@@ -1511,8 +1519,23 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 20章 | [PSCodeHealth](https://pscodehealth.readthedocs.io/en/latest/) | コードの品質指標を計測するモジュールの使用方法を示す。 |
 | 21章 | [Unit Testing within Modules \| Pester](https://pester.dev/docs/usage/modules/) | `InModuleScope` でモジュール内部の関数を検証する方法を示す。 |
 | 21章 | [Mocking with Pester \| Pester](https://pester.dev/docs/usage/mocking) | `Mock` の使い方を示す。 |
+| 21章 | [Tags \| Pester](https://pester.dev/docs/usage/tags) | タグを使ってテストを実行から除外する方法を示す。 |
 | 21章 | [Best practices for writing unit tests - .NET \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices) | Unit Test の設計で推奨される事項を示す。 |
 | 21章 | [Test Double - Martin Fowler](https://martinfowler.com/bliki/TestDouble.html) | Test Double の種類を説明する。 |
 | 22章 | [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) | ワークフローファイルへ記述できる要素を定義する。 |
 | 2章 | [Install a package manager for PowerShell - PowerShell \| Microsoft Learn](https://learn.microsoft.com/powershell/gallery/powershellget/update-powershell-51) | Windows PowerShell 5.1 へ PSResourceGet を導入する手順を示す。 |
 | 2章<br>23章 | [Microsoft.PowerShell.PSResourceGet Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x) | モジュールを管理するコマンドを示す。 |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2 | 静的解析の目的は、コードやシステムアーキテクチャの実際の、または潜在的な欠陥を検出することと、それらの保守性を向上させることである。 |
+| EV-002 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.3 | 静的解析は、コーディング標準やガイドラインへの準拠を検証するために使用する。非準拠のコードが特定された場合、保守性を向上するためにコードを更新することができる。これらの標準やガイドラインは、命名規則、コメント、インデント、モジュール化など、必要なコーディングや設計のプラクティスを記述している。 |
+| EV-003 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.3 | コードやアーキテクチャの中で、構造的に複雑度が高い部分をハイライトする。 |
+| EV-004 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 3.2.1 | Thomas McCabe の理論[McCabe76]では，システムが複雑になればなるほど，保守が困難になり，欠陥が多く含まれるようになる。 |
+| EV-005 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 3.1 | 静的解析は、主にコードの特定の欠陥を検出するために使用するが、保守性やセキュリティを評価するためにも使用する。スペルチェッカーや可読性を上げるツールも、静的解析ツールの一例である。 |
+-->
