@@ -37,7 +37,7 @@ def read_part(docx, name="word/document.xml"):
 
 class SetDocxFontsTest(unittest.TestCase):
     def convert(self, body, font=convert.SANS, extra=None):
-        return convert.set_docx_fonts(make_docx(body, extra), convert.Fonts(font))
+        return convert.set_docx_fonts(make_docx(body, extra), convert.Fonts(font))[0]
 
     def run_fonts(self, docx):
         return [
@@ -121,6 +121,29 @@ class SetDocxFontsTest(unittest.TestCase):
             paragraph("見出し", '<w:outlineLvl w:val="0"/>') + paragraph("本文", '<w:outlineLvl w:val="9"/>'), convert.SERIF
         )
         self.assertEqual(self.run_fonts(docx), [(convert.SANS, convert.SANS), (convert.SERIF, convert.SERIF)])
+
+    def test_replaces_symbols_in_shapes(self):
+        def run(text, font):
+            return f'<a:r><a:rPr><a:latin typeface="{font}"/><a:sym typeface="{font}"/></a:rPr><a:t>{text}</a:t></a:r>'
+
+        shape = f'<a:p xmlns:a="{convert.A[1:-1]}">' + run("\uf0fc", "Wingdings") + run("\uf061", "Webdings") + "</a:p>"
+        part = read_part(self.convert(paragraph("本文"), extra={"word/charts/chart1.xml": shape}), "word/charts/chart1.xml")
+        self.assertEqual("".join(part.itertext()), "✓\uf061")
+        self.assertEqual(
+            [element.get("typeface") for element in part.iter(convert.A + "latin")], ["Noto Sans Symbols2", "Webdings"]
+        )
+
+    def test_updates_only_an_outdated_table_of_contents(self):
+        for dirty, page, updated in (("true", "1", True), ("false", "", True), ("false", "1", False)):
+            field = (
+                f'<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="{dirty}"/>'
+                '<w:instrText> TOC \\o "1-3" </w:instrText><w:fldChar w:fldCharType="separate"/></w:r>'
+                f"<w:r><w:t>章</w:t><w:tab/><w:t>{page}</w:t></w:r></w:p>"
+            )
+            docx, update_toc = convert.set_docx_fonts(make_docx(field), convert.Fonts(convert.SANS))
+            outline = read_part(docx, "word/styles.xml").find(f'.//{W}style[@{W}styleId="1"]/{W}pPr/{W}outlineLvl')
+            self.assertEqual(update_toc, updated)
+            self.assertEqual(outline is not None, updated)
 
     def test_rejects_a_file_without_a_document(self):
         output = io.BytesIO()

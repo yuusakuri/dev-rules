@@ -5,6 +5,7 @@ import argparse
 import copy
 import io
 import itertools
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -161,6 +162,41 @@ def replace_symbols(run, font):
     return runs
 
 
+def needs_toc_update(document):
+    """Whether a table of contents is marked as out of date or lacks page numbers."""
+    for paragraph in document.iter(W + "p"):
+        instructions = [text.text or "" for text in paragraph.iter(W + "instrText")]
+        instructions += [field.get(W + "instr", "") for field in paragraph.iter(W + "fldSimple")]
+        if not any(text.split()[:1] == ["TOC"] for text in instructions):
+            continue
+        if any(field.get(W + "dirty") in ("1", "true", "on") for field in paragraph.iter(W + "fldChar", W + "fldSimple")):
+            return True
+        # The page number of the first entry follows a tab.
+        text = "".join(
+            "\t" if element.tag == W + "tab" else element.text or ""
+            for run in paragraph.iter(W + "r")
+            for element in run.iter(W + "tab", W + "t")
+        )
+        if text.rstrip(" ").endswith("\t"):
+            return True
+    return False
+
+
+def set_outline_levels(styles):
+    """Sets the outline level of the built-in heading styles. LibreOffice needs it to build a table of contents."""
+    for style in styles.iter(W + "style"):
+        name = style.find(W + "name")
+        match = re.fullmatch(r"heading ([1-9])", "" if name is None else name.get(W + "val", "").lower())
+        ppr = style.find(W + "pPr")
+        if match is None or (ppr is not None and ppr.find(W + "outlineLvl") is not None):
+            continue
+        if ppr is None:
+            ppr = etree.Element(W + "pPr")
+            rpr = style.find(W + "rPr")
+            style.append(ppr) if rpr is None else rpr.addprevious(ppr)
+        etree.SubElement(ppr, W + "outlineLvl").set(W + "val", str(int(match[1]) - 1))
+
+
 def set_text_fonts(part, kinds, style_fonts, fonts):
     def style_id(properties, tag):
         style = None if properties is None else properties.find(W + tag)
@@ -216,12 +252,29 @@ def set_numbering_fonts(numbering, fonts):
 
 def set_drawing_fonts(part, fonts):
     """Sets the fonts of theme, chart and shape text."""
+    symbol_fonts = []
+    for run in part.iter(A + "r"):
+        names = [font.get("typeface", "") for tag in ("latin", "sym") for font in run.iterfind(f"{A}rPr/{A}{tag}")]
+        font = next(filter(is_symbol_font, names), None)
+        text = run.find(A + "t")
+        if font is None or text is None:
+            continue
+        converted = symbols.to_unicode(text.text or "", font)
+        elements = [element for tag in ("latin", "ea", "sym") for element in run.iterfind(f"{A}rPr/{A}{tag}")]
+        if converted is not None:
+            text.text = "".join(item[1] for item in converted)
+            font = next((name for name, _ in converted if name), fonts.body[0])
+        # Without a conversion, the symbol font stays so that Gotenberg reports it as missing.
+        symbol_fonts += [(element, font) for element in elements]
     for tag, font in (("latin", fonts.body[0]), ("ea", fonts.body[1])):
         for element in part.iter(A + tag):
             element.set("typeface", font)
+    for element, font in symbol_fonts:
+        element.set("typeface", font)
 
 
 def set_docx_fonts(docx, fonts):
+    """Returns (DOCX with the fonts set, whether its table of contents needs an update)."""
     output = io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(docx)) as source, zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as target:
         parser = etree.XMLParser(resolve_entities=False, no_network=True)
@@ -233,6 +286,9 @@ def set_docx_fonts(docx, fonts):
         if "word/document.xml" not in parts:
             raise ValueError("word/document.xml is missing")
         styles = parts.get("word/styles.xml")
+        update_toc = needs_toc_update(parts["word/document.xml"])
+        if update_toc and styles is not None:
+            set_outline_levels(styles)
         kinds = {} if styles is None else read_style_kinds(styles)
         style_fonts = {} if styles is None else read_style_fonts(styles)
         for name, part in parts.items():
@@ -249,13 +305,13 @@ def set_docx_fonts(docx, fonts):
                 part, xml_declaration=True, encoding="UTF-8", standalone=True
             )
             target.writestr(item, data)
-    return output.getvalue()
+    return output.getvalue(), update_toc
 
 
-def convert(docx):
+def convert(docx, update_toc):
     boundary = uuid.uuid4().hex
-    # updateIndexes would rebuild the table of contents saved by Word, sometimes leaving it empty.
-    fields = {"locale": "ja-JP", "failOnMissingFonts": "true", "updateIndexes": "false"}
+    # A table of contents that Word has updated is kept as it is.
+    fields = {"locale": "ja-JP", "failOnMissingFonts": "true", "updateIndexes": "true" if update_toc else "false"}
     body = b"".join(
         f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
         for name, value in fields.items()
@@ -278,7 +334,7 @@ def main():
     arguments = parser.parse_args()
     fonts = Fonts(SERIF if arguments.body_font == "serif" else SANS)
     try:
-        pdf = convert(set_docx_fonts(sys.stdin.buffer.read(), fonts))
+        pdf = convert(*set_docx_fonts(sys.stdin.buffer.read(), fonts))
     except (ValueError, zipfile.BadZipFile, etree.XMLSyntaxError) as error:
         sys.exit(f"The input is not a valid DOCX file: {error}")
     except urllib.error.HTTPError as error:
