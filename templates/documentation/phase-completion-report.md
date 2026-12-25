@@ -2,7 +2,7 @@
 
 # 工程完了報告書 <プロジェクトの名称> <工程の名称>
 
-<!-- 作成方法：[PMOによるプロジェクト管理ガイドライン](../../guidelines/project-management/pmo-guidelines.md#54-開始基準と終了基準で工程の完了を確認する) -->
+<!-- 作成方法：[PMOによるプロジェクト管理ガイドライン](../../guidelines/project-management/pmo-guidelines.md#56-開始基準と終了基準で工程の完了を確認する) -->
 
 | 項目 | 内容 |
 | --- | --- |
