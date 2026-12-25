@@ -21,6 +21,7 @@
 | 実装 | [通信プロトコル実装ガイドライン](implementation/communication-protocol-guidelines.md) | 新しい通信プロトコルを設計及び検証するためのガイドライン。 | ソフトウェア設計ガイドライン。アプリケーションの一部として実装する場合はアプリケーション設計ガイドライン、該当する実装ガイドラインも読む |
 | 実装 | [Bash実装ガイドライン](implementation/bash-guidelines.md) | Bash 3.2以上で動作するシェルスクリプトと関数ライブラリ実装のガイドライン。 | ソフトウェア設計ガイドライン |
 | AI | [ハーネスエンジニアリングガイドライン](ai/harness-engineering-guidelines.md) | AIエージェントの指示、検査及び実行の制御の仕組みを設計するガイドライン。 | なし |
+| AI | [AIエージェントのDiscord連携ガイドライン](ai/discord-integration-guidelines.md) | AIエージェントをDiscordと連携させ、通知及び対話の中継を行うガイドライン。 | なし |
 | AI | [AIエージェントのSlack連携ガイドライン](ai/slack-integration-guidelines.md) | AIエージェントをSlackと連携させ、通知、依頼及び対話の中継を行うガイドライン。 | なし |
 | UI | [デザインシステムガイドライン](ui/design-system.md) | UIの視覚表現のガイドライン。 | なし |
 | UI | [Web UIガイドライン](ui/web-ui-guidelines.md) | Web UIのデザインガイドライン。 | デザインシステムガイドライン |
