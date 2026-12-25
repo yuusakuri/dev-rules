@@ -18,10 +18,12 @@
 │   ├── implementation/       # 技術固有の実装ガイドライン
 │   ├── ui/                   # UIデザインガイドライン
 │   ├── ai/                   # AIエージェントの運用のガイドライン
+│   ├── project-management/   # プロジェクト管理のガイドライン
 │   └── documentation/        # 文書作成のガイドライン
 ├── templates/
 │   ├── README.md             # テンプレート一覧
-│   └── documentation/        # ドキュメントのテンプレート
+│   ├── documentation/        # ドキュメントのテンプレート
+│   └── agent-harness/        # エージェントハーネスのテンプレート
 ├── tools/                    # 文書と図の変換ツール
 └── docker/                   # 変換ツールを実行するDockerイメージとその検証スクリプト
 ```
@@ -67,6 +69,37 @@ git submodule add https://github.com/yuusakuri/dev-rules.git dev-rules
 ## 開発ガイドライン
 
 実装、設計、レビューの前に `dev-rules/AGENTS.md` を読み、同ファイルが案内する該当ガイドラインに従うこと。
+```
+
+## 図及び文書の変換ツール
+
+DockerとDocker Composeを使う。各用途のイメージは、Gotenbergの公式イメージを使用する`word-to-pdf`を除いてUbuntu 26.04を使用し、用途ごとのディレクトリに`Dockerfile`と実行スクリプトを置く。複数のイメージで同じ層を使う場合、Dockerはその層を1回だけ保存する。MermaidとSVGのイメージは、Ubuntu、Node.js及びブラウザーの層を共有する。
+
+| Composeサービス | 実行スクリプト | 用途 |
+| --- | --- | --- |
+| [`plantuml`](docker/plantuml/README.md) | `docker/plantuml/run.sh` | PlantUMLの構文を検査し、SVGを生成する。 |
+| [`mermaid`](docker/mermaid/README.md) | `docker/mermaid/run.sh` | Mermaidの図をSVG又はPNGに変換する。Markdown内の図の変換にも使う。 |
+| [`pdf`](docker/pdf/README.md) | `docker/pdf/run.sh` | PDFから図を抽出する。PopplerとImageMagickのコマンドを実行する。 |
+| [`svg`](docker/svg/README.md) | `docker/svg/run.sh` | SVGをPNGに変換する。 |
+| [`markdown-to-docx`](docker/markdown-to-docx/README.md) | `docker/markdown-to-docx/run.sh` | Markdownを編集可能なDOCXに変換する。 |
+| [`word-to-pdf`](docker/word-to-pdf/README.md) | `docker/word-to-pdf/run.sh` | WordのDOCXをPDFに変換する。起動済みのコンテナーで実行する。 |
+
+長時間かかるコマンドの完了は、[`wait-cli`](tools/wait-cli/README.md)で待つ。プロセス名の検索ではなく、CLIが起動したコマンドの終了を直接待つため、待機処理自身を誤って検出しない。
+
+```shell
+python3 tools/wait-cli/wait.py --timeout 900 -- docker/test.sh
+```
+
+dev-rulesのルートで、必要なサービスを指定してイメージを作成する。例えば、SVGをPNGに変換する場合は、次のコマンドを実行する。
+
+```shell
+docker compose -f docker/compose.yaml build svg
+```
+
+入力ファイルがあるディレクトリに移動し、対応するスクリプトを実行する。スクリプトは、実行したディレクトリを読み書きできる状態でコンテナーの`/data`に割り当て、処理が終わるとコンテナーを削除する。`word-to-pdf`だけは、ディレクトリを割り当てず、起動済みのコンテナーを繰り返し使用する。次の例は、入力ファイルがあるディレクトリの直下に`dev-rules`を配置した場合である。
+
+```shell
+./dev-rules/docker/svg/run.sh --input-file diagram.svg --output-file diagram.png
 ```
 
 ## テンプレートの利用

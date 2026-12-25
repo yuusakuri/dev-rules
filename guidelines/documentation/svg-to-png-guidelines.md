@@ -4,9 +4,9 @@
 
 ### 1.1 目的
 
-本書の目的は、SVGをPNGに変換することである。
+本書は、SVGから変換するPNGの品質の安定化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、SVGをPNGに変換する場合に適用する。
 
@@ -26,25 +26,25 @@
 
 SVGをPNGに変換する際は、文字の欠落やレイアウト崩れを防ぐため、Chromiumブラウザベースのツールで描画する。resvgやlibrsvgなどの描画エンジンは、空白が消えたり指定フォントが反映されず文字が枠からはみ出すおそれがあるため、使用しない。
 
-文字の縁の着色を防ぐため、サブピクセルレンダリングは使用せず、グレースケールのアンチエイリアスで描画する。これは、Chromiumのスクリーンショット機能を使えば自動で適用される。
+文字の縁の着色を防ぐため、サブピクセルレンダリングは使用せず、グレースケールのアンチエイリアスで描画する。変換ツールは、Chromiumの`--disable-lcd-text`を指定して文字の描画に適用する。
 
 ## 3 変換環境
 
-変換には、dev-rulesの[`docker/Dockerfile`](../../docker/Dockerfile)で作成するDockerイメージを用いる。イメージには、Chromium及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
+変換には、dev-rulesの[`docker/svg/Dockerfile`](../../docker/svg/Dockerfile)で作成するDockerイメージを用いる。イメージには、Chrome for Testing及び日本語フォントが含まれる。dev-rulesのルートで次のコマンドを実行し、イメージを作成する。
 
 ```shell
-docker build -t dev-rules-tools -f docker/Dockerfile .
+docker compose -f docker/compose.yaml build svg
 ```
 
 ## 4 変換手順
 
-SVGからPNGへの変換には、イメージに含まれる`svg-to-png`を使用する。変換するSVGがあるディレクトリで次のコマンドを実行する。
+SVGからPNGへの変換には、イメージに含まれる`svg-to-png`を使用する。変換するSVGがあるディレクトリに`dev-rules`を配置した場合は、同じディレクトリで次のコマンドを実行する。
 
 ```shell
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-png --input-file "<input.svg>" --output-file "<output.png>"
+./dev-rules/docker/svg/run.sh --input-file "<input.svg>" --output-file "<output.png>"
 ```
 
-コンテナは、現在のディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`svg-to-png`のパラメーターを[表1](#table-1)に示す。
+コンテナーは、実行したディレクトリを`/data`として読み書きする。ファイルは、現在のディレクトリからの相対パスで指定する。`svg-to-png`のパラメーターを[表1](#table-1)に示す。
 
 <a id="table-1"></a>表1−変換コマンドのパラメーター
 
@@ -76,4 +76,4 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" dev-rules-tools svg-to-pn
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 4章 | [Puppeteer](https://pptr.dev/) | 変換ツールがChromiumの操作に用いるライブラリーを説明する文書。 |
+| 4章 | [Puppeteer](https://pptr.dev/) | 変換ツールがChromiumの操作に用いるライブラリを説明する文書。 |
