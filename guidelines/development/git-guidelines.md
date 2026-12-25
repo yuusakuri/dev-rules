@@ -28,11 +28,11 @@
 変更は、次の手順で`main`へ反映する。<!-- EV-001 -->
 
 1. 最新の適切なベースブランチから、作業ブランチを作成する。ブランチの名前は、[2.3 ブランチ名](#23-ブランチ名)による。<!-- EV-004、EV-005 -->
-2. 作業ブランチで変更をコミットする。メッセージの書き方は、[2.4 コミットメッセージ](#24-コミットメッセージ)による。<!-- EV-006 -->
+2. 作業ブランチで変更をコミットする。メッセージの書き方は、[2.4 コミットメッセージ](#24-コミットメッセージ)、コミットの分け方は、[2.5 コミットの整理](#25-コミットの整理)による。<!-- EV-006 -->
 3. 作業ブランチをリモートリポジトリへプッシュする。<!-- EV-006 -->
-4. PRを作成し、レビューを依頼する。<!-- EV-007 -->
-5. レビューで変更を求められた場合は、作業ブランチへ変更を追加する。追加の方法は、[2.5 コミットのamend](#25-コミットのamend)及び[2.6 PRの修正](#26-prの修正)による。<!-- EV-008 -->
-6. [2.7 マージの条件](#27-マージの条件)を満たしたPRを、マージする。<!-- EV-001 -->
+4. PRを作成し、レビューを依頼する。タイトルと説明の書き方は、[2.6 PRのタイトルと説明](#26-prのタイトルと説明)による。<!-- EV-007 -->
+5. レビューで変更を求められた場合は、作業ブランチへ変更を追加する。追加の方法は、[2.5 コミットの整理](#25-コミットの整理)及び[2.7 PRの修正](#27-prの修正)による。<!-- EV-008 -->
+6. [2.8 マージの条件](#28-マージの条件)を満たしたPRを、マージする。<!-- EV-001 -->
 
 ### 2.3 ブランチ名
 
@@ -88,50 +88,89 @@ Test: pnpm test auth
 Test: manual - confirmed that an expired token returns 401
 ```
 
-### 2.5 コミットのamend
+### 2.5 コミットの整理
 
-マージ前の作業ブランチへ変更を追加するときは、既存のコミットを修正（amend）するか、新規コミットを作成するかを、変更の内容によって決める。<!-- EV-035、EV-036 -->
+作業ブランチのコミットは、PRを作成する前に、レビュー担当者と将来の開発者が変更を一つずつ理解できるように整理する。<!-- EV-035、EV-036 -->
 
-既存のコミットのタイトルで説明できる変更は、そのコミットへamendする。既存のコミットと関係のない変更は、新規コミットとして作成する。<!-- EV-035、EV-036、EV-037 -->
+- 一つのコミットには、一つの論理的な変更だけを含める。例えば、不具合修正と性能改善は、別のコミットに分ける。<!-- EV-035、EV-037 -->
+- どのコミットの時点でも、ビルドが成功し、ソフトウェアが正しく動作するようにする。`git bisect`を使用して、不具合の原因となったコミットを探せるようにするためである。<!-- EV-038 -->
+- 誤字の修正など、作業の途中で行った修正は、独立したコミットとして残さず、修正の対象となるコミットにまとめる。<!-- EV-036、EV-039 -->
 
-### 2.6 PRの修正
+PRの作成後に変更を追加する場合も、既存のコミットのタイトルで説明できる変更は、そのコミットを修正（amend）して含める。既存のコミットと関係のない変更は、新規コミットとして作成する。<!-- EV-037、EV-039、EV-040 -->
 
-レビューの指摘などに応じて既存のPRを修正する場合は、明確な指示がある場合を除き、新たなPRを作成してはならない。同じ作業ブランチへ変更を追加し、既存のPRを更新する。<!-- EV-008、EV-038 -->
+### 2.6 PRのタイトルと説明
 
-変更を追加したときは、PRのタイトルと説明も、変更後の内容に合わせて書き直す。<!-- EV-039 -->
+PRのタイトルと説明は、レビュー担当者に変更の全体を示すために記載する。<!-- EV-041、EV-042 -->
 
-### 2.7 マージの条件
+タイトルは、[2.4 コミットメッセージ](#24-コミットメッセージ)の1行目と同じ形式で記載し、ほかの情報を読まなくても変更の範囲が分かるようにする。PRに含まれるコミットが一つの場合は、そのコミットのタイトルを使用する。<!-- EV-043、EV-044 -->
 
-PRは、次の条件をすべて満たしてからマージする。<!-- EV-003、EV-040 -->
+説明には、少なくとも次の事項を記載する。<!-- EV-031、EV-041、EV-045、EV-046 -->
 
-- フォーマットチェック及び全テストを通過している。<!-- EV-040、EV-041 -->
-- 静的解析（lint）で、エラー及び警告が検出されていない。<!-- EV-041、EV-042 -->
-- 依存関係の脆弱性スキャンが完了し、CVSS基本値が4.0以上（Medium以上）の脆弱性が検出されていない。<!-- EV-043、EV-044、EV-045 -->
-- 最低1名のレビュー承認を得ている。ただし、利用者が対象PRのマージを明示的に指示した場合は、レビュー承認なしでマージしてよい。<!-- EV-046、EV-047 -->
+- 変更によって解決する問題<!-- EV-045 -->
+- 問題の解決方法。何をどのように変更したかを、技術的な内容を含めて記載する。<!-- EV-046 -->
+- 検証の方法と結果。実行したコマンド又は手動で確認した内容を記載する。<!-- EV-031 -->
 
-### 2.8 マージ方式
+解決する問題と解決方法は、PRの説明だけでなく、各コミットのメッセージにも記載する。PRの説明は、コミットの履歴に残らないからである。<!-- EV-041 -->
 
-PRのマージには、コミットの履歴の残し方が異なる複数の方式がある。PRの内容に応じて、[表1](#table-1)から方式を選択する。<!-- EV-048 -->
+[表1](#table-1)の場合に該当するときは、対応する事項も記載する。<!-- EV-045、EV-047 -->
 
-<a id="table-1"></a>表1−マージ方式
+<a id="table-1"></a>表1−該当する場合に説明へ記載する事項
 
-| マージ方式 | 選択する場合 |
+| 場合 | 記載する事項 |
 | --- | --- |
-| Merge commit | 完全な履歴を残す場合、又は個々のコミットが単独で意味を持つ場合<!-- EV-049 --> |
-| Squash and merge | PRが一つの論理的な変更を表す場合。特に、細かい修正コミットが多い場合<!-- EV-050 --> |
-| Rebase and merge | 線形な履歴を保つ必要があり、コミットが既に整理されている場合<!-- EV-051 --> |
+| 関連するIssueがある | Issueへのリンク。マージによって完了するIssueは、`Closes #10`のように、Issueを閉じるキーワードを付ける。<!-- EV-048、EV-049 --> |
+| 関連する議論、設計資料などがある | 議論などへのリンクと、その要点<!-- EV-050 --> |
+| 不具合を修正した | 不具合の症状、発生する条件及び関連するログ。原因となったコミットが分かる場合は、そのIDとタイトルも記載する。<!-- EV-051、EV-052 --> |
+| ソフトウェアの利用者に影響がある | 影響の内容と、利用者に必要な対応<!-- EV-047、EV-053 --> |
+| ほかの開発者が使用する内部APIを変更した | APIの変更点と、ほかの開発者に必要な対応<!-- EV-054 --> |
+| 性能を改善した | 改善を示す測定結果と、改善によって生じる不利益<!-- EV-055 --> |
+| ほかのPRに依存する | 依存するPRへのリンク<!-- EV-056 --> |
+| 後続の変更の準備である | 後続の変更の内容<!-- EV-057 --> |
+| 複数の方法を検討した | 検討したほかの方法と、採用しなかった理由<!-- EV-058 --> |
+| テストを追加していない | テストを追加しない理由<!-- EV-059 --> |
+| 画面を変更した | 変更前後の画像<!-- EV-060 --> |
+| データの移行などの作業が必要である | 作業の手順、所要時間及び停止時間の見込み、並びに元に戻す方法<!-- EV-061、EV-062 --> |
+| 課題又は制約が残る | 残っている課題又は制約<!-- EV-063 --> |
+| 特に確認してほしい箇所がある | 該当する箇所と、確認してほしい内容<!-- EV-042 --> |
 
-### 2.9 Issueの本文とコメント
+### 2.7 PRの修正
 
-Issueでは、最新の状況を本文に、経緯や検証結果をコメントに記載する。<!-- EV-052、EV-053 -->
+レビューの指摘などに応じて既存のPRを修正する場合は、明確な指示がある場合を除き、新たなPRを作成してはならない。同じ作業ブランチへ変更を追加し、既存のPRを更新する。<!-- EV-008、EV-064 -->
 
-本文は、状況が変わったときに直接編集する。過去の経緯を整理し、本文だけで最新の状況を体系的に把握できる状態を保つ。<!-- EV-052 -->
+変更を追加したときは、PRのタイトルと説明も、変更後の内容に合わせて書き直す。<!-- EV-065 -->
 
-コメントは、検証観点などの話題ごとに分けて記載する。追記や更新が必要な場合は、可能な限り同じ観点について最初に投稿したコメントを編集し、新しいコメントを増やさない。<!-- EV-053、EV-054 -->
+レビューの指摘によって変更した内容は、レビュー担当者が確認できるように、PRのコメントに記載する。コミットメッセージには記載しない。<!-- EV-066 -->
 
-### 2.10 公開リポジトリに記載する情報
+### 2.8 マージの条件
 
-公開リポジトリの内容は、インターネット上の誰でも閲覧できる。そのため、コード、文書、コミット、Issue、PR及びコメントには、個人情報、ユーザー情報、組織の情報又は機密情報を記載しない。事例や検証結果を示す場合は、該当する情報をマスクするなどしてから記載する。<!-- EV-055、EV-056、EV-057、EV-058 -->
+PRは、次の条件をすべて満たしてからマージする。<!-- EV-003、EV-067 -->
+
+- フォーマットチェック及び全テストを通過している。<!-- EV-067、EV-068 -->
+- 静的解析（lint）で、エラー及び警告が検出されていない。<!-- EV-068、EV-069 -->
+- 依存関係の脆弱性スキャンが完了し、CVSS基本値が4.0以上（Medium以上）の脆弱性が検出されていない。<!-- EV-070、EV-071、EV-072 -->
+- 最低1名のレビュー承認を得ている。ただし、利用者が対象PRのマージを明示的に指示した場合は、レビュー承認なしでマージしてよい。<!-- EV-073、EV-074 -->
+
+### 2.9 マージ方式
+
+PRは、Merge commitでマージする。[2.5 コミットの整理](#25-コミットの整理)に従って整理したコミットを、そのまま`main`の履歴に残すためである。<!-- EV-075、EV-076、EV-077 -->
+
+マージコミットのメッセージには、取り込む変更の概要を記載する。<!-- EV-078 -->
+
+PR全体が一つの論理的な変更であり、細かい修正コミットを整理できない場合は、Squash and mergeを使用してもよい。この場合は、GitHubが自動で入力したコミットメッセージを、[2.4 コミットメッセージ](#24-コミットメッセージ)の形式に書き直す。<!-- EV-079、EV-080、EV-081、EV-082、EV-083 -->
+
+マージコミットを作らないためのRebase and mergeは、使用しない。<!-- EV-084 -->
+
+### 2.10 Issueの本文とコメント
+
+Issueでは、最新の状況を本文に、経緯や検証結果をコメントに記載する。<!-- EV-085、EV-086 -->
+
+本文は、状況が変わったときに直接編集する。過去の経緯を整理し、本文だけで最新の状況を体系的に把握できる状態を保つ。<!-- EV-085 -->
+
+コメントは、検証観点などの話題ごとに分けて記載する。追記や更新が必要な場合は、可能な限り同じ観点について最初に投稿したコメントを編集し、新しいコメントを増やさない。<!-- EV-086、EV-087 -->
+
+### 2.11 公開リポジトリに記載する情報
+
+公開リポジトリの内容は、インターネット上の誰でも閲覧できる。そのため、コード、文書、コミット、Issue、PR及びコメントには、個人情報、ユーザー情報、組織の情報又は機密情報を記載しない。事例や検証結果を示す場合は、該当する情報をマスクするなどしてから記載する。<!-- EV-088、EV-089、EV-090、EV-091 -->
 
 ## 参考文献
 
@@ -155,6 +194,18 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | コミットのamendの方法と用途を示す。 |
 | 2章 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) | 平易な英語の書き方を示す。 |
 | 2章 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | 変更の説明の書き方と、提出前の見直しを示す。 |
+| 2章 | [自分の変更を他のユーザーが確認できるようにする - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes) | レビューを受けるPRの説明の書き方を示す。 |
+| 2章 | [プルリクエストを課題にリンクする - GitHubドキュメント](https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) | PRとIssueを関連付けるキーワードを示す。 |
+| 2章 | [Contributing To Vite - vitejs/vite](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) | スカッシュマージの際に、コミットメッセージを規約に合わせて編集することを示す。 |
+| 2章 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) | Linuxカーネルのパッチの分け方と、説明に記載する事項を示す。 |
+| 2章 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) | Linuxカーネルのパッチの分け方と、説明の書き方を示す。 |
+| 2章 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) | Linuxカーネルにおけるマージの規則を示す。 |
+| 2章 | [Basic Gerrit Walkthrough — For GitHub Users](https://gerrit-review.googlesource.com/Documentation/intro-gerrit-walkthrough-github.html) | AOSPがコードの審査に使用するGerritについて、GitHubとの違いを示す。 |
+| 2章 | [Merge commit - platform/frameworks/base](https://android.googlesource.com/platform/frameworks/base/+/1cdfff555f4a21f71ccc978290e2e212e2f8b168) | AOSPの変更を`main`へ取り込んだマージコミットの例。 |
+| 2章 | [PULL_REQUEST_TEMPLATE - apache/spark](https://github.com/apache/spark/blob/master/.github/PULL_REQUEST_TEMPLATE) | Apache SparkのPRのテンプレート。参考情報、再現手順、テストを追加しない理由などの記載を求める。 |
+| 2章 | [PULL_REQUEST_TEMPLATE.md - apache/superset](https://github.com/apache/superset/blob/master/.github/PULL_REQUEST_TEMPLATE.md) | Apache SupersetのPRのテンプレート。データベースの移行に関する記載を求める。 |
+| 2章 | [PULL_REQUEST_TEMPLATE.md - hashicorp/terraform-provider-aws](https://github.com/hashicorp/terraform-provider-aws/blob/main/.github/PULL_REQUEST_TEMPLATE.md) | Terraform AWS ProviderのPRのテンプレート。変更を元に戻す計画の記載を求める。 |
+| 2章 | [Default.md - gitlab-org/gitlab](https://gitlab.com/gitlab-org/gitlab/-/blob/master/.gitlab/merge_request_templates/Default.md) | GitLabのマージリクエストのテンプレート。変更の内容と理由、及び画面の変更前後の画像の記載を求める。 |
 | 2章 | [Git - pretty-formats Documentation](https://git-scm.com/docs/pretty-formats) | Gitがコミットメッセージを表示する形式と、折り返しの指定方法を示す。 |
 | 2章 | [utf8.c - Git](https://github.com/git/git/blob/master/utf8.c) | Gitがコミットメッセージなどを折り返す位置を決める処理。 |
 | 2章 | [UAX #14: Unicode Line Breaking Algorithm](https://www.unicode.org/reports/tr14/) | 日本語などの文字ごとに、改行できる位置を定義する。 |
@@ -162,6 +213,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [max-line-length.ts - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/%40commitlint/ensure/src/max-line-length.ts) | commitlintが、URLを含む行を1行の文字数の制限から除く処理。 |
 | 2章 | [Rules - commitlint](https://github.com/conventional-changelog/commitlint/blob/master/docs/reference/rules.md) | Conventional Commitsに従うコミットメッセージの検査ツールの規則。本文の1行の文字数の制限から除く行を示す。 |
 | 2章 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) | プルリクエストのマージ方法の違いを示す。 |
+| 2章 | [プルリクエストにコミットの圧縮を設定する - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests) | スカッシュマージのコミットメッセージに、既定で使用される内容を示す。 |
 | 2章 | [リポジトリについて - GitHubドキュメント](https://docs.github.com/ja/repositories/creating-and-managing-repositories/about-repositories) | 公開リポジトリを閲覧できる利用者の範囲を示す。 |
 | 2章 | [Starting an Open Source Project - Open Source Guides](https://opensource.guide/starting-a-project/) | リポジトリを公開する前に確認する項目を示す。 |
 | 2章 | [bug_report.md - cli/cli](https://github.com/cli/cli/blob/trunk/.github/ISSUE_TEMPLATE/bug_report.md) | GitHub CLIの不具合報告のテンプレート。記録の掲載方法を示す。 |
@@ -209,28 +261,61 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-032 | [Delete SDM and SDC files on a successful dexopt. - platform/art](https://android.googlesource.com/platform/art/+/9126e6fb2137d43bf6363e82b38bbd3edf428f2c) コミットメッセージ | Test: atest ArtServiceTests／Test: atest art_standalone_artd_tests |
 | EV-033 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) Use simpler words and shorter sentences | Use a simple word. |
 | EV-034 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) 概要 | fix: や feat: 以外の 型 も許されています。たとえば @commitlint/config-conventional (これは Angular の規約 が基になっています) は build:, chore:, ci:,docs:, style:, refactor:, perf:, test:, などを推奨しています。 |
-| EV-035 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | The obvious value to amending commits is to make minor improvements to your last commit, without cluttering your repository history with commit messages of the form, “Oops, forgot to add a file” or “Darn, fixing a typo in last commit”. |
-| EV-036 | [Git - SubmittingPatches Documentation](https://git-scm.com/docs/SubmittingPatches) Make separate commits for logically separate changes. | Make separate commits for logically separate changes. |
-| EV-037 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) フィードバックを解決し、上書きする変更をアップロードする | 審査担当者から、アップデートの変更が求められた場合は、Git 内の commit を修正します。／git commit --amend |
-| EV-038 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) フィードバックを解決し、上書きする変更をアップロードする | 修正すると、同じ変更に関する新しいパッチセットが生成されます。 |
-| EV-039 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) Review the description before submitting the CL | CLs can undergo significant change during review. It can be worthwhile to review a CL description before submitting the CL, to ensure that the description still reflects what the CL does. |
-| EV-040 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) マージ前にステータスチェック必須 | 必須ステータスチェックを有効にした後、すべての必須ステータスチェックが合格しない限り、コラボレータは保護されたブランチに変更をマージできません。 |
-| EV-041 | [継続的インテグレーション - GitHubドキュメント](https://docs.github.com/ja/actions/get-started/continuous-integration) | テストには、コードの文法チェッカー (スタイルフォーマットをチェックする)、セキュリティチェック、コードカバレッジ、機能テスト、その他のカスタムチェックを含めることができます。 |
-| EV-042 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | It is recommended to run Clippy on CI with -Dwarnings, so that Clippy lints prevent CI from passing. |
-| EV-043 | [依存関係の確認 - GitHubドキュメント](https://docs.github.com/ja/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review) 依存関係レビュー アクション について | リポジトリの所有者が依存関係レビューのチェックに合格することを要求している場合、チェックが失敗すると pull request のマージがブロックされます。 |
-| EV-044 | [dependency-review-action](https://github.com/actions/dependency-review-action/blob/main/README.md) fail-on-severity | The action will fail on any pull requests that introduce vulnerabilities of the specified severity level or higher.／fail-on-severity: moderate |
-| EV-045 | [Common Vulnerability Scoring System v3.1: Specification Document](https://www.first.org/cvss/v3.1/specification-document) 5. Qualitative Severity Rating Scale | As an example, a CVSS Base Score of 4.0 has an associated severity rating of Medium. |
-| EV-046 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) Branch-Protection | Require at least 1 reviewer for approval before merging |
-| EV-047 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) 上記の設定をバイパスすることを許可しない | 既定では、ブランチ保護ルールの制限は、リポジトリの管理者アクセス許可を持つユーザーまたはリポジトリでの [ブランチ保護をバイパスする] アクセス許可を持つカスタム役割には適用されません。 |
-| EV-048 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) | プル要求は、さまざまな方法でマージできます。 最適な戦略は、チームがリポジトリ履歴を表示する方法と、pull request ブランチから保持する詳細の量によって異なります。 |
-| EV-049 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをマージする | この戦略は、チームの値が完全な履歴である場合、またはプル要求内の個々のコミットが単独で意味を持つ場合に選択します。 |
-| EV-050 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをスカッシュしてマージする | プル要求が 1 つの論理的な変更を表す場合、特にブランチに多数の小さな修正コミットが含まれている場合は、この方法を選択します。 |
-| EV-051 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをリベースしてマージする | チームが線形履歴を必要とし、pull request コミットが既に明確に編成されている場合は、この戦略を選択します。 |
-| EV-052 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Regularly update the issue description with the latest information and its current status, especially when important decisions were made during the discussion. The issue description should be the single source of truth. |
-| EV-053 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Start with a Merge Request | If your comment or answer contains separate topics, write separate comments for each, so others can address topics independently using the Reply to comment button. |
-| EV-054 | [Issues workflow - GitLab Docs](https://docs.gitlab.com/development/contributing/issue_workflow/) Regression issues | the intended workflow is to post one note with a reference to an issue describing the regression, and then to update that note with a reference to the merge request that fixes it as it becomes available. |
-| EV-055 | [リポジトリについて - GitHubドキュメント](https://docs.github.com/ja/repositories/creating-and-managing-repositories/about-repositories) リポジトリの可視性について | パブリック リポジトリには、インターネット上のすべてのユーザーがアクセスできます。 |
-| EV-056 | [Starting an Open Source Project - Open Source Guides](https://opensource.guide/starting-a-project/) Your pre-launch checklist | There are no sensitive materials in the revision history, issues, or pull requests (for example, passwords or other non-public information) |
-| EV-057 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Write issues so that they exclude private information. |
-| EV-058 | [bug_report.md - cli/cli](https://github.com/cli/cli/blob/trunk/.github/ISSUE_TEMPLATE/bug_report.md) Logs | Paste the activity from your command line. Redact if needed. |
+| EV-035 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Separate your changes | Separate each logical change into a separate patch.／if your changes include both bug fixes and performance enhancements for a single driver, separate those changes into two or more patches. |
+| EV-036 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch preparation | The developers are interested in discrete, self-contained changes, not the path you took to get to those changes. |
+| EV-037 | [Git - SubmittingPatches Documentation](https://git-scm.com/docs/SubmittingPatches) Make separate commits for logically separate changes. | Make separate commits for logically separate changes. |
+| EV-038 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Separate your changes | ensure that the kernel builds and runs properly after each patch in the series. Developers using git bisect to track down a problem can end up splitting your patch series at any point |
+| EV-039 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | The obvious value to amending commits is to make minor improvements to your last commit, without cluttering your repository history with commit messages of the form, “Oops, forgot to add a file” or “Darn, fixing a typo in last commit”. |
+| EV-040 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) フィードバックを解決し、上書きする変更をアップロードする | 審査担当者から、アップデートの変更が求められた場合は、Git 内の commit を修正します。／git commit --amend |
+| EV-041 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Sending the patch | If you have a significant series of patches, it is customary to send an introductory description as part zero.／information in the introduction does not make it into the kernel changelogs. So please ensure that the patches, themselves, have complete changelog information. |
+| EV-042 | [自分の変更を他のユーザーが確認できるようにする - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes) コンテキストとガイダンスを提供する | 明確なタイトルと説明は、レビュー担当者が問題、アプローチ、結果を理解するのに役立ちます。 適切なコンテキストでは、多くの場合、変更が必要な理由、変更された内容、レビュー担当者が特別な注意を払う必要がある場所が説明されます。 |
+| EV-043 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch formatting and changelogs | A one-line description of what the patch does. This message should be enough for a reader who sees it with no other context to figure out the scope of the patch |
+| EV-044 | [Basic Gerrit Walkthrough — For GitHub Users](https://gerrit-review.googlesource.com/Documentation/intro-gerrit-walkthrough-github.html) Asking for Code Review | The description of the Gerrit code review that was just created is equal to the commit message of that one commit the change is based on. |
+| EV-045 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | Describe your problem.／there must be an underlying problem that motivated you to do this work. |
+| EV-046 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | Once the problem is established, describe what you are actually doing about it in technical detail. |
+| EV-047 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | Describe user-visible impact. |
+| EV-048 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | In case your patch fixes a bug, use the ‘Closes:’ tag with a URL referencing the report |
+| EV-049 | [プルリクエストを課題にリンクする - GitHubドキュメント](https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) | pull request の説明またはコミットメッセージでサポートされているキーワードを使用して、pull request を issue にリンクできます。／Closes #10 |
+| EV-050 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | If related discussions or any other background information behind the change can be found on the web, add ‘Link:’ tags pointing to it.／summarize the relevant points of the discussion that led to the patch as submitted. |
+| EV-051 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | provoking circumstances, excerpts from dmesg, crash descriptions |
+| EV-052 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch formatting and changelogs | If the patch fixes a bug, cite the commit which introduced the bug if possible (and please provide both the commit ID and the title when citing commits). |
+| EV-053 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) RELNOTE_MISSPELL_MSG | The Relnote: stanza is free-form and should describe what developers need to |
+| EV-054 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch formatting and changelogs | If internal APIs are changed, detail those changes and how other developers should respond. |
+| EV-055 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Describe your changes | Quantify optimizations and trade-offs.／Describe the expected downsides of your optimization so that the reviewer can weigh costs against benefits. |
+| EV-056 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Separate your changes | Simply note “this patch depends on patch X” in your patch description. |
+| EV-057 | [Posting patches - The Linux Kernel documentation](https://docs.kernel.org/process/5.Posting.html) Patch formatting and changelogs | If the change is meant to support other changes coming in later patch, say so. |
+| EV-058 | [Git - SubmittingPatches Documentation](https://git-scm.com/docs/SubmittingPatches) Describe your changes well. | The body should provide a meaningful commit message, which:／alternate solutions considered but discarded, if any. |
+| EV-059 | [PULL_REQUEST_TEMPLATE - apache/spark](https://github.com/apache/spark/blob/master/.github/PULL_REQUEST_TEMPLATE) How was this patch tested? | If tests were not added, please describe why they were not added and/or why it was difficult to add. |
+| EV-060 | [Default.md - gitlab-org/gitlab](https://gitlab.com/gitlab-org/gitlab/-/blob/master/.gitlab/merge_request_templates/Default.md) | ## What does this MR do and why?／Screenshots are required for UI changes, and strongly recommended for all other merge requests. |
+| EV-061 | [PULL_REQUEST_TEMPLATE.md - apache/superset](https://github.com/apache/superset/blob/master/.github/PULL_REQUEST_TEMPLATE.md) | Migration is atomic, supports rollback & is backwards-compatible／Runtime estimates and downtime expectations provided |
+| EV-062 | [PULL_REQUEST_TEMPLATE.md - hashicorp/terraform-provider-aws](https://github.com/hashicorp/terraform-provider-aws/blob/main/.github/PULL_REQUEST_TEMPLATE.md) | ## Rollback Plan |
+| EV-063 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) Body is Informative | If there are any shortcomings to the approach, they should be mentioned. |
+| EV-064 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) フィードバックを解決し、上書きする変更をアップロードする | 修正すると、同じ変更に関する新しいパッチセットが生成されます。 |
+| EV-065 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) Review the description before submitting the CL | CLs can undergo significant change during review. It can be worthwhile to review a CL description before submitting the CL, to ensure that the description still reflects what the CL does. |
+| EV-066 | [Submitting patches - The Linux Kernel documentation](https://docs.kernel.org/process/submitting-patches.html) Commentary | patch changelogs which describe what has changed between the v1 and v2 version of the patch.／The version information is not part of the changelog which gets committed to the git tree. It is additional information for the reviewers. |
+| EV-067 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) マージ前にステータスチェック必須 | 必須ステータスチェックを有効にした後、すべての必須ステータスチェックが合格しない限り、コラボレータは保護されたブランチに変更をマージできません。 |
+| EV-068 | [継続的インテグレーション - GitHubドキュメント](https://docs.github.com/ja/actions/get-started/continuous-integration) | テストには、コードの文法チェッカー (スタイルフォーマットをチェックする)、セキュリティチェック、コードカバレッジ、機能テスト、その他のカスタムチェックを含めることができます。 |
+| EV-069 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | It is recommended to run Clippy on CI with -Dwarnings, so that Clippy lints prevent CI from passing. |
+| EV-070 | [依存関係の確認 - GitHubドキュメント](https://docs.github.com/ja/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review) 依存関係レビュー アクション について | リポジトリの所有者が依存関係レビューのチェックに合格することを要求している場合、チェックが失敗すると pull request のマージがブロックされます。 |
+| EV-071 | [dependency-review-action](https://github.com/actions/dependency-review-action/blob/main/README.md) fail-on-severity | The action will fail on any pull requests that introduce vulnerabilities of the specified severity level or higher.／fail-on-severity: moderate |
+| EV-072 | [Common Vulnerability Scoring System v3.1: Specification Document](https://www.first.org/cvss/v3.1/specification-document) 5. Qualitative Severity Rating Scale | As an example, a CVSS Base Score of 4.0 has an associated severity rating of Medium. |
+| EV-073 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) Branch-Protection | Require at least 1 reviewer for approval before merging |
+| EV-074 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) 上記の設定をバイパスすることを許可しない | 既定では、ブランチ保護ルールの制限は、リポジトリの管理者アクセス許可を持つユーザーまたはリポジトリでの [ブランチ保護をバイパスする] アクセス許可を持つカスタム役割には適用されません。 |
+| EV-075 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) | the kernel community is not scared by seeing merge commits in its development history. |
+| EV-076 | [Merge commit - platform/frameworks/base](https://android.googlesource.com/platform/frameworks/base/+/1cdfff555f4a21f71ccc978290e2e212e2f8b168) | Merge "Remove Redundant Variable for getStatusBarHeightForRotation" into main |
+| EV-077 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをマージする | この戦略は、チームの値が完全な履歴である場合、またはプル要求内の個々のコミットが単独で意味を持つ場合に選択します。 |
+| EV-078 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) Merging from lower-level trees | The changelog for the merge should, for any kind of merge, say why the merge is being done. For a lower-level tree, “why” is usually a summary of the changes that will come with that pull. |
+| EV-079 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをスカッシュしてマージする | プル要求が 1 つの論理的な変更を表す場合、特にブランチに多数の小さな修正コミットが含まれている場合は、この方法を選択します。 |
+| EV-080 | [プルリクエストにコミットの圧縮を設定する - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests) | 既定のメッセージには、pull request に含まれるコミットが 1 つのみの場合はコミットのタイトルとメッセージ、pull request に含まれるコミットが 2 つ以上の場合は pull request のタイトルとコミットの一覧が使われます。 |
+| EV-081 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) squash マージのマージメッセージ | スカッシュしてマージすると、 GitHub は編集できる既定のコミット メッセージを生成します。 |
+| EV-082 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) FAQ | Git で squash ベースのワークフローを使用する場合は、主要メンテナがマージ時にコミットメッセージをクリーンアップすることができる |
+| EV-083 | [Contributing To Vite - vitejs/vite](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) Pull Request Review Workflow | Use 'Squash and Merge'／Edit commit message to follow convention |
+| EV-084 | [Rebasing and merging - The Linux Kernel documentation](https://docs.kernel.org/maintainer/rebasing-and-merging.html) Merging | any rebasing of branches to avoid merges will, most likely, lead to trouble. |
+| EV-085 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Regularly update the issue description with the latest information and its current status, especially when important decisions were made during the discussion. The issue description should be the single source of truth. |
+| EV-086 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Start with a Merge Request | If your comment or answer contains separate topics, write separate comments for each, so others can address topics independently using the Reply to comment button. |
+| EV-087 | [Issues workflow - GitLab Docs](https://docs.gitlab.com/development/contributing/issue_workflow/) Regression issues | the intended workflow is to post one note with a reference to an issue describing the regression, and then to update that note with a reference to the merge request that fixes it as it becomes available. |
+| EV-088 | [リポジトリについて - GitHubドキュメント](https://docs.github.com/ja/repositories/creating-and-managing-repositories/about-repositories) リポジトリの可視性について | パブリック リポジトリには、インターネット上のすべてのユーザーがアクセスできます。 |
+| EV-089 | [Starting an Open Source Project - Open Source Guides](https://opensource.guide/starting-a-project/) Your pre-launch checklist | There are no sensitive materials in the revision history, issues, or pull requests (for example, passwords or other non-public information) |
+| EV-090 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Write issues so that they exclude private information. |
+| EV-091 | [bug_report.md - cli/cli](https://github.com/cli/cli/blob/trunk/.github/ISSUE_TEMPLATE/bug_report.md) Logs | Paste the activity from your command line. Redact if needed. |
 -->
