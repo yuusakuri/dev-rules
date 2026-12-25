@@ -4,7 +4,7 @@
 
 ## テンプレート一覧
 
-| 分類 | テンプレート | 概要 |
+| 区分 | テンプレート | 概要 |
 | --- | --- | --- |
 | 要件定義 | [製品要求仕様書](documentation/product-requirements-document.md) | 利害関係者要求事項を記載するテンプレート。<!-- EV-001 --> |
 | 要件定義 | [システム要求仕様書](documentation/system-requirements-specification.md) | 人的要素を含むシステムの要件を記載するテンプレート。<!-- EV-002、EV-003 --> |
