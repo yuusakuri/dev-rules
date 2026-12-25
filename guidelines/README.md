@@ -10,7 +10,7 @@
 | ソフトウェア設計 | [アプリケーション設計ガイドライン](software/application-design-guidelines.md) | アプリケーション設計のガイドライン。 | ソフトウェア設計ガイドライン |
 | ソフトウェア設計 | [テストガイドライン](software/testing-guidelines.md) | テストの設計方法及びテストを実行する頻度を定めるガイドライン。 | ソフトウェア設計ガイドライン |
 | 開発 | [リポジトリガイドライン](development/repository-guidelines.md) | リポジトリの構成を定めるガイドライン。 | なし |
-| 開発 | [Git規則](development/git-guidelines.md) | Gitを使った開発フローの規則。 | なし |
+| 開発 | [Git規則](development/git-guidelines.md) | Gitを使った開発フローの規則。 | 技術文書作成ガイドライン |
 | 開発 | [バージョニング規則](development/versioning-guidelines.md) | バージョン番号を決める。 | なし |
 | 開発 | [ソフトウェア使用規則](development/software-usage-rules.md) | ソフトウェアの選定基準と、使用を許可、禁止するソフトウェアを定める規則。 | なし |
 | 実装 | [JavaScript実装ガイドライン](implementation/javascript-guidelines.md) | TypeScript及びpnpmを使用するJavaScript実装のガイドライン。 | ソフトウェア設計ガイドライン、アプリケーション設計ガイドライン |
