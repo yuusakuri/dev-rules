@@ -61,7 +61,8 @@ def stop_process(process: subprocess.Popen[bytes], grace_seconds: float) -> None
             process.terminate()
         else:
             os.killpg(process.pid, signal.SIGTERM)
-    except ProcessLookupError:
+    except (ProcessLookupError, PermissionError):
+        # macOS raises PermissionError while the group has only exited processes that are not reaped yet.
         pass
 
     if os.name == "nt":
@@ -79,6 +80,8 @@ def stop_process(process: subprocess.Popen[bytes], grace_seconds: float) -> None
             except ProcessLookupError:
                 process.wait()
                 return
+            except PermissionError:
+                pass
             time.sleep(min(0.05, deadline - time.monotonic()))
 
     try:
@@ -88,6 +91,10 @@ def stop_process(process: subprocess.Popen[bytes], grace_seconds: float) -> None
             os.killpg(process.pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
+    except PermissionError:
+        # The command is still running if it really cannot be signalled, so do not wait forever.
+        process.wait(timeout=grace_seconds)
+        return
     process.wait()
 
 

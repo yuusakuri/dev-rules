@@ -6,7 +6,13 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 compose="$root/docker/compose.yaml"
 # Docker Desktop alternatives such as Colima share only the home directory, so work inside the repository.
 work="$(mktemp -d "$root/.docker-test.XXXXXX")"
-trap '[ -n "${KEEP:-}" ] || rm -rf "$work"' EXIT
+# A separate project keeps the test from stopping a word-to-pdf service that is in use.
+word_to_pdf_project=dev-rules-tools-test
+cleanup() {
+  COMPOSE_PROJECT_NAME=$word_to_pdf_project docker compose -f "$compose" down >/dev/null 2>&1 || true
+  [ -n "${KEEP:-}" ] || rm -rf "$work"
+}
+trap cleanup EXIT
 
 run() {
   local service="$1"
@@ -36,6 +42,8 @@ run_entrypoint markdown-to-docx node --test \
   /opt/dev-rules/tools/markdown-to-docx/convert.test.mjs \
   /opt/dev-rules/tools/markdown-to-docx/reference.test.mjs \
   /opt/dev-rules/tools/markdown-to-docx/compatibility.test.mjs
+docker compose -f "$compose" run --rm --no-deps -T --workdir /opt/dev-rules/tools/word-to-pdf \
+  --env PYTHONDONTWRITEBYTECODE=1 --entrypoint python3 word-to-pdf -m unittest -v test_convert
 
 step "mermaid"
 mkdir -p "$work/docs/diagrams" "$work/docs/images"
@@ -136,5 +144,42 @@ printf '# 注文\n\n![注文の受付](images/order-sequence.svg)\n' > "$work/do
 if run markdown-to-docx --input-file docs/svg.md --output-file docs/svg.docx >/dev/null 2>&1; then
   fail "markdown-to-docx accepted an SVG image"
 fi
+
+step "word-to-pdf"
+if COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/doc.docx >/dev/null 2>&1; then
+  fail "word-to-pdf ran without the service"
+fi
+COMPOSE_PROJECT_NAME=$word_to_pdf_project docker compose -f "$compose" up --detach --wait word-to-pdf >/dev/null
+printf '# 見出し\n\n## 章の題名\n\n本文と`code`\n' > "$work/docs/fonts.md"
+run markdown-to-docx --input-file docs/fonts.md --output-file docs/fonts.docx >/dev/null
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx >/dev/null
+fonts="$(run pdf pdffonts docs/fonts.pdf)"
+grep -q 'NotoSansCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the sans font"
+grep -q 'MonaspaceNeon-Regular' <<<"$fonts" || fail "PDF code is not in the code font"
+run pdf pdftotext -layout docs/fonts.pdf - | grep -Eq '章の題名\.+ *1$' || fail "PDF table of contents lacks page numbers"
+run markdown-to-docx --template word --input-file docs/fonts.md --output-file docs/toc.docx >/dev/null
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/toc.docx >/dev/null
+run pdf pdftotext -layout docs/toc.pdf - | grep -Eq '章の題名\.* *1$' || fail "PDF table of contents of the word template lacks page numbers"
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx --body-font serif >/dev/null
+fonts="$(run pdf pdffonts docs/fonts.pdf)"
+grep -q 'NotoSerifCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the serif font"
+python3 - "$work/docs/symbols.docx" <<'EOF'
+import sys
+import zipfile
+
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+R = "http://schemas.openxmlformats.org"
+with zipfile.ZipFile(sys.argv[1], "w") as docx:
+    docx.writestr("[Content_Types].xml", f'''<Types xmlns="{R}/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>''')
+    docx.writestr("_rels/.rels", f'''<Relationships xmlns="{R}/package/2006/relationships">
+<Relationship Id="r1" Type="{R}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>''')
+    docx.writestr("word/document.xml", f'''<w:document xmlns:w="{W}"><w:body><w:p>
+<w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr><w:t>&#xF0FC;</w:t></w:r>
+<w:r><w:sym w:font="Wingdings" w:char="F0FE"/></w:r></w:p></w:body></w:document>''')
+EOF
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/symbols.docx >/dev/null
+[ "$(run pdf pdftotext docs/symbols.pdf - | tr -d '[:space:]')" = "✓🗹" ] || fail "PDF lost the symbols"
 
 echo "OK"
