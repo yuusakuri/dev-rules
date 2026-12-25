@@ -39,7 +39,24 @@ PR マージ前にフォーマットチェック、静的解析 / lint、全テ�
 
 ### 2.5 コミットメッセージ：Conventional Commits
 
-タイトルは1行50文字以内とし、[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形式に従う。
+コミットメッセージは、次の形式で記載する。
+
+```
+<type>(<scope>): <summary>
+
+<body>
+
+Test: <how the change was tested>
+```
+
+- 1行目には、タイトルとして、変更の概要を50文字以内で記載する。[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形式に従い、概要は命令形で記載して、末尾にピリオドを付けない。
+- 2行目は、空白行にする。
+- 3行目以降には、本文として、変更によって解決する問題と、その解決方法を記載する。前提条件や背景情報など、他の開発者が同じ機能に取り組む際に重要となる情報も記載する。1行は72文字以内とし、URLなどの途中で改行できないものを除いて、超える前に改行する。変更点が複数ある場合は、`-`始まりの箇条書きで列挙してもよい。タイトルだけで変更の内容と理由が分かる場合は、本文を省略してもよい。
+- 末尾には、`Test:`タグを記載することを推奨する。直前に空白行を入れ、変更をどのように検証したかを、実行したコマンド又は手動で確認した内容で記載する。検証方法が複数ある場合は、タグを複数記載する。
+
+英語は平易な語彙で書く。
+
+タイトルの例を次に示す。
 
 ```
 feat(order): add place order use case
@@ -50,7 +67,19 @@ docs(readme): update setup instructions
 chore(deps): upgrade dependency version
 ```
 
-本文を書く場合は、タイトルから1行空けて`-`始まりの箇条書きで変更点の詳細を列挙する。英語は平易な語彙で書く。
+本文と`Test:`タグを含むコミットメッセージの例を次に示す。
+
+```
+fix(auth): correct token expiration check
+
+Expired tokens were accepted for up to nine hours because the check
+compared local time with UTC. Compare both values in UTC.
+
+The token issuer always sends the expiration time in UTC.
+
+Test: pnpm test auth
+Test: manual - confirmed that an expired token returns 401
+```
 
 ### 2.6 PRのタイトルと説明
 
@@ -89,4 +118,7 @@ Issueの最新の状況は、本文を直接編集して管理する。過去の
 | 2章 | [GitHub フロー - GitHubドキュメント](https://docs.github.com/ja/get-started/using-github/github-flow) | ブランチの作成からPRのマージまでの開発の流れを示す。 |
 | 2章 | [Conventional Branch — A Git Branch Naming Convention](https://conventional-branch.github.io/) | ブランチ名の規則を定義する。 |
 | 2章 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) | コミットメッセージの形式を定義する。 |
+| 2章 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) | コミットメッセージの見出し、空白行及び本文の書き方を示す。 |
+| 2章 | [rh/hooks.py - platform/tools/repohooks](https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/rh/hooks.py) | AOSPのコミットメッセージの検査に使用するスクリプト。`Test:`タグの記載内容と例を示す。 |
+| 2章 | [Git - SubmittingPatches Documentation](https://git-scm.com/docs/SubmittingPatches) | Git本体の開発で使用する、コミットメッセージの書き方を示す。 |
 | 2章 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) | プルリクエストのマージ方法の違いを示す。 |
