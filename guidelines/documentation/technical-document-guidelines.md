@@ -14,13 +14,15 @@
 
 ただし、固有の様式又は構成をもつ技術文書及びその部分は、その様式又は構成に従う。この場合、章構成、付番、見出しなどの様式及び構成に関する本書の規定は、適用しない。
 
-注記1 JIS Z 8301 : 2019 規格票の様式及び作成方法、ISO/IEC Directives, Part 2、ISO 24495-1:2023及び公用文作成の考え方（文化審議会建議）を参考に作成した。
+### 1.3 背景
 
-注記2 本書のひな形として、[技術文書テンプレート](../../templates/documentation/technical-document.md)がある。
+本書は、JIS Z 8301 : 2019 規格票の様式及び作成方法、ISO/IEC Directives, Part 2、ISO 24495-1:2023及び公用文作成の考え方（文化審議会建議）を参考に作成した。
 
-注記3 文書の種類に固有の事項は、[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)及び[手順書作成ガイドライン](how-to-guidelines.md)を参照。
+文書の種類に固有の事項は、[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)及び[手順書作成ガイドライン](how-to-guidelines.md)に記載している。
 
-### 1.3 用語及び定義
+本書に従って技術文書を作成するためのひな形として、[技術文書テンプレート](../../templates/documentation/technical-document.md)がある。
+
+### 1.4 用語及び定義
 
 本書で用いる主な用語及び定義は、[表1](#table-1)による。
 
