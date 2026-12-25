@@ -1,3 +1,6 @@
 *
+!docker/chromium/*.sh
+!docker/node/*.sh
+!docker/word-to-pdf/*.sh
 !tools/
 tools/**/node_modules/

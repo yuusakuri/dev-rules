@@ -4,9 +4,9 @@
 
 ### 1.1 目的
 
-本書の目的は、ソフトウェアの設計に関する知識及び判断基準を共有することである。
+本書は、ソフトウェアの保守性及び品質の向上を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
 本書は、言語やフレームワークに依存しないソフトウェア設計について規定する。
 
@@ -22,7 +22,7 @@
 
 ### 2.2 中核ロジックを外部技術から独立させる
 
-業務ロジックは、データベース、通信方式、画面、フレームワークなどの外部技術から独立させる。業務上の制約は、呼び出す画面や保存先のDBが変わっても同じに効く必要がある。独立させておけば、外部技術を入れ替えても業務ロジックはそのまま使え、実際のDB接続、ネットワーク通信、ファイルI/O、UIフレームワークがなくても単体テストで検証できる。
+業務ロジックは、データベース、通信方式、画面、フレームワークなどの外部技術から独立させる。業務上の制約は、呼び出す画面や保存先のDBが変わっても同じに効く必要がある。独立させておけば、外部技術を入れ替えても業務ロジックはそのまま使え、実際のDB接続、ネットワーク通信、ファイルI/O、UIフレームワークがなくてもユニットテストで検証できる。
 
 UIのbuild処理やHTTPハンドラーなど、フレームワークへ強く依存してテストしにくいコードには業務ロジックを持たせず、テスト可能な処理へ渡すだけの薄い層（Humble Object）にとどめる。判断を外へ出せば、テストしにくいコードはテストが不要なほど単純になる。
 
@@ -87,7 +87,7 @@ pub fn compile<'a>(ws: &Workspace<'a>, options: &CompileOptions) -> CargoResult<
 
 必要な依存関係はその具体型又は抽象型をコンストラクター又は関数の引数として受け取る。ただし、処理対象となる入力値や、実装の内部だけで使う補助オブジェクトは、依存関係として外部から渡さない。
 
-処理の内部から、グローバル変数、静的アクセサー、DIコンテナー、Service Locatorを使って依存関係を検索しない。取得場所が隠れると、処理の理解と単体テストが難しくなる。
+処理の内部から、グローバル変数、静的アクセサー、DIコンテナー、Service Locatorを使って依存関係を検索しない。取得場所が隠れると、処理の理解とユニットテストが難しくなる。
 
 次は、検索に使う照合器、走査器、出力先を`search_worker`へ渡す例である。検索に使うオブジェクトは一度組み立て、呼び出しごとに変わる検索対象`haystack`は`search`の引数として渡している。
 
@@ -334,11 +334,17 @@ A → B → A のような循環依存は、モジュール間の境界が崩れ
 
 実装継承では、子クラスが親クラスの内部実装に依存するため、親の内部を変えると子が壊れる。合成では、部品として保持していることだけが両者の関係になり、委譲が依存するのも部品の公開インターフェースに限られるため、部品の内部が変わっても影響を受けない。部品をインターフェース経由で差し替えられるため、テストも容易になる。
 
+### 5.6 APIで送受信するJSONはエンティティをIDで参照する
+
+APIで送受信するJSONは、エンティティを正規化して平らに設計し、関連は埋め込みではなくIDの参照で表す。各オブジェクトは独立した責務とライフサイクルを持つものとして扱い、同じエンティティを重複して表さず、一つの定義を複数の箇所から参照する。入れ子にするのは、金額や住所などの値オブジェクトに限る。同じエンティティの写しが複数あると、片方だけ更新されて食い違う。
+
+通信回数を減らすために関連するエンティティを同じレスポンスに含める場合も、入れ子にせず、JSON:APIの複合文書のように別の配列へ一度だけ含めて、IDで参照する。外部のサービスが形式を定めている場合は、その形式に従う。
+
 ## 6 設計パターン
 
 ### 6.1 オブジェクト生成
 
-生成に必要な引数が多い場合や、任意項目を組み合わせて段階的に組み立てる場合は、Builderパターンを採用する。生成手順を専用のBuilderへ分離すれば、引数が並んだだけのコンストラクタや、散らばった生成処理を避けられる。
+生成に必要な引数が多い場合や、任意項目を組み合わせて段階的に組み立てる場合は、Builderパターンを採用する。生成手順を専用のBuilderへ分離すれば、引数が並んだだけのコンストラクターや、散らばった生成処理を避けられる。
 
 条件によって異なる実装を返す場合や、外部リソースを参照して生成する場合は、専用の生成関数又はFactoryパターンで生成の詳細を隠す。
 
@@ -471,8 +477,8 @@ impl UserRepo for InMemoryUserRepo {
 | `widget` | 画面へ描画する部品を表す型に使用する。描画する対象を名前に含める。 | [`ratatui`の`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html)、[`Paragraph`](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html) | 名詞 | 表示 |
 | `tokenizer` | 自然言語や検索対象の文字列を、単語、サブワード、検索語などの処理単位へ分割する型に使用する。 | [`tokenizers`の`Tokenizer`](https://docs.rs/tokenizers/latest/tokenizers/tokenizer/struct.Tokenizer.html) | 名詞 | 解析 |
 | `lexer` | プログラム言語や独自言語の入力文字列を、識別子、数値、キーワード、記号などの種類付きトークンへ変換する型に使用する。 | [`logos`の`Lexer`](https://docs.rs/logos/latest/logos/struct.Lexer.html) | 名詞 | 解析 |
-| `reader` | ファイル、ストリーム、デバイス、メモリなどの入力元からデータを読み取る型に使用する。読み取り位置、部分読み取り、終端、入力バッファの管理を主な責務とする。CSVなどの形式では、読み取りと併せてレコードへの解析も担う。関連: `writer`、`parser`も参照。 | [`BufReader`](https://doc.rust-lang.org/std/io/struct.BufReader.html)、[`polars_io`の`CsvReader`](https://docs.rs/polars-io/latest/polars_io/csv/read/struct.CsvReader.html) | 名詞 | 入出力 |
-| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファ、`flush` の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
+| `reader` | ファイル、ストリーム、デバイス、メモリなどの入力元からデータを読み取る型に使用する。読み取り位置、部分読み取り、終端、入力バッファーの管理を主な責務とする。CSVなどの形式では、読み取りと併せてレコードへの解析も担う。関連: `writer`、`parser`も参照。 | [`BufReader`](https://doc.rust-lang.org/std/io/struct.BufReader.html)、[`polars_io`の`CsvReader`](https://docs.rs/polars-io/latest/polars_io/csv/read/struct.CsvReader.html) | 名詞 | 入出力 |
+| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファー、`flush` の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
 | `parser` | 文字列、バイト列、トークン列を、定義された文法や形式に従った構文構造へ変換する型に使用する。区切り、階層、順序、構文上の妥当性の判断を主な責務とする。 CSVなどの形式をバイト列から段階的に解析するAPIでは、`Decoder`という名前も使われる。 | [`clap`の`Parser`](https://docs.rs/clap/latest/clap/trait.Parser.html)、[`pulldown_cmark`の`Parser`](https://docs.rs/pulldown-cmark/latest/pulldown_cmark/struct.Parser.html)、[`arrow_csv`の`Decoder::decode`](https://docs.rs/arrow-csv/latest/arrow_csv/reader/struct.Decoder.html#method.decode) | 名詞 | 解析 |
 | `encoder` | 値やPacketを、保存、転送、通信などに使用する符号化表現へ変換する型に使用する。通信ではPacketからFrameを構築する処理や、Frameを送信可能なバイト列へ変換してヘッダー、長さ、区切り、検査値などを付加する処理に使用する。関連: `decoder`、`codec`も参照。 | [`image`の`PngEncoder`](https://docs.rs/image/latest/image/codecs/png/struct.PngEncoder.html) | 名詞 | 変換 |
 | `decoder` | 符号化された表現を、元の表現又は後続処理が利用できる表現へ戻す型に使用する。通信では受信したバイト列からFrameを復元する処理や、Frameの内容を解釈してPacketを生成する処理に使用する。関連: `encoder`、`codec`も参照。 | [`image`の`JpegDecoder`](https://docs.rs/image/latest/image/codecs/jpeg/struct.JpegDecoder.html) | 名詞 | 変換 |
@@ -493,7 +499,7 @@ impl UserRepo for InMemoryUserRepo {
 | `store` | 読み書きの両方が発生し、順序を問わない状態又はデータの保持場所を表す型に使用する。保持する対象を名前に含める。 | [`rustls`の`RootCertStore`](https://docs.rs/rustls/latest/rustls/struct.RootCertStore.html)、[`ClientSessionStore`](https://docs.rs/rustls/latest/rustls/client/trait.ClientSessionStore.html) | 名詞 | データ |
 | `repository` | データをDB、ファイルなどの永続化ストレージへ保存し、取得する契約に使用する。利用側が必要とする操作だけを公開し、保存方式は実装へ閉じ込める。実装の名前には保存先を含める。 | axumの[`UserRepo`](https://github.com/tokio-rs/axum/blob/3d78036dcac289d6c1d54934708acb6a5bd73686/examples/dependency-injection/src/main.rs#L150-L154)、[`InMemoryUserRepo`](https://github.com/tokio-rs/axum/blob/3d78036dcac289d6c1d54934708acb6a5bd73686/examples/dependency-injection/src/main.rs#L156-L159) | 名詞 | データ |
 | `registry` | 名前やキーによって要素を登録、照会し、何が登録されているかをメモリ上で管理する型に使用する。 | [`tracing_subscriber`の`Registry`](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/registry/struct.Registry.html) | 名詞 | データ |
-| `transaction` | 複数の操作をまとめて確定又は取消しする境界を表す型に使用する。 | [`sqlx`の`Transaction`](https://docs.rs/sqlx/latest/sqlx/struct.Transaction.html) | 名詞 | データ |
+| `transaction` | 複数の操作をまとめて確定又は取り消しする境界を表す型に使用する。 | [`sqlx`の`Transaction`](https://docs.rs/sqlx/latest/sqlx/struct.Transaction.html) | 名詞 | データ |
 | `clock` | 現在時刻又は経過時間を供給する型に使用する。実装の名前には、供給元と時刻の性質を含める。 | [`wasmtime_wasi`の`HostWallClock`](https://docs.rs/wasmtime-wasi/latest/wasmtime_wasi/clocks/trait.HostWallClock.html)、[`wasmtime_wasi`の`HostMonotonicClock`](https://docs.rs/wasmtime-wasi/latest/wasmtime_wasi/clocks/trait.HostMonotonicClock.html) | 名詞 | リソース |
 | `provider` | 要求に応じて、値又は使用する実装を取得、生成して供給する型に使用する。何を供給するかを名前に含める。 | [`opentelemetry`の`TracerProvider`](https://docs.rs/opentelemetry/latest/opentelemetry/trace/trait.TracerProvider.html)、[`opentelemetry_sdk`の`SdkTracerProvider`](https://docs.rs/opentelemetry_sdk/latest/opentelemetry_sdk/trace/struct.SdkTracerProvider.html)、[`aws_credential_types`の`SharedCredentialsProvider`](https://github.com/awslabs/aws-sdk-rust/blob/3e53e326e97f4272ec282ce460aaee77a26f7e30/sdk/aws-credential-types/src/provider/credentials.rs#L129) | 名詞 | データ |
 | `generator` | 新しい値や表現を生成する型に使用する。生成する対象を名前に含めるか、生成対象が文脈から決まるモジュールへ置く。 | [`ruff_python_codegen`の`Generator`](https://docs.rs/ruff_python_codegen/latest/ruff_python_codegen/struct.Generator.html) | 名詞 | 生成 |
@@ -726,6 +732,9 @@ impl UserRepo for InMemoryUserRepo {
 | 5章 | [TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html) | データを取り出して外側で判断せず、操作を持つ側へ依頼する設計を説明する。 |
 | 5章 | [ValueObject](https://martinfowler.com/bliki/ValueObject.html) | 値オブジェクトの性質を説明する。 |
 | 5章 | [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) | 検証結果を型として持ち、不正な値を後段へ持ち込まない設計を説明する。 |
+| 5章 | [JSON:API — Latest Specification (v1.1)](https://jsonapi.org/format/) | 関連するリソースを複合文書に一度だけ含め、IDで参照するJSONの形式。 |
+| 5章 | [AIP-122: Resource names](https://google.aip.dev/122) | 他のリソースを参照するフィールドを、リソース名で表す方法を示すGoogleのAPI設計指針。 |
+| 5章 | [Value Object](https://martinfowler.com/bliki/ValueObject.html) | 値オブジェクトの考え方を説明する。 |
 | 6章 | [Gateway](https://martinfowler.com/eaaCatalog/gateway.html) | 外部システムや外部資源へのアクセスを一つの型へ包む構造を説明する。 |
 | 10章 | [Logs Data Model \| OpenTelemetry](https://opentelemetry.io/docs/specs/otel/logs/data-model/) | ログの記録項目の標準を定義する。 |
 | 10章 | [Naming \| OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/general/naming/) | テレメトリの命名7章を定義する。 |
