@@ -4,11 +4,11 @@
 
 ### 1.1 目的
 
-本書の目的は、リポジトリに置くファイル及びディレクトリの構成を統一することである。
+本書は、リポジトリを作成する際の構成判断の効率化を目的とする。
 
-### 1.2 適用範囲
+### 1.2 範囲
 
-本書は、使用する言語、フレームワーク、パッケージマネージャによらず、リポジトリに共通するファイル、ディレクトリの役割について規定する。
+本書は、使用する言語、フレームワーク、パッケージマネージャーによらず、リポジトリに共通するファイル、ディレクトリの役割について規定する。
 
 ## 2 構成
 
@@ -26,14 +26,16 @@
 | `CHANGELOG.md` | 任意 | バージョンごとの変更点を時系列で記録する。[Keep a Changelog](https://keepachangelog.com/)の形式に従う。 |
 | `MAINTAINERS` | 任意 | 各領域の責任者を、担当範囲とともに一覧化する。バージョン管理システムやホスティングサービスに依存せず読める形式にする。 |
 | `SUPPORT.md` | 任意 | 質問や利用相談の受付先（Issue、Discussions、メーリングリストなど）を明記する。 |
-| `GOVERNANCE.md` | 任意 | 意思決定の方法、メンテナへの昇格基準など、プロジェクトの運営体制を定める。 |
+| `GOVERNANCE.md` | 任意 | 意思決定の方法、メンテナーへの昇格基準など、プロジェクトの運営体制を定める。 |
 | `AUTHORS` | 任意 | 主要な貢献者の一覧。バージョン管理の履歴と内容が重複するため必須にはしない。 |
 | `NOTICE` | 任意 | Apache License 2.0など、同梱を求めるライセンスの依存関係を含む場合に、その著作権表示をまとめる。 |
 | `.gitignore` | 推奨 | ビルド生成物、ローカル設定など、バージョン管理から除外するパスを指定する。 |
 | `.gitattributes` | 推奨 | 改行コードの統一、バイナリファイルの扱い、言語統計など、Gitの属性を指定する。 |
-| `.editorconfig` | 任意 | インデント幅や文字コードなど、エディタ間で共通化できる基本的な書式設定を統一する。 |
-| `docker/` | 任意 | Dockerfileとコンテナ関連の定義を配置する。 |
+| `.editorconfig` | 任意 | インデント幅や文字コードなど、エディター間で共通化できる基本的な書式設定を統一する。 |
+| `docker/` | 任意 | Dockerfileとコンテナー関連の定義を配置する。 |
 | `tools/` | 任意 | 開発、検証を補助する自作のツールやユーティリティを配置する。単発のスクリプトではなく、独立したプログラムとして保守するものに使う。 |
+| `tools/tidy/` | 任意 | プロジェクトの構成、方針及びドキュメントを検査するtidyを、独立したプログラムとして作る場合に配置する。tidyは、テストを実行するコマンドに`tidy`を指定し、`test tidy`の形で実行する。例えば、Rustのコンパイラーでは`./x test tidy`で実行する。<!-- EV-001、EV-002、EV-003 --> |
+| `tests/tidy/` | 任意 | tidyを、テストフレームワークのテストとして作る場合に配置する。`cargo test`などのテストを実行するコマンドで、他のテストとともに実行する。<!-- EV-004、EV-005 --> |
 | `scripts/` | 任意 | タスクランナーへ集約するほどではない、個別の開発支援スクリプトを配置する。 |
 | `justfile` | 任意 | `just`コマンドで実行する、開発、検証処理をサブコマンド単位で定義するタスクランナー。引数を指定しない場合は、利用可能なサブコマンドと使用方法を表示する。`dev.sh`と役割が重なるため、どちらか一方だけを使う。 |
 | `dev.sh` | 任意 | シェルスクリプトで実装する、開発、検証処理をサブコマンド単位で実行するタスクランナー。引数を指定しない場合は、利用可能なサブコマンドと使用方法を表示する。`justfile`と役割が重なるため、どちらか一方だけを使う。 |
@@ -58,6 +60,24 @@
 | [Settings files and precedence - Claude Code Docs](https://code.claude.com/docs/en/settings) |
 | [Diátaxis](https://diataxis.fr/) |
 | [REUSE Software](https://reuse.software/) |
+| [rust/src/tools/tidy at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/tree/main/src/tools/tidy) |
+| [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) |
+| [rust-analyzer/lib/smol_str/tests/tidy.rs at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/lib/smol_str/tests/tidy.rs) |
+| [rust-analyzer/docs/book/src/contributing/architecture.md at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md) |
 | [OpenSSF Best Practices Badge](https://www.bestpractices.dev/) |
 | [Applying the Apache License, Version 2.0](https://www.apache.org/legal/apply-license.html) |
 | [List of maintainers - The Linux Kernel documentation](https://docs.kernel.org/process/maintainers.html) |
+
+<!--
+根拠表
+
+根拠IDは、本文の文末及び表の行末に記載したIDに対応する。箇条書きの項目は“／”で区切って示す。
+
+| 根拠ID | 資料 | 引用 |
+| --- | --- | --- |
+| EV-001 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy | Tidy is the Rust project's custom internal linter and a crucial part of our testing and continuous integration (CI) infrastructure. |
+| EV-002 | [rust/src/tools/tidy at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/tree/main/src/tools/tidy) | `src/tools/tidy` |
+| EV-003 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy Checks | `./x test tidy` |
+| EV-004 | [rust-analyzer/lib/smol_str/tests/tidy.rs at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/lib/smol_str/tests/tidy.rs) | `lib/smol_str/tests/tidy.rs` |
+| EV-005 | [rust-analyzer/docs/book/src/contributing/architecture.md at master · rust-lang/rust-analyzer · GitHub](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md) Testing | There's no additional checks in CI, formatting and tidy tests are run with `cargo test`. |
+-->

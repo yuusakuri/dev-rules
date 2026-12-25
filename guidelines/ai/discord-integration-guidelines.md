@@ -117,11 +117,11 @@ DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った�
 2. ボットの設定で、Message Content Intentを有効にする。
 3. OAuth2のURL Generatorで、`bot` スコープ並びにView Channels、Send Messages、Send Messages in Threads、Read Message History、Attach Files及びAdd Reactionsの権限を選択する。
 4. 生成されたURLを開き、ボットをサーバーへ追加する。
-4. Claude Codeで `/plugin install discord@claude-plugins-official` を実行する。
-5. Claude Codeで `/discord:configure <token>` を実行する。
-6. `claude --channels plugin:discord@claude-plugins-official` でClaude Codeを再起動する。
-7. ボットへDMを送り、返信されたペアリングコードを受け取る。
-8. Claude Codeで `/discord:access pair <code>` を実行する。
+5. Claude Codeで `/plugin install discord@claude-plugins-official` を実行する。
+6. Claude Codeで `/discord:configure <token>` を実行する。
+7. `claude --channels plugin:discord@claude-plugins-official` でClaude Codeを再起動する。
+8. ボットへDMを送り、返信されたペアリングコードを受け取る。
+9. Claude Codeで `/discord:access pair <code>` を実行する。
 
 ## 5 ブリッジによる対話の中継
 

@@ -1,0 +1,6 @@
+[tool.ruff.lint]
+select = ["ANN", "B", "C90", "F", "SIM"]
+external = ["V"]
+
+[tool.mypy]
+strict = true
