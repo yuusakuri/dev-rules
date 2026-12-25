@@ -18,6 +18,7 @@
 | 実装 | [Python実装ガイドライン](implementation/python-guidelines.md) | Python実装のガイドライン。 | ソフトウェア設計ガイドライン、アプリケーション設計ガイドライン |
 | 実装 | [Flutter実装ガイドライン](implementation/flutter-guidelines.md) | Flutterアプリケーション実装のガイドライン。 | ソフトウェア設計ガイドライン、アプリケーション設計ガイドライン |
 | 実装 | [Windows PowerShellモジュール実装ガイドライン](implementation/windows-powershell-module-guidelines.md) | Windows PowerShell 5.1向けモジュール実装のガイドライン。 | ソフトウェア設計ガイドライン、リポジトリガイドライン |
+| 実装 | [通信プロトコル実装ガイドライン](implementation/communication-protocol-guidelines.md) | 新しい通信プロトコルを設計及び検証するためのガイドライン。 | ソフトウェア設計ガイドライン。アプリケーションの一部として実装する場合はアプリケーション設計ガイドライン、該当する実装ガイドラインも読む |
 | 実装 | [Bash実装ガイドライン](implementation/bash-guidelines.md) | Bash 3.2以上で動作するシェルスクリプトと関数ライブラリ実装のガイドライン。 | ソフトウェア設計ガイドライン |
 | AI | [ハーネスエンジニアリングガイドライン](ai/harness-engineering-guidelines.md) | AIエージェントの指示、検査及び実行の制御の仕組みを設計するガイドライン。 | なし |
 | UI | [デザインシステムガイドライン](ui/design-system.md) | UIの視覚表現のガイドライン。 | なし |
