@@ -20,7 +20,9 @@ PR マージ前にフォーマットチェック、静的解析 / lint、全テ�
 
 ### 2.2 ブランチ戦略
 
-[GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用し、次の規則に従う。<!-- EV-007 -->
+ブランチの運用には、[GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用する。GitHub フローは、作業ごとにブランチを作成し、PRのレビューを経て`main`へmergeする開発の流れである。<!-- EV-007 -->
+
+ブランチは、次の規則に従って運用する。<!-- EV-007 -->
 
 - `main`は、常にデプロイ可能な状態を保つ。<!-- EV-008 -->
 - `main`へ直接pushしてはならず、変更はPRのmergeによって反映する。<!-- EV-009 -->
@@ -158,7 +160,7 @@ Issueの最新の状況は、本文を直接編集して管理する。過去の
 | EV-004 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | It is recommended to run Clippy on CI with -Dwarnings, so that Clippy lints prevent CI from passing. |
 | EV-005 | [dependency-review-action](https://github.com/actions/dependency-review-action/blob/main/README.md) fail-on-severity | The action will fail on any pull requests that introduce vulnerabilities of the specified severity level or higher.／fail-on-severity: moderate |
 | EV-006 | [Common Vulnerability Scoring System v3.1: Specification Document](https://www.first.org/cvss/v3.1/specification-document) 5. Qualitative Severity Rating Scale | As an example, a CVSS Base Score of 4.0 has an associated severity rating of Medium. |
-| EV-007 | [GitHub フロー - GitHubドキュメント](https://docs.github.com/ja/get-started/using-github/github-flow) はじめに | GitHub フローは、軽量のブランチ ベースのワークフローです。 |
+| EV-007 | [GitHub フロー - GitHubドキュメント](https://docs.github.com/ja/get-started/using-github/github-flow) はじめに、分岐を作成する、pull request をマージする | GitHub フローは、軽量のブランチ ベースのワークフローです。／リポジトリにブランチを作成します。／pull request が承認されたら、pull request をマージします。 これにより、ブランチが自動的にマージされ、変更が既定のブランチに表示されます。 |
 | EV-008 | [GitHub Flow - Scott Chacon](https://scottchacon.com/2011/08/31/github-flow/) #1 - anything in the master branch is deployable | The master branch is stable and it is always, always safe to deploy from it or create new branches off of it. |
 | EV-009 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) マージ前に pull request レビュー必須 | 必須レビューを有効にした場合、コラボレータは、書き込み権限を持つ必要な人数のレビュー担当者により承認されたプルリクエストからしか、保護されたブランチに変更をプッシュできなくなります。 |
 | EV-010 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) Branch-Protection | Require at least 1 reviewer for approval before merging |
