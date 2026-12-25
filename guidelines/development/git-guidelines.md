@@ -102,10 +102,10 @@ Test: manual - confirmed that an expired token returns 401
 
 PRは、次の条件をすべて満たしてからマージする。<!-- EV-003、EV-040 -->
 
-- フォーマットチェック、静的解析（lint）、全テスト及び依存関係の脆弱性スキャンを、すべて通過している。<!-- EV-040、EV-041、EV-042 -->
-- 最低1名のレビュー承認を得ている。ただし、利用者が対象PRのマージを明示的に指示した場合は、レビュー承認なしでマージしてよい。<!-- EV-043、EV-044 -->
-
-lintの警告は、エラーとして扱う。依存関係の脆弱性スキャンは、検査が完了し、CVSS基本値が4.0以上（Medium以上）の脆弱性が検出されなかった場合に、通過とする。<!-- EV-045、EV-046、EV-047 -->
+- フォーマットチェック及び全テストを通過している。<!-- EV-040、EV-041 -->
+- 静的解析（lint）で、エラー及び警告が検出されていない。<!-- EV-041、EV-042 -->
+- 依存関係の脆弱性スキャンが完了し、CVSS基本値が4.0以上（Medium以上）の脆弱性が検出されていない。<!-- EV-043、EV-044、EV-045 -->
+- 最低1名のレビュー承認を得ている。ただし、利用者が対象PRのマージを明示的に指示した場合は、レビュー承認なしでマージしてよい。<!-- EV-046、EV-047 -->
 
 ### 2.8 マージ方式
 
@@ -214,12 +214,12 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-039 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) Review the description before submitting the CL | CLs can undergo significant change during review. It can be worthwhile to review a CL description before submitting the CL, to ensure that the description still reflects what the CL does. |
 | EV-040 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) マージ前にステータスチェック必須 | 必須ステータスチェックを有効にした後、すべての必須ステータスチェックが合格しない限り、コラボレータは保護されたブランチに変更をマージできません。 |
 | EV-041 | [継続的インテグレーション - GitHubドキュメント](https://docs.github.com/ja/actions/get-started/continuous-integration) | テストには、コードの文法チェッカー (スタイルフォーマットをチェックする)、セキュリティチェック、コードカバレッジ、機能テスト、その他のカスタムチェックを含めることができます。 |
-| EV-042 | [依存関係の確認 - GitHubドキュメント](https://docs.github.com/ja/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review) 依存関係レビュー アクション について | リポジトリの所有者が依存関係レビューのチェックに合格することを要求している場合、チェックが失敗すると pull request のマージがブロックされます。 |
-| EV-043 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) Branch-Protection | Require at least 1 reviewer for approval before merging |
-| EV-044 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) 上記の設定をバイパスすることを許可しない | 既定では、ブランチ保護ルールの制限は、リポジトリの管理者アクセス許可を持つユーザーまたはリポジトリでの [ブランチ保護をバイパスする] アクセス許可を持つカスタム役割には適用されません。 |
-| EV-045 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | It is recommended to run Clippy on CI with -Dwarnings, so that Clippy lints prevent CI from passing. |
-| EV-046 | [dependency-review-action](https://github.com/actions/dependency-review-action/blob/main/README.md) fail-on-severity | The action will fail on any pull requests that introduce vulnerabilities of the specified severity level or higher.／fail-on-severity: moderate |
-| EV-047 | [Common Vulnerability Scoring System v3.1: Specification Document](https://www.first.org/cvss/v3.1/specification-document) 5. Qualitative Severity Rating Scale | As an example, a CVSS Base Score of 4.0 has an associated severity rating of Medium. |
+| EV-042 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | It is recommended to run Clippy on CI with -Dwarnings, so that Clippy lints prevent CI from passing. |
+| EV-043 | [依存関係の確認 - GitHubドキュメント](https://docs.github.com/ja/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review) 依存関係レビュー アクション について | リポジトリの所有者が依存関係レビューのチェックに合格することを要求している場合、チェックが失敗すると pull request のマージがブロックされます。 |
+| EV-044 | [dependency-review-action](https://github.com/actions/dependency-review-action/blob/main/README.md) fail-on-severity | The action will fail on any pull requests that introduce vulnerabilities of the specified severity level or higher.／fail-on-severity: moderate |
+| EV-045 | [Common Vulnerability Scoring System v3.1: Specification Document](https://www.first.org/cvss/v3.1/specification-document) 5. Qualitative Severity Rating Scale | As an example, a CVSS Base Score of 4.0 has an associated severity rating of Medium. |
+| EV-046 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) Branch-Protection | Require at least 1 reviewer for approval before merging |
+| EV-047 | [保護されたブランチについて - GitHubドキュメント](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) 上記の設定をバイパスすることを許可しない | 既定では、ブランチ保護ルールの制限は、リポジトリの管理者アクセス許可を持つユーザーまたはリポジトリでの [ブランチ保護をバイパスする] アクセス許可を持つカスタム役割には適用されません。 |
 | EV-048 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) | プル要求は、さまざまな方法でマージできます。 最適な戦略は、チームがリポジトリ履歴を表示する方法と、pull request ブランチから保持する詳細の量によって異なります。 |
 | EV-049 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをマージする | この戦略は、チームの値が完全な履歴である場合、またはプル要求内の個々のコミットが単独で意味を持つ場合に選択します。 |
 | EV-050 | [プル要求のマージ - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) コミットをスカッシュしてマージする | プル要求が 1 つの論理的な変更を表す場合、特にブランチに多数の小さな修正コミットが含まれている場合は、この方法を選択します。 |
