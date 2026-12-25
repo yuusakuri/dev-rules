@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import os
+import signal
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import wait
 
 SCRIPT = Path(__file__).with_name("wait.py")
 
@@ -68,6 +71,22 @@ class WaitCliTests(unittest.TestCase):
 
             self.assertEqual(124, result.returncode)
             self.assertFalse(marker.exists())
+
+    @unittest.skipIf(os.name == "nt", "Windows does not support POSIX process groups.")
+    def test_stops_a_command_that_exited_but_is_not_reaped(self) -> None:
+        # macOS raises PermissionError for such a command.
+        process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(10)"], start_new_session=True)
+        killpg = os.killpg
+
+        def raise_after_sigterm(group: int, number: int) -> None:
+            if number != signal.SIGTERM:
+                raise PermissionError
+            killpg(group, number)
+
+        with mock.patch.object(wait.os, "killpg", raise_after_sigterm):
+            wait.stop_process(process, 2)
+
+        self.assertEqual(-signal.SIGTERM, process.returncode)
 
     def test_rejects_missing_command(self) -> None:
         result = subprocess.run(
