@@ -134,11 +134,19 @@ class SetDocxFontsTest(unittest.TestCase):
         )
 
     def test_updates_only_an_outdated_table_of_contents(self):
-        for dirty, page, updated in (("true", "1", True), ("false", "", True), ("false", "1", False)):
+        cases = (
+            ("true", "", "<w:tab/><w:t>1</w:t>", True),
+            ("false", "", "<w:tab/>", True),
+            ("false", "", "", True),
+            ("false", "", "<w:tab/><w:t>1</w:t>", False),
+            ("false", "\\n", "", False),
+            ("false", '\\p " "', "<w:t> 1</w:t>", False),
+        )
+        for dirty, switch, page, updated in cases:
             field = (
                 f'<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="{dirty}"/>'
-                '<w:instrText> TOC \\o "1-3" </w:instrText><w:fldChar w:fldCharType="separate"/></w:r>'
-                f"<w:r><w:t>章</w:t><w:tab/><w:t>{page}</w:t></w:r></w:p>"
+                f'<w:instrText> TOC \\o "1-3" {switch} </w:instrText><w:fldChar w:fldCharType="separate"/></w:r>'
+                f"<w:r><w:t>章</w:t>{page}</w:r></w:p>"
             )
             docx, update_toc = convert.set_docx_fonts(make_docx(field), convert.Fonts(convert.SANS))
             outline = read_part(docx, "word/styles.xml").find(f'.//{W}style[@{W}styleId="1"]/{W}pPr/{W}outlineLvl')

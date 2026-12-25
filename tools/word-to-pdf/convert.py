@@ -171,13 +171,17 @@ def needs_toc_update(document):
             continue
         if any(field.get(W + "dirty") in ("1", "true", "on") for field in paragraph.iter(W + "fldChar", W + "fldSimple")):
             return True
+        # The \n switch omits page numbers and \p replaces the tab before them.
+        if re.search(r"\\[np]\b", "".join(instructions), re.IGNORECASE):
+            continue
         # The page number of the first entry follows a tab.
         text = "".join(
             "\t" if element.tag == W + "tab" else element.text or ""
             for run in paragraph.iter(W + "r")
             for element in run.iter(W + "tab", W + "t")
         )
-        if text.rstrip(" ").endswith("\t"):
+        _, tab, page = text.rpartition("\t")
+        if text.strip() and not (tab and page.strip()):
             return True
     return False
 

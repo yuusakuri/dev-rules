@@ -157,6 +157,9 @@ fonts="$(run pdf pdffonts docs/fonts.pdf)"
 grep -q 'NotoSansCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the sans font"
 grep -q 'MonaspaceNeon-Regular' <<<"$fonts" || fail "PDF code is not in the code font"
 run pdf pdftotext -layout docs/fonts.pdf - | grep -Eq '章の題名\.+ *1$' || fail "PDF table of contents lacks page numbers"
+run markdown-to-docx --template word --input-file docs/fonts.md --output-file docs/toc.docx >/dev/null
+COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/toc.docx >/dev/null
+run pdf pdftotext -layout docs/toc.pdf - | grep -Eq '章の題名\.* *1$' || fail "PDF table of contents of the word template lacks page numbers"
 COMPOSE_PROJECT_NAME=$word_to_pdf_project run word-to-pdf docs/fonts.docx --body-font serif >/dev/null
 fonts="$(run pdf pdffonts docs/fonts.pdf)"
 grep -q 'NotoSerifCJKjp-Regular' <<<"$fonts" || fail "PDF body is not in the serif font"
