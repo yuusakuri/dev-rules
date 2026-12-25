@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | ソフトウェア設計 | [ソフトウェア設計ガイドライン](software/software-design-guidelines.md) | ソフトウェア開発の設計ガイドライン。 | なし |
 | ソフトウェア設計 | [アプリケーション設計ガイドライン](software/application-design-guidelines.md) | アプリケーション設計のガイドライン。 | ソフトウェア設計ガイドライン |
-| ソフトウェア設計 | [テストガイドライン](software/testing-guidelines.md) | テストの設計方法を定めるガイドライン。 | ソフトウェア設計ガイドライン |
+| ソフトウェア設計 | [テストガイドライン](software/testing-guidelines.md) | テストの設計方法及びテストを実行する頻度を定めるガイドライン。 | ソフトウェア設計ガイドライン |
 | 開発 | [リポジトリガイドライン](development/repository-guidelines.md) | リポジトリの構成を定めるガイドライン。 | なし |
 | 開発 | [Git規則](development/git-guidelines.md) | Gitを使った開発フローの規則。 | なし |
 | 開発 | [バージョニング規則](development/versioning-guidelines.md) | バージョン番号を決める。 | なし |
@@ -43,6 +43,7 @@
 | 文書 | [ソフトウェアアーキテクチャ設計書作成ガイドライン](documentation/software-architecture-design-guidelines.md) | ソフトウェアアーキテクチャ設計書の作成方法を示し、要件の実現方法を、詳細設計及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-004 --> |
 | 文書 | [ソフトウェア詳細設計書作成ガイドライン](documentation/software-detailed-design-guidelines.md) | ソフトウェア詳細設計書の作成方法を示し、コンポーネントの実現方法を、実装及びテストに使える水準で記録するためのガイドライン。 | 技術文書作成ガイドライン、ソフトウェア設計ガイドライン<!-- EV-005 --> |
 | 文書 | [ADR作成ガイドライン](documentation/architecture-decision-record-guidelines.md) | アーキテクチャ決定レコード（ADR）の作成方法を定めるガイドライン。MADR 4.0.0を上位文書とする。 | なし |
+| プロジェクト管理 | [PMOによるプロジェクト管理ガイドライン](project-management/pmo-guidelines.md) | PMOがプロジェクトの計画、進捗、品質、課題、リスク、変更及び会議体を管理する手法と、その管理に用いる成果物の作成方法を説明するガイドライン。 | 技術文書作成ガイドライン、解説文書作成ガイドライン<!-- EV-006 --> |
 | プロジェクト管理 | [スクラムによるプロダクト開発ガイドライン](project-management/scrum-guidelines.md) | スクラムチームの責任の分担、スプリントの進め方、及びプロダクトバックログの作成方法を説明するガイドライン。 | なし |
 
 ## 適用手順
@@ -65,4 +66,5 @@
 | EV-003 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) 5.8.1 | An Interface view description serves as a binding contract among designers, programmers, customers, and testers. |
 | EV-004 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2.1 | ソフトウェア要求仕様書で定義された要求の実現方法（ソフトウェア・アーキテクチャ）を検討し、ソフトウェア・アーキテクチャ設計書としてまとめる。 |
 | EV-005 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェア詳細設計書には、ソフトウェア詳細設計の作業で検討した、プログラムユニットの構成、詳細処理およびプログラムユニット間のインタフェースなどを実装可能なレベルで記載します。 |
+| EV-006 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 3.8 | プロジェクトマネジメントオフィスは，ガバナンス，標準化，プロジェクトマネジメントの教育訓練，プロジェクトの計画及びプロジェクトの監視を含む多彩な活動を遂行することがある。 |
 -->
