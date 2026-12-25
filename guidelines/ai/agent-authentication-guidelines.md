@@ -158,7 +158,7 @@ MCPサーバーの認証の方式は、[表7](#table-7)による。
 | 手段 | 例 | 特徴 |
 | --- | --- | --- |
 | 1Password CLI | `op run --env-file=.env -- ./deploy.sh` | `.env` に `op://vault/item/field` の形で参照を書く。CIではサービスアカウントで認証する。 |
-| Bitwarden Agent Access | `aac run --domain example.com --env DB_USER=username --env DB_PASSWORD=password -- psql` | 要求ごとに手元で承認する。クラウドのエージェントから手元の保管庫へ接続できる。 |
+| Bitwarden Agent Access | `aac run --domain example.com --env PGUSER=username --env PGPASSWORD=password -- psql` | 要求ごとに手元で承認する。クラウドのエージェントから手元の保管庫へ接続できる。 |
 
 環境変数の値を出力するコマンドを実行させない。確認する場合は、値ではなく文字数を出力する。
 
