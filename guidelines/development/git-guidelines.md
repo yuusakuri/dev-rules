@@ -20,7 +20,7 @@ PR マージ前にフォーマットチェック、静的解析 / lint、全テ�
 
 ### 2.2 ブランチ戦略
 
-本プロジェクトは [GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用し、次の規則に従う。<!-- EV-007 -->
+[GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用し、次の規則に従う。<!-- EV-007 -->
 
 - `main`は、常にデプロイ可能な状態を保つ。<!-- EV-008 -->
 - `main`へ直接pushしてはならず、変更はPRのmergeによって反映する。<!-- EV-009 -->
