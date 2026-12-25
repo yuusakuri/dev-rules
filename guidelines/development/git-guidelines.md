@@ -18,11 +18,14 @@ PR マージ前にフォーマットチェック、静的解析 / lint、全テ�
 
 依存関係の脆弱性スキャンは、検査が完了し、CVSS基本値が4.0以上（Medium以上）の脆弱性が検出されなかった場合に通過とする。<!-- EV-005、EV-006 -->
 
-### 2.2 ブランチ戦略：GitHub Flow
+### 2.2 ブランチ戦略
 
-本プロジェクトは [GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用する。`main` は常にデプロイ可能な状態を保つ。`main`へ直接pushしてはならず、変更はPRのmergeによって反映する。PRは、利用者がmergeを明示的に指示していない場合、最低1名のレビュー承認を得てからmergeする。利用者が対象PRのmergeを明示的に指示した場合は、レビュー承認なしでmergeしてよい。<!-- EV-007、EV-008、EV-009、EV-010、EV-011 -->
+本プロジェクトは [GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用し、次の規則に従う。<!-- EV-007 -->
 
-作業ブランチは、最新の`main`から作成する。<!-- EV-012 -->
+- `main`は、常にデプロイ可能な状態を保つ。<!-- EV-008 -->
+- `main`へ直接pushしてはならず、変更はPRのmergeによって反映する。<!-- EV-009 -->
+- PRは、最低1名のレビュー承認を得てからmergeする。ただし、利用者が対象PRのmergeを明示的に指示した場合は、レビュー承認なしでmergeしてよい。<!-- EV-010、EV-011 -->
+- 作業ブランチは、最新の`main`から作成する。<!-- EV-012 -->
 
 ### 2.3 作業の手順
 
