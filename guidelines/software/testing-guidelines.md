@@ -34,13 +34,23 @@
 
 リスクレベルは、リスクの可能性とリスクの影響とから決定する。プロダクトリスク分析の結果は、重要な欠陥をできるだけ早く発見するためのテストの優先順位付けに使用する。<!-- EV-009、EV-010 -->
 
+テスト技法及び達成するカバレッジを決めるために、テストアイテムを次のリスク区分のいずれかに分類し、テスト計画書に記載する。複数の区分に該当する場合は、先に挙げた区分とする。<!-- EV-069 -->
+
+a) セーフティクリティカル：不適切に実行若しくは作成された場合、又は修正されないまま残された場合に、重大な傷害、重大な損害又はミッションの失敗を引き起こすおそれがある。<!-- EV-193 -->
+
+b) ミッションクリティカル：主要な目的の達成に不可欠な能力の喪失を引き起こすおそれがある、その一因となるおそれがある、又はその喪失を軽減する。<!-- EV-194 -->
+
+c) 通常：a)及びb)のいずれにも該当しない。
+
+セーフティクリティカル及びミッションクリティカルをまとめて、高リスクという。<!-- EV-074 -->
+
 ### 2.4 それ自体では壊れない処理はテストしない
 
 インスタンス変数の値を返すだけのGetter、別のオブジェクトのメソッドへ引数を渡すだけのメソッドのように、それ自体では壊れない処理は、テスト対象にしない。Setterも同様とするが、引数の検証又は副作用をもつ場合は、テストする。<!-- EV-011、EV-012 -->
 
 ## 3 テストレベル
 
-テストは、ユニットテスト、ユニット統合テスト、システムテスト、システム統合テスト及び受け入れテストのテストレベルに分ける。上位のテストレベルほど、テストの粒度が粗く、テストの分離が少なく、テストの実行時間が長いため、同じ振る舞いは、確認できる最も下位のテストレベルで検証する。<!-- EV-013、EV-014 -->
+テストは、ユニットテスト、ユニット統合テスト、システムテスト、システム統合テスト及び受け入れテストのテストレベルに分ける。上位のテストレベルほど、テストの粒度が粗く、テストの分離が少なく、テストの実行時間が長いため、同じ振る舞いは、確認できる最も下位のテストレベルで検証する。<!-- EV-013、EV-014、EV-196 -->
 
 テストレベルは、[表1](#table-1)による。ユニット統合テスト及びシステム統合テストをまとめて、統合テストという。<!-- EV-015、EV-016、EV-017 -->
 
@@ -60,17 +70,17 @@
 
 テストケースは、次の順序で導く。
 
-a) テストベースを分析し、テストモデルを作成する。<!-- EV-026 -->
+a) テストベースを分析し、テスト条件を定義する。<!-- EV-026 -->
 
-b) テストモデルとカバレッジ基準とから、カバレッジアイテムを識別する。<!-- EV-027 -->
+b) [表2](#table-2)のテスト技法でテストモデルを作成し、テストモデルにカバレッジ基準を適用して、カバレッジアイテムを識別する。<!-- EV-205、EV-206、EV-099 -->
 
 c) カバレッジアイテムを通すように、テストケースの入力及び期待結果を決定する。<!-- EV-027 -->
 
 ### 4.2 テスト技法を選ぶ
 
-テスト技法の選択の目安を[表2](#table-2)に示す。
+テストベースが[表2](#table-2)の特徴をもつ場合は、対応するテスト技法を適用する。複数の特徴をもつ場合は、該当する全てのテスト技法を適用する。
 
-<a id="table-2"></a>表2−テスト技法の選択の目安
+<a id="table-2"></a>表2−テストベースの特徴とテスト技法
 
 | テストベースの特徴 | テスト技法 | テストモデル |
 | --- | --- | --- |
@@ -96,7 +106,9 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 境界値分析は、順序性のある同値パーティションの境界を対象にする。一つのパーティションの最小値と最大値とが、その境界値となる。<!-- EV-030、EV-045 -->
 
-境界値分析には、2値BVAと3値BVAとがある。2値BVAでは、境界値と、隣接するパーティションに属する最も近い隣接値との二つをカバレッジアイテムとする。3値BVAでは、境界値とその両方の隣接値との三つをカバレッジアイテムとする。どちらを使用するかは、テスト計画書のテスト技法及びカバレッジ基準に記載する。<!-- EV-046、EV-047 -->
+境界値分析には、2値BVAと3値BVAとがある。2値BVAでは、境界値と、隣接するパーティションに属する最も近い隣接値との二つをカバレッジアイテムとする。3値BVAでは、境界値とその両方の隣接値との三つをカバレッジアイテムとする。<!-- EV-046、EV-047 -->
+
+通常のテストアイテムでは2値BVAを、高リスクのテストアイテムでは2値BVAより厳密な3値BVAを使用する。<!-- EV-113、EV-087 -->
 
 例 パスワードの文字数が4文字以上15文字以下である場合、2値BVAのカバレッジアイテムを[表3](#table-3)のように記載する。<!-- EV-046 -->
 
@@ -147,8 +159,6 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 実行不可能な条件の組み合わせを含む列は、削除する。一部の条件が結果に影響しない列は、一つの列にまとめる。<!-- EV-061 -->
 
-条件が多い場合は、最小化したデシジョンテーブル又はリスクベースドアプローチによって、確認する列の数を減らす。<!-- EV-063 -->
-
 ### 4.6 状態遷移テスト
 
 #### 4.6.1 状態遷移図及び状態表
@@ -170,7 +180,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 #### 4.6.2 カバレッジ基準
 
-状態遷移テストのカバレッジ基準は、[表7](#table-7)から選ぶ。どの基準を満たすかは、テストアイテムのリスクに応じてテスト計画書で決定する。<!-- EV-069 -->
+状態遷移テストのカバレッジ基準は、[表7](#table-7)から選ぶ。通常のテストアイテムでは有効遷移カバレッジを、高リスクのテストアイテムでは全遷移カバレッジを満たす。<!-- EV-069、EV-073、EV-074 -->
 
 <a id="table-7"></a>表7−状態遷移テストのカバレッジ基準
 
@@ -209,7 +219,9 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | 4 | 女性 | 大人（16歳以上） | レディースデー（水曜日） | 未登録 |
 | 5 | 女性 | 大人（16歳以上） | レディースデー以外 | 登録済 |
 
-組み合わせ表の作成方法は、[表9](#table-9)から選ぶ。網羅する組み合わせの厳密さは、リスクに応じて決め、必要なテストの工数との釣り合いを考慮する。<!-- EV-087 -->
+組み合わせ表は、[表9](#table-9)のカバリングアレイとして作成する。<!-- EV-086、EV-088 -->
+
+通常のテストアイテムでは、任意の二つの因子の水準の組み合わせ（2-way）を網羅する。高リスクのテストアイテムでは、任意の六つの因子の水準の組み合わせ（6-way）を網羅する。因子が6個以下の場合の6-wayは、全ての組み合わせとなる。<!-- EV-082、EV-087、EV-198 -->
 
 ペアワイズカバレッジを満たす最小の組み合わせ表を求めることは一般に難しいため、組み合わせ表はツールで作成する。<!-- EV-191 -->
 
@@ -235,13 +247,13 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | 要素 | 明確にする内容 |
 | --- | --- |
 | アクター | テスト対象のシステムとやり取りする、ある役割の人、システム又は技術的な装置<!-- EV-092 --> |
-| 事前条件 | ユースケースを実行する前に満たしておくべき条件<!-- EV-093 --> |
+| 事前条件 | ユースケースから導くテストの実行前に、テストアイテム及びテスト環境が満たすべき状態<!-- EV-093 --> |
 | メインシナリオ | ユーザーの視点から特定のゴールの達成につながる、典型的で期待される一連のアクション。ユースケースは一つのメインシナリオだけをもつ。<!-- EV-094 --> |
 | 代替シナリオ | メインシナリオ以外の一連のアクションで、最終的にメインシナリオのゴールの達成につながるもの<!-- EV-095 --> |
 | 例外 | 予期せぬアクションにより、メインシナリオのゴールを達成できない一連のアクション<!-- EV-096 --> |
-| 事後条件 | ユースケースを実行した後に満たすべき条件<!-- EV-097 --> |
+| 事後条件 | ユースケースから導くテストの実行終了時に、テストアイテム及びテスト環境が満たすべき状態<!-- EV-097 --> |
 
-ユースケースには、ユーザー及び連携する外部のシステムを含めたワークフローが分かるように、スイムレーンを用いたアクティビティ図などの図を添える。<!-- EV-098 -->
+ユースケースには、ユーザー及び連携する外部のシステムを含めたワークフローを示すアクティビティ図を添える。<!-- EV-098 -->
 
 #### 4.8.2 シナリオの決定
 
@@ -255,7 +267,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 ### 4.10 フォールトインジェクションテストで異常時の振る舞いを確かめる
 
-依存先のタイムアウト、接続の切断、不正な応答、資源の枯渇のような故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、対象がエラーの通知、再試行、処理の中止、安全な状態への移行のような定められた振る舞いをとることを検証することが望ましい。<!-- EV-105 -->
+故障したときの振る舞いが仕様に定められている場合は、その故障をStubなどで意図的に発生させ（フォールトインジェクションテスト）、テスト対象が定められた振る舞いをとることを検証する。発生させる故障には、例外又はエラー、遅延、形式が正しくない入力メッセージ、プロセス又はサービスが利用できないこと、ファイルが見つからないこと、及びメモリが利用できないことがある。<!-- EV-105、EV-197 -->
 
 ### 4.11 変更の影響を影響度分析で洗い出す
 
@@ -271,24 +283,24 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 テスト技法ごとに、満たすカバレッジ基準を一つだけ決定する。上位のカバレッジ基準は下位のカバレッジ基準を包含するためである。例えば、全遷移カバレッジは有効遷移カバレッジ及び全状態カバレッジを、3値境界値分析（3値BVA）は2値境界値分析（2値BVA）より厳密なカバレッジを保証する。カバレッジは、テストケースが通したカバレッジアイテムの数を、識別したカバレッジアイテムの総数で割った値で測定し、パーセンテージで表す。<!-- EV-111、EV-112、EV-113、EV-114 -->
 
-カバレッジ基準は、テスト対象とその認識されるリスクに基づいて選ぶ。システムの部分ごとにリスクへの影響が異なるため、部分ごとに異なる基準を定めてもよい。<!-- EV-115、EV-069、EV-116 -->
+カバレッジ基準は、テストアイテムのリスク区分（[2.3](#23-リスクに応じて重点を決める)）に基づいて選ぶ。リスク区分はテストアイテムごとに決めるため、システムの部分ごとに異なる基準となる。<!-- EV-115、EV-069、EV-116 -->
 
 ブラックボックステスト技法でテストケースを作成して実行した後に、ホワイトボックスカバレッジを測定する。<!-- EV-117 -->
 
-ホワイトボックスカバレッジを要求する場合は、基準を[表11](#table-11)から一つだけ選び、リスクに基づいて決めた範囲に対して100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118、EV-116 -->
+高リスクのテストアイテムには、リスク区分に対応するホワイトボックスカバレッジの基準を[表11](#table-11)から一つだけ選び、そのテストアイテムのコードに対して100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118、EV-116、EV-195 -->
 
-プロジェクト全体のカバレッジを一律に100 %へ近づけることは、目標にしない。誤った安心感を生み、価値の低いテストの実行時間及び保守の費用を増やすためである。カバレッジが下がっていないことは、変更したコードのカバレッジで確認する。<!-- EV-181、EV-182 -->
+プロジェクト全体のカバレッジを一律に100 %へ近づけることは、目標にしない。誤った安心感を生み、価値の低いテストの実行時間及び保守の費用を増やすためである。変更したコードのカバレッジは、90 %以上にする。<!-- EV-181、EV-182 -->
 
 <a id="table-11"></a>表11−ホワイトボックスカバレッジの基準
 
-| カバレッジ基準 | 包含する基準 | 選ぶ場面 |
+| カバレッジ基準 | 包含する基準 | 選ぶリスク区分 |
 | --- | --- | --- |
-| ステートメントカバレッジ | − | テストする全てのコードで最低限考慮する。<!-- EV-119 --> |
-| デシジョンカバレッジ（ブランチカバレッジ） | ステートメントカバレッジ | テストするコードが重要又はクリティカルである。<!-- EV-120、EV-121 --> |
-| MC/DC（改良条件判定カバレッジ） | デシジョンカバレッジ及びブランチカバレッジ | 判定が複数の条件を含み、故障が重大な損害を引き起こす可能性がある。判定に複数の条件を含まないコードでは選ばない。<!-- EV-120、EV-122、EV-123 --> |
-| 複合条件カバレッジ | MC/DC | リスクの高いソフトウェア、又は長時間確実に動作することが求められる組み込みソフトウェアである。<!-- EV-120、EV-124 --> |
+| ステートメントカバレッジ | − | 通常。100 %で指定せず、変更したコードのカバレッジで確認する。<!-- EV-119、EV-182 --> |
+| デシジョンカバレッジ（ブランチカバレッジ） | ステートメントカバレッジ | ミッションクリティカル。判定に複数の条件を含まないセーフティクリティカルのコード。<!-- EV-120、EV-121、EV-123 --> |
+| MC/DC（改良条件判定カバレッジ） | デシジョンカバレッジ及びブランチカバレッジ | 判定に複数の条件を含むセーフティクリティカルのコード。<!-- EV-120、EV-122、EV-123、EV-195 --> |
+| 複合条件カバレッジ | MC/DC | 長時間クラッシュすることなく動作し続けることが要件にある、セーフティクリティカルの組み込みソフトウェア。<!-- EV-120、EV-124 --> |
 
-統合テストでは、全ての関数を少なくとも一度は呼び出したかを測ることが望ましい。<!-- EV-125 -->
+APIのテストでは、呼び出し可能な全ての関数を少なくとも一度は呼び出す。<!-- EV-125 -->
 
 命令又は分岐がテストで実行されない箇所を見つけた場合は、テストを加えるだけでなく、到達不能コードではないかも確かめる。到達不能コードは、ステートメントカバレッジを100 %にすることを不可能にし、一般に良いプログラミング手法とは考えられていない。<!-- EV-126 -->
 
@@ -325,7 +337,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 ### 5.5 バックツーバックテストで結果を比べる
 
-同じテスト入力を与えて結果を比較するために、テストアイテムから独立に派生させたバリアント（疑似オラクル）がある場合は、両者の結果を比較するバックツーバックテストを行う。<!-- EV-140、EV-141 -->
+テスト対象と同じ仕様を満たす、独立に開発されたシステム（疑似オラクル）がある場合は、同じテスト入力を与えて両者の結果を比較するバックツーバックテストを行う。疑似オラクルには、例えば、置き換え前のレガシーシステム、テスト対象の簡易版がある。<!-- EV-140、EV-141、EV-207 -->
 
 ## 6 内部実装の呼び出し
 
@@ -357,15 +369,29 @@ Test Doubleの種類は、[表13](#table-13)による。
 
 依存先には、実物の実装を優先する。実物の実装を使うと、その全てのコードがテストで実行されるため、テストが現実的になり、テスト対象が正しく動作していることへの確信が高まる。<!-- EV-151、EV-152、EV-153 -->
 
-実物の実装を優先するのは、実物の実装が高速かつ決定的で、その依存関係が単純な場合である。実物の実装が遅い場合、結果が安定しない場合、又は実物の実装が必要とする依存先を全て構築するのが難しい場合は、Test Doubleを使う。どちらとも決めがたい場合は、遅すぎて使えなくなるまでは実物の実装を使う。<!-- EV-185、EV-186、EV-187、EV-184、EV-188 -->
+実物の実装を使うのは、実物の実装が高速かつ決定的で、その依存関係が単純な場合である。各条件は、次による。<!-- EV-185 -->
+
+a) 高速：実物の実装を使っても、テストが目標とする規模の資源（[表14](#table-14)）及び実行時間（[9.1](#91-テストを規模で分類する)）に収まる。<!-- EV-186、EV-168 -->
+
+b) 決定的：テスト対象の同じバージョンに対してテストを実行すると、常に同じ結果になる。<!-- EV-199 -->
+
+c) 依存関係が単純：実物の実装が必要とする全ての依存先を、a)の範囲でテストの中で構築できる。<!-- EV-188 -->
+
+a)からc)までのいずれかを満たさない場合は、Test Doubleを使う。<!-- EV-186、EV-184、EV-188 -->
 
 実物の実装を使えない場合は、Fakeを使う。特定の値を返してテスト対象を目的の状態にする場合、及び実物の実装やFakeでは発生させられない戻り値又はエラーを再現する場合は、Stubを使う。<!-- EV-154、EV-155、EV-156 -->
 
 SpyとMockは、呼び出しを記録又は判定するため、インタラクションを検証する場合に使う。<!-- EV-149、EV-150 -->
 
+テストで使えない依存先を置き換える場合は、それを呼び出す各クラスではなく、テストで使えないコードの根元を置き換える。例えば、データベースを使えない場合は、データベースを呼び出す各クラスではなく、データベースのAPIを置き換える。<!-- EV-200 -->
+
 ### 7.3 独立して変更される依存先は契約テストで裏付ける
 
-自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、契約テストを設け、Test Doubleの応答が実物の依存先の応答と一致していることを定期的に確認する。依存先の変更にTest Doubleが追随できないと、テストは通るのに本番では動かない状態になる。<!-- EV-157、EV-158、EV-159 -->
+本書の契約テストは、依存先の公開されたインターフェースに対するテストを、実物の依存先とTest Doubleとの両方に実行し、Test Doubleの結果が実物の依存先の結果と一致することを確かめるテストをいう。ISTQBの用語集の契約テストは、インターフェースが契約における定義どおりに使用されることを検証するテストであり、本書の契約テストとは検証する対象が異なる。<!-- EV-158、EV-201、EV-157 -->
+
+自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、契約テストを設ける。契約テストがないと、実物の依存先が変わるにつれて、Test Doubleの振る舞いが実物の依存先から離れていく。<!-- EV-159、EV-201 -->
+
+契約テストは、変更ごとのCIとは別に、1日1回実行する。契約テストが失敗した場合は、変更ごとのCIを失敗させず、Test Double及びコードを実物の依存先に一致させる作業を起票する。<!-- EV-202、EV-203 -->
 
 ## 8 tidy
 
@@ -391,21 +417,29 @@ tidyの配置及び実行方法は、[リポジトリガイドライン](../deve
 
 注記 既定のタイムアウトは、テストケースごとではなく、テストターゲット全体に与える時間である。
 
-ユニットテストは、高速かつ確実にする。目安として、依存先をもたないユニットテストの1件当たりの平均実行時間を60ミリ秒未満、依存先をもつユニットテストの1件当たりの平均実行時間を400ミリ秒未満とし、どのテストケースも2秒を超えないようにする。<!-- EV-168、EV-169 -->
+ユニットテストは、高速かつ確実にする。ユニットテストのうち、メモリ内で完結するもの（L0）は1件当たりの平均実行時間を60ミリ秒未満、それ以外のもの（L1）は1件当たりの平均実行時間を400ミリ秒未満とし、どのテストケースも2秒を超えないようにする。<!-- EV-168、EV-169、EV-204 -->
 
 ### 9.2 変更ごとのCIでは高速で確実なテストだけを実行する
 
-プルリクエスト、コミットなどの変更ごとに実行するCIでは、高速で確実なテストだけを実行する。変更ごとのCIは、10分以内に完了することを目安とする。<!-- EV-170、EV-171 -->
+プルリクエスト、コミットなどの変更ごとに実行するCIでは、高速で確実なテストだけを実行する。変更ごとのCIは、10分以内に完了させる。<!-- EV-170、EV-171 -->
 
-実行時間が長いテスト、外部のネットワーク又はサービスに依存するテスト、及び結果が安定しないテストは、変更ごとのCIから除き、マージ後、定期実行、リリース前又は手動で実行する。<!-- EV-172、EV-173、EV-174 -->
+次のテストは、変更ごとのCIから除き、マージ後、定期実行、リリース前又は手動で実行する。<!-- EV-172、EV-173、EV-174 -->
+
+a) largeのテスト（[表14](#table-14)）。localhost以外のネットワーク又はサービスに依存するテストは、largeに当たる。<!-- EV-167 -->
+
+b) 変更ごとのCIを10分以内に完了させるために除くテスト。実行時間の長いテストから順に除く。<!-- EV-171、EV-175 -->
+
+c) 結果が安定しないテスト。結果が安定しないテストとは、テスト対象の同じバージョンに対して、成功と失敗との両方の結果を出したテストをいう。<!-- EV-174、EV-199 -->
 
 変更ごとのCIから除くテストには、テストフレームワークのタグなどで印を付け、既定の実行から除外する。除外したテストを実行する時点及び手順を決め、どこからも実行されないテストを残さない。<!-- EV-175、EV-176、EV-177 -->
 
-全てのテストを変更ごとに実行する費用が大きい場合は、変更の影響を受けるテストを選んで実行してもよい。<!-- EV-178 -->
+変更ごとのCIを10分以内に完了させるために、b)の代わりに、変更の影響を受けるテストを選んで実行してもよい。<!-- EV-178 -->
 
 ### 9.3 実行時間に見合わないテストを作らない
 
-テストの性質には、互いに干渉するものがある。例えば、テストを本番の振る舞いに近づけるほど、テストは遅くなる。速さと本番の振る舞いの予測性との釣り合いは、リスクに応じて決める。<!-- EV-179 -->
+テストの性質には、互いに干渉するものがある。例えば、テストを本番の振る舞いに近づけるほど、テストは遅くなる。<!-- EV-179 -->
+
+速さと本番の振る舞いの予測性との釣り合いは、[7.2](#72-実物を優先し代わりはテストの目的で選ぶ)及び[9.2](#92-変更ごとのciでは高速で確実なテストだけを実行する)の基準で決める。
 
 次のテストは、実行時間に見合う価値を生まないため、作成しない。
 
@@ -425,9 +459,8 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 
 | 本書の章 | 参考文献 | 概要 |
 | --- | --- | --- |
-| 4章 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) | ユースケースの記載項目を説明する、バルテスの記事。 |
-| 4章 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-034、EV-075、EV-036 --> |
-| 4章 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) | 組み合わせテストのカバリングアレイ、直交表、制約及び入力パラメーターの値の選び方を説明した、NISTの文書。 |
+| 4章<br>5章 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) | 組み合わせテスト、状態遷移テストのNスイッチカバレッジ及びシナリオベースドテストを含むテスト技法を扱う、JSTQBのシラバス。<!-- EV-034、EV-075、EV-036 --> |
+| 4章 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) | 組み合わせテストのカバリングアレイ、直交表、制約、入力パラメーターの値の選び方及び網羅する組み合わせの因子の数を説明した、NISTの文書。 |
 | 4章 | [5.7. A Glossary of DOE Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) | 実験計画法の因子及び水準の用語を定義した、NIST/SEMATECHの統計手法ハンドブックの用語集。 |
 | 4章 | [CPRE Online Glossary – CPRE](https://cpre.ireb.org/en/downloads-and-resources/glossary#actor) | アクター及びユースケースを含む要求工学の用語を定義した、IREBの用語集。 |
 | 3章 | [Test Organization - The Rust Programming Language](https://doc.rust-lang.org/book/ch11-03-test-organization.html) | Rustのunit tests及びintegration testsを説明する。 |
@@ -436,8 +469,8 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | 5章 | [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) | 状態検証と振る舞い検証との違いを説明する。 |
 | 5章 | [Google Testing Blog: Testing on the Toilet: Testing State vs. Testing Interactions](https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html) | 状態の検証を既定とする理由を示す。 |
 | 2章<br>6章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
-| 5章<br>7章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針と、実物の実装を使うかを実行時間、決定性及び依存先の構築で判断する方法を示す。 |
-| 9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) | テストの規模の定義、上位のテストレベルのテストの役割及び不安定なテストの費用を示す。 |
+| 5章<br>7章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針、実物の実装を使うかを実行時間、決定性及び依存先の構築で判断する方法、並びにFakeを実物と同じテストで検証する契約テストを示す。 |
+| 3章<br>4章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) | テストの規模の定義、最も小さいテストを書く方針、故障を模擬するテスト、上位のテストレベルのテストの役割及び不安定なテストの費用を示す。 |
 | 9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) | 変更ごとに実行するテストと、マージ後に実行するテストとの分け方を示す。 |
 | 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleの応答が実物の外部サービスの応答と一致することを確かめる契約テストを説明する。 |
 | 2章<br>5章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
@@ -449,6 +482,8 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
 | 4章 | [技術文書作成ガイドライン](../documentation/technical-document-guidelines.md) | 表の空欄の書き方を含む、技術文書の書き方の規則。 |
 | 8章 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) | Rustプロジェクトの構成、方針及びドキュメントを検査するtidyの検査項目と実行方法を説明する。 |
+| 2章<br>4章 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) | セーフティクリティカル及びミッションクリティカルソフトウェアを定義した、NASAのソフトウェア工学の要求事項。 |
+| 4章 | [NPR 7150.2D - Chapter3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=Chapter3) | セーフティクリティカルソフトウェアのコンポーネントに、MC/DCによる100 %のコードカバレッジを求める、NASAのソフトウェア工学の要求事項。 |
 | 9章 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) | テストの規模と既定のタイムアウトとの対応を示す。 |
 | 9章 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) | ユニットテストの実行時間の目安と、信頼できないテストの費用を示す。 |
 | 9章 | [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) | 10分のビルドの目安と、遅いテストを後段のビルドで実行するデプロイメントパイプラインを説明する。 |
@@ -522,7 +557,6 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-059 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 拡張指定デシジョンテーブルでは、条件やアクションの一部または全部が複数の値（例えば、範囲のある数値、同値パーティション、離散値）を取ることもある。 |
 | EV-061 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | 実行不可能な条件の組み合わせを含む列を削除することで、表を簡略化することができる。また、いくつかの条件が結果に影響しない列を 1 つの列に統合することで、表を最小化することができる。 |
 | EV-062 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | デシジョンテーブルテストでは、カバレッジアイテムは、実行可能な条件の組み合わせを含む列である。カバレッジを 100%にするために、この技法では、テストケースはこれらの列をすべて通過する必要がある。 |
-| EV-063 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.3 | このような場合、確認する必要のあるルールの数を減らすために、最小化したデシジョンテーブルやリスクベースドアプローチを使用することがある。 |
 | EV-064 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 一般的な遷移の構文は次の通りラベル付けする：「イベント［ガード条件］／アクション」。 |
 | EV-065 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図とは対照的に、状態表は無効な遷移を明示的に示し、空のセルで表す。 |
 | EV-068 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジでは、カバレッジアイテムは、状態表に示されるすべての遷移である。100%の全遷移カバレッジを達成するためには、テストケースはすべての有効な遷移を通過し、無効な遷移の実行を試みなければならない。 |
@@ -547,12 +581,12 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-089 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | 最終的なテストケースの数は、パラメーター-値ペア間の制約、問題のあることがわかっているため手動で追加した組み合わせ、あるいは無効な組み合わせや実行不可能な組み合わせによって影響を受ける場合がある。 |
 | EV-090 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストは、システムテストや受け入れテストで実施することが多い。 |
 | EV-091 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | ユースケースは、ユーザーとシステム、またはシステム間の相互作用を表す、アクションのテキストまたはグラフィカルな記述である。 |
-| EV-092 | [CPRE Online Glossary – CPRE](https://cpre.ireb.org/en/downloads-and-resources/glossary#actor) “Actor” | A person in some role, a system or a technical device in the context of a subject under consideration that interacts with that subject. |
-| EV-093 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法（一次資料のOMG UML 2.5.1は本文を機械的に照合できず、Cockburnの“Writing Effective Use Cases”は公開されていないため、置き換えていない。） | ユースケースを実行する前に満たしておくべき条件を記載します。 |
+| EV-092 | [CPRE Online Glossary – CPRE](https://cpre.ireb.org/en/downloads-and-resources/glossary#actor) “Actor”（↑は用語集の別の項目へのリンクを表す。） | A person in some ↑role, a ↑system or a technical device in the context of a subject under consideration that interacts with that subject. |
+| EV-093 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E4%BA%8B%E5%89%8D%E6%9D%A1%E4%BB%B6&exact_matches_first=true) “事前条件” | 事前条件：テスト実行前に、テストアイテムおよびテスト環境が満たすべき状態。 |
 | EV-094 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | メインシナリオ（いわゆる「ハッピーパス」） - ユーザーの視点から特定のゴール達成につながる、典型的で期待される一連のアクション。ユースケースは1つのメインシナリオしか持つことができない。 |
 | EV-095 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 拡張（または代替シナリオ）-メインシナリオ以外の一連のアクションで、最終的にメインシナリオのゴール達成につながる。 |
 | EV-096 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | 例外 - 予期せぬアクション（異常な使用や無効な入力など）により、メインシナリオのゴールを達成できない一連のアクション。 |
-| EV-097 | [ユースケーステストとシナリオテストの違いとユースケースの記述方法\| Qbook](https://www.qbook.jp/column/722.html) ユースケースの記述方法（一次資料のOMG UML 2.5.1は本文を機械的に照合できず、Cockburnの“Writing Effective Use Cases”は公開されていないため、置き換えていない。） | ユースケースを実行した後に満たすべき条件を記載します。 |
+| EV-097 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E4%BA%8B%E5%BE%8C%E6%9D%A1%E4%BB%B6&exact_matches_first=true) “事後条件” | 事後条件：テストの実行終了時に、テストアイテムおよびテスト環境が満たすべき状態。 |
 | EV-098 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | アクティビティ図とは、システム内のワークフローをグラフィカルに表現したものである。／アクティビティ図の主な要素は、開始ノードと終了ノード、アクション、遷移、判定ノード、マージノード、フォークノード、ジョインノード、スイムレーンである。 |
 | EV-099 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオは、シナリオモデルにさまざまなカバレッジ基準を適用することによって識別できる（Koomen et al., 2006）。 |
 | EV-100 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.3 | シナリオベースドテストでは、TAは、シナリオ（すなわち、カバレッジアイテム）をカバーするテストケースを、多くの場合、リスクベースの優先順位に従って設計する。 |
@@ -620,7 +654,7 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-162 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | in brief, small tests run in a single process, medium tests run on a single machine, and large tests run wherever they want |
 | EV-163 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | the most important qualities we want from our test suite are speed and determinism, regardless of the scope of the test |
 | EV-164 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Small tests | The other important constraints on small tests are that they aren’t allowed to sleep, perform I/O operations, or make any other blocking calls. |
-| EV-165 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) Role of the test runner | The whole test target (not individual methods or tests) is given a limited amount of time to run to completion.／Tests which do not explicitly specify a timeout have one implied based on the test’s size as follows:／small: short (60)／medium: moderate (300)／large: long (900) |
+| EV-165 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) Role of the test runner（表の行は列の値を空白で区切って示す。） | The whole test target (not individual methods or tests) is given a limited amount of time to run to completion.／short 60／moderate 300／long 900／Tests which do not explicitly specify a timeout have one implied based on the test’s size as follows:／small short／medium moderate／large long |
 | EV-166 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Medium tests | Medium tests can span multiple processes, use threads, and can make blocking calls, including network calls, to localhost. |
 | EV-167 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Large tests | Large tests remove the localhost restriction imposed on medium tests, allowing the test and the system being tested to span across multiple machines. |
 | EV-168 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) Unit test guidelines | Set strict guidelines for L0 and L1 unit tests. These tests need to be very fast and reliable. |
@@ -642,10 +676,24 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-184 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Determinism | But if flakiness happens often, it might be time to replace a real implementation with a test double |
 | EV-185 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) How to Decide When to Use a Real Implementation | A real implementation is preferred if it is fast, deterministic, and has simple dependencies. |
 | EV-186 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Execution time | As a result, a test double can be very useful when the real implementation is slow. |
-| EV-187 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Execution time | For borderline situations, it is often simpler to use a real implementation until it becomes too slow to use |
 | EV-188 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Dependency construction | When using a real implementation, you need to construct all of its dependencies. |
 | EV-189 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) Aim for test reliability | An unreliable test is organizationally expensive to maintain. |
-| EV-190 | [5.7. A Glossary of DOE Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) | Factors: Process inputs an investigator manipulates to cause a change in the output.／Treatment: A treatment is a specific combination of factor levels whose effect is to be compared with other treatments. |
+| EV-190 | [5.7. A Glossary of DOE Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) | Factors: Process inputs an investigator manipulates to cause a change in the output.／Treatment: A treatment is a specific combination of factor levels whose effect is to be compared with other treatments.／Treatment Combination: The combination of the settings of several factors in a given experimental trial. |
 | EV-191 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | カバレッジアイテムを生成するためにツールが利用できるが、ペアワイズカバレッジを達成する最小のテストケース集合を見つけることは、一般に困難である。 |
 | EV-192 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) 3.3.1 | One way around this problem is to delete tests and supplement the test suite with manually constructed test configurations to cover the deleted combinations, but covering array tools offer a better solution.／With ACTS we can specify constraints, which tell the tool not to include specified combinations in the generated test configurations. |
+| EV-193 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) “Safety Critical” | A term describing any condition, event, operation, process, equipment, or system that could cause or lead to severe injury, major damage, or mission failure if performed or built improperly, or allowed to remain uncorrected. |
+| EV-194 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) “Mission Critical Software” | Software that can cause, contribute to, or mitigate the loss of capabilities that are essential to the primary mission objectives. |
+| EV-195 | [NPR 7150.2D - Chapter3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=Chapter3) 3.7.4 | If a project has safety-critical software, the project manager shall ensure that there is 100 percent code test coverage using the Modified Condition/Decision Coverage (MC/DC) criterion for all identified safety-critical software components. |
+| EV-196 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | At Google, we classify every one of our tests into a size and encourage engineers to always write the smallest possible test for a given piece of functionality. |
+| EV-197 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Testing for failure | Instead of waiting for a failure, write automated tests that simulate common kinds of failures. This includes simulating exceptions or errors in unit tests and injecting Remote Procedure Call (RPC) errors or latency in integration and end-to-end tests. |
+| EV-198 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) 2 | Testing all 4-way to 6-way combinations may therefore provide reasonably high assurance. |
+| EV-199 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Determinism | A test is deterministic if, for a given version of the system under test, running the test always results in the same outcome; that is, the test either always passes or always fails. |
+| EV-200 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) When Should Fakes Be Written? | To reduce the number of fakes that need to be maintained, a fake should typically be created only at the root of the code that isn’t feasible for use in tests. For example, if a database can’t be used in tests, a fake should exist for the database API itself rather than for each class that calls the database API. |
+| EV-201 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Fakes Should Be Tested | A fake without tests might initially provide realistic behavior, but without tests, this behavior can diverge over time as the real implementation evolves. One approach to writing tests for fakes involves writing tests against the API’s public interface and running those tests against both the real implementation and the fake (these are known as contract tests). |
+| EV-202 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) 第3段落 | Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just once a day is plenty. |
+| EV-203 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) 第4段落 | A failure in a contract test shouldn't necessarily break the build in the same way that a normal test failure would. It should, however, trigger a task to get things consistent again. This may involve updating the tests and code to bring them back into consistency with the external service. |
+| EV-204 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) DevOps test taxonomy | L0 and L1 tests are unit tests, or tests that depend on code in the assembly under test and nothing else. L0 is a broad class of fast, in-memory unit tests. |
+| EV-205 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.5.2 | テスト設計を自動化する場合、TAはテストモデルを作成し、そのモデルからテストウェアを自動生成する。 |
+| EV-206 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.1 | また、テスト技法は、テスト担当者がテスト分析やテスト設計の際に、テスト条件を定義し、カバレッジアイテムを識別し、テストデータを識別するのに役立つ。 |
+| EV-207 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 1.3.4 | 疑似オラクルとは、テスト対象と同じ仕様を満たす、独自に開発されたシステムのことである（例：レガシーシステム、テスト対象の簡易版）。 |
 -->
