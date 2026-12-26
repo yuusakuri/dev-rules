@@ -385,13 +385,11 @@ SpyとMockは、呼び出しを記録又は判定するため、インタラク�
 
 テストで使えない依存先を置き換える場合は、それを呼び出す各クラスではなく、テストで使えないコードの根元を置き換える。例えば、データベースを使えない場合は、データベースを呼び出す各クラスではなく、データベースのAPIを置き換える。<!-- EV-200 -->
 
-### 7.3 独立して変更される依存先は契約テストで裏付ける
+### 7.3 独立して変更される依存先のTest Doubleは実物の依存先と照合する
 
-本書の契約テストは、依存先の公開されたインターフェースに対するテストを、実物の依存先とTest Doubleとの両方に実行し、Test Doubleの結果が実物の依存先の結果と一致することを確かめるテストをいう。ISTQBの用語集の契約テストは、インターフェースが契約における定義どおりに使用されることを検証するテストであり、本書の契約テストとは検証する対象が異なる。<!-- EV-158、EV-201、EV-157 -->
+自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、依存先の公開されたインターフェースに対するテストを、実物の依存先とTest Doubleとの両方に実行し、Test Doubleの結果が実物の依存先の結果と一致することを確かめる。この照合がないと、実物の依存先が変わるにつれて、Test Doubleの振る舞いが実物の依存先から離れていく。<!-- EV-158、EV-159、EV-201 -->
 
-自分たちの変更とは別に更新される依存先をTest Doubleへ置き換える場合は、契約テストを設ける。契約テストがないと、実物の依存先が変わるにつれて、Test Doubleの振る舞いが実物の依存先から離れていく。<!-- EV-159、EV-201 -->
-
-契約テストは、変更ごとのCIとは別に、1日1回実行する。契約テストが失敗した場合は、変更ごとのCIを失敗させず、Test Double及びコードを実物の依存先に一致させる作業を起票する。<!-- EV-202、EV-203 -->
+この照合のテストは、変更ごとのCIとは別に、1日1回実行する。照合のテストが失敗した場合は、変更ごとのCIを失敗させず、Test Double及びコードを実物の依存先に一致させる作業を起票する。<!-- EV-202、EV-203 -->
 
 ## 8 tidy
 
@@ -469,10 +467,10 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | 5章 | [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) | 状態検証と振る舞い検証との違いを説明する。 |
 | 5章 | [Google Testing Blog: Testing on the Toilet: Testing State vs. Testing Interactions](https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html) | 状態の検証を既定とする理由を示す。 |
 | 2章<br>6章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch12.html) | 公開APIを利用者と同じ方法で呼び出すテストの考え方を示す。 |
-| 5章<br>7章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針、実物の実装を使うかを実行時間、決定性及び依存先の構築で判断する方法、並びにFakeを実物と同じテストで検証する契約テストを示す。 |
+| 5章<br>7章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) | Test Doubleの使い方の指針、実物の実装を使うかを実行時間、決定性及び依存先の構築で判断する方法、並びにFakeを実物と同じテストで検証する方法を示す。 |
 | 3章<br>4章<br>9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) | テストの規模の定義、最も小さいテストを書く方針、故障を模擬するテスト、上位のテストレベルのテストの役割及び不安定なテストの費用を示す。 |
 | 9章 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch23.html) | 変更ごとに実行するテストと、マージ後に実行するテストとの分け方を示す。 |
-| 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleの応答が実物の外部サービスの応答と一致することを確かめる契約テストを説明する。 |
+| 7章 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) | Test Doubleの応答が実物の外部サービスの応答と一致することを確かめるテストを説明する。 |
 | 2章<br>5章 | [Google Testing Blog: Testing on the Toilet: Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) | 実装の写しになったテストが欠陥を捉えず、保守の費用だけを増やすことを示す。 |
 | 7章 | [Test Double](https://martinfowler.com/bliki/TestDouble.html) | Test Doubleの種類を説明する。 |
 | 2章 | [JUnit – Frequently Asked Questions](https://junit.org/junit4/faq.html) | JUnitの使い方及びテストの書き方に関するよくある質問に回答する。 |
@@ -646,7 +644,6 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-154 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) Faking | If using a real implementation is not feasible within a test, the best option is often to use a fake in its place. |
 | EV-155 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) When Is Stubbing Appropriate? | Rather than a catch-all replacement for a real implementation, stubbing is appropriate when you need a function to return a specific value to get the system under test into a certain state |
 | EV-156 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch13.html) When Is Stubbing Appropriate? | Because a function’s behavior is defined inline in the test, stubbing can simulate a wide variety of return values or errors that might not be possible to trigger from a real implementation or a fake. |
-| EV-157 | [ISTQB Glossary](https://glossary.istqb.org/ja_JP/search?term=%E5%A5%91%E7%B4%84&exact_matches_first=true) “契約” | 契約テスト（contract testing）：統合テストの一種。インターフェースが契約における定義どおりに使用されることを検証する。 |
 | EV-158 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) 第2段落 | These check that all the calls against your test doubles return the same results as a call to the external service would. |
 | EV-159 | [Contract Test](https://martinfowler.com/bliki/ContractTest.html) 第2段落 | A good way to deal with this is to continue to run your own tests against the double, but in addition to periodically run a separate set of contract tests. |
 | EV-160 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) Tidy | Tidy is the Rust project's custom internal linter and a crucial part of our testing and continuous integration (CI) infrastructure. It is designed to enforce a consistent style and formatting across the entire codebase, but its role extends beyond simple linting. Tidy also helps with infrastructure, policy, and documentation, ensuring the project remains organized, functional, and... tidy. |
