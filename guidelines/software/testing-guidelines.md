@@ -34,15 +34,7 @@
 
 リスクレベルは、リスクの可能性とリスクの影響とから決定する。プロダクトリスク分析の結果は、重要な欠陥をできるだけ早く発見するためのテストの優先順位付けに使用する。<!-- EV-009、EV-010 -->
 
-テスト技法及び達成するカバレッジを決めるために、テストアイテムを次のリスク区分のいずれかに分類し、テスト計画書に記載する。複数の区分に該当する場合は、先に挙げた区分とする。<!-- EV-069 -->
-
-a) セーフティクリティカル：不適切に実行若しくは作成された場合、又は修正されないまま残された場合に、重大な傷害、重大な損害又はミッションの失敗を引き起こすおそれがある。<!-- EV-193 -->
-
-b) ミッションクリティカル：主要な目的の達成に不可欠な能力の喪失を引き起こすおそれがある、その一因となるおそれがある、又はその喪失を軽減する。<!-- EV-194 -->
-
-c) 通常：a)及びb)のいずれにも該当しない。
-
-セーフティクリティカル及びミッションクリティカルをまとめて、高リスクという。<!-- EV-074 -->
+テスト技法のカバレッジ基準は、全てのテストアイテムに[4章](#4-テストケースの設計)の規定を適用する。法令、契約又は業界規格がテストの基準を定めているソフトウェアには、その基準も適用する。
 
 ### 2.4 それ自体では壊れない処理はテストしない
 
@@ -108,7 +100,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 境界値分析には、2値BVAと3値BVAとがある。2値BVAでは、境界値と、隣接するパーティションに属する最も近い隣接値との二つをカバレッジアイテムとする。3値BVAでは、境界値とその両方の隣接値との三つをカバレッジアイテムとする。<!-- EV-046、EV-047 -->
 
-通常のテストアイテムでは2値BVAを、高リスクのテストアイテムでは2値BVAより厳密な3値BVAを使用する。<!-- EV-113、EV-087 -->
+3値BVAは、2値BVAでは見落とされた欠陥を検出する可能性があるため、2値BVAより厳密である。ただし、カバレッジの強さと必要なテスト工数とは釣り合わせる必要があるため、境界値分析では2値BVAを使用する。<!-- EV-113、EV-087 -->
 
 例 パスワードの文字数が4文字以上15文字以下である場合、2値BVAのカバレッジアイテムを[表3](#table-3)のように記載する。<!-- EV-046 -->
 
@@ -180,7 +172,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 #### 4.6.2 カバレッジ基準
 
-状態遷移テストのカバレッジ基準は、[表7](#table-7)から選ぶ。通常のテストアイテムでは有効遷移カバレッジを、高リスクのテストアイテムでは全遷移カバレッジを満たす。<!-- EV-069、EV-073、EV-074 -->
+状態遷移テストでは、[表7](#table-7)の有効遷移カバレッジを満たす。<!-- EV-073 -->
 
 <a id="table-7"></a>表7−状態遷移テストのカバレッジ基準
 
@@ -188,7 +180,7 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 | --- | --- | --- |
 | 全状態カバレッジ | 状態| 全ての遷移を通さなくても達成できるため、有効遷移カバレッジより弱い。<!-- EV-070、EV-071 --> |
 | 有効遷移カバレッジ（0スイッチカバレッジ） | 単一の有効な遷移| 最も広く使用されている。<!-- EV-072、EV-073 --> |
-| 全遷移カバレッジ | 状態表に示される全ての遷移。無効な遷移を含む。| ミッションクリティカル及びセーフティクリティカルなソフトウェアでは、最低要件とすべきである。<!-- EV-068、EV-074 --> |
+| 全遷移カバレッジ | 状態表に示される全ての遷移。無効な遷移を含む。| 全ての有効な遷移を通し、無効な遷移の実行を試みる。<!-- EV-068 --> |
 | 1スイッチカバレッジ | 一つの状態における入出遷移のペア| 0スイッチカバレッジとともに、実際に頻繁に使用される。2スイッチ以上は、イベントの予期しないシーケンスによって故障が起こるリスクが高い場合に限って使用する。<!-- EV-075、EV-076 --> |
 
 全遷移カバレッジでは、無効な遷移を1件のテストケースで一つだけ確認する。ある欠陥が別の欠陥の検出を妨げる欠陥のマスキングを避けるためである。<!-- EV-077 -->
@@ -221,7 +213,9 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 組み合わせ表は、[表9](#table-9)のカバリングアレイとして作成する。<!-- EV-086、EV-088 -->
 
-通常のテストアイテムでは、任意の二つの因子の水準の組み合わせ（2-way）を網羅する。高リスクのテストアイテムでは、任意の六つの因子の水準の組み合わせ（6-way）を網羅する。因子が6個以下の場合の6-wayは、全ての組み合わせとなる。<!-- EV-082、EV-087、EV-198 -->
+組み合わせ表では、任意の二つの因子の水準の組み合わせ（2-way）を網羅する。<!-- EV-082 -->
+
+網羅する因子の数を増やすほど、カバレッジは厳密になり、必要なテスト工数は増える。任意の四つから六つの因子の水準の組み合わせ（4-wayから6-way）を全て網羅すると、相当に高い保証が得られる。因子が6個以下の場合の6-wayは、全ての組み合わせとなる。<!-- EV-087、EV-198 -->
 
 ペアワイズカバレッジを満たす最小の組み合わせ表を求めることは一般に難しいため、組み合わせ表はツールで作成する。<!-- EV-191 -->
 
@@ -283,22 +277,20 @@ c) カバレッジアイテムを通すように、テストケースの入力�
 
 テスト技法ごとに、満たすカバレッジ基準を一つだけ決定する。上位のカバレッジ基準は下位のカバレッジ基準を包含するためである。例えば、全遷移カバレッジは有効遷移カバレッジ及び全状態カバレッジを、3値境界値分析（3値BVA）は2値境界値分析（2値BVA）より厳密なカバレッジを保証する。カバレッジは、テストケースが通したカバレッジアイテムの数を、識別したカバレッジアイテムの総数で割った値で測定し、パーセンテージで表す。<!-- EV-111、EV-112、EV-113、EV-114 -->
 
-カバレッジ基準は、テストアイテムのリスク区分（[2.3](#23-リスクに応じて重点を決める)）に基づいて選ぶ。リスク区分はテストアイテムごとに決めるため、システムの部分ごとに異なる基準となる。<!-- EV-115、EV-069、EV-116 -->
-
 ブラックボックステスト技法でテストケースを作成して実行した後に、ホワイトボックスカバレッジを測定する。<!-- EV-117 -->
 
-高リスクのテストアイテムには、リスク区分に対応するホワイトボックスカバレッジの基準を[表11](#table-11)から一つだけ選び、そのテストアイテムのコードに対して100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118、EV-116、EV-195 -->
+法令、契約又は業界規格に従ってホワイトボックスカバレッジを要求する場合は、その基準を[表11](#table-11)から一つだけ選び、100 %で指定する。実行不可能なカバレッジアイテムは、計算から除く。<!-- EV-111、EV-118 -->
 
-プロジェクト全体のカバレッジを一律に100 %へ近づけることは、目標にしない。誤った安心感を生み、価値の低いテストの実行時間及び保守の費用を増やすためである。変更したコードのカバレッジは、90 %以上にする。<!-- EV-181、EV-182 -->
+プロジェクト全体のカバレッジを一律に100 %へ近づけることは、目標にしない。誤った安心感を生み、価値の低いテストの実行時間及び保守の費用を増やすためである。変更したコードのステートメントカバレッジは、90 %以上にする。<!-- EV-181、EV-182、EV-119 -->
 
 <a id="table-11"></a>表11−ホワイトボックスカバレッジの基準
 
-| カバレッジ基準 | 包含する基準 | 選ぶリスク区分 |
+| カバレッジ基準 | 包含する基準 | 特徴 |
 | --- | --- | --- |
-| ステートメントカバレッジ | − | 通常。100 %で指定せず、変更したコードのカバレッジで確認する。<!-- EV-119、EV-182 --> |
-| デシジョンカバレッジ（ブランチカバレッジ） | ステートメントカバレッジ | ミッションクリティカル。判定に複数の条件を含まないセーフティクリティカルのコード。<!-- EV-120、EV-121、EV-123 --> |
-| MC/DC（改良条件判定カバレッジ） | デシジョンカバレッジ及びブランチカバレッジ | 判定に複数の条件を含むセーフティクリティカルのコード。<!-- EV-120、EV-122、EV-123、EV-195 --> |
-| 複合条件カバレッジ | MC/DC | 長時間クラッシュすることなく動作し続けることが要件にある、セーフティクリティカルの組み込みソフトウェア。<!-- EV-120、EV-124 --> |
+| ステートメントカバレッジ | − | テストする全てのコードで、最低限考慮する。<!-- EV-119、EV-120 --> |
+| デシジョンカバレッジ（ブランチカバレッジ） | ステートメントカバレッジ | ステートメントカバレッジを包含する。<!-- EV-120 --> |
+| MC/DC（改良条件判定カバレッジ） | デシジョンカバレッジ及びブランチカバレッジ | 判定が複数の条件を含む場合に、ステートメントカバレッジ及びデシジョンカバレッジより強いカバレッジとなる。判定の中に複数の条件がないコードで要求することは無駄である。<!-- EV-120、EV-122、EV-123 --> |
+| 複合条件カバレッジ | MC/DC | 長時間クラッシュすることなく確実に動作することが求められる組み込みソフトウェアなどのテストに用いる。<!-- EV-120、EV-124 --> |
 
 APIのテストでは、呼び出し可能な全ての関数を少なくとも一度は呼び出す。<!-- EV-125 -->
 
@@ -480,8 +472,6 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | 4章 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) | ホワイトボックスカバレッジの基準と選び方、及びフォールトインジェクションテストを含む信頼性テストを説明したJSTQBのシラバス。 |
 | 4章 | [技術文書作成ガイドライン](../documentation/technical-document-guidelines.md) | 表の空欄の書き方を含む、技術文書の書き方の規則。 |
 | 8章 | [rust/src/tools/tidy/Readme.md at main · rust-lang/rust · GitHub](https://github.com/rust-lang/rust/blob/main/src/tools/tidy/Readme.md) | Rustプロジェクトの構成、方針及びドキュメントを検査するtidyの検査項目と実行方法を説明する。 |
-| 2章<br>4章 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) | セーフティクリティカル及びミッションクリティカルソフトウェアを定義した、NASAのソフトウェア工学の要求事項。 |
-| 4章 | [NPR 7150.2D - Chapter3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=Chapter3) | セーフティクリティカルソフトウェアのコンポーネントに、MC/DCによる100 %のコードカバレッジを求める、NASAのソフトウェア工学の要求事項。 |
 | 9章 | [Test encyclopedia - Bazel Documentation](https://bazel.build/reference/test-encyclopedia) | テストの規模と既定のタイムアウトとの対応を示す。 |
 | 9章 | [Shift testing left with unit tests - Azure DevOps \| Microsoft Learn](https://learn.microsoft.com/en-us/devops/develop/shift-left-make-testing-fast-reliable) | ユニットテストの実行時間の目安と、信頼できないテストの費用を示す。 |
 | 9章 | [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html) | 10分のビルドの目安と、遅いテストを後段のビルドで実行するデプロイメントパイプラインを説明する。 |
@@ -558,12 +548,10 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-064 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 一般的な遷移の構文は次の通りラベル付けする：「イベント［ガード条件］／アクション」。 |
 | EV-065 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 状態遷移図とは対照的に、状態表は無効な遷移を明示的に示し、空のセルで表す。 |
 | EV-068 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジでは、カバレッジアイテムは、状態表に示されるすべての遷移である。100%の全遷移カバレッジを達成するためには、テストケースはすべての有効な遷移を通過し、無効な遷移の実行を試みなければならない。 |
-| EV-069 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 5.2.3 | その結果は、以下のように使用する：実施するテスト範囲の決定／該当するテストレベルの決定と、実施するテストタイプの提案／採用するテスト技法と達成すべきカバレッジの決定／各タスクに必要なテスト工数の見積り／重要な欠陥をできるだけ早く発見するためのテストの優先順位づけ |
 | EV-070 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジでは、カバレッジアイテムは状態である。 |
 | EV-071 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全状態カバレッジは、すべての遷移を通さなくても達成できることが一般的であるため、有効遷移カバレッジよりも弱い。 |
 | EV-072 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジ（0 スイッチカバレッジとも呼ばれる）では、カバレッジアイテムは単一の有効な遷移である。 |
 | EV-073 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジは、最も広く使われているカバレッジ基準である。 |
-| EV-074 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 全遷移カバレッジは、ミッションクリティカルおよびセーフティクリティカルソフトウェアの最低要件とすべきである。 |
 | EV-075 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | 1スイッチとは、1つの状態における入出遷移のペアである。N-スイッチをその末端で有効な次の状態遷移に拡張すると、N+1スイッチとなる。0スイッチと1スイッチのカバレッジは、実際には頻繁に使用される。 |
 | EV-076 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.2.2 | Nスイッチの数はNに比例して指数関数的に増加するため、2スイッチ以上での100%カバレッジは、イベントの予期しないシーケンスによって故障が起こるリスクが高い場合に限って適切である。 |
 | EV-077 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 1 つのテストケースで無効な遷移を 1 つだけテストすることで、欠陥のマスキング（ある欠陥が別の欠陥の検出を妨げてしまうこと）を避けることができる。 |
@@ -602,13 +590,10 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-112 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.4 | 有効遷移カバレッジを完全に達成すると、全状態カバレッジを完全に保証する。全遷移カバレッジを達成することは、全状態カバレッジと有効遷移カバレッジの両方を保証することになる。 |
 | EV-113 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.2 | 3 値 BVA は、2 値 BVA では見落とされた欠陥を検出する可能性があるため、2 値 BVA よりも厳密である。 |
 | EV-114 | [JSTQB-SyllabusFoundation_VersionV40.J02](https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf) 4.2.1 | カバレッジは、少なくとも 1 つのテストケースによって通したパーティションの数を、識別されたパーティションの総数で割った値として測定し、パーセンテージで表す。 |
-| EV-115 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | どのホワイトボックステスト技法を使用するかの選択は、一般的にテスト対象の性質とその認識されるリスクに基づく。 |
-| EV-116 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | システムに対して達成すべきホワイトボックスのカバレッジレベルを決める際は、システムのさまざまな部分に対してそれぞれ異なったレベルを定義するのがごく普通であることに留意する。これは、システムの異なる部分がリスクに与える影響が異なるためである。 |
 | EV-117 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | しかし、通常、ブラックボックステスト技法を、最初に適用し、その後、カバレッジを測定し、要求したホワイトボックスのカバレッジレベルを達成しなかった場合にのみ、ホワイトボックステスト技法を使用する。 |
 | EV-118 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | ホワイトボックスカバレッジの要求レベルを指定する場合は、100%で指定するのが良い。／ISO 29119-4 で規定されているものでは、実行不可能なカバレッジアイテムを計算から除外できるため、カバレッジ 100%を達成可能な目標にすることができる。 |
 | EV-119 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.2 | ステートメントカバレッジを完全に達成することは、テストされるすべてのコードに対して最低限考慮されるべきだが、実際には必ずしも可能ではない。 |
 | EV-120 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8 | このシラバスで扱うホワイトボックステスト技法では、ブランチカバレッジとデシジョンカバレッジはステートメントカバレッジを包含し、MC/DC はデシジョンカバレッジとブランチカバレッジを包含し、複合条件カバレッジは MC/DC を包含して |
-| EV-121 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.3 | このレベルのカバレッジは、テストされるコードが重要、あるいはクリティカルである場合に考慮されるべきである |
 | EV-122 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.4 | この技法は、複数の条件を含む判定がある場合に、ステートメントカバレッジやデシジョンカバレッジよりも強いレベルのカバレッジを提供する。／故障が大惨事を引き起こす可能性のあるソフトウェアをテストするときに使われる。 |
 | EV-123 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.8.1 | コーディングスタイル - 判定の中に複数条件がないようなコードの書き方であれば、MC/DCや複数条件カバレッジなどのホワイトボックスカバレッジレベルを要件とするのは無駄である |
 | EV-124 | [JSTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/ISTQB_CTAL-TTA_Syllabus_version2024.v4.0.J02.pdf) 2.5 | この技法は、リスクの高いソフトウェアや、長時間クラッシュすることなく確実に動作することが求められる組込みソフトウェアなどのテストに用いられる。 |
@@ -678,9 +663,6 @@ c) 遅い依存先を、[7.2](#72-実物を優先し代わりはテストの目�
 | EV-190 | [5.7. A Glossary of DOE Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) | Factors: Process inputs an investigator manipulates to cause a change in the output.／Treatment: A treatment is a specific combination of factor levels whose effect is to be compared with other treatments.／Treatment Combination: The combination of the settings of several factors in a given experimental trial. |
 | EV-191 | [JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01](https://www.jstqb.jp/wordpress/wp-content/uploads/2026/06/JSTQB-Syllabus.Advanced_TA_VersionV4.0.J01.pdf) 3.1.2 | カバレッジアイテムを生成するためにツールが利用できるが、ペアワイズカバレッジを達成する最小のテストケース集合を見つけることは、一般に困難である。 |
 | EV-192 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) 3.3.1 | One way around this problem is to delete tests and supplement the test suite with manually constructed test configurations to cover the deleted combinations, but covering array tools offer a better solution.／With ACTS we can specify constraints, which tell the tool not to include specified combinations in the generated test configurations. |
-| EV-193 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) “Safety Critical” | A term describing any condition, event, operation, process, equipment, or system that could cause or lead to severe injury, major damage, or mission failure if performed or built improperly, or allowed to remain uncorrected. |
-| EV-194 | [NPR 7150.2D - AppendixA](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=AppendixA) “Mission Critical Software” | Software that can cause, contribute to, or mitigate the loss of capabilities that are essential to the primary mission objectives. |
-| EV-195 | [NPR 7150.2D - Chapter3](https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=Chapter3) 3.7.4 | If a project has safety-critical software, the project manager shall ensure that there is 100 percent code test coverage using the Modified Condition/Decision Coverage (MC/DC) criterion for all identified safety-critical software components. |
 | EV-196 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Test Size | At Google, we classify every one of our tests into a size and encourage engineers to always write the smallest possible test for a given piece of functionality. |
 | EV-197 | [Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch11.html) Testing for failure | Instead of waiting for a failure, write automated tests that simulate common kinds of failures. This includes simulating exceptions or errors in unit tests and injecting Remote Procedure Call (RPC) errors or latency in integration and end-to-end tests. |
 | EV-198 | [NIST Special Publication 800-142, Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf) 2 | Testing all 4-way to 6-way combinations may therefore provide reasonably high assurance. |
