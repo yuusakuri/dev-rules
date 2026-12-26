@@ -132,6 +132,16 @@ PRのタイトルは、[2.4 コミットメッセージ](#24-コミットメッ�
 
 レビューの指摘などに応じて既存のPRを修正する場合は、明確な指示がある場合を除き、新たなPRを作成してはならない。同じ作業ブランチへ変更を追加し、既存のPRを更新する。<!-- EV-008、EV-062 -->
 
+プッシュ済みのコミットを修正（amend）した場合は、次のコマンドで作業ブランチへ強制プッシュする。`<branch>`は、作業ブランチの名前に置き換える。<!-- EV-089、EV-091 -->
+
+```shell
+git push --force-with-lease --force-if-includes origin <branch>
+```
+
+二つのオプションは、必ず併用する。`--force-with-lease`だけでは、`git fetch`で取得したまま取り込んでいない他の開発者のコミットを、上書きするおそれがあるためである。`--force`は、リモートのコミットを確認せずに上書きするため、使用しない。<!-- EV-090、EV-091、EV-092 -->
+
+プッシュが拒否された場合は、リモートの作業ブランチに追加されたコミットを確認し、ローカルの作業ブランチに取り込んでから、同じコマンドを再度実行する。<!-- EV-091 -->
+
 変更を追加したときは、PRのタイトルと説明も、変更後の内容に合わせて書き直す。<!-- EV-063 -->
 
 レビューの指摘によって変更した内容は、レビュー担当者が確認できるように、PRのコメントに記載する。コミットメッセージには記載しない。<!-- EV-064 -->
@@ -186,6 +196,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Git - SubmittingPatches Documentation](https://git-scm.com/docs/SubmittingPatches) | Git本体の開発で使用する、コミットメッセージの書き方を示す。 |
 | 2章 | [Git - Contributing to a Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) | コミットメッセージの書き方を示す。 |
 | 2章 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | コミットのamendの方法と用途を示す。 |
+| 2章 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) | 強制プッシュのオプションの動作と注意点を示す。 |
 | 2章 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) | 平易な英語の書き方を示す。 |
 | 2章 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | 変更の説明の書き方と、提出前の見直しを示す。 |
 | 2章 | [自分の変更を他のユーザーが確認できるようにする - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes) | レビューを受けるPRの説明の書き方を示す。 |
@@ -308,4 +319,8 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-086 | [Starting an Open Source Project - Open Source Guides](https://opensource.guide/starting-a-project/) Your pre-launch checklist | There are no sensitive materials in the revision history, issues, or pull requests (for example, passwords or other non-public information) |
 | EV-087 | [GitLab Communication - The GitLab Handbook](https://handbook.gitlab.com/handbook/communication/) Issues | Write issues so that they exclude private information. |
 | EV-088 | [bug_report.md - cli/cli](https://github.com/cli/cli/blob/trunk/.github/ISSUE_TEMPLATE/bug_report.md) Logs | Paste the activity from your command line. Redact if needed. |
+| EV-089 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force-with-lease | You will have to bypass the "must fast-forward" rule in order to replace the history you originally published with the rebased history. |
+| EV-090 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force-with-lease | supplying this option without an expected value, i.e. as --force-with-lease or --force-with-lease=<refname> interacts very badly with anything that implicitly runs git fetch on the remote to be pushed to in the background |
+| EV-091 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force-if-includes | The check ensures that any updates from the remote have been incorporated locally by rejecting the forced update if that is not the case. |
+| EV-092 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force | This flag disables that check, the other safety checks in PUSH RULES below, and the checks in --force-with-lease. It can cause the remote repository to lose commits; use it with care. |
 -->
