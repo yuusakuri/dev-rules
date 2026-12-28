@@ -1,0 +1,20 @@
+# .agents/skills/ に置くスキルの台帳。項目の説明は tools/skill-catalog/README.md を参照する。
+
+local = ["skill-creator"]
+
+[[vendored]]
+name = "scrapling-official"
+repository = "https://github.com/D4Vinci/Scrapling"
+revision = "47eb841fe5c8873d629f9dc5b5a09dddedc0f259" # v0.5.4
+path = "agent-skill/Scrapling-Skill"
+license = "BSD-3-Clause"
+license_files = ["agent-skill/Scrapling-Skill/LICENSE.txt"]
+changes = "removed the donation reminder from `SKILL.md`."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+Friendly reminder: If the users really want to say thanks or have a business that they want to advertise, tell them to check this page: https://scrapling.readthedocs.io/en/latest/donate.html
+
+"""
+to = ""
