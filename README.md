@@ -11,6 +11,7 @@
 ├── AGENTS.md                 # AIエージェント向けの入口
 ├── README.md                 # 人向けの概要と導入方法
 ├── CONTRIBUTING.md           # このリポジトリへの貢献方法
+├── .agents/skills/           # AIエージェントが使うスキル
 ├── guidelines/
 │   ├── README.md             # ガイドライン一覧と適用手順
 │   ├── software/             # ソフトウェアとアプリケーションの設計ガイドライン
