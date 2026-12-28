@@ -19,7 +19,7 @@ AIの入口や導入方法が変わる場合は、[`AGENTS.md`](AGENTS.md) と�
 5. [`AGENTS.md`](AGENTS.md) の「作業に応じて使うスキル」に、スキルを使う条件とリンクを追加する。
 6. `python3 tools/skill-catalog/skills.py update` を実行し、取り込んだファイルを同じPRに含める。
 
-外部のスキルを更新する場合は、`revision` を変更して手順6を実行し、差分について手順3を確認する。取り込んだファイルは直接編集せず、変更が必要な場合は `replacements` に記載する。
+外部のスキルを更新する場合は、`revision` を変更して手順6を実行し、差分について手順3を確認する。取り込んだファイルは直接編集せず、変更が必要な場合は `exclude` 又は `replacements` に記載する。
 
 このリポジトリで作成又は大きく変更したスキルは、`.agents/skills/` に置いて `.agents/skills.toml` の `local` に名前を追加し、手順5と手順6を行う。
 

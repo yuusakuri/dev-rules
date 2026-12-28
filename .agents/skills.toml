@@ -18,3 +18,405 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "receiving-code-review"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/receiving-code-review"
+license = "MIT"
+license_files = ["LICENSE"]
+
+[[vendored]]
+name = "requesting-code-review"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/requesting-code-review"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the paragraph about superpowers skills that are not included."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+**Executing a plan?** superpowers:subagent-driven-development reviews each task with its own task reviewer, and both it and superpowers:executing-plans end with one whole-branch review using [code-reviewer.md](code-reviewer.md). Follow their review steps; don't add a review of your own after each task.
+
+"""
+to = ''
+
+[[vendored]]
+name = "systematic-debugging"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/systematic-debugging"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the `superpowers:` prefix from skill names, and made `find-polluter.sh` stop when the unwanted file already exists."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:test-driven-development'
+to = 'test-driven-development'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:verification-before-completion'
+to = 'verification-before-completion'
+
+[[vendored.replacements]]
+file = "find-polluter.sh"
+from = """
+COUNT=0
+for TEST_FILE in $TEST_FILES; do
+  COUNT=$((COUNT + 1))
+
+  # Skip if pollution already exists
+  if [ -e "$POLLUTION_CHECK" ]; then
+    echo "⚠️  Pollution already exists before test $COUNT/$TOTAL"
+    echo "   Skipping: $TEST_FILE"
+    continue
+  fi
+
+"""
+to = """
+if [ -e "$POLLUTION_CHECK" ]; then
+  echo "Error: $POLLUTION_CHECK already exists. Move or remove it, then run this script again." >&2
+  exit 2
+fi
+
+COUNT=0
+for TEST_FILE in $TEST_FILES; do
+  COUNT=$((COUNT + 1))
+
+"""
+
+[[vendored]]
+name = "test-driven-development"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/test-driven-development"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "changed a reference from `superpowers:writing-skills` to `skill-creator`."
+
+[[vendored.replacements]]
+file = "writing-good-tests.md"
+from = '(superpowers:writing-skills)'
+to = '(`skill-creator`)'
+
+[[vendored]]
+name = "verification-before-completion"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/verification-before-completion"
+license = "MIT"
+license_files = ["LICENSE"]
+
+[[vendored]]
+name = "security-and-hardening"
+repository = "https://github.com/addyosmani/agent-skills"
+revision = "702dac3bb2282d8c88c003acb15070e21331cd08"
+path = "skills/security-and-hardening"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed or changed references to skills that are not included."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = ' (the `observability-and-instrumentation` skill makes the same point from the ops side)'
+to = ''
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'run the postmortem with the `debugging-and-error-recovery` skill'
+to = 'find the cause with the `systematic-debugging` skill'
+
+[[vendored]]
+name = "mcp-builder"
+repository = "https://github.com/anthropics/skills"
+revision = "719bc4d770751e89b8937629f83a2f87bcdef070"
+path = "skills/mcp-builder"
+license = "Apache-2.0"
+license_files = ["skills/mcp-builder/LICENSE.txt"]
+changes = "removed the evaluation scripts and guide, which run on a single model provider, replaced product-specific tool names, made the Node HTTP examples create a server for each request, and fixed the Python examples that do not run on SDK v1."
+exclude = ["scripts", "reference/evaluation.md"]
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- **TypeScript SDK (v2)**: Use WebFetch to load `'
+to = '- **TypeScript SDK (v2)**: Load `'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- **Python SDK**: Use WebFetch to load `'
+to = '- **Python SDK**: Load `'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'Use web search and WebFetch as needed.'
+to = 'Search the web and read pages as needed.'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'To create effective evaluations, follow the process outlined in the evaluation guide:'
+to = 'To create effective evaluations, follow this process:'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+</evaluation>
+```
+"""
+to = """
+</evaluation>
+```
+
+#### 4.5 Run the Evaluation
+
+Give each question to a new agent session that can use only the tools of your MCP server. Compare the answer with the expected answer. For each failure, read the tool calls and improve the tool names, descriptions, results, or error messages.
+"""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+
+### Evaluation Guide (Load During Phase 4)
+- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
+  - Question creation guidelines
+  - Answer verification strategies
+  - XML format specifications
+  - Example questions and answers
+  - Running an evaluation with the provided scripts
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = '**For complete SDK documentation, use WebFetch to load:**'
+to = '**For complete SDK documentation, load:**'
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+"""
+to = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import express from "express";
+import { z } from "zod";
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+// Create MCP server instance
+const server = new McpServer({
+  name: "example-mcp",
+  version: "1.0.0"
+});
+
+// Register tools
+server.registerTool(
+"""
+to = """
+// Create an MCP server instance with all tools registered.
+// A server can be connected to only one transport at a time.
+function createServer(): McpServer {
+const server = new McpServer({
+  name: "example-mcp",
+  version: "1.0.0"
+});
+
+// Register tools
+server.registerTool(
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    // Implementation as shown above
+  }
+);
+
+// Main function
+"""
+to = """
+    // Implementation as shown above
+  }
+);
+
+return server;
+}
+
+// Main function
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error"""
+to = """
+  const transport = new StdioServerTransport();
+  await createServer().connect(transport);
+  console.error"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    res.on('close', () => transport.close());
+    await server.connect(transport);
+"""
+to = """
+    const server = createServer();
+    res.on('close', () => server.close());
+    await server.connect(transport);
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  // Create new transport for each request (stateless, prevents request ID collisions)
+"""
+to = """
+  // Create a new server and transport for each request (stateless, isolates concurrent requests).
+  // createServer() returns a new McpServer with all tools registered.
+  const server = createServer();
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  res.on('close', () => transport.close());
+
+  await server"""
+to = """
+  res.on('close', () => server.close());
+
+  await server"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+The official MCP Python SDK provides FastMCP, a high-level framework"""
+to = """
+This guide covers v1 of the SDK (`mcp<2`). In v2, FastMCP was renamed to `MCPServer` and other APIs changed. For new servers, or projects that already use v2, follow the [SDK README](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md) for the API and use this guide only for naming, tool descriptions, validation, and error handling.
+
+The official MCP Python SDK provides FastMCP, a high-level framework"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.report_progress(0.25, "Starting search...")"""
+to = """
+await ctx.report_progress(0.25, 1.0, "Starting search...")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.log_info("Processing query", {"query": query, "timestamp": datetime.now()})"""
+to = """
+await ctx.info(f"Processing query: {query}")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.report_progress(0.75, "Formatting results...")"""
+to = """
+await ctx.report_progress(0.75, 1.0, "Formatting results...")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+@mcp.tool()
+async def interactive_tool(resource_id: str, ctx: Context) -> str:
+"""
+to = """
+class DeleteConfirmation(BaseModel):
+    confirm: bool = Field(description="Delete this resource?")
+
+@mcp.tool()
+async def interactive_tool(resource_id: str, ctx: Context) -> str:
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+    # Request sensitive information when needed
+    api_key = await ctx.elicit(
+        prompt="Please provide your API key:",
+        input_type="password"
+    )
+
+    # Use the provided key
+    return await api_call(resource_id, api_key)
+"""
+to = """
+    # Never request passwords, API keys, or other secrets this way
+    answer = await ctx.elicit(
+        message=f"Delete {resource_id}?",
+        schema=DeleteConfirmation
+    )
+    if answer.action != "accept" or not answer.data.confirm:
+        return "Cancelled"
+
+    return await delete_resource(resource_id)
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.report_progress(progress, message)`"""
+to = """
+- `ctx.report_progress(progress, total, message)`"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()`"""
+to = """
+- `ctx.info(message)` / `ctx.warning()` / `ctx.error()` / `ctx.debug()`"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.elicit(prompt, input_type)` - Request input from users"""
+to = """
+- `ctx.elicit(message, schema)` - Request input from users, with a Pydantic model as the schema"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+async def app_lifespan():"""
+to = """
+async def app_lifespan(server: FastMCP):"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+ctx.request_context.lifespan_state["db"]"""
+to = """
+ctx.request_context.lifespan_context["db"]"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+# Streamable HTTP transport (for remote servers)
+if __name__ == "__main__":
+    mcp.run(transport="streamable_http", port=8000)"""
+to = """
+# Streamable HTTP transport (for remote servers)
+# Set the port when creating the server: FastMCP("example_mcp", port=8000)
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")"""

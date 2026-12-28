@@ -28,6 +28,15 @@
 
 - スキルを作成、変更又は評価する場合は、[`skill-creator`](.agents/skills/skill-creator/SKILL.md) を読み、その手順に従う。
 - 公開Webページを通常の方法で取得できない場合や、JavaScriptで表示される情報が必要な場合は、[`scrapling-official`](.agents/skills/scrapling-official/SKILL.md) を読み、その手順に従う。
+- 自動テストで確認できる機能の追加、不具合修正又はリファクタリングを行う場合は、[`test-driven-development`](.agents/skills/test-driven-development/SKILL.md) を読み、その手順に従う。
+- 不具合、テストの失敗又は想定外の動作の原因を調べる場合は、[`systematic-debugging`](.agents/skills/systematic-debugging/SKILL.md) を読み、その手順に従う。
+- 大きな機能の実装を終えた場合や、PRのマージ前にレビューが必要な場合は、[`requesting-code-review`](.agents/skills/requesting-code-review/SKILL.md) を読み、その手順に従う。
+- コードレビューの指摘を受けた場合は、[`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) を読み、その手順に従う。
+- 作業の完了、不具合の解決又はテストの成功を報告する前、及びコミット又はPRの作成前は、[`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) を読み、その手順に従う。
+- 外部からの入力、認証、認可、秘密情報、個人情報又は依存パッケージの脆弱性を扱う場合は、[`security-and-hardening`](.agents/skills/security-and-hardening/SKILL.md) を読み、その手順に従う。
+- MCPサーバーを作成又は変更する場合は、[`mcp-builder`](.agents/skills/mcp-builder/SKILL.md) を読み、その手順に従う。
+
+スキルの手順がガイドラインと異なる場合は、ガイドラインを優先する。
 
 ## 作業完了前
 
