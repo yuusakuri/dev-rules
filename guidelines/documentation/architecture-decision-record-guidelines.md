@@ -47,6 +47,8 @@ ADRは、[ADRのテンプレート](../../templates/documentation/architecture-d
 
 ### 2.3 配置及びファイル名
 
+プロジェクトに既存のADRがある場合は、そのADRの配置、ファイル名及び形式に合わせる。既存のADRがない場合は、次の規則による。<!-- EV-024 -->
+
 ADRは、プロジェクトの`docs/decisions`ディレクトリに置く。ADRを他の文書の近くに置きつつ、他の文書と分けるためである。<!-- EV-009 -->
 
 ADRのファイル名は、`NNNN-title-with-dashes.md`の形式とし、次の規則による。<!-- EV-009、EV-010 -->
@@ -105,6 +107,27 @@ ADRは、MADRの次の記法によって記載する。これらの記法は、�
 - 良いとも悪いともいえない論拠は、“中立”として記載する。<!-- EV-015 -->
 - 他のADRへのリンクは、詳細な情報に記載する。<!-- EV-016 -->
 
+### 2.6 内容
+
+コンテキスト及び問題の記述は、決定に関わっていない人が、当時の状況を知らなくても理解できるように記載する。<!-- EV-025 -->
+
+選ばなかった選択肢には、選ばなかった理由を記載する。<!-- EV-030、EV-031 -->
+
+影響には、良い影響だけでなく、受け入れた悪い影響も記載する。<!-- EV-026、EV-032 -->
+
+決定を再検討する条件がある場合は、“1日当たりの注文が10万件を超えた場合”のように記載する。<!-- EV-033 -->
+
+### 2.7 作成の時期及びステータスの変更
+
+ADRは、決定を実装する前に、ステータスを提案済みとして作成し、承認を得る。<!-- EV-003、EV-017 -->
+
+ステータスは、次によって変更する。
+
+- 決定が承認された場合は、承諾済みとし、日付を更新する。<!-- EV-017、EV-034 -->
+- 決定が拒否された場合は、拒否の理由を追加し、拒否済みとする。同じ議論を繰り返さないために、ファイルは削除しない。<!-- EV-017、EV-027、EV-035 -->
+
+承諾済み又は拒否済みのADRは、ステータス及び他のADRへのリンクを除いて、変更しない。決定を変える場合は、新しいADRを作成する。新しいADRが承認されたら、古いADRのステータスを“ADR-NNNNで置き換え済み”とし、二つのADRに相互のリンクを記載する。<!-- EV-028、EV-029 -->
+
 ## 3 確認
 
 ADRを作成した後に、次の事項を確認する。
@@ -114,7 +137,10 @@ ADRを作成した後に、次の事項を確認する。
 - 必須の要素である、タイトル、コンテキスト及び問題の記述、検討した選択肢、並びに決定の結果が記載されている。
 - 決定の結果に、選んだ選択肢と、それを選んだ正当化の理由とが記載されている。
 - プレースホルダー及び不要な任意の要素が残っていない。
-- ステータスが、[表3](#table-3)のいずれかである。
+- ステータスが、[表3](#table-3)のいずれかであり、現在の決定の状態と一致している。<!-- EV-017、EV-018 -->
+- 選ばなかった選択肢の理由と、受け入れた悪い影響とが記載されている。<!-- EV-026、EV-030、EV-031、EV-032 -->
+- 決定に関わっていない人が、ADRだけを読んで決定の理由を理解できる。<!-- EV-025 -->
+- 決定を変えた場合に、古いADRの内容を変更せず、新しいADRとの間に相互のリンクがある。<!-- EV-028、EV-029 -->
 
 ## 参考文献
 
@@ -122,6 +148,7 @@ ADRを作成した後に、次の事項を確認する。
 | --- | --- | --- |
 | 1章、2章 | [About MADR \| MADR](https://adr.github.io/madr/) | MADRの概要、テンプレート、配置、ファイル名及びカテゴリーの説明。 |
 | 2章 | [madr/template/adr-template.md at 4.0.0 · adr/madr](https://github.com/adr/madr/blob/4.0.0/template/adr-template.md) | MADR 4.0.0の全ての要素及び説明を含むテンプレート。 |
+| 2章 | [madr/template/adr-template.md · adr/madr](https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template/adr-template.md) | 選ばなかった選択肢の理由を記載する要素を含む、開発中のMADRのテンプレート。 |
 | 2章 | [madr/template/README.md at 4.0.0 · adr/madr](https://github.com/adr/madr/blob/4.0.0/template/README.md) | MADR 4.0.0の4種類のテンプレートの違いの説明。 |
 | 2章 | [Decisions \| MADR](https://adr.github.io/madr/decisions/) | MADRの記法などを決めた理由を記録したADR。 |
 | 1章、2章 | [ADR プロセス - AWS 規範ガイダンス](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) | ADRの作成及びレビューの手順と、ADRの状態の説明。 |
@@ -160,4 +187,16 @@ ADRを作成した後に、次の事項を確認する。
 | EV-021 | [Use Asterisk as List Marker \| MADR](https://adr.github.io/madr/decisions/0011-use-asterisk-as-list-marker.html) | Chosen option: "Use an asterisk", because an asterisk does not have a meaning of "good" or "bad", whereas a hyphen `-` could be read as indicator of something negative |
 | EV-022 | [Do Not Emphasize Line Headings \| MADR](https://adr.github.io/madr/decisions/0007-do-not-emphasize-line-headings.html) | Chosen option: "Do not emphasize line headings", because 1) these headings always are put at the beginning of a line and followed by a colon. |
 | EV-023 | [Use Curly Braces to Denote Placeholders \| MADR](https://adr.github.io/madr/decisions/0012-use-curly-braces-to-denote-placeholder.html) | Chosen option: "Use curly braces", because comes out best (see below). |
+| EV-024 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | すべてのレコードの構造に一貫性を保つ。 |
+| EV-025 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | そのような資料がなくても、決定が明瞭で、単独で成立するものである必要があります。 |
+| EV-026 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | 故意であれ偶然であれ、決定の結果を隠すことは避けます。 |
+| EV-027 | [ADR プロセス - AWS 規範ガイダンス](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) | ADR 所有者は、将来同じトピックに関する議論が起こるのを防ぐため、拒否の理由を追加します。 |
+| EV-028 | [ADR プロセス - AWS 規範ガイダンス](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) | ADR をチームが承認または拒否した後は、ADR を変更不可能な文書として扱う必要があります。既存の ADR を変更する場合は、新しい ADR を作成し、新しい ADR のレビュープロセスを確立し、ADR を承認する必要があります。 |
+| EV-029 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | 決定が変わる場合は、元のレコードに代わる新しいレコードを書き込み、2 つをリンクします。 |
+| EV-030 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | ADR により、アーキテクチャに関する重要な要件について、除外した代替案を含むすべての重要な決定が文書化されます。 |
+| EV-031 | [madr/template/adr-template.md · adr/madr](https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template/adr-template.md) Decision Outcome | We rejected option "{title of option n}", because {justification. |
+| EV-032 | [madr/template/adr-template.md at 4.0.0 · adr/madr](https://github.com/adr/madr/blob/4.0.0/template/adr-template.md) Consequences | Bad, because {negative consequence, e.g., compromising one or more desired qualities, …} |
+| EV-033 | [madr/template/adr-template.md at 4.0.0 · adr/madr](https://github.com/adr/madr/blob/4.0.0/template/adr-template.md) More Information | define when/how this decision the decision should be realized and if/when it should be re-visited. |
+| EV-034 | [ADR プロセス - AWS 規範ガイダンス](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) | チームが ADR を承認すると、所有者はタイムスタンプ、バージョン、利害関係者のリストを追加します。その後、所有者は状態を承諾済みに更新します。 |
+| EV-035 | [アーキテクチャデシジョン レコード (ADR) を維持する - Microsoft Azure Well-Architected Framework \| Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/well-architected/architect-role/architecture-decision-record) | ADR は追加のみのログとして機能します。 |
 -->

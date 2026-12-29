@@ -36,6 +36,7 @@
 | 文書 | [解説文書作成ガイドライン](documentation/explanation-guidelines.md) | 解説文書の作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン |
 | 文書 | [HTML資料作成ガイドライン](documentation/html-document-guidelines.md) | HTMLによる資料の作成方法を定めるガイドライン。 | 解説文書作成ガイドライン |
 | 文書 | [手順書作成ガイドライン](documentation/how-to-guidelines.md) | 手順書の作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン |
+| 文書 | [チュートリアル作成ガイドライン](documentation/tutorial-guidelines.md) | チュートリアルの作成方法を定めるガイドライン。Diátaxisを参考に作成した。 | 技術文書作成ガイドライン<!-- EV-007 --> |
 | 文書 | [MarkdownからDOCXへの変換ガイドライン](documentation/md-to-docx-guidelines.md) | MarkdownからDOCXへの変換ガイドライン。Googleドキュメントへの変換も扱う。 | Markdown記述ガイドライン |
 | 文書 | [PlantUML作成ガイドライン](documentation/plantuml-guidelines.md) | PlantUMLで読みやすく保守しやすい設計図を作成する考え方と記述方法を説明するガイドライン。 | 技術文書作成ガイドライン、解説文書作成ガイドライン |
 | 文書 | [PlantUML図の画像変換ガイドライン](documentation/plantuml-image-guidelines.md) | PlantUMLをSVG又はPNGに変換するガイドライン。 | 技術文書作成ガイドライン、SVGからPNGへの変換ガイドライン |
@@ -75,4 +76,5 @@
 | EV-004 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.2 SWP2.1 | ソフトウェア要求仕様書で定義された要求の実現方法（ソフトウェア・アーキテクチャ）を検討し、ソフトウェア・アーキテクチャ設計書としてまとめる。 |
 | EV-005 | [ESPR Ver.2.0 組込みソフトウェア向け開発プロセスガイド](https://www.ipa.go.jp/archive/publish/qv6pgp0000000y6r-att/000005126.pdf) Part 2 2.3（SW305） | ソフトウェア詳細設計書には、ソフトウェア詳細設計の作業で検討した、プログラムユニットの構成、詳細処理およびプログラムユニット間のインタフェースなどを実装可能なレベルで記載します。 |
 | EV-006 | [JIS Q 21500 : 2018 プロジェクトマネジメントの手引](https://kikakurui.com/q/Q21500-2018-01.html) 3.8 | プロジェクトマネジメントオフィスは，ガバナンス，標準化，プロジェクトマネジメントの教育訓練，プロジェクトの計画及びプロジェクトの監視を含む多彩な活動を遂行することがある。 |
+| EV-007 | [Tutorials - Diátaxis](https://diataxis.fr/tutorials/) | A tutorial is an experience that takes place under the guidance of a tutor. A tutorial is always learning-oriented. |
 -->
