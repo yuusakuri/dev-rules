@@ -3,6 +3,68 @@
 local = ["skill-creator"]
 
 [[vendored]]
+name = "interview-me"
+repository = "https://github.com/addyosmani/agent-skills"
+revision = "702dac3bb2282d8c88c003acb15070e21331cd08"
+path = "skills/interview-me"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "limited the trigger phrases to interviews, and removed references to skills that are not included."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'Use when an ask is underspecified ("build me X" without "for whom" or "why now"), when the user explicitly invokes ("interview me", "grill me", "are we sure?", "stress-test my thinking"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.'
+to = 'Use when an ask is underspecified ("build me X" without "for whom" or "why now"), when the user asks to be interviewed ("interview me"), or when you catch yourself silently filling in the purpose, the users, or the success criteria before any plan, spec, or code exists.'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+The other Define-phase skills assume you already know roughly what you want: `idea-refine` generates variations from an idea, `spec-driven-development` writes the requirements down, `doubt-driven-development` stress-tests a plan after you've drafted one. Interview-me is the part before all of those, where you ask"""
+to = 'You ask'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- The user explicitly invokes: "interview me", "grill me", "before we start, are we sure?", "stress-test my thinking"'
+to = '- The user explicitly invokes: "interview me", "before we start, are we sure?"'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'scheduled runs, `/loop`, or autonomous-loop.'
+to = 'scheduled runs, or autonomous loops.'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '(offer to save it to `docs/intent/[topic].md`, draft a spec with `spec-driven-development`, or move to task planning after the spec)'
+to = '(offer to save it to `docs/intent/[topic].md`, or draft a spec or a plan)'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+## Interaction with Other Skills
+
+- **`idea-refine`**: downstream. If the confirmed intent is "I want X but I don't know how to scope it," hand off to `idea-refine` to generate variations against the now-explicit intent.
+- **`spec-driven-development`**: downstream. If the confirmed intent is concrete ("I want X for Y users with Z success criteria"), hand off to `spec-driven-development` to write it down.
+- **`planning-and-task-breakdown`**: two hops downstream of this skill (after the spec).
+- **`doubt-driven-development`**: opposite end of the timeline. Interview-me is pre-decision intent extraction; doubt-driven is post-decision artifact review. Both catch divergence, but at different moments.
+- **`source-driven-development`**: orthogonal. Interview-me clarifies what the user wants; SDD verifies framework facts. They don't compete.
+
+"""
+to = ""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- [ ] Any handoff to a downstream skill (`idea-refine`, `spec-driven-development`) was framed'
+to = '- [ ] Any handoff to a downstream skill or step was framed'
+
+[[vendored]]
+name = "grilling"
+repository = "https://github.com/mattpocock/skills"
+revision = "558baad362af1352fb24c7998d758ba15ed8d581"
+path = "skills/productivity/grilling"
+license = "MIT"
+license_files = ["LICENSE"]
+
+[[vendored]]
 name = "scrapling-official"
 repository = "https://github.com/D4Vinci/Scrapling"
 revision = "47eb841fe5c8873d629f9dc5b5a09dddedc0f259" # v0.5.4
