@@ -32,7 +32,7 @@
 3. 作業ブランチをリモートリポジトリへプッシュする。<!-- EV-006 -->
 4. PRを作成し、レビューを依頼する。タイトルと説明の書き方は、[2.6 PRのタイトルと説明](#26-prのタイトルと説明)による。<!-- EV-007 -->
 5. レビューで変更を求められた場合は、作業ブランチへ変更を追加する。追加の方法は、[2.5 コミットの整理](#25-コミットの整理)及び[2.7 PRの修正](#27-prの修正)による。<!-- EV-008 -->
-6. [2.8 マージの条件](#28-マージの条件)を満たしたPRを、マージする。<!-- EV-001 -->
+6. [2.8 マージの条件](#28-マージの条件)を満たしたPRを、マージする。マージ後の片付けは、[2.10 作業の完了と片付け](#210-作業の完了と片付け)による。<!-- EV-001 -->
 
 ### 2.3 ブランチ名
 
@@ -164,7 +164,17 @@ PRは、含まれる変更に応じて、次のどちらかの方式でマージ
 
 Rebase and mergeは、使用しない。コミットが作り直され、実施済みのテストの多くが無効になるおそれがあるからである。<!-- EV-081 -->
 
-### 2.10 Issueの本文とコメント
+### 2.10 作業の完了と片付け
+
+作業ブランチでの変更は、次の手順で完了する。
+
+1. PRに含める最後のコミットで全テストを実行し、成功したことを確認する。<!-- EV-065、EV-093 -->
+2. リポジトリに含める変更であれば、PRを作成する。<!-- EV-003 -->
+3. PRをマージしたら、作業用に作成したworktreeと、ローカル及びリモートの作業ブランチを削除する。Squash and mergeの後に`git branch -d`が拒否された場合は、`git branch -D`で削除する。<!-- EV-094、EV-096、EV-097 -->
+
+コミットしていないファイル又はマージしていないコミットが残っている場合は、削除する前に利用者に確認する。<!-- EV-095 -->
+
+### 2.11 Issueの本文とコメント
 
 Issueでは、最新の状況を本文に、経緯や検証結果をコメントに記載する。<!-- EV-082、EV-083 -->
 
@@ -172,7 +182,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 
 コメントは、検証観点などの話題ごとに分けて記載する。追記や更新が必要な場合は、可能な限り同じ観点について最初に投稿したコメントを編集し、新しいコメントを増やさない。<!-- EV-083、EV-084 -->
 
-### 2.11 公開リポジトリに記載する情報
+### 2.12 公開リポジトリに記載する情報
 
 公開リポジトリの内容は、インターネット上の誰でも閲覧できる。そのため、コード、文書、コミット、Issue、PR及びコメントには、個人情報、ユーザー情報、組織の情報又は機密情報を記載しない。事例や検証結果を示す場合は、該当する情報をマスクするなどしてから記載する。<!-- EV-085、EV-086、EV-087、EV-088 -->
 
@@ -197,6 +207,8 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Git - Contributing to a Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) | コミットメッセージの書き方を示す。 |
 | 2章 | [Git - Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things) | コミットのamendの方法と用途を示す。 |
 | 2章 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) | 強制プッシュのオプションの動作と注意点を示す。 |
+| 2章 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) | ブランチを削除するオプションの動作を示す。 |
+| 2章 | [finishing-a-development-branch - obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) | 実装を終えた作業ブランチの確認、統合及び片付けの手順を示す。 |
 | 2章 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) | 平易な英語の書き方を示す。 |
 | 2章 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | 変更の説明の書き方と、提出前の見直しを示す。 |
 | 2章 | [自分の変更を他のユーザーが確認できるようにする - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes) | レビューを受けるPRの説明の書き方を示す。 |
@@ -323,4 +335,9 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-090 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force-with-lease | supplying this option without an expected value, i.e. as --force-with-lease or --force-with-lease=<refname> interacts very badly with anything that implicitly runs git fetch on the remote to be pushed to in the background |
 | EV-091 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force-if-includes | The check ensures that any updates from the remote have been incorporated locally by rejecting the forced update if that is not the case. |
 | EV-092 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) --force | This flag disables that check, the other safety checks in PUSH RULES below, and the checks in --force-with-lease. It can cause the remote repository to lose commits; use it with care. |
+| EV-093 | [finishing-a-development-branch - obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) Common Rationalizations | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
+| EV-094 | [GitHub フロー - GitHubドキュメント](https://docs.github.com/ja/get-started/using-github/github-flow) ブランチを削除する | pull request をマージした後、ブランチを削除します。 これは、ブランチでの作業が完了したことを示し、ユーザーや他のユーザーが誤って古いブランチを使用するのを防ぎます。 |
+| EV-095 | [finishing-a-development-branch - obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) Never-committed files are not yours to delete | A file in a worktree that was never committed (anything `git status --porcelain` lists) exists nowhere else: not on any branch, not in git history, not recoverable. |
+| EV-096 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) --delete | The branch must be fully merged in its upstream branch, or in HEAD if no upstream was set with --track or --set-upstream-to. |
+| EV-097 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) --force | In combination with -d (or --delete), allow deleting the branch irrespective of its merged status, or whether it even points to a valid commit. |
 -->
