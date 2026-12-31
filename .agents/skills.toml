@@ -80,3 +80,11 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "using-git-worktrees"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/using-git-worktrees"
+license = "MIT"
+license_files = ["LICENSE"]
