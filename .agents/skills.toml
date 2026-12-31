@@ -80,3 +80,22 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "security-and-hardening"
+repository = "https://github.com/addyosmani/agent-skills"
+revision = "702dac3bb2282d8c88c003acb15070e21331cd08"
+path = "skills/security-and-hardening"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed or changed references to skills that are not included."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = ' (the `observability-and-instrumentation` skill makes the same point from the ops side)'
+to = ''
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'run the postmortem with the `debugging-and-error-recovery` skill'
+to = 'find the root cause'

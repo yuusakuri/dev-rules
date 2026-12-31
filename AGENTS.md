@@ -30,6 +30,9 @@
 - 作りたい物の目的や要件が決まっておらず、質問に答えながら整理する場合は、[`interview-me`](.agents/skills/interview-me/SKILL.md)を読み、その手順に従う。
 - 考えや計画の曖昧な点を、質問に答えながら詰める場合は、[`grilling`](.agents/skills/grilling/SKILL.md)を読み、その手順に従う。
 - 公開Webページを通常の方法で取得できない場合や、JavaScriptで表示される情報が必要な場合は、[`scrapling-official`](.agents/skills/scrapling-official/SKILL.md)を読み、その手順に従う。
+- 外部からの入力、認証、認可、秘密情報、個人情報又は依存パッケージの脆弱性を扱う場合は、[`security-and-hardening`](.agents/skills/security-and-hardening/SKILL.md)を読み、その手順に従う。
+
+スキルの手順がガイドラインと異なる場合は、ガイドラインを優先する。
 
 ## 作業完了前
 
