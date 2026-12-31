@@ -92,7 +92,7 @@ Test: manual - confirmed that an expired token returns 401
 
 作業ブランチのコミットは、PRを作成する前に、レビュー担当者と将来の開発者が変更を一つずつ理解できるように整理する。<!-- EV-035、EV-036 -->
 
-- 一つのコミットには、一つの論理的な変更だけを含める。例えば、不具合修正と性能改善は、別のコミットに分ける。<!-- EV-035、EV-037 -->
+- 一つのコミットには、一つの論理的な変更だけを含める。例えば、機能の変更、不具合修正、性能改善及びリファクタリングは、それぞれ別のコミットに分ける。<!-- EV-035、EV-037、EV-098 -->
 - どのコミットの時点でも、ビルドが成功し、ソフトウェアが正しく動作するようにする。`git bisect`を使用して、不具合の原因となったコミットを探せるようにするためである。<!-- EV-038 -->
 - 誤字の修正など、作業の途中で行った修正は、独立したコミットとして残さず、修正の対象となるコミットにまとめる。<!-- EV-036、EV-039 -->
 
@@ -209,6 +209,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Git - git-push Documentation](https://git-scm.com/docs/git-push) | 強制プッシュのオプションの動作と注意点を示す。 |
 | 2章 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) | ブランチを削除するオプションの動作を示す。 |
 | 2章 | [finishing-a-development-branch - obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) | 実装を終えた作業ブランチの確認、統合及び片付けの手順を示す。 |
+| 2章 | [Small CLs - eng-practices](https://google.github.io/eng-practices/review/developer/small-cls.html) | レビューを受ける変更の分け方を示す。 |
 | 2章 | [Write for a global audience - Google developer documentation style guide](https://developers.google.com/style/translation) | 平易な英語の書き方を示す。 |
 | 2章 | [Writing good CL descriptions - eng-practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | 変更の説明の書き方と、提出前の見直しを示す。 |
 | 2章 | [自分の変更を他のユーザーが確認できるようにする - GitHubドキュメント](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes) | レビューを受けるPRの説明の書き方を示す。 |
@@ -340,4 +341,5 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | EV-095 | [finishing-a-development-branch - obra/superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) Never-committed files are not yours to delete | A file in a worktree that was never committed (anything `git status --porcelain` lists) exists nowhere else: not on any branch, not in git history, not recoverable. |
 | EV-096 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) --delete | The branch must be fully merged in its upstream branch, or in HEAD if no upstream was set with --track or --set-upstream-to. |
 | EV-097 | [Git - git-branch Documentation](https://git-scm.com/docs/git-branch) --force | In combination with -d (or --delete), allow deleting the branch irrespective of its merged status, or whether it even points to a valid commit. |
+| EV-098 | [Small CLs - eng-practices](https://google.github.io/eng-practices/review/developer/small-cls.html) Separate Out Refactorings | It’s usually best to do refactorings in a separate CL from feature changes or bug fixes.／Small cleanups such as fixing a local variable name can be included inside of a feature change or bug fix CL, though. |
 -->
