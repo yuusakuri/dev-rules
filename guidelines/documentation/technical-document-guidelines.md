@@ -14,7 +14,7 @@
 
 ただし、固有の様式又は構成をもつ技術文書及びその部分は、その様式又は構成に従う。この場合、章構成、付番、見出しなどの様式及び構成に関する本書の規定は、適用しない。
 
-注記1 文書の種類に固有の事項は、[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)及び[手順書作成ガイドライン](how-to-guidelines.md)に記載している。
+注記1 文書の種類に固有の事項は、[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)、[手順書作成ガイドライン](how-to-guidelines.md)及び[チュートリアル作成ガイドライン](tutorial-guidelines.md)に記載している。<!-- EV-003 -->
 
 注記2 本書に従って技術文書を作成するためのひな形として、[技術文書テンプレート](../../templates/documentation/technical-document.md)がある。
 
@@ -238,6 +238,10 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 
 ただし、本文から参照させることが自然な場合は、本文にもリンクを記載する。
 
+コマンド、コード例及び出力例は、実行して結果を確認してから記載する。<!-- EV-005 -->
+
+根拠を確認できない事項は、事実として断定しない。<!-- EV-006 -->
+
 ### 2.12 チェックリスト
 
 書き終えた技術文書は、次の事項を満たさない箇所を修正する。
@@ -251,6 +255,12 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 - 分かりやすさのために正確さを損なっていない。
 
 - 矛盾がない。
+
+- コマンド、コード例及び出力例が、実行した結果と一致している。<!-- EV-005 -->
+
+- 根拠を確認できない事項を、事実として断定していない。<!-- EV-006 -->
+
+- “包括的な”、“シームレスな”、“重要な役割を果たす”のように、具体的な内容を伝えない語句がない。<!-- EV-007 -->
 
 - 文体が統一されている。
 
@@ -358,7 +368,7 @@ grep -nE '動か[さしすせそ]|終え|始め|決め|しやすく|使[わい�
 
 文章は、漢字と仮名とを交ぜて書き、口語体で書く。
 
-文体は、原則として敬体（です・ます体）とする。ただし、リファレンス文書は、常体（である体）とする（[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)及び[手順書作成ガイドライン](how-to-guidelines.md)参照）。
+文体は、原則として敬体（です・ます体）とする。ただし、リファレンス文書は、常体（である体）とする（[リファレンス文書作成ガイドライン](reference-guidelines.md)、[解説文書作成ガイドライン](explanation-guidelines.md)、[手順書作成ガイドライン](how-to-guidelines.md)及び[チュートリアル作成ガイドライン](tutorial-guidelines.md)参照）。<!-- EV-004 -->
 
 一つの文書の中では、常体と敬体とのどちらかに統一する。ただし、引用、従属節及び箇条書きの部分では、異なる文末を用いてもよい。
 
@@ -1208,6 +1218,9 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | 4章 | [送り仮名の付け方 本文 通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html) | 複合の語の送り仮名の付け方を定めた内閣告示の通則。 |
 | 5章 | [ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml) | ISO及びIECの文書の構成及び作成方法を定めた規則。 |
 | 7章<br>8章<br>10章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述書の内容及び構成を定めた規格。 |
+| 1章 | [Start here - Diátaxis in five minutes - Diátaxis](https://diataxis.fr/start-here/) | 技術文書の4分類と、それぞれの目的を示した文書。 |
+| 2章 | [Creating sample code - Google Technical Writing](https://developers.google.com/tech-writing/two/sample-code) | サンプルコードの要件と、試験の必要性を示した文書。 |
+| 2章 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | AIが生成した文章に多い語句及び表現を示した文書。 |
 
 <!--
 根拠表
@@ -1218,4 +1231,9 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | --- | --- | --- |
 | EV-001 | [送り仮名の付け方 本文 通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html) 本則 | 複合の語（通則7を適用する語を除く。）の送り仮名は,その複合の語を書き表す漢字の,それぞれの音訓を用いた単独の語の送り仮名の付け方による。 |
 | EV-002 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 Ⅰ－３ エ | 英語の語末の－er、-or、-ar などに当たるものは、ア列の長音とし、長音符号を用いて書くのが原則である。 |
+| EV-003 | [Start here - Diátaxis in five minutes - Diátaxis](https://diataxis.fr/start-here/) The four kinds of documentation | The four kinds are: tutorials, how-to guides, reference and explanation. Each has a different purpose, and needs to be written in a different way. |
+| EV-004 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) | 文書の目的や相手に合わせ、常体と敬体を適切に選択する |
+| EV-005 | [Creating sample code - Google Technical Writing](https://developers.google.com/tech-writing/two/sample-code) Correct | Always test your sample code.／Perform the task it claims to perform. |
+| EV-006 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) （1）正確に書く ア | 公用文の内容に誤りや不正確な情報があってはならない。 |
+| EV-007 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | replace them with more generic, positive descriptions／a crucial/pivotal/vital/significant/key role/moment |
 -->
