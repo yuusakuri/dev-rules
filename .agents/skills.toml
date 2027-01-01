@@ -80,3 +80,235 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "systematic-debugging"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/systematic-debugging"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed references to skills that are not included, made `find-polluter.sh` stop when the unwanted file already exists or no test file matches, report test commands that fail, accept file names with spaces, and find all files that match `**/`, made the waiting example reject when a check throws, and made the command that captures stack traces show all lines."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+   - Use the `superpowers:verification-before-completion` skill before claiming success
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "find-polluter.sh"
+from = """
+COUNT=0
+for TEST_FILE in $TEST_FILES; do
+  COUNT=$((COUNT + 1))
+
+  # Skip if pollution already exists
+  if [ -e "$POLLUTION_CHECK" ]; then
+    echo "⚠️  Pollution already exists before test $COUNT/$TOTAL"
+    echo "   Skipping: $TEST_FILE"
+    continue
+  fi
+
+"""
+to = """
+if [ -e "$POLLUTION_CHECK" ]; then
+  echo "Error: $POLLUTION_CHECK already exists. Move or remove it, then run this script again." >&2
+  exit 2
+fi
+
+if [ "$TOTAL" -eq 0 ]; then
+  echo "Error: no test files match $TEST_PATTERN." >&2
+  exit 2
+fi
+
+LOG=$(mktemp)
+trap 'rm -f "$LOG"' EXIT
+FAILED=0
+COUNT=0
+while IFS= read -r TEST_FILE; do
+  COUNT=$((COUNT + 1))
+
+"""
+
+[[vendored.replacements]]
+file = "condition-based-waiting-example.ts"
+from = '''
+    const check = () => {
+      const events = threadManager.getEvents(threadId);
+      const event = events.find((e) => e.type === eventType);
+
+      if (event) {
+        resolve(event);
+      } else if (Date.now() - startTime > timeoutMs) {
+        reject(new Error(`Timeout waiting for ${eventType} event after ${timeoutMs}ms`));
+      } else {
+        setTimeout(check, 10); // Poll every 10ms for efficiency
+      }
+    };
+'''
+to = '''
+    const check = () => {
+      try {
+        const events = threadManager.getEvents(threadId);
+        const event = events.find((e) => e.type === eventType);
+
+        if (event) {
+          resolve(event);
+        } else if (Date.now() - startTime > timeoutMs) {
+          reject(new Error(`Timeout waiting for ${eventType} event after ${timeoutMs}ms`));
+        } else {
+          setTimeout(check, 10); // Poll every 10ms for efficiency
+        }
+      } catch (error) {
+        reject(error);
+      }
+    };
+'''
+
+[[vendored.replacements]]
+file = "condition-based-waiting-example.ts"
+from = '''
+    const check = () => {
+      const events = threadManager.getEvents(threadId);
+      const matchingEvents = events.filter((e) => e.type === eventType);
+
+      if (matchingEvents.length >= count) {
+        resolve(matchingEvents);
+      } else if (Date.now() - startTime > timeoutMs) {
+        reject(
+          new Error(
+            `Timeout waiting for ${count} ${eventType} events after ${timeoutMs}ms (got ${matchingEvents.length})`
+          )
+        );
+      } else {
+        setTimeout(check, 10);
+      }
+    };
+'''
+to = '''
+    const check = () => {
+      try {
+        const events = threadManager.getEvents(threadId);
+        const matchingEvents = events.filter((e) => e.type === eventType);
+
+        if (matchingEvents.length >= count) {
+          resolve(matchingEvents);
+        } else if (Date.now() - startTime > timeoutMs) {
+          reject(
+            new Error(
+              `Timeout waiting for ${count} ${eventType} events after ${timeoutMs}ms (got ${matchingEvents.length})`
+            )
+          );
+        } else {
+          setTimeout(check, 10);
+        }
+      } catch (error) {
+        reject(error);
+      }
+    };
+'''
+
+[[vendored.replacements]]
+file = "condition-based-waiting-example.ts"
+from = '''
+    const check = () => {
+      const events = threadManager.getEvents(threadId);
+      const event = events.find(predicate);
+
+      if (event) {
+        resolve(event);
+      } else if (Date.now() - startTime > timeoutMs) {
+        reject(new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`));
+      } else {
+        setTimeout(check, 10);
+      }
+    };
+'''
+to = '''
+    const check = () => {
+      try {
+        const events = threadManager.getEvents(threadId);
+        const event = events.find(predicate);
+
+        if (event) {
+          resolve(event);
+        } else if (Date.now() - startTime > timeoutMs) {
+          reject(new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`));
+        } else {
+          setTimeout(check, 10);
+        }
+      } catch (error) {
+        reject(error);
+      }
+    };
+'''
+
+[[vendored.replacements]]
+file = "find-polluter.sh"
+from = '''
+  # Run the test
+  npm test "$TEST_FILE" > /dev/null 2>&1 || true
+'''
+to = '''
+  # Run the test
+  if ! npm test "$TEST_FILE" < /dev/null > "$LOG" 2>&1; then
+    FAILED=$((FAILED + 1))
+    echo "   The test command failed. Last lines of its output:"
+    tail -n 20 "$LOG"
+  fi
+'''
+
+[[vendored.replacements]]
+file = "find-polluter.sh"
+from = '''
+done
+
+echo ""
+echo "✅ No polluter found - all tests clean!"
+'''
+to = '''
+done <<< "$TEST_FILES"
+
+echo ""
+if [ "$FAILED" -gt 0 ]; then
+  echo "No polluter found, but $FAILED of $TOTAL test commands failed and may not have run the tests. Check the output above." >&2
+  exit 2
+fi
+echo "✅ No polluter found - all tests clean!"
+'''
+
+[[vendored.replacements]]
+file = "root-cause-tracing.md"
+from = "npm test 2>&1 | grep 'DEBUG git init'"
+to = "npm test 2>&1 | grep -A 20 'DEBUG git init'"
+
+[[vendored.replacements]]
+file = "find-polluter.sh"
+from = '''
+# find -path can't match '**/' against zero directory levels, so a pattern
+# like src/**/*.test.ts would skip src/top.test.ts; also try the pattern
+# with '**/' collapsed to cover files directly under the base directory.
+TEST_FILES=$(find . \( -path "./$TEST_PATTERN" -o -path "./${TEST_PATTERN//\*\*\//}" \) | sort -u)
+'''
+to = '''
+# Convert the glob to a regular expression: '**/' matches zero or more
+# directory levels, and '*' and '?' do not match '/'.
+TEST_REGEX=$(printf '%s\n' "$TEST_PATTERN" | sed \
+  -e 's/[.+^$(){}|\\]/\\&/g' \
+  -e $'s/\\*\\*\\//\001/g' \
+  -e $'s/\\*\\*/\002/g' \
+  -e 's/\*/[^\/]*/g' \
+  -e 's/?/[^\/]/g' \
+  -e $'s/\001/(.*\\/)?/g' \
+  -e $'s/\002/.*/g')
+TEST_FILES=$(find . -type f | grep -E "^\./$TEST_REGEX\$" | sort || true)
+'''
