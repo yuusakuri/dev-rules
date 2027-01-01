@@ -128,7 +128,7 @@ d) 読者が必要とする情報を含み、読者がその情報を容易に�
 
 読者が行動するのに必要な情報が欠けている場合は、補う。
 
-例 “設定ファイルを編集する。” → “プロジェクトのルートにある `config.toml` を編集する。”
+例 “設定ファイルを編集する。” → “プロジェクトのルートにある`config.toml`を編集する。”
 
 内容は、次によって選択する。
 
@@ -273,6 +273,8 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 - 説明のない専門用語、外来語及び略語がない。
 
 - 用語の表記揺れがない。
+
+- 日本語と英語の間に、スペースがない。<!-- EV-009 -->
 
 - 仕様書及び設計書で、コンポーネント名が英語で統一され、機能及び責務の概要が日本語で記載されている。
 
@@ -466,6 +468,14 @@ grep -nE 'な[いくけ]|せず|ず[、に]|ません|禁止' <文書のファ�
 例1 ケース バイ ケース
 
 例2 研磨布紙と といし とを用い…
+
+#### 4.2.6 日本語と英語の間のスペース
+
+日本語と英語の間には、スペースを入れない。インラインコードの前後も、同様とする。<!-- EV-009 -->
+
+例 “GitHub の README を更新する。” → “GitHubのREADMEを更新する。”
+
+ただし、資料の題名及び引用は、原文の表記に従う。
 
 ### 4.3 用語
 
@@ -1226,6 +1236,7 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | 2章<br>4章<br>11章<br>12章<br>15章 | [Federal Plain Language Guidelines](https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf) | 米国連邦政府の文書をプレインランゲージで書く方法と、読者による評価の方法を示したガイドライン。 |
 | 2章<br>4章<br>11章 | [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) | 認知障害及び学習障害のある人が利用可能なコンテンツの設計目標と設計パターンを示したW3Cの文書。 |
 | 4章 | [送り仮名の付け方 本文 通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html) | 複合の語の送り仮名の付け方を定めた内閣告示の通則。 |
+| 4章 | [JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/pdf/jtf_style_guide.pdf) | 日本語の表記の基準を示した、日本翻訳連盟のスタイルガイド。 |
 | 5章 | [ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml) | ISO及びIECの文書の構成及び作成方法を定めた規則。 |
 | 7章<br>8章<br>10章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述書の内容及び構成を定めた規格。 |
 | 1章 | [Start here - Diátaxis in five minutes - Diátaxis](https://diataxis.fr/start-here/) | 技術文書の4分類と、それぞれの目的を示した文書。 |
@@ -1247,4 +1258,5 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | EV-006 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) （1）正確に書く ア | 公用文の内容に誤りや不正確な情報があってはならない。 |
 | EV-007 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | replace them with more generic, positive descriptions／a crucial/pivotal/vital/significant/key role/moment |
 | EV-008 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 ウ（イ） | 必要のない言葉は削り、すっきりとした表現にする。 |
+| EV-009 | [JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/pdf/jtf_style_guide.pdf) 2.3.1.1 全角文字と半角文字の間 | 原則として、全角文字と半角文字の間にスペースを入れません。 |
 -->
