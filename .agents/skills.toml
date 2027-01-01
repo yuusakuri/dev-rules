@@ -80,3 +80,20 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "requesting-code-review"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/requesting-code-review"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the paragraph about superpowers skills that are not included."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+**Executing a plan?** superpowers:subagent-driven-development reviews each task with its own task reviewer, and both it and superpowers:executing-plans end with one whole-branch review using [code-reviewer.md](code-reviewer.md). Follow their review steps; don't add a review of your own after each task.
+
+"""
+to = ''
