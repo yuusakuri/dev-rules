@@ -31,7 +31,7 @@
 
 ## 利用方法
 
-エージェントに参照させる場合は、ネット上のURLまたはローカルの保存先を指定して `AGENTS.md` から読ませる。プロジェクトのGitリポジトリに含める場合は、Git submoduleとして導入する。どちらの場合も、エージェントは `AGENTS.md` を入口として、作業に必要なガイドラインをたどる。
+エージェントに参照させる場合は、ネット上のURLまたはローカルの保存先を指定して`AGENTS.md`から読ませる。プロジェクトのGitリポジトリに含める場合は、Git submoduleとして導入する。どちらの場合も、エージェントは`AGENTS.md`を入口として、作業に必要なガイドラインをたどる。
 
 ### ネット経由で参照する
 
@@ -64,7 +64,7 @@ git clone https://github.com/yuusakuri/dev-rules.git
 git submodule add https://github.com/yuusakuri/dev-rules.git dev-rules
 ```
 
-導入先の `AGENTS.md` に次の内容を記載する。配置先を変える場合は、コマンドと参照先の `dev-rules` を同じパスに置き換える。
+導入先の`AGENTS.md`に次の内容を記載する。配置先を変える場合は、コマンドと参照先の`dev-rules`を同じパスに置き換える。
 
 ```md
 ## エンジニアリングガイドライン
@@ -105,11 +105,11 @@ docker compose -f docker/compose.yaml build svg
 
 ## テンプレートの利用
 
-文書を書き始めるためのひな形を [`templates/`](templates/README.md) に用意している。
+文書を書き始めるためのひな形を[`templates/`](templates/README.md)に用意している。
 
 ## 更新方法
 
-Git submoduleで組み込んだ場合は、導入先のリポジトリのルートから次のコマンドを使う。バージョンを選ぶ場合はタグを取得して一覧を確認し、`<release-tag>` を採用するタグ名に置き換える。
+Git submoduleで組み込んだ場合は、導入先のリポジトリのルートから次のコマンドを使う。バージョンを選ぶ場合はタグを取得して一覧を確認し、`<release-tag>`を採用するタグ名に置き換える。
 
 | コマンド | 内容 |
 | --- | --- |
@@ -119,8 +119,8 @@ Git submoduleで組み込んだ場合は、導入先のリポジトリのルー�
 | `git -C dev-rules checkout '<release-tag>'` | 採用するバージョンに切り替える。 |
 | `git add dev-rules` | 採用するバージョンを導入先のコミットに含めるため、ステージする。 |
 
-ローカルにcloneしたリポジトリのルートで、`git pull --ff-only` を実行して現在のブランチを更新できる。
+ローカルにcloneしたリポジトリのルートで、`git pull --ff-only`を実行して現在のブランチを更新できる。
 
 ## 貢献方法
 
-貢献の手順は [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照する。
+貢献の手順は[`CONTRIBUTING.md`](CONTRIBUTING.md)を参照する。

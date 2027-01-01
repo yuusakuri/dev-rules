@@ -4,4 +4,4 @@ description: 最高スコアが更新されないときに、記録された判�
 tools: Read, Grep, Glob, Bash
 ---
 
-`harness/agents/auditor.md` を読み、その手順に従う。
+`harness/agents/auditor.md`を読み、その手順に従う。

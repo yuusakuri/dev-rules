@@ -41,8 +41,8 @@
 
 | 順 | 方式 | 向く対象 | 例 |
 | --- | --- | --- | --- |
-| 1 | MCPサーバーのOAuth | MCPサーバーのあるサービス | `/mcp` でSentryにログインする。 |
-| 2 | CLI又はAPIのトークン | CLI又はAPIのあるサービス | `gh` でプルリクエストを作成する。 |
+| 1 | MCPサーバーのOAuth | MCPサーバーのあるサービス | `/mcp`でSentryにログインする。 |
+| 2 | CLI又はAPIのトークン | CLI又はAPIのあるサービス | `gh`でプルリクエストを作成する。 |
 | 3 | 保存したブラウザのログイン状態 | APIがなく<br>ブラウザで使用するサービス | 経費精算システムの画面を操作する。 |
 | 4 | パスワードマネージャーからの入力 | ログインの状態を保てないサービス | 毎回ログインが必要な社内の管理画面を操作する。 |
 | 5 | コンピュータ使用及び人のログイン | デスクトップアプリ | 会計ソフトの画面を操作する。 |
@@ -56,7 +56,7 @@
 | 環境 | 使用できる方式 | 使用できない、又は向かない方式 |
 | --- | --- | --- |
 | 手元のPCで対話する。 | 全ての方式。ログインの画面は、人が操作できる。 | なし |
-| 手元のPCで無人で実行する。 | トークン<br>保存したログイン状態<br>パスワードマネージャーからの入力 | コンピュータ使用（Claude Codeの `-p` では使用できない。）、ログインの画面で人の操作を待機する方式 |
+| 手元のPCで無人で実行する。 | トークン<br>保存したログイン状態<br>パスワードマネージャーからの入力 | コンピュータ使用（Claude Codeの`-p`では使用できない。）、ログインの画面で人の操作を待機する方式 |
 | クラウドのセッション又はコンテナで実行する。 | トークン<br>ストレージステート<br>手元のパスワードマネージャーとの接続 | 手元のブラウザの共有<br>コンピュータ使用 |
 | CIで実行する。 | トークン<br>サービスアカウント | 人の承認を毎回必要とする方式 |
 
@@ -70,9 +70,9 @@
 
 | 悪い渡し方 | 良い渡し方 |
 | --- | --- |
-| プロンプトに“パスワードは xxxx”と書く。 | ログイン済みのブラウザを使用させる。 |
+| プロンプトに“パスワードはxxxx”と書く。 | ログイン済みのブラウザを使用させる。 |
 | ブラウザのツールの入力の引数にパスワードを渡す。 | スクリプトが環境変数から読み取ってフォームへ入力する。 |
-| `cat .env` で値を読ませる。 | `op run` 又は `aac run` でコマンドの環境変数へ渡す。 |
+| `cat .env`で値を読ませる。 | `op run`又は`aac run`でコマンドの環境変数へ渡す。 |
 
 ## 3 エージェント自身のログイン
 
@@ -84,17 +84,17 @@ Claude Codeのログインの方式は、[表5](#table-5)による。
 
 | 環境又は条件 | 方式 | 手順 |
 | --- | --- | --- |
-| 対話 | サブスクリプション | `claude` を起動してブラウザでログインする。 |
-| 無人（ブラウザなし） | 長期トークン | `claude setup-token` で1年間のトークンを生成し、`CLAUDE_CODE_OAUTH_TOKEN` に設定する。 |
-| 無人（API課金） | APIキー | `ANTHROPIC_API_KEY` を設定する。 |
-| 短期のキー | ヘルパー | `apiKeyHelper` にキーを出力するスクリプトを設定する。 |
-| 複数のアカウント | 設定の分離 | `CLAUDE_CONFIG_DIR` をアカウントごとに分ける。 |
+| 対話 | サブスクリプション | `claude`を起動してブラウザでログインする。 |
+| 無人（ブラウザなし） | 長期トークン | `claude setup-token`で1年間のトークンを生成し、`CLAUDE_CODE_OAUTH_TOKEN`に設定する。 |
+| 無人（API課金） | APIキー | `ANTHROPIC_API_KEY`を設定する。 |
+| 短期のキー | ヘルパー | `apiKeyHelper`にキーを出力するスクリプトを設定する。 |
+| 複数のアカウント | 設定の分離 | `CLAUDE_CONFIG_DIR`をアカウントごとに分ける。 |
 
-複数の認証情報がある場合は、環境変数が `/login` より優先される。意図と異なるアカウントになる場合は、`/status` で使用中の認証情報を確認する。
+複数の認証情報がある場合は、環境変数が`/login`より優先される。意図と異なるアカウントになる場合は、`/status`で使用中の認証情報を確認する。
 
-クラウドのセッションは、常にサブスクリプションの認証情報を使用し、`apiKeyHelper` 及び `ANTHROPIC_API_KEY` を読み込まない。
+クラウドのセッションは、常にサブスクリプションの認証情報を使用し、`apiKeyHelper`及び`ANTHROPIC_API_KEY`を読み込まない。
 
-`claude setup-token` のトークンで実行できるのは、モデルのリクエストだけである。Remote Control及びclaude.aiのコネクターには使用できない。
+`claude setup-token`のトークンで実行できるのは、モデルのリクエストだけである。Remote Control及びclaude.aiのコネクターには使用できない。
 
 ### 3.2 Codexのログインを環境で選ぶ
 
@@ -104,10 +104,10 @@ Codexのログインの方式は、[表6](#table-6)による。
 
 | 環境 | 方式 | 手順 |
 | --- | --- | --- |
-| 対話 | ChatGPTのログイン | `codex login` でブラウザからログインする。 |
-| ブラウザのない環境 | デバイスコード（ベータ） | ChatGPTのセキュリティ設定又はワークスペースの権限でデバイスコードのログインを有効にしてから、`codex login --device-auth` を実行する。 |
-| 無人<br>CI | APIキー | `printenv OPENAI_API_KEY \| codex login --with-api-key` を実行する。 |
-| 企業の無人の業務 | Codexのアクセストークン | ChatGPT Enterpriseの管理者からトークンの作成の権限を受けてから、`printenv CODEX_ACCESS_TOKEN \| codex login --with-access-token` を実行する。 |
+| 対話 | ChatGPTのログイン | `codex login`でブラウザからログインする。 |
+| ブラウザのない環境 | デバイスコード（ベータ） | ChatGPTのセキュリティ設定又はワークスペースの権限でデバイスコードのログインを有効にしてから、`codex login --device-auth`を実行する。 |
+| 無人<br>CI | APIキー | `printenv OPENAI_API_KEY \| codex login --with-api-key`を実行する。 |
+| 企業の無人の業務 | Codexのアクセストークン | ChatGPT Enterpriseの管理者からトークンの作成の権限を受けてから、`printenv CODEX_ACCESS_TOKEN \| codex login --with-access-token`を実行する。 |
 
 Codex Cloudは、ChatGPTのログインを必要とする。
 
@@ -121,19 +121,19 @@ MCPサーバーの認証の方式は、[表7](#table-7)による。
 
 | サーバーの条件 | 方式 | 手順 |
 | --- | --- | --- |
-| OAuthに対応する。 | ブラウザでログインする。 | `/mcp` 又は `claude mcp login <名前>` を実行する。 |
-| ブラウザのない環境で使用する。 | 認可URLの出力 | `claude mcp login <名前> --no-browser` を実行する。 |
-| 動的クライアント登録に対応しない。 | 事前に登録したクライアント | `claude mcp add` に `--client-id`、`--client-secret` 及び `--callback-port` を付ける。 |
-| 固定のトークンを使用する。 | 環境変数の展開 | `.mcp.json` の `headers` に `Bearer ${API_KEY}` と書く。 |
-| 短期のトークン又は社内のSSOを使用する。 | 動的なヘッダー | `headersHelper` にヘッダーを出力するスクリプトを設定する。 |
+| OAuthに対応する。 | ブラウザでログインする。 | `/mcp`又は`claude mcp login <名前>`を実行する。 |
+| ブラウザのない環境で使用する。 | 認可URLの出力 | `claude mcp login <名前> --no-browser`を実行する。 |
+| 動的クライアント登録に対応しない。 | 事前に登録したクライアント | `claude mcp add`に`--client-id`、`--client-secret`及び`--callback-port`を付ける。 |
+| 固定のトークンを使用する。 | 環境変数の展開 | `.mcp.json`の`headers`に`Bearer ${API_KEY}`と書く。 |
+| 短期のトークン又は社内のSSOを使用する。 | 動的なヘッダー | `headersHelper`にヘッダーを出力するスクリプトを設定する。 |
 
-`claude -p` 及びAgent SDKでは、OAuthのログインを実行できない。無人で実行する前に、対話のセッションの `/mcp` 又はシェルの `claude mcp login <名前>` でログインする。
+`claude -p`及びAgent SDKでは、OAuthのログインを実行できない。無人で実行する前に、対話のセッションの`/mcp`又はシェルの`claude mcp login <名前>`でログインする。
 
-`.mcp.json` には値を直接記載せず、環境変数で参照する。
+`.mcp.json`には値を直接記載せず、環境変数で参照する。
 
 ### 4.2 トークンの権限を作業に合わせる
 
-トークンは、担当する作業に必要な範囲で発行する。範囲が足りない場合は、MCPサーバーが403の `insufficient_scope` を返す。この場合は、`.mcp.json` の `oauth.scopes` に範囲を追加し、`/mcp` で再度ログインする。
+トークンは、担当する作業に必要な範囲で発行する。範囲が足りない場合は、MCPサーバーが403の`insufficient_scope`を返す。この場合は、`.mcp.json`の`oauth.scopes`に範囲を追加し、`/mcp`で再度ログインする。
 
 トークンの範囲の例は、[表8](#table-8)による。
 
@@ -157,7 +157,7 @@ MCPサーバーの認証の方式は、[表7](#table-7)による。
 
 | 手段 | 例 | 特徴 |
 | --- | --- | --- |
-| 1Password CLI | `op run --env-file=.env -- ./deploy.sh` | `.env` に `op://vault/item/field` の形で参照を書く。CIではサービスアカウントで認証する。 |
+| 1Password CLI | `op run --env-file=.env -- ./deploy.sh` | `.env`に`op://vault/item/field`の形で参照を書く。CIではサービスアカウントで認証する。 |
 | Bitwarden Agent Access | `aac run --domain example.com --env PGUSER=username --env PGPASSWORD=password -- psql` | 要求ごとに手元で承認する。クラウドのエージェントから手元の保管庫へ接続できる。 |
 
 環境変数の値を出力するコマンドを実行させない。確認する場合は、値ではなく文字数を出力する。
@@ -172,9 +172,9 @@ Agent Accessの手順は、[表10](#table-10)による。
 
 | 順 | 場所 | 操作 |
 | --- | --- | --- |
-| 1 | 手元 | `aac listen` を起動して保管庫のロックを解除し、ペアリングのトークンを表示する。 |
-| 2 | エージェント | `aac connect --token <トークン> --output json` でペアリングする。 |
-| 3 | エージェント | `aac run --id <項目のID> --env-all -- <コマンド>` でコマンドを実行する。 |
+| 1 | 手元 | `aac listen`を起動して保管庫のロックを解除し、ペアリングのトークンを表示する。 |
+| 2 | エージェント | `aac connect --token <トークン> --output json`でペアリングする。 |
+| 3 | エージェント | `aac run --id <項目のID> --env-all -- <コマンド>`でコマンドを実行する。 |
 | 4 | 手元 | 要求を確認して承認する。 |
 
 利用者の検証では、[表11](#table-11)の事項が報告されている。
@@ -183,7 +183,7 @@ Agent Accessの手順は、[表10](#table-10)による。
 
 | 症状 | 原因 | 対処 |
 | --- | --- | --- |
-| 数秒で拒否される。 | 同じドメインに複数のログインがある、又は `BW_SESSION` が古い。 | 項目のIDで指定する。保管庫のロックを解除し直す。 |
+| 数秒で拒否される。 | 同じドメインに複数のログインがある、又は`BW_SESSION`が古い。 | 項目のIDで指定する。保管庫のロックを解除し直す。 |
 | 約120秒で時間切れになる。 | 手元で承認していない。 | 承認の通知を別に用意する。 |
 
 Agent Accessはearly previewであり、API及びプロトコルが変更されることがある。継続的な業務に組み込む場合は、版を固定する。
@@ -206,9 +206,9 @@ Agent Accessはearly previewであり、API及びプロトコルが変更され�
 
 ### 6.2 Chromeのログイン状態を共有する
 
-Claude Codeの `--chrome` は、Chromeのログイン状態を共有し、Google Docs、Gmail、Notionなどをコネクターなしで操作できる。Chrome統合は `/login` でのサインインを必要とし、APIキー又は `claude setup-token` のトークンでは使用できない。
+Claude Codeの`--chrome`は、Chromeのログイン状態を共有し、Google Docs、Gmail、Notionなどをコネクターなしで操作できる。Chrome統合は`/login`でのサインインを必要とし、APIキー又は`claude setup-token`のトークンでは使用できない。
 
-Playwright MCPの `--extension` は、実行中のChrome又はEdgeのタブに接続して、同じようにログイン状態を使用する。
+Playwright MCPの`--extension`は、実行中のChrome又はEdgeのタブに接続して、同じようにログイン状態を使用する。
 
 ### 6.3 専用のログイン状態を保存して再利用する
 
@@ -223,7 +223,7 @@ Playwright MCPの `--extension` は、実行中のChrome又はEdgeのタブに�
 | Playwrightのテスト | `storageState` | 初回の処理でログインしてファイルへ保存し、後の処理で読み込む。役割ごとにファイルを分ける。 |
 | Browser Use | `Browser.from_system_chrome()` | Chromeのプロファイルを再利用する。 |
 
-ログイン状態のファイルは、リポジトリに含めない。Playwrightは `playwright/.auth` に置いて `.gitignore` へ追加することを勧めている。セッションストレージにログイン状態を保存するサービスでは、セッションストレージを別に保存して復元する。セッションストレージは、`storageState` に含まれないためである。
+ログイン状態のファイルは、リポジトリに含めない。Playwrightは`playwright/.auth`に置いて`.gitignore`へ追加することを勧めている。セッションストレージにログイン状態を保存するサービスでは、セッションストレージを別に保存して復元する。セッションストレージは、`storageState`に含まれないためである。
 
 ### 6.4 フォームへの入力はスクリプトに任せる
 
@@ -233,12 +233,12 @@ Playwright MCPの `--extension` は、実行中のChrome又はEdgeのタブに�
 
 | 順 | 操作 |
 | --- | --- |
-| 1 | 使い捨てのコンテナで、Chromiumを `--remote-debugging-port=9222` 及び一時的なプロファイルで起動する。 |
-| 2 | `aac run` の中でログインのスクリプトを実行する。スクリプトはCDPで接続してフォームへ入力し、送信する。 |
+| 1 | 使い捨てのコンテナで、Chromiumを`--remote-debugging-port=9222`及び一時的なプロファイルで起動する。 |
+| 2 | `aac run`の中でログインのスクリプトを実行する。スクリプトはCDPで接続してフォームへ入力し、送信する。 |
 | 3 | スクリプトは、終了時にパスワードの欄を空にし、URLのオリジン及びパスだけを出力する。 |
-| 4 | `PLAYWRIGHT_MCP_CDP_ENDPOINT=http://localhost:9222` を設定して、Playwright MCPをログイン済みのブラウザへ接続する。 |
+| 4 | `PLAYWRIGHT_MCP_CDP_ENDPOINT=http://localhost:9222`を設定して、Playwright MCPをログイン済みのブラウザへ接続する。 |
 
-Playwright MCPの `--secrets` は、ツールの応答に現れた値を置き換える補助の機能である。値を会話に入れない手段としては使用しない。
+Playwright MCPの`--secrets`は、ツールの応答に現れた値を置き換える補助の機能である。値を会話に入れない手段としては使用しない。
 
 ### 6.5 パスワードマネージャーの自動入力は対応を確認する
 
@@ -273,7 +273,7 @@ Playwright MCPの `--secrets` は、ツールの応答に現れた値を置き�
 | 4 | エージェント | ログインの画面又は再認証の画面が出たら止まり、人に通知する。 | “セッションが切れた。再度ログインが必要”と通知する。 |
 | 5 | 人 | ログインして、再開を指示する。 | “続けて”と返信する。 |
 
-無人で実行するデスクトップの作業は、セッションの有効期間が長いアプリに限る。Claude Codeのコンピュータ使用は `-p` では使用できない。
+無人で実行するデスクトップの作業は、セッションの有効期間が長いアプリに限る。Claude Codeのコンピュータ使用は`-p`では使用できない。
 
 ## 8 二段階認証
 
@@ -283,7 +283,7 @@ Playwright MCPの `--secrets` は、ツールの応答に現れた値を置き�
 
 | 種類 | エージェントの扱い | 手順 |
 | --- | --- | --- |
-| TOTP | スクリプトで処理できる。 | パスワードマネージャーのシークレットからコードを生成して入力する。Agent Accessでは `totp` にコードではなくシークレットが入る。 |
+| TOTP | スクリプトで処理できる。 | パスワードマネージャーのシークレットからコードを生成して入力する。Agent Accessでは`totp`にコードではなくシークレットが入る。 |
 | メールのコード | メールを読めれば処理できる。 | メールのMCPサーバーで、送信元及び時刻で絞り込み、最新の1通からコードを取得する。 |
 | SMSのコード | 人が処理する。 | 人がログイン画面へコードを入力し、完了後にエージェントを再開する。 |
 | パスキー | ログイン状態を再利用する。 | 人が一度ログインしてログイン状態を保存する。Agent Accessはパスキーを扱えない。 |
@@ -302,11 +302,11 @@ Playwright MCPの `--secrets` は、ツールの応答に現れた値を置き�
 
 | 対象 | 失効の検知 | 対応 |
 | --- | --- | --- |
-| Claude Code | 期限切れまで3日以内になると、起動時に警告が表示される。失効後は、`/status` に `Expired` が表示され、モデルのリクエストが `Login expired` で失敗する。 | 無人の作業の前に `/login` で更新する。 |
+| Claude Code | 期限切れまで3日以内になると、起動時に警告が表示される。失効後は、`/status`に`Expired`が表示され、モデルのリクエストが`Login expired`で失敗する。 | 無人の作業の前に`/login`で更新する。 |
 | Codex | ChatGPTのログインは、使用中に期限の前に自動で更新される。 | 更新できない場合は再度ログインする。 |
-| MCPサーバー | `/mcp` に認証が必要と表示される。 | `/mcp` で再度ログインする。 |
+| MCPサーバー | `/mcp`に認証が必要と表示される。 | `/mcp`で再度ログインする。 |
 | ストレージステート | ログインの画面へ転送される。 | 作業の前にログイン後のページを開いて確認する。失効している場合は、作成し直す。 |
-| 長期トークン | APIが401を返す。 | 期限の前に発行し直す。`claude setup-token` のトークンの有効期間は、1年である。 |
+| 長期トークン | APIが401を返す。 | 期限の前に発行し直す。`claude setup-token`のトークンの有効期間は、1年である。 |
 
 ### 9.2 作業の前にログインを確認する
 
@@ -341,7 +341,7 @@ Agent Accessの承認には通知がなく、約120秒で時間切れになる�
 | 分類 | 手段 | 向く環境 | 状態 |
 | --- | --- | --- | --- |
 | パスワードマネージャー | [Bitwarden Agent Access](https://github.com/bitwarden/agent-access) | クラウド及び手元。CLI及びSDKを呼び出せるエージェント。 | early preview |
-| パスワードマネージャー | 1Password CLIの `op run` | 手元<br>サーバー<br>CI | 提供中 |
+| パスワードマネージャー | 1Password CLIの`op run` | 手元<br>サーバー<br>CI | 提供中 |
 | パスワードマネージャー | 1Password for Agents | 対応するエージェント | 一部のエージェントで提供中 |
 | ブラウザの操作 | Chrome統合（Claude Code） | 手元のPCの対話 | 提供中 |
 | ブラウザの操作 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 手元<br>サーバー<br>コンテナ | 提供中 |
@@ -361,7 +361,7 @@ Agent Accessの承認には通知がなく、約120秒で時間切れになる�
 | 手元のPCでデスクトップアプリを任せる。 | 人がログインしてからコンピュータ使用を使用する。 |
 | 手元のPCで無人のWebの作業を行う。 | Playwright MCP及び専用のプロファイル。失効の通知を設定する。 |
 | クラウドのClaude CodeにWebの作業を任せる。 | Agent AccessとPlaywright MCPとをCDPで接続する。又は、ストレージステートを渡す。 |
-| CIでコマンドを実行する。 | サービスアカウント及び `op run`、又はCIのシークレットの環境変数。 |
+| CIでコマンドを実行する。 | サービスアカウント及び`op run`、又はCIのシークレットの環境変数。 |
 | 複数のSaaSを横断する。 | MCPサーバーのOAuthを優先し、MCPサーバーのないサービスだけブラウザを使用する。 |
 
 ## 11 チェックリスト
@@ -370,8 +370,8 @@ Agent Accessの承認には通知がなく、約120秒で時間切れになる�
 - 実行する環境（手元、クラウド、CI）で使用できる方式を選んだ。
 - パスワード及びトークンの値を、プロンプト、ツールの引数、ログ及びスクリーンショットに含めていない。
 - Claude Code及びCodex自身のログインの方式が、無人の実行に合っている。
-- `/status` で、意図したアカウント及び認証情報を使用していることを確認した。
-- `.mcp.json` に値を直接記載せず、環境変数又はヘルパーで渡している。
+- `/status`で、意図したアカウント及び認証情報を使用していることを確認した。
+- `.mcp.json`に値を直接記載せず、環境変数又はヘルパーで渡している。
 - トークンの範囲が、担当する作業に合っている。
 - ログイン状態のファイルをリポジトリに含めていない。
 - コンピュータ使用の前に、人が対象のアプリへログインしている。
@@ -387,9 +387,9 @@ Agent Accessの承認には通知がなく、約120秒で時間切れになる�
 | 3章<br>9章 | [認証 - Claude Code Docs](https://code.claude.com/docs/ja/authentication) | Claude Codeの認証方式及び設定方法を示す文書。 |
 | 3章<br>9章 | [Authentication \| ChatGPT Learn](https://learn.chatgpt.com/docs/auth) | Codexの認証方式及び設定方法を示す文書。 |
 | 4章<br>9章 | [MCP を使用して Claude Code をツールに接続する - Claude Code Docs](https://code.claude.com/docs/ja/mcp) | Claude CodeとMCPサーバーとの接続方法を示す文書。 |
-| 5章<br>8章<br>10章 | [GitHub - bitwarden/agent-access: Agent Access is an open protocol, CLI tool, and SDK to provide agents with credentials without exposing their entire vault · GitHub](https://github.com/bitwarden/agent-access) | Agent Accessの導入、`aac connect`、`aac run` 及び提供の段階を示す。 |
+| 5章<br>8章<br>10章 | [GitHub - bitwarden/agent-access: Agent Access is an open protocol, CLI tool, and SDK to provide agents with credentials without exposing their entire vault · GitHub](https://github.com/bitwarden/agent-access) | Agent Accessの導入、`aac connect`、`aac run`及び提供の段階を示す。 |
 | 5章<br>6章<br>8章<br>9章 | [BitwardenのAgent Accessで、クラウドのClaude Codeから安全に認証情報を受け取る #AI - Qiita](https://qiita.com/getty104/items/583f2f5ecf473ddc4539) | Agent Accessを利用したクラウド環境の認証手順を検証した記事。 |
-| 5章<br>10章 | [Load secrets into the environment - 1Password Developer](https://www.1password.dev/cli/secrets-environment-variables/) | `op run` でコマンドの環境変数へ値を渡す方法及びサービスアカウントを定義する。 |
+| 5章<br>10章 | [Load secrets into the environment - 1Password Developer](https://www.1password.dev/cli/secrets-environment-variables/) | `op run`でコマンドの環境変数へ値を渡す方法及びサービスアカウントを定義する。 |
 | 6章<br>7章<br>8章 | [Chrome で Claude Code を使用する - Claude Code Docs](https://code.claude.com/docs/ja/chrome) | Claude CodeのChrome統合の利用方法を示す文書。 |
 | 6章<br>10章 | [GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub](https://github.com/microsoft/playwright-mcp) | Playwrightを通じてブラウザを操作するMCPサーバーの公式リポジトリ。 |
 | 6章 | [Authentication \| Playwright](https://playwright.dev/docs/auth) | Playwrightで認証状態を保存及び再利用する方法を示す文書。 |

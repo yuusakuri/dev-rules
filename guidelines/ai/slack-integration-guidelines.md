@@ -49,9 +49,9 @@
 
 | 状態 | Claude Code | Codex |
 | --- | --- | --- |
-| 確認又は入力を待機している | Notificationフック（matcherは `permission_prompt`、`idle_prompt`、`agent_needs_input` など） | PermissionRequestフック（承認の要求だけが対象である。） |
-| 応答を返して停止した | Stopフック（入力の `last_assistant_message` に最後の応答がある） | `config.toml` の `notify`（`agent-turn-complete` のJSONが引数で渡される）、又はStopフック |
-| APIのエラーでターンが終了した | StopFailureフック（matcherはエラーの種類で、`rate_limit`、`authentication_failed`、`billing_error` など） | 該当するフックはない。`codex exec` で実行する場合は、終了コードで検知する。 |
+| 確認又は入力を待機している | Notificationフック（matcherは`permission_prompt`、`idle_prompt`、`agent_needs_input`など） | PermissionRequestフック（承認の要求だけが対象である。） |
+| 応答を返して停止した | Stopフック（入力の`last_assistant_message`に最後の応答がある） | `config.toml`の`notify`（`agent-turn-complete`のJSONが引数で渡される）、又はStopフック |
+| APIのエラーでターンが終了した | StopFailureフック（matcherはエラーの種類で、`rate_limit`、`authentication_failed`、`billing_error`など） | 該当するフックはない。`codex exec`で実行する場合は、終了コードで検知する。 |
 | セッションが終了した | SessionEndフック | SessionEndフック |
 
 Stopフックを作業の継続の判断にも使用する場合は、通知の送信を別のフックとして登録し、判断の処理と分ける。
@@ -60,9 +60,9 @@ Stopフックを作業の継続の判断にも使用する場合は、通知の�
 
 通知だけを送る場合は、SlackアプリのIncoming Webhookを使用する。Incoming WebhookのURLは、一つのチャンネルに対応する。
 
-スレッドへの返信又は複数のチャンネルへの投稿が必要な場合は、ボットトークン及び `chat.postMessage` を使用する。この場合は、`chat:write` のスコープを付与し、アプリを投稿先のチャンネルへ招待する。
+スレッドへの返信又は複数のチャンネルへの投稿が必要な場合は、ボットトークン及び`chat.postMessage`を使用する。この場合は、`chat:write`のスコープを付与し、アプリを投稿先のチャンネルへ招待する。
 
-進捗を1件の投稿で示す場合は、`chat.postMessage` の応答のチャンネル及び `ts` を保存し、`chat.update` で同じ投稿を更新する。`chat.postMessage` を繰り返すと、新しい投稿が増える。
+進捗を1件の投稿で示す場合は、`chat.postMessage`の応答のチャンネル及び`ts`を保存し、`chat.update`で同じ投稿を更新する。`chat.postMessage`を繰り返すと、新しい投稿が増える。
 
 ### 3.3 本文は概要に限定する
 
@@ -89,13 +89,13 @@ Stopフックを作業の継続の判断にも使用する場合は、通知の�
 
 通知の処理は、短いタイムアウトで送信し、失敗した場合はエラーを記録して終了コード0で終了する。Claude CodeのStopフックは、終了コード2で終了すると、Claude Codeの停止を妨げて会話を続行させる。
 
-Slackの投稿は、一つのチャンネルにつき毎秒1件を目安に制限される。HTTP 429が返った場合は、`Retry-After` ヘッダーの秒数だけ待機してから再送する。
+Slackの投稿は、一つのチャンネルにつき毎秒1件を目安に制限される。HTTP 429が返った場合は、`Retry-After`ヘッダーの秒数だけ待機してから再送する。
 
 ## 4 公式連携による依頼
 
 ### 4.1 Claude Code
 
-Claude Code in Slackでは、チャンネルで `@Claude` にメンションして作業を依頼すると、Claude Codeのクラウドセッションが起動する。Claude Codeは、進捗及び結果をスレッドへ投稿する。利用者は、結果の投稿からプルリクエストを作成できる。
+Claude Code in Slackでは、チャンネルで`@Claude`にメンションして作業を依頼すると、Claude Codeのクラウドセッションが起動する。Claude Codeは、進捗及び結果をスレッドへ投稿する。利用者は、結果の投稿からプルリクエストを作成できる。
 
 Claude Code in Slackの利用条件は、[表5](#table-5)による。
 
@@ -106,7 +106,7 @@ Claude Code in Slackの利用条件は、[表5](#table-5)による。
 | 利用できるプラン | Pro、Max、Ultra。Team、EnterpriseではClaude Tagを使用する。 |
 | 前提 | Slackのワークスペースが、どの組織のClaude Tagにも接続されていない。接続されているワークスペースでは、個人のプランでも使用できない。<br>クラウドセッションが有効である。<br>claude.ai/codeでGitHubアカウントを接続し、一つ以上のリポジトリを認証している。<br>SlackのアカウントをClaudeのアカウントにリンクしている。 |
 | 使用できる場所 | アプリを招待した公開チャンネル及び非公開チャンネル。DMでは使用できない。 |
-| ルーティング | Code のみは、全てのメンションをClaude Codeのセッションへ送る。Code + Chatは、メッセージごとにClaude CodeとClaude Chatとのいずれかへ振り分ける。 |
+| ルーティング | Codeのみは、全てのメンションをClaude Codeのセッションへ送る。Code + Chatは、メッセージごとにClaude CodeとClaude Chatとのいずれかへ振り分ける。 |
 | 制限 | リポジトリは、GitHubのものに限る。一つのセッションで作成できるプルリクエストは、一つである。 |
 
 ### 4.2 Codex
@@ -145,14 +145,14 @@ Codexの利用条件は、[表6](#table-6)による。
 ブリッジは、Slackアプリとエージェントの間でメッセージを中継する常駐プロセスである。ブリッジは次の処理を行う。
 
 1. Slackからメッセージを受け取る。
-2. メッセージを、非対話モードのエージェントへ渡す。Claude Codeは `claude -p`、Codexは `codex exec` を使用する。
+2. メッセージを、非対話モードのエージェントへ渡す。Claude Codeは`claude -p`、Codexは`codex exec`を使用する。
 3. エージェントの応答を、元のメッセージのスレッドへ返信する。
 
 Slackと双方向に対話する場合は、ブリッジを使用する。Claude Codeのチャネルは、実行中のセッションへ外部のメッセージを届ける機能である。ただし、リサーチプレビューに含まれるチャットのプラグインはTelegram、Discord及びiMessageであり、Slackは含まれない。
 
 ### 5.2 メッセージはSocket Modeで受信する
 
-ブリッジは、Socket Modeでイベントを受信する。Socket ModeはWebSocketでイベントを受信するため、インターネットへ公開するHTTPのエンドポイントが不要である。ブリッジは、受信したイベントごとに `envelope_id` で確認応答し、接続の切断及び再接続を処理する。
+ブリッジは、Socket Modeでイベントを受信する。Socket ModeはWebSocketでイベントを受信するため、インターネットへ公開するHTTPのエンドポイントが不要である。ブリッジは、受信したイベントごとに`envelope_id`で確認応答し、接続の切断及び再接続を処理する。
 
 Slackアプリには、[表8](#table-8)のスコープを付与する。
 
@@ -162,9 +162,9 @@ Slackアプリには、[表8](#table-8)のスコープを付与する。
 | --- | --- | --- |
 | アプリレベルトークン | `connections:write` | Socket Modeの接続によるイベントの受信。 |
 | ボットトークン | `chat:write` | スレッドへの返信。 |
-| ボットトークン | `app_mentions:read` | メンションの受信。メンション以外も受け取る場合は、`channels:history` 又は `groups:history` を加える。 |
+| ボットトークン | `app_mentions:read` | メンションの受信。メンション以外も受け取る場合は、`channels:history`又は`groups:history`を加える。 |
 
-スコープに加えて、Event Subscriptionsで受信するイベントを登録する。メンションには、`app_mention` を登録する。スレッドへの返信などメンションのないメッセージには、公開チャンネルでは `message.channels` を、非公開チャンネルでは `message.groups` を登録する。
+スコープに加えて、Event Subscriptionsで受信するイベントを登録する。メンションには、`app_mention`を登録する。スレッドへの返信などメンションのないメッセージには、公開チャンネルでは`message.channels`を、非公開チャンネルでは`message.groups`を登録する。
 
 ### 5.3 スレッドとセッションとを対応させる
 
@@ -172,10 +172,10 @@ Slackのスレッド一つに、エージェントのセッション一つを対
 
 スレッドの識別子には、チャンネルIDと、次のいずれかの値とを組み合わせて使用する（例：`C024BE91L:1730700000.000100`）。複数のワークスペースを扱う場合は、ワークスペースIDも加える。
 
-- スレッドへの返信では、メッセージの `thread_ts`
-- スレッドの最初のメッセージでは、そのメッセージの `ts`
+- スレッドへの返信では、メッセージの`thread_ts`
+- スレッドの最初のメッセージでは、そのメッセージの`ts`
 
-`ts` はチャンネルの中でだけ一意であるため、チャンネルIDを含めないと、別のチャンネルの会話を同じセッションへ渡す。スレッドへの返信の `thread_ts` は、最初のメッセージの `ts` と一致する。
+`ts`はチャンネルの中でだけ一意であるため、チャンネルIDを含めないと、別のチャンネルの会話を同じセッションへ渡す。スレッドへの返信の`thread_ts`は、最初のメッセージの`ts`と一致する。
 
 ツールごとのセッションの操作は、[表9](#table-9)による。
 
@@ -184,11 +184,11 @@ Slackのスレッド一つに、エージェントのセッション一つを対
 | ツール | 新しいセッション | セッションの再開 | セッションIDの取得 |
 | --- | --- | --- | --- |
 | Claude Code | `claude -p --session-id <UUID> "<本文>"` | `claude -p --resume <UUID> "<本文>"` | ブリッジがUUIDを生成して渡す。 |
-| Codex | `codex exec --json "<本文>"` | `codex exec resume <スレッドID> "<本文>"` | `--json` の出力の `thread.started` イベントの `thread_id`。 |
+| Codex | `codex exec --json "<本文>"` | `codex exec resume <スレッドID> "<本文>"` | `--json`の出力の`thread.started`イベントの`thread_id`。 |
 
 同じセッションでは、エージェントを同時に二つ実行しない。実行中のスレッドに届いたメッセージは、待ち行列に入れ、実行の完了後に渡す。
 
-ブリッジからCodexを起動する場合は、標準入力を閉じる。`codex exec` は、プロンプトの引数とともに標準入力をパイプで渡すと、標準入力の内容を追加の文脈として読むためである。
+ブリッジからCodexを起動する場合は、標準入力を閉じる。`codex exec`は、プロンプトの引数とともに標準入力をパイプで渡すと、標準入力の内容を追加の文脈として読むためである。
 
 ### 5.4 ボットのメッセージを無視する
 
@@ -228,14 +228,14 @@ Slackのスレッド一つに、エージェントのセッション一つを対
 | 3章 | [Hooks \| ChatGPT Learn](https://learn.chatgpt.com/docs/hooks) | Codexのフックのイベント及び設定方法を示す文書。 |
 | 3章 | [Sending messages using incoming webhooks \| Slack Developer Docs](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks) | Incoming Webhookの作成方法と送信形式を示す。 |
 | 3章<br>5章 | [chat.postMessage method \| Slack Developer Docs](https://docs.slack.dev/reference/methods/chat.postMessage) | Slackへメッセージを投稿するAPIを定めたリファレンス。 |
-| 3章 | [chat.update method \| Slack Developer Docs](https://docs.slack.dev/reference/methods/chat.update) | チャンネルと `ts` で指定した投稿を更新する方法を定義する。 |
+| 3章 | [chat.update method \| Slack Developer Docs](https://docs.slack.dev/reference/methods/chat.update) | チャンネルと`ts`で指定した投稿を更新する方法を定義する。 |
 | 5章 | [message event \| Slack Developer Docs](https://docs.slack.dev/reference/events/message) | メッセージのイベントと、受け取るために登録するイベントの種類を定義する。 |
-| 3章 | [Rate limits \| Slack Developer Docs](https://docs.slack.dev/apis/web-api/rate-limits) | 投稿の頻度の制限と、HTTP 429の `Retry-After` ヘッダーを定義する。 |
+| 3章 | [Rate limits \| Slack Developer Docs](https://docs.slack.dev/apis/web-api/rate-limits) | 投稿の頻度の制限と、HTTP 429の`Retry-After`ヘッダーを定義する。 |
 | 4章 | [Slack での Claude Code - Claude Code Docs](https://code.claude.com/docs/ja/slack) | SlackからClaude Codeへ作業を依頼する方法を示す文書。 |
-| 4章 | [Work with Claude Tag - Claude.ai Documentation](https://claude.com/docs/claude-tag/overview) | Team、Enterpriseのプランで使用する、組織が管理するSlackの `@Claude` を示す。 |
+| 4章 | [Work with Claude Tag - Claude.ai Documentation](https://claude.com/docs/claude-tag/overview) | Team、Enterpriseのプランで使用する、組織が管理するSlackの`@Claude`を示す。 |
 | 4章 | [Use ChatGPT in Slack \| ChatGPT Learn](https://learn.chatgpt.com/docs/third-party/slack) | SlackからChatGPT及びCodexを利用する方法を示す文書。 |
 | 5章 | [チャネルを使用して実行中のセッションにイベントをプッシュする - Claude Code Docs](https://code.claude.com/docs/ja/channels) | Claude Codeへ外部のイベントを届けるチャネル機能の利用ガイド。 |
 | 5章 | [Using Socket Mode \| Slack Developer Docs](https://docs.slack.dev/apis/events-api/using-socket-mode) | WebSocketによるイベントの受信、確認応答、再接続を定義する。 |
 | 5章 | [connections:write scope \| Slack Developer Docs](https://docs.slack.dev/reference/scopes/connections.write/) | Socket Modeの接続に必要なアプリレベルトークンのスコープを定義する。 |
 | 5章 | [Claude Code をプログラムで実行する - Claude Code Docs](https://code.claude.com/docs/ja/headless) | Claude Codeの非対話モードでの実行とセッションの再開を示す。 |
-| 5章 | [Non-interactive mode \| ChatGPT Learn](https://learn.chatgpt.com/docs/non-interactive-mode) | `codex exec` の出力形式とセッションの再開を定義する。 |
+| 5章 | [Non-interactive mode \| ChatGPT Learn](https://learn.chatgpt.com/docs/non-interactive-mode) | `codex exec`の出力形式とセッションの再開を定義する。 |

@@ -6,7 +6,7 @@
 
 ## 評価方法
 
-`python3 harness/harness.py evaluate` が、`harness/project/evaluate.sh` を通じて ［評価コマンド又は評価サービス］ を実行する。
+`python3 harness/harness.py evaluate`が、`harness/project/evaluate.sh`を通じて ［評価コマンド又は評価サービス］ を実行する。
 
 ［評価の所要時間、同時に実行可能な数、合格の条件。］
 
