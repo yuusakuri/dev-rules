@@ -128,7 +128,7 @@ d) 読者が必要とする情報を含み、読者がその情報を容易に�
 
 読者が行動するのに必要な情報が欠けている場合は、補う。
 
-例 “設定ファイルを編集する。” → “プロジェクトのルートにある `config.toml` を編集する。”
+例 “設定ファイルを編集する。” → “プロジェクトのルートにある`config.toml`を編集する。”
 
 内容は、次によって選択する。
 
@@ -274,6 +274,8 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 
 - 用語の表記揺れがない。
 
+- 日本語と英語の間に、スペースがない。<!-- EV-009 -->
+
 - 仕様書及び設計書で、コンポーネント名が英語で統一され、機能及び責務の概要が日本語で記載されている。
 
 - 表、箇条書き又は列挙による比較では、観点、説明の粒度、用語及び文の形式がそろい、本文の比較項目とも対応している。
@@ -286,7 +288,7 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 
 - 同義の反復、重複した説明、不作為の説明、免責及び言い訳がない。
 
-- 否定文は、読者の判断や要件の達成に必要なものだけが記載されている。
+- 否定文は、読者の判断や要件の達成に必要であり、削除すると意味が変わるものだけが記載されている。<!-- EV-008 -->
 
 - 書き手の事情が書かれていない。
 
@@ -310,6 +312,12 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 
 ```sh
 grep -nE '動か[さしすせそ]|終え|始め|決め|しやすく|使[わいうえおっ]|待[たちつてっ]|変え|変わ|探[さしすせ]|見つけ|確かめ|調べ|やり直|収め|作[らりるれろっ]|選[ばびぶべぼん]' <文書のファイル>
+```
+
+否定文は、次のコマンドで候補を検出し、1文ずつ、その部分を削除した文と比べる。意味が変わらない場合は、[4.10.4 否定及び受動態](#4104-否定及び受動態)に従って削除する。<!-- EV-008 -->
+
+```sh
+grep -nE 'な[いくけ]|せず|ず[、に]|ません|禁止' <文書のファイル>
 ```
 
 ## 3 文書の構成
@@ -460,6 +468,14 @@ grep -nE '動か[さしすせそ]|終え|始め|決め|しやすく|使[わい�
 例1 ケース バイ ケース
 
 例2 研磨布紙と といし とを用い…
+
+#### 4.2.6 日本語と英語の間のスペース
+
+日本語と英語の間には、スペースを入れない。インラインコードの前後も、同様とする。<!-- EV-009 -->
+
+例 “GitHub の README を更新する。” → “GitHubのREADMEを更新する。”
+
+ただし、資料の題名及び引用は、原文の表記に従う。
 
 ### 4.3 用語
 
@@ -747,9 +763,13 @@ b) 日本語の文字を用いる場合は、その分野で普及している�
 
 例1 “管理者を除いて、削除できない。” → “管理者だけが削除の権限をもつ。”
 
+直前の肯定文を裏返した文など、削除しても意味が変わらない否定文は、記載しない。<!-- EV-008 -->
+
+例2 “許可した項目だけを返す。その他の項目は返さない。” → “許可した項目だけを返す。”
+
 文は、能動態で書くことを基本とする。受動態は、行為の主体が分かりにくくなる場合には用いない。
 
-例2 “入力値は検証される。” → “APIサーバーが入力値を検証する。”
+例3 “入力値は検証される。” → “APIサーバーが入力値を検証する。”
 
 行為の主体を示す必要がない場合、及び行為の対象を目立たせる場合は、受動態を用いてもよい。
 
@@ -1216,6 +1236,7 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | 2章<br>4章<br>11章<br>12章<br>15章 | [Federal Plain Language Guidelines](https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf) | 米国連邦政府の文書をプレインランゲージで書く方法と、読者による評価の方法を示したガイドライン。 |
 | 2章<br>4章<br>11章 | [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) | 認知障害及び学習障害のある人が利用可能なコンテンツの設計目標と設計パターンを示したW3Cの文書。 |
 | 4章 | [送り仮名の付け方 本文 通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html) | 複合の語の送り仮名の付け方を定めた内閣告示の通則。 |
+| 4章 | [JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/pdf/jtf_style_guide.pdf) | 日本語の表記の基準を示した、日本翻訳連盟のスタイルガイド。 |
 | 5章 | [ISO/IEC Directives, Part 2 — Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml) | ISO及びIECの文書の構成及び作成方法を定めた規則。 |
 | 7章<br>8章<br>10章 | [IEEE 1016-2009 - Systems Design](https://standards.ieee.org/ieee/1016/4502/) | ソフトウェア設計記述書の内容及び構成を定めた規格。 |
 | 1章 | [Start here - Diátaxis in five minutes - Diátaxis](https://diataxis.fr/start-here/) | 技術文書の4分類と、それぞれの目的を示した文書。 |
@@ -1236,4 +1257,6 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | EV-005 | [Creating sample code - Google Technical Writing](https://developers.google.com/tech-writing/two/sample-code) Correct | Always test your sample code.／Perform the task it claims to perform. |
 | EV-006 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) （1）正確に書く ア | 公用文の内容に誤りや不正確な情報があってはならない。 |
 | EV-007 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | replace them with more generic, positive descriptions／a crucial/pivotal/vital/significant/key role/moment |
+| EV-008 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 ウ（イ） | 必要のない言葉は削り、すっきりとした表現にする。 |
+| EV-009 | [JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/pdf/jtf_style_guide.pdf) 2.3.1.1 全角文字と半角文字の間 | 原則として、全角文字と半角文字の間にスペースを入れません。 |
 -->
