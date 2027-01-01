@@ -523,20 +523,20 @@ impl UserRepo for InMemoryUserRepo {
 | `options` | 生成や実行時に指定する任意設定をまとめる型に使用する。既定値を持ち、必要な項目だけを変更できる構造にする。 | [`OpenOptions`](https://doc.rust-lang.org/std/fs/struct.OpenOptions.html)、[`rocksdb`の`Options`](https://docs.rs/rocksdb/latest/rocksdb/struct.Options.html) | 名詞 | 生成 |
 | `builder` | 値を段階的に組み立てて生成する型に使用する。組み立てる対象を名前に含める。 | [`thread::Builder`](https://doc.rust-lang.org/std/thread/struct.Builder.html)、[`rayon`の`ThreadPoolBuilder`](https://docs.rs/rayon/latest/rayon/struct.ThreadPoolBuilder.html)、[`reqwest`の`ClientBuilder`](https://docs.rs/reqwest/latest/reqwest/struct.ClientBuilder.html) | 名詞 | 生成 |
 | `default` | デフォルト値によって型を生成するコンストラクターに使用する。`new`と両方を提供する場合は、同じ結果になるようにする。 | [`Default::default`](https://doc.rust-lang.org/std/default/trait.Default.html#tymethod.default) | 形容詞 | 生成 |
-| `with` + 設定名 | 追加の初期設定を指定する副コンストラクターに使用する。 | [`Vec::with_capacity`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.with_capacity) | 前置詞 | 生成 |
+| `with` +設定名 | 追加の初期設定を指定する副コンストラクターに使用する。 | [`Vec::with_capacity`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.with_capacity) | 前置詞 | 生成 |
 | `from` | 既存データの意味や形式を示しながら、ある型や表現を別の型や表現へ変換する場合に使用する。フィールド間の対応付けを含め、変換専用の型を作らず、変換元又は変換先の型へ言語標準の変換機構又はコンストラクターとして実装する。関連: `try_from`も参照。 | [`From`](https://doc.rust-lang.org/std/convert/trait.From.html)、[`String::from_utf8`](https://doc.rust-lang.org/std/string/struct.String.html#method.from_utf8) | 前置詞 | 変換 |
 | `try_from` | 失敗しうる変換に使用する。変換できない入力を戻り値で表し、成功を前提とする`from`と区別する。関連: `from`も参照。 | [`TryFrom`](https://doc.rust-lang.org/std/convert/trait.TryFrom.html) | 前置詞 | 変換 |
 | `open` | 既存のファイルやデバイスなどを開き、利用可能な外部リソースを取得する処理に使用する。 | [`File::open(path)`](https://doc.rust-lang.org/std/fs/struct.File.html#method.open) | 動詞 | 生成 |
 | `create` | 新しいファイル、ディレクトリ、リソースなどを生成する処理に使用する。 | [`File::create(path)`](https://doc.rust-lang.org/std/fs/struct.File.html#method.create) | 動詞 | 生成 |
 | `connect` | リモートの接続先との通信路を確立する処理に使用する。 | [`TcpStream::connect(address)`](https://doc.rust-lang.org/std/net/struct.TcpStream.html#method.connect) | 動詞 | 生成 |
 | `bind` | ローカルのアドレス、ポート、名前などへリソースを関連付ける処理に使用する。 | [`UdpSocket::bind(address)`](https://doc.rust-lang.org/std/net/struct.UdpSocket.html#method.bind) | 動詞 | 生成 |
-| `as` + 型名 | コストなしで同じデータを別の型として参照する変換に使用する。 | [`as_bytes`](https://doc.rust-lang.org/std/primitive.str.html#method.as_bytes) | 前置詞 | 変換 |
-| `to` + 型名 | コピー、割り当て、検査、計算などを伴い、新しい値又は別表現を生成する変換に使用する。 | [`to_vec`](https://doc.rust-lang.org/std/primitive.slice.html#method.to_vec) | 前置詞 | 変換 |
-| `into` + 型名 | 元の値の所有権又は管理責任を移して別の型へ変換する場合に使用する。所有権の概念がない言語では、元の値を消費する変換に使用する。 | [`into_bytes`](https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes) | 前置詞 | 変換 |
-| `try` + 操作名 | 通常版と対になり、待機、ブロック、パニックなどを避けて失敗を戻り値として返す代替操作に使用する。 | [`try_lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.try_lock) | 動詞 | 制御 |
-| `checked` + 演算名 | 演算結果が表現できる範囲を超える場合に、失敗を戻り値として返す処理に使用する。 | [`u32::checked_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.checked_add) | 動詞句 | 制御 |
-| `saturating` + 演算名 | 演算結果が表現できる範囲を超える場合に、上限又は下限で止めた値を返す処理に使用する。 | [`u32::saturating_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.saturating_add) | 動詞句 | 制御 |
-| `wrapping` + 演算名 | 演算結果が表現できる範囲を超える場合に、あふれた分を切り捨てた値を返す処理に使用する。 | [`u32::wrapping_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_add) | 動詞句 | 制御 |
+| `as` +型名 | コストなしで同じデータを別の型として参照する変換に使用する。 | [`as_bytes`](https://doc.rust-lang.org/std/primitive.str.html#method.as_bytes) | 前置詞 | 変換 |
+| `to` +型名 | コピー、割り当て、検査、計算などを伴い、新しい値又は別表現を生成する変換に使用する。 | [`to_vec`](https://doc.rust-lang.org/std/primitive.slice.html#method.to_vec) | 前置詞 | 変換 |
+| `into` +型名 | 元の値の所有権又は管理責任を移して別の型へ変換する場合に使用する。所有権の概念がない言語では、元の値を消費する変換に使用する。 | [`into_bytes`](https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes) | 前置詞 | 変換 |
+| `try` +操作名 | 通常版と対になり、待機、ブロック、パニックなどを避けて失敗を戻り値として返す代替操作に使用する。 | [`try_lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.try_lock) | 動詞 | 制御 |
+| `checked` +演算名 | 演算結果が表現できる範囲を超える場合に、失敗を戻り値として返す処理に使用する。 | [`u32::checked_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.checked_add) | 動詞句 | 制御 |
+| `saturating` +演算名 | 演算結果が表現できる範囲を超える場合に、上限又は下限で止めた値を返す処理に使用する。 | [`u32::saturating_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.saturating_add) | 動詞句 | 制御 |
+| `wrapping` +演算名 | 演算結果が表現できる範囲を超える場合に、あふれた分を切り捨てた値を返す処理に使用する。 | [`u32::wrapping_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_add) | 動詞句 | 制御 |
 | `spawn` | 独立して実行されるスレッド、タスク、プロセスなどを開始する処理に使用する。開始した処理を監視又は終了待機する必要がある場合は、`handle`を返す。 | [`thread::spawn`](https://doc.rust-lang.org/std/thread/fn.spawn.html) | 動詞 | 制御 |
 | `take` | 保持している値を取り出し、元の場所を空の状態又は既定値へ置き換える処理に使用する。 | [`mem::take`](https://doc.rust-lang.org/std/mem/fn.take.html) | 動詞 | 制御 |
 | `replace` | 保持している値を新しい値へ置き換え、以前の値を返す処理に使用する。 | [`mem::replace`](https://doc.rust-lang.org/std/mem/fn.replace.html) | 動詞 | 制御 |

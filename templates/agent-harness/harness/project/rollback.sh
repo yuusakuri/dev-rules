@@ -4,5 +4,5 @@
 set -euo pipefail
 
 commit="${1:?戻す先のコミットを指定する}"
-echo "rollback.sh が未実装である（戻す先: ${commit}）。" >&2
+echo "rollback.shが未実装である（戻す先: ${commit}）。" >&2
 exit 1

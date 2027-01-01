@@ -6,7 +6,7 @@
 
 ## 作業開始時
 
-1. [`guidelines/README.md`](guidelines/README.md) を読む。
+1. [`guidelines/README.md`](guidelines/README.md)を読む。
 2. 作業内容、対象技術、成果物に一致するガイドラインを選ぶ。
 3. 選んだガイドラインを、利用側プロジェクトの要件、仕様及び業務手順に合わせて適用する。
 4. 依頼された範囲を超えて設計が広がる場合は、実装を始める前に方針を依頼者へ確認する。
@@ -26,14 +26,14 @@
 
 ## 作業に応じて使うスキル
 
-- スキルを作成、変更又は評価する場合は、[`skill-creator`](.agents/skills/skill-creator/SKILL.md) を読み、その手順に従う。
-- 作りたい物の目的や要件が決まっておらず、質問に答えながら整理する場合は、[`interview-me`](.agents/skills/interview-me/SKILL.md) を読み、その手順に従う。
-- 考えや計画の曖昧な点を、質問に答えながら詰める場合は、[`grilling`](.agents/skills/grilling/SKILL.md) を読み、その手順に従う。
-- 公開Webページを通常の方法で取得できない場合や、JavaScriptで表示される情報が必要な場合は、[`scrapling-official`](.agents/skills/scrapling-official/SKILL.md) を読み、その手順に従う。
+- スキルを作成、変更又は評価する場合は、[`skill-creator`](.agents/skills/skill-creator/SKILL.md)を読み、その手順に従う。
+- 作りたい物の目的や要件が決まっておらず、質問に答えながら整理する場合は、[`interview-me`](.agents/skills/interview-me/SKILL.md)を読み、その手順に従う。
+- 考えや計画の曖昧な点を、質問に答えながら詰める場合は、[`grilling`](.agents/skills/grilling/SKILL.md)を読み、その手順に従う。
+- 公開Webページを通常の方法で取得できない場合や、JavaScriptで表示される情報が必要な場合は、[`scrapling-official`](.agents/skills/scrapling-official/SKILL.md)を読み、その手順に従う。
 
 ## 作業完了前
 
 - 適用した文書のチェック項目と検証コマンドを確認する。
 - 作成した成果物が該当ガイドラインを満たすか見直す。
 - 実行できなかった検証やガイドラインからの逸脱を結果に記載する。
-- 長時間コマンドの完了待ちには `tools/wait-cli/wait.py` を使う。`pgrep -f` など、待機コマンド自身も一致し得るプロセス名検索を待機条件にしない。
+- 長時間コマンドの完了待ちには`tools/wait-cli/wait.py`を使う。`pgrep -f`など、待機コマンド自身も一致し得るプロセス名検索を待機条件にしない。
