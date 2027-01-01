@@ -129,7 +129,7 @@ def verdict_of(config, rows, commit):
     if any(row["passed"] != "true" for row in candidates):
         return "revert（評価に失敗した実行がある）"
     if baseline is None:
-        return f"基準が未測定。evaluate --label baseline --repeat {config['baseline_runs']} で基準を測る"
+        return f"基準が未測定。evaluate --label baseline --repeat {config['baseline_runs']}で基準を測る"
     median = statistics.median(passed_scores(candidates))
     if baseline["median"] == 0:
         # 基準が0の場合は相対変化を定義できないため、スコアの向きだけで判断する。
@@ -274,7 +274,7 @@ def status_text(config, run_dir):
         f"最高スコア: {max(scores) if scores else '未測定'}",
     ]
     if baseline:
-        lines.append(f"基準: {baseline['commit']} の中央値 {baseline['median']}（{baseline['runs']}回、揺れ {baseline['noise']:.1%}）")
+        lines.append(f"基準: {baseline['commit']}の中央値 {baseline['median']}（{baseline['runs']}回、揺れ {baseline['noise']:.1%}）")
     lines.append("直近の評価:")
     lines.extend("  " + "\t".join(row[column] for column in HISTORY_COLUMNS) for row in rows[-10:])
     journal = run_dir / "journal.md"
@@ -301,11 +301,11 @@ def cmd_evaluate(args):
     rows = read_history(run_dir)
     baseline = baseline_of(config, rows)
     if baseline:
-        print(f"基準: {baseline['commit']} の中央値 {baseline['median']}（{baseline['runs']}回、揺れ {baseline['noise']:.1%}）")
+        print(f"基準: {baseline['commit']}の中央値 {baseline['median']}（{baseline['runs']}回、揺れ {baseline['noise']:.1%}）")
     verdict = verdict_of(config, rows, row["commit"]) if args.label == "candidate" else None
     if verdict:
         print(f"判定の目安: {verdict}")
-    print(f"--- {row['log']} の末尾 ---")
+    print(f"--- {row['log']}の末尾 ---")
     print(tail(ROOT / row["log"], config["log_tail_lines"]))
 
 
