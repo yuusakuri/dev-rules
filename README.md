@@ -53,7 +53,7 @@ git clone https://github.com/yuusakuri/dev-rules.git
 ローカルのファイルを読めるエージェントに、次の指示を渡す。
 
 ```text
-エンジニアリングに関わる作業に着手するときは、`dev-rules/AGENTS.md` を読み、該当するガイドラインに従うこと。
+エンジニアリングに関わる作業に着手するときは、`dev-rules/AGENTS.md`を読み、該当するガイドラインに従うこと。
 ```
 
 ### Gitリポジトリに組み込む
@@ -69,7 +69,7 @@ git submodule add https://github.com/yuusakuri/dev-rules.git dev-rules
 ```md
 ## エンジニアリングガイドライン
 
-エンジニアリングに関わる作業に着手するときは、`dev-rules/AGENTS.md` を読み、該当するガイドラインに従うこと。
+エンジニアリングに関わる作業に着手するときは、`dev-rules/AGENTS.md`を読み、該当するガイドラインに従うこと。
 ```
 
 ## 図及び文書の変換ツール

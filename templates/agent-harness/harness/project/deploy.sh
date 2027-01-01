@@ -3,5 +3,5 @@
 # 反映先で削除されたファイルも削除し、環境変数を含めて設定を反映する。
 set -euo pipefail
 
-echo "deploy.sh が未実装である。" >&2
+echo "deploy.shが未実装である。" >&2
 exit 1
