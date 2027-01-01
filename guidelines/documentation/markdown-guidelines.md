@@ -44,6 +44,12 @@ Markdownは連続した行を一つの段落としてまとめるため、単一
 
 リンクのタイトルに含まれる`|`も、同様にエスケープする。
 
+## インラインコードの記述
+
+ファイル名、パス、コマンド及びコード中の名前は、バッククォート（`` ` ``）で囲み、インラインコードで記載することが望ましい。
+
+例 “設定は、config.jsonに記載する。” → “設定は、`config.json`に記載する。”
+
 ## リンクの記述
 
 リンクは、`[<ページタイトル>](<URL>)`の形式で記載する。
@@ -70,4 +76,5 @@ IDは、表では`table-`に、図では`figure-`に、それぞれの番号を�
 | --- | --- | --- |
 | 段落と改行<br>ブロックの前後の空行 | [CommonMark Spec](https://spec.commonmark.org/0.31.2/) | Markdownの構文を定めたCommonMarkの仕様。 |
 | 表の記述 | [GitHub Flavored Markdown Spec](https://github.github.com/gfm/) | GitHubで用いるMarkdownの構文を定めた仕様。 |
-| 段落と改行<br>表の記述<br>リンクの記述<br>アンカーの記述 | [基本的な書き方とフォーマットの構文 - GitHub Docs](https://docs.github.com/ja/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) | GitHubでのMarkdownの基本的な書き方を示した文書。 |
+| インラインコードの記述 | [Code in text \| Google developer documentation style guide \| Google for Developers](https://developers.google.com/style/code-in-text) | 文中でコードの書式を用いる対象を示した文書。 |
+| 段落と改行<br>表の記述<br>インラインコードの記述<br>リンクの記述<br>アンカーの記述 | [基本的な書き方とフォーマットの構文 - GitHub Docs](https://docs.github.com/ja/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) | GitHubでのMarkdownの基本的な書き方を示した文書。 |

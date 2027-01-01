@@ -2,7 +2,7 @@
 
 この指示は、このファイルがハーネスを導入したリポジトリのルートにあるときに適用する。
 
-このリポジトリでは、エージェントが終了時刻まで人の介入なしに、CONDITIONS.mdの目標に向けて改善を繰り返す。
+このリポジトリでは、エージェントが終了時刻まで人の介入なしに、`CONDITIONS.md`の目標に向けて改善を繰り返す。
 
 ## 自律で動くための前提
 
@@ -14,7 +14,7 @@
 
 ## 最初にすること
 
-1. CONDITIONS.mdを読み、目標、評価方法、規約、禁止事項、最終状態の要件を確認する。
+1. `CONDITIONS.md`を読み、目標、評価方法、規約、禁止事項、最終状態の要件を確認する。
 2. `improvement-playbook`スキルの初期調査を行う。
 3. 何も変更していない状態で`python3 harness/harness.py evaluate --label baseline --repeat 3`を実行し、基準のスコアと揺れを測る。
 
@@ -64,5 +64,5 @@
 3. 状態を定期的に変更するジョブのうち、最終状態の要件に反するものを止める。
 4. `python3 harness/harness.py verify-restart`で、再起動後に状態が復元されることを確認する。
 5. `python3 harness/harness.py evaluate --label final --repeat 3`で、最終状態のスコアを確認する。採点に最後の評価が使われる場合は、同じコミットの評価の分布から期待値を求め、期待値を上回るまで評価を繰り返す。
-6. CONDITIONS.mdの最終状態の要件を満たしていることを確認する。
+6. `CONDITIONS.md`の最終状態の要件を満たしていることを確認する。
 7. `python3 harness/harness.py finish --report "<最終状態の要約>"`で終了を記録する。

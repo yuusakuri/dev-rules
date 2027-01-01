@@ -1,4 +1,4 @@
-# .agents/skills/に置くスキルの台帳。項目の説明はtools/skill-catalog/README.mdを参照する。
+# `.agents/skills/`に置くスキルの台帳。項目の説明は`tools/skill-catalog/README.md`を参照する。
 
 local = ["skill-creator"]
 

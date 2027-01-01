@@ -57,4 +57,4 @@ python3 harness/harness.py run --agent codex
 
 ## ドキュメント
 
-作業時の指示は[AGENTS.md](AGENTS.md)に、目標及び終了時の状態は[CONDITIONS.md](CONDITIONS.md)に記載する。
+作業時の指示は[`AGENTS.md`](AGENTS.md)に、目標及び終了時の状態は[`CONDITIONS.md`](CONDITIONS.md)に記載する。
