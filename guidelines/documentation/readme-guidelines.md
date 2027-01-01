@@ -24,7 +24,7 @@ READMEを読んだ人が、そのプロジェクトが何をするものか、�
 
 見出しは次の順序で並べ、名前は表に示したとおりに記載する。
 
-日本語で書くREADMEでは日本語の名前を使い、日本語の名前がない見出しは英語のまま記載する。
+日本語で書くREADMEでは日本語の名前を使う。
 
 順序と役割は、どちらの言語でも変えない。
 
@@ -42,7 +42,7 @@ READMEを読んだ人が、そのプロジェクトが何をするものか、�
 | `## Security` | `## セキュリティ` | 任意 | 利用時に注意すべき安全上の事項を記載する。 |
 | `## Background` | `## 背景` | 任意 | プロジェクトが生まれた経緯や、読む前に必要な前提知識を記載する。 |
 | `## Install` | `## インストール` | 必須 | 入手、インストール、設定、実行に必要な手順を記載する。手動で導入する依存関係や、特定の環境で必要な設定がある場合は、併せて説明する。 |
-| `## Usage` | `## 使い方` | 必須 | 使い方をサンプルコードやコピーして実行できるコマンドで示すか、その説明へリンクする。CLIの使用例には代表的なコマンドを、インポートして使う場合の使用例には読み込みと呼び出しを含める。コード例には、プロジェクトのコードと同じlintを適用する。画面や動作は、スクリーンショット、GIF、デモ動画でも示せる。 |
+| `## Usage` | `## 使い方` | 必須 | 使い方をサンプルコードやコピーして実行できるコマンドで示すか、その説明へリンクする。CLIの使用例には代表的なコマンドを、インポートして使う場合の使用例には読み込みと呼び出しを含める。自動でインポートされる場合は、読み込みを省略できる。コード例には、プロジェクトのコードと同じlintを適用する。画面や動作は、スクリーンショット、GIF、デモ動画でも示せる。 |
 | 独自の見出し | - | 任意 | `## Usage` と `## Documentation` の間に、プロジェクト固有の内容を独自の名前の見出しで追加する。 |
 | `## Documentation` | `## ドキュメント` | 推奨 | READMEに収まらない詳細な説明の場所を案内する。APIリファレンス、設定項目、チュートリアルなど、利用者が次に読む文書へリンクする。 |
 | `## Maintainers` | `## メンテナ` | 任意 | 保守担当者を記載する。 |
@@ -78,3 +78,4 @@ READMEを新しく作るときは、[oss-repo-template](https://github.com/yuusa
 | 2章<br>3章 | [Best-README-Template](https://github.com/othneildrew/Best-README-Template/blob/main/README.md) | READMEの書き方を示す。 |
 | 3章 | [Awesome README](https://github.com/matiassingers/awesome-readme) | スクリーンショットやGIFを使ったREADMEの実例を紹介する。 |
 | 2章<br>3章 | [Zalando's README Template](https://github.com/zalando/zalando-howto-open-source/blob/master/READMEtemplate.md) | READMEのテンプレート（アーカイブ済み）。 |
+| 3章 | [about_Modules - PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules?view=powershell-7.5) | PowerShellのモジュールが自動でインポートされる仕組みを説明する。 |
