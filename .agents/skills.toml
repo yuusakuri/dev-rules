@@ -80,3 +80,17 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "test-driven-development"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/test-driven-development"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "changed a reference from `superpowers:writing-skills` to `skill-creator`."
+
+[[vendored.replacements]]
+file = "writing-good-tests.md"
+from = '(superpowers:writing-skills)'
+to = '(`skill-creator`)'
