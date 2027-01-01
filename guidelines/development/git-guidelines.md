@@ -16,7 +16,7 @@
 
 ### 2.1 ブランチ戦略
 
-ブランチの運用には、[GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow) を採用する。GitHub フローは、作業ごとにブランチを作成し、PRのレビューを経て`main`へマージする開発の流れである。<!-- EV-001 -->
+ブランチの運用には、[GitHub フロー](https://docs.github.com/ja/get-started/using-github/github-flow)を採用する。GitHubフローは、作業ごとにブランチを作成し、PRのレビューを経て`main`へマージする開発の流れである。<!-- EV-001 -->
 
 `main`は、次の規則に従って運用する。<!-- EV-002、EV-003 -->
 
@@ -36,13 +36,13 @@
 
 ### 2.3 ブランチ名
 
-作業ブランチの名前は、[Conventional Branch](https://conventional-branch.github.io/) に従い、作業の種類の後に、`/`で区切って作業の説明を付ける。例えば、機能の追加には`feature/add-login-page`、不具合修正には`fix/header-bug`、依存関係の更新や文書の変更などのコード以外の作業には`chore/update-dependencies`を使用する。<!-- EV-009 -->
+作業ブランチの名前は、[Conventional Branch](https://conventional-branch.github.io/)に従い、作業の種類の後に、`/`で区切って作業の説明を付ける。例えば、機能の追加には`feature/add-login-page`、不具合修正には`fix/header-bug`、依存関係の更新や文書の変更などのコード以外の作業には`chore/update-dependencies`を使用する。<!-- EV-009 -->
 
 Conventional Branchには、`claude/`、`codex/`などの、ブランチを作成したAIエージェントを示す種類もある。この種類は使用せず、AIエージェントが作成するブランチにも、作業の内容を示す種類を付ける。<!-- EV-010、EV-011 -->
 
 ### 2.4 コミットメッセージ
 
-コミットメッセージは、変更の内容と理由を後から確認できるように、[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) に基づく次の形式で記載する。<!-- EV-012、EV-013 -->
+コミットメッセージは、変更の内容と理由を後から確認できるように、[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/)に基づく次の形式で記載する。<!-- EV-012、EV-013 -->
 
 ```
 <type>(<scope>): <summary>
@@ -198,7 +198,7 @@ Issueでは、最新の状況を本文に、経緯や検証結果をコメント
 | 2章 | [Continuous Integration - Clippy Documentation](https://doc.rust-lang.org/clippy/continuous_integration/index.html) | lintの警告によってCIを失敗させる方法を示す。 |
 | 2章 | [Check Documentation - OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md) | ブランチの保護に求める要件を示す。 |
 | 2章 | [GitHub フロー - GitHubドキュメント](https://docs.github.com/ja/get-started/using-github/github-flow) | ブランチの作成からPRのマージまでの開発の流れを示す。 |
-| 2章 | [GitHub Flow - Scott Chacon](https://scottchacon.com/2011/08/31/github-flow/) | GitHub社の開発で使用された、GitHub フローの規則と手順を示す。 |
+| 2章 | [GitHub Flow - Scott Chacon](https://scottchacon.com/2011/08/31/github-flow/) | GitHub社の開発で使用された、GitHubフローの規則と手順を示す。 |
 | 2章 | [Conventional Branch — A Git Branch Naming Convention](https://conventional-branch.github.io/) | ブランチ名の規則を定義する。 |
 | 2章 | [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) | コミットメッセージの形式を定義する。 |
 | 2章 | [コードの変更を送信する - Android Open Source Project](https://source.android.com/docs/setup/contribute/submit-patches?hl=ja) | コミットメッセージの見出し、空白行及び本文の書き方と、レビューの指摘を受けた変更の修正方法を示す。 |

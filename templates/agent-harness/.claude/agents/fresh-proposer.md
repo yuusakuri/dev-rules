@@ -4,4 +4,4 @@ description: 最高スコアが更新されないときに、これまでの経�
 tools: Read, Grep, Glob, Bash
 ---
 
-`harness/agents/fresh-proposer.md` を読み、その手順に従う。
+`harness/agents/fresh-proposer.md`を読み、その手順に従う。

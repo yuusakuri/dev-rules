@@ -50,9 +50,9 @@ Claude Codeだけを使用し、指示する人が自分だけの場合は、チ
 
 | 状態 | Claude Code | Codex |
 | --- | --- | --- |
-| 確認又は入力を待機している | Notificationフック（matcherは `permission_prompt`、`idle_prompt`、`agent_needs_input` など） | PermissionRequestフック（承認の要求だけが対象である。） |
-| 応答を返して停止した | Stopフック（入力の `last_assistant_message` に最後の応答がある） | `config.toml` の `notify`（`agent-turn-complete` のJSONが引数で渡される）、又はStopフック |
-| APIのエラーでターンが終了した | StopFailureフック（matcherはエラーの種類で、`rate_limit`、`authentication_failed`、`billing_error` など） | 該当するフックはない。`codex exec` で実行する場合は、終了コードで検知する。 |
+| 確認又は入力を待機している | Notificationフック（matcherは`permission_prompt`、`idle_prompt`、`agent_needs_input`など） | PermissionRequestフック（承認の要求だけが対象である。） |
+| 応答を返して停止した | Stopフック（入力の`last_assistant_message`に最後の応答がある） | `config.toml`の`notify`（`agent-turn-complete`のJSONが引数で渡される）、又はStopフック |
+| APIのエラーでターンが終了した | StopFailureフック（matcherはエラーの種類で、`rate_limit`、`authentication_failed`、`billing_error`など） | 該当するフックはない。`codex exec`で実行する場合は、終了コードで検知する。 |
 | セッションが終了した | SessionEndフック | SessionEndフック |
 
 Stopフックを作業の継続の判断にも使用する場合は、通知の送信を別のフックとして登録し、判断の処理と分ける。
@@ -61,9 +61,9 @@ Stopフックを作業の継続の判断にも使用する場合は、通知の�
 
 通知だけを送る場合は、チャンネルのウェブフックを使用する。ウェブフックを使用すると、ボットを作成せずに投稿できる。
 
-投稿には、`allowed_mentions` に空の `parse` を指定し、本文に含まれる `@everyone` 又はユーザーへのメンションによる通知を抑止する。
+投稿には、`allowed_mentions`に空の`parse`を指定し、本文に含まれる`@everyone`又はユーザーへのメンションによる通知を抑止する。
 
-進捗を1件の投稿で示す場合は、`wait=true` を付けて投稿し、返された投稿のIDで同じ投稿を編集する。
+進捗を1件の投稿で示す場合は、`wait=true`を付けて投稿し、返された投稿のIDで同じ投稿を編集する。
 
 ### 3.3 本文は概要に限定する
 
@@ -90,7 +90,7 @@ Stopフックを作業の継続の判断にも使用する場合は、通知の�
 
 通知の処理は、短いタイムアウトで送信し、失敗した場合はエラーを記録して終了コード0で終了する。Claude CodeのStopフックは、終了コード2で終了すると、Claude Codeの停止を妨げて会話を続行させる。
 
-DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った場合は、応答の `retry_after` の秒数だけ待機してから再送する。
+DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った場合は、応答の`retry_after`の秒数だけ待機してから再送する。
 
 ## 4 Claude Codeのチャネルによる対話
 
@@ -98,7 +98,7 @@ DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った�
 
 チャネルは、MCPサーバーが実行中のClaude Codeのセッションへイベントを届ける機能である。公式のDiscordプラグインを使用すると、Discordのボットへ送ったメッセージがセッションへ届き、Claude Codeの応答がDiscordへ返る。
 
-チャネルはリサーチプレビューであり、`--channels` の構文及びプロトコルが変更されることがある。メッセージは、セッションが開いている間だけ届く。常に受け付ける場合は、バックグラウンドプロセス又は永続的なターミナルでClaude Codeを実行する。
+チャネルはリサーチプレビューであり、`--channels`の構文及びプロトコルが変更されることがある。メッセージは、セッションが開いている間だけ届く。常に受け付ける場合は、バックグラウンドプロセス又は永続的なターミナルでClaude Codeを実行する。
 
 チャネルの利用条件は、[表5](#table-5)による。
 
@@ -108,20 +108,20 @@ DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った�
 | --- | --- |
 | 必要なアカウント | claude.aiのアカウント又はConsoleのAPIキー。Amazon Bedrock、Google CloudのAgent Platform、Microsoft Foundryでは使用できない。 |
 | 必要なもの | プラグインの実行に使用するBun。 |
-| 組織の設定 | Team、Enterpriseでは、管理者が `channelsEnabled` を有効にするまで使用できない。 |
-| 非対話モード | `-p` で実行する場合は、端末での入力が必要なツールが無効になる。 |
+| 組織の設定 | Team、Enterpriseでは、管理者が`channelsEnabled`を有効にするまで使用できない。 |
+| 非対話モード | `-p`で実行する場合は、端末での入力が必要なツールが無効になる。 |
 
 ### 4.2 設定の手順
 
 1. Discord Developer Portalでアプリケーション及びボットを作成し、ボットのトークンを取得する。
 2. ボットの設定で、Message Content Intentを有効にする。
-3. OAuth2のURL Generatorで、`bot` スコープ並びにView Channels、Send Messages、Send Messages in Threads、Read Message History、Attach Files及びAdd Reactionsの権限を選択する。
+3. OAuth2のURL Generatorで、`bot`スコープ並びにView Channels、Send Messages、Send Messages in Threads、Read Message History、Attach Files及びAdd Reactionsの権限を選択する。
 4. 生成されたURLを開き、ボットをサーバーへ追加する。
-5. Claude Codeで `/plugin install discord@claude-plugins-official` を実行する。
-6. Claude Codeで `/discord:configure <token>` を実行する。
-7. `claude --channels plugin:discord@claude-plugins-official` でClaude Codeを再起動する。
+5. Claude Codeで`/plugin install discord@claude-plugins-official`を実行する。
+6. Claude Codeで`/discord:configure <token>`を実行する。
+7. `claude --channels plugin:discord@claude-plugins-official`でClaude Codeを再起動する。
 8. ボットへDMを送り、返信されたペアリングコードを受け取る。
-9. Claude Codeで `/discord:access pair <code>` を実行する。
+9. Claude Codeで`/discord:access pair <code>`を実行する。
 
 ## 5 ブリッジによる対話の中継
 
@@ -130,7 +130,7 @@ DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った�
 ブリッジは、Discordのボットとエージェントの間でメッセージを中継する常駐プロセスである。ブリッジは次の処理を行う。
 
 1. Discordからメッセージを受け取る。
-2. メッセージを、非対話モードのエージェントへ渡す。Claude Codeは `claude -p`、Codexは `codex exec` を使用する。
+2. メッセージを、非対話モードのエージェントへ渡す。Claude Codeは`claude -p`、Codexは`codex exec`を使用する。
 3. エージェントの応答を、元のメッセージへの返信又はスレッドへ投稿する。
 
 ### 5.2 メンション及びDMだけを受け付ける
@@ -139,7 +139,7 @@ DiscordのAPIは、HTTP 429で頻度の制限を知らせる。429が返った�
 
 Message Content Intentは、特権インテントである。有効にしない場合、他人のメッセージの本文は空で届く。ただし、ボットへのメンション及びDMの本文は届く。
 
-メッセージは、Gatewayに接続して受け取る。受け取る頻度が低い場合は、チャンネルのメッセージの取得APIを `after` で定期的に呼ぶ方法でもよい。
+メッセージは、Gatewayに接続して受け取る。受け取る頻度が低い場合は、チャンネルのメッセージの取得APIを`after`で定期的に呼ぶ方法でもよい。
 
 ボットには、[表6](#table-6)の権限を付与する。
 
@@ -157,7 +157,7 @@ Message Content Intentは、特権インテントである。有効にしない�
 
 サーバーのチャンネルでは、Discordのスレッド一つに、エージェントのセッション一つを対応させる。最初の指示のメッセージからスレッドを作成して新しいセッションを開始し、セッションIDとスレッドのIDとの対応をファイルへ保存する。同じスレッドでのボットへのメンションは、そのセッションを再開して渡す。ボットが作ったスレッドでも、メンションのない投稿の本文は届かないため、続きの指示にもメンションを付ける。
 
-DMにはスレッドを作成できない。DMでは、DMのチャンネルのIDとセッションIDとの対応を保存し、同じDMへの投稿をそのセッションへ渡す。新しいセッションを開始する指示（`new` など）を定義し、受信した場合に対応を作成し直す。
+DMにはスレッドを作成できない。DMでは、DMのチャンネルのIDとセッションIDとの対応を保存し、同じDMへの投稿をそのセッションへ渡す。新しいセッションを開始する指示（`new`など）を定義し、受信した場合に対応を作成し直す。
 
 ツールごとのセッションの操作は、[表7](#table-7)による。
 
@@ -166,11 +166,11 @@ DMにはスレッドを作成できない。DMでは、DMのチャンネルのID
 | ツール | 新しいセッション | セッションの再開 | セッションIDの取得 |
 | --- | --- | --- | --- |
 | Claude Code | `claude -p --session-id <UUID> "<本文>"` | `claude -p --resume <UUID> "<本文>"` | ブリッジがUUIDを生成して渡す。 |
-| Codex | `codex exec --json "<本文>"` | `codex exec resume <スレッドID> "<本文>"` | `--json` の出力の `thread.started` イベントの `thread_id`。 |
+| Codex | `codex exec --json "<本文>"` | `codex exec resume <スレッドID> "<本文>"` | `--json`の出力の`thread.started`イベントの`thread_id`。 |
 
 同じセッションでは、エージェントを同時に二つ実行しない。実行中のスレッドに届いたメッセージは、待ち行列に入れ、実行の完了後に渡す。
 
-ブリッジからCodexを起動する場合は、標準入力を閉じる。`codex exec` は、プロンプトの引数とともに標準入力をパイプで渡すと、標準入力の内容を追加の文脈として読むためである。
+ブリッジからCodexを起動する場合は、標準入力を閉じる。`codex exec`は、プロンプトの引数とともに標準入力をパイプで渡すと、標準入力の内容を追加の文脈として読むためである。
 
 ### 5.4 ボットのメッセージを無視する
 
@@ -190,14 +190,14 @@ DMにはスレッドを作成できない。DMでは、DMのチャンネルのID
 | 完了した場合 | `完了：Q3の解約理由を集計した。上位は価格（38%）、機能不足（24%）、担当者の変更（11%）。analysis/churn-q3.md` |
 | 止まった場合 | `停止：20ターンの上限に達した。未確認は残り2社。続ける場合は“@ボット名 続けて”と投稿する` |
 
-結果は、最後の応答を2 000文字以内に要約して投稿する。長い出力は、ファイルとして添付するか、作業環境に保存して場所を示す。投稿には `allowed_mentions` に空の `parse` を指定し、エージェントの出力に含まれるメンションによる通知を抑止する。
+結果は、最後の応答を2 000文字以内に要約して投稿する。長い出力は、ファイルとして添付するか、作業環境に保存して場所を示す。投稿には`allowed_mentions`に空の`parse`を指定し、エージェントの出力に含まれるメンションによる通知を抑止する。
 
 ## 6 チェックリスト
 
 - 通知、チャネルによる対話及びブリッジによる対話の中継から、目的及び使用するツールに合う型を選んだ。
 - 通知は、確認待ち、完了、失敗などの状態の変化に限定している。
 - 通知の本文に、ログ及び差分の全文を含めていない。
-- 通知と応答の投稿で、`allowed_mentions` によってメンションの通知を抑止している。
+- 通知と応答の投稿で、`allowed_mentions`によってメンションの通知を抑止している。
 - 通知の送信が失敗しても、エージェントの動作が変化しないことを確認した。
 - ブリッジは、メンション及びDMだけを指示として扱い、ボットのメッセージを無視する。
 - ブリッジは、スレッド又はDMとセッションとを対応させ、同じセッションを同時に実行しない。
@@ -215,4 +215,4 @@ DMにはスレッドを作成できない。DMでは、DMのチャンネルのID
 | 5章 | [Gateway - Documentation - Discord](https://docs.discord.com/developers/events/gateway) | DiscordのGateway接続及びイベントを定めたリファレンス。 |
 | 5章 | [Message Resource - Documentation - Discord](https://docs.discord.com/developers/resources/message) | DiscordのメッセージAPIを定めたリファレンス。 |
 | 5章 | [Claude Code をプログラムで実行する - Claude Code Docs](https://code.claude.com/docs/ja/headless) | Claude Codeの非対話モードでの実行とセッションの再開を示す。 |
-| 5章 | [Non-interactive mode \| ChatGPT Learn](https://learn.chatgpt.com/docs/non-interactive-mode) | `codex exec` の出力形式とセッションの再開を定義する。 |
+| 5章 | [Non-interactive mode \| ChatGPT Learn](https://learn.chatgpt.com/docs/non-interactive-mode) | `codex exec`の出力形式とセッションの再開を定義する。 |

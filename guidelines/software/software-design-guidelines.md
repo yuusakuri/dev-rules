@@ -254,7 +254,7 @@ async fn create_user_dyn(
 
 ### 3.8 循環依存を避ける
 
-A → B → A のような循環依存は、モジュール間の境界が崩れている状態を示す。一方を変更すればもう一方も変更が必要になり、単独でのビルドやテストもできない。
+A → B → Aのような循環依存は、モジュール間の境界が崩れている状態を示す。一方を変更すればもう一方も変更が必要になり、単独でのビルドやテストもできない。
 
 両者が必要とする共通部分は、双方から依存される下位モジュールとして切り出す。
 
@@ -417,7 +417,7 @@ impl UserRepo for InMemoryUserRepo {
 | ルール | 内容 |
 | --- | --- |
 | 有名OSSを根拠にする | 名前は、対象言語の標準ライブラリや、同じ領域で広く使われているOSSの命名を根拠にする。本書の“単語”に記載がない概念も、独自の造語を根拠にせず、実際に使われている名前を採用する。 |
-| 名前の具体性 | 名前だけで役割、対象、処理内容が推測できるようにする。接続先、扱うデータ、責務を含め、`Abstract`、`Base`、`Common`、`Shared`、`Manager`、`Helper`、`Process`、`Do`、`Util`、`Object`、`Raw` のような汎用名は使わない。責務を表す具体的な名前を使う。 |
+| 名前の具体性 | 名前だけで役割、対象、処理内容が推測できるようにする。接続先、扱うデータ、責務を含め、`Abstract`、`Base`、`Common`、`Shared`、`Manager`、`Helper`、`Process`、`Do`、`Util`、`Object`、`Raw`のような汎用名は使わない。責務を表す具体的な名前を使う。 |
 | 複合名の語順 | 複数の語を組み合わせる名前では、中心となる概念を末尾に置き、その種類や対象を表す語を前に置く。OK: `FakeHttpServer`、NG: `HttpFakeServer` |
 | 層やパターンの名前 | 型名に`UseCase`、`Interactor`、`Logic`のような層やパターンの区分を付けない。その型が実行する責務を名前にする。NG: `SignInUseCase`、`AuthLogic`、OK: [`tower`の`Timeout`](https://docs.rs/tower/latest/tower/timeout/struct.Timeout.html)、[`notify`の`Watcher`](https://docs.rs/notify/latest/notify/trait.Watcher.html) |
 | 外部境界の配置名 | 外部システムや外部資源に依存する実装を置くモジュールとディレクトリは、型の役割ではなく、実際の接続先又は外部資源で命名する。NG: `connectors`、`clients`、`gateways`、OK: [`github`](https://github.com/apache/opendal/tree/main/core/services/github)、[`mysql`](https://github.com/apache/opendal/tree/main/core/services/mysql)、[`s3`](https://github.com/apache/opendal/tree/main/core/services/s3) |
@@ -425,9 +425,9 @@ impl UserRepo for InMemoryUserRepo {
 | 省略、略語 | 独自略語は原則として禁止する。業界標準の略語は使用してよい。NG: `tbl`、OK: `table`、`uuid` |
 | 変数名 | 変数名には、広く使われる略語を積極的に使用する。NG: `parameters`、`arguments`、OK: `params`、`args` |
 | 短く命名する | 文脈上明らかな語は省き、意味を損なわない範囲で簡潔にする。型名が4単語以上、関数名が5単語以上になる場合は見直す。名前空間、型名、メソッド名のどこかで既に表現されている概念を、隣接する層で繰り返さない。NG: `reqwest::RequestBuilder::send_request`、`aws_sdk_s3::S3Client`、OK: [`reqwest`の`RequestBuilder::send`](https://docs.rs/reqwest/latest/reqwest/struct.RequestBuilder.html#method.send)、[`aws-sdk-s3`の`Client`](https://docs.rs/aws-sdk-s3/latest/aws_sdk_s3/struct.Client.html) |
-| 抽象と具体、インターフェース | 抽象側（インターフェース）には汎用的、概念的な名前を付ける。`I` プレフィックスと `Impl` サフィックスは禁止。具体側（実装）には詳細、技術的な名前を付ける。インターフェースは能力、役割を表す名詞又は形容詞にする。NG: `ITransport` / `TransportImpl`、OK: [`lettre`の`Transport`](https://docs.rs/lettre/latest/lettre/trait.Transport.html) / [`SmtpTransport`](https://docs.rs/lettre/latest/lettre/transport/smtp/struct.SmtpTransport.html) |
+| 抽象と具体、インターフェース | 抽象側（インターフェース）には汎用的、概念的な名前を付ける。`I`プレフィックスと`Impl`サフィックスは禁止。具体側（実装）には詳細、技術的な名前を付ける。インターフェースは能力、役割を表す名詞又は形容詞にする。NG: `ITransport` / `TransportImpl`、OK: [`lettre`の`Transport`](https://docs.rs/lettre/latest/lettre/trait.Transport.html) / [`SmtpTransport`](https://docs.rs/lettre/latest/lettre/transport/smtp/struct.SmtpTransport.html) |
 | データ構造 | 内部の処理状態を名前に含めない。データ構造としてふさわしいドメイン名を付ける。NG: `ParsedMessage`、`RawFrame`、OK: [`tungstenite`の`Message`](https://docs.rs/tungstenite/latest/tungstenite/protocol/enum.Message.html)、[`Frame`](https://docs.rs/tungstenite/latest/tungstenite/protocol/frame/struct.Frame.html) |
-| 真偽値 | 真偽値を返す関数は、その判定内容を表す自然な動詞又は `is` / `has` / `can` / `should` を使用する。 |
+| 真偽値 | 真偽値を返す関数は、その判定内容を表す自然な動詞又は`is` / `has` / `can` / `should`を使用する。 |
 | 要求と完了イベントの名前 | 処理の実行を求める型名は`Request`で終える。完了した出来事を表すイベントの名前には過去形を使用する。例：[`tonic`の`Request`](https://docs.rs/tonic/latest/tonic/struct.Request.html)、[`bevy_window`の`WindowCreated`](https://docs.rs/bevy_window/latest/bevy_window/struct.WindowCreated.html) |
 | イベント待受属性名 | 要求又はイベントの発生を待ち受ける属性名は`on_`で始め、その後に対応するイベント名を続ける。 |
 | イベント処理関数名 | 要求又はイベントを受け取って処理する関数名は`handle_`で始め、その後に対応するイベント名を続ける。例：rust-analyzerの[`handle_workspace_reload`](https://github.com/rust-lang/rust-analyzer/blob/70d74f4d134c45b073c82167fb7e7d61334bd8f5/crates/rust-analyzer/src/handlers/request.rs#L60-L67) |
@@ -447,7 +447,7 @@ impl UserRepo for InMemoryUserRepo {
 
 | 名前 | 説明 | 例 | 品詞 | タグ |
 | --- | --- | --- | --- | --- |
-| `error` | エラーを表す型の名前は `error` で終える。特定の操作や対象に対応する場合は、何に失敗したかが分かる名前にする。 | [`io::Error`](https://doc.rust-lang.org/std/io/struct.Error.html)、[`ParseIntError`](https://doc.rust-lang.org/std/num/struct.ParseIntError.html) | 名詞 | エラー |
+| `error` | エラーを表す型の名前は`error`で終える。特定の操作や対象に対応する場合は、何に失敗したかが分かる名前にする。 | [`io::Error`](https://doc.rust-lang.org/std/io/struct.Error.html)、[`ParseIntError`](https://doc.rust-lang.org/std/num/struct.ParseIntError.html) | 名詞 | エラー |
 | `guard` | スコープ内でロック、アクセス権、状態変更などを一時的に保持し、破棄時又はスコープ終了時に自動解放、復元する型に使用する。 | [`MutexGuard`](https://doc.rust-lang.org/std/sync/struct.MutexGuard.html) | 名詞 | リソース |
 | `handle` | 実行中の処理、外部リソース、サービスなどを操作、監視、終了待機するための参照や権限を表す型に使用する。要求やイベントを受け取って処理する関数の名前は`handle_`で始め、対応する要求名又はイベント名を続ける。 | [`async_std`の`JoinHandle`](https://docs.rs/async-std/latest/async_std/task/struct.JoinHandle.html) | 名詞、動詞 | リソース |
 | `sender` | メッセージ経路やチャネルの送信側を表す型に使用する。通信方式や容量などを区別する必要がある場合は、その性質を名前に付ける。関連: `receiver`も参照。 | [`mpsc::Sender`](https://doc.rust-lang.org/std/sync/mpsc/struct.Sender.html) | 名詞 | 通信 |
@@ -457,7 +457,7 @@ impl UserRepo for InMemoryUserRepo {
 | `token` | 取り消し要求や実行権など、保持していること自体が意味を持ち、複製して配れる値に使用する。 | [`tokio_util`の`CancellationToken`](https://docs.rs/tokio-util/latest/tokio_util/sync/struct.CancellationToken.html) | 名詞 | 制御 |
 | `layer` | 既存の処理を包み、横断的な機能を足した処理を生成する構成単位に使用する。包む対象のインターフェースは変えない。`layer`自身は要求を処理しない。実装の名前には、足す機能を含める。関連: `service`も参照。 | [`tower_layer`の`Layer`](https://docs.rs/tower-layer/latest/tower_layer/trait.Layer.html)、[`tower_layer`の`Stack`](https://docs.rs/tower-layer/latest/tower_layer/struct.Stack.html)、[`tracing_subscriber`の`Layer`](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/layer/trait.Layer.html) | 名詞 | 制御 |
 | `span` | 開始と終了を持つ処理区間を表す型に使用する。区間に属するログや計測を、その区間へ結び付ける。 | [`tracing`の`Span`](https://docs.rs/tracing/latest/tracing/struct.Span.html) | 名詞 | ログ |
-| `bytes` | 整数値をバイト列として保持する型、変数には、対象を表す名前に `bytes` を付ける。 | [`u32::to_be_bytes`](https://doc.rust-lang.org/std/primitive.u32.html#method.to_be_bytes) | 名詞 | データ |
+| `bytes` | 整数値をバイト列として保持する型、変数には、対象を表す名前に`bytes`を付ける。 | [`u32::to_be_bytes`](https://doc.rust-lang.org/std/primitive.u32.html#method.to_be_bytes) | 名詞 | データ |
 | `frame` | 連続したバイト列の中で、長さ、区切り、ヘッダー、ペイロード、検査値などによって境界が定められる伝送単位を表す型に使用する。通信内容の意味よりも、送受信時のバイト配置や境界を管理する場合に使用する。 | [`smoltcp`の`EthernetFrame`](https://docs.rs/smoltcp/latest/smoltcp/wire/struct.EthernetFrame.html)、[`tungstenite`の`Frame`](https://docs.rs/tungstenite/latest/tungstenite/protocol/frame/struct.Frame.html) | 名詞 | 通信 |
 | `packet` | プロトコル上の意味を持つ通信データの単位を表す型に使用する。コマンド、応答、イベント、送信元、送信先、データ種別など、通信内容を扱う場合に使用する。 | [`smoltcp`の`TcpPacket`](https://docs.rs/smoltcp/latest/smoltcp/wire/struct.TcpPacket.html)、[`pnet_packet`の`UdpPacket`](https://docs.rs/pnet_packet/latest/pnet_packet/udp/struct.UdpPacket.html)、[`pnet_packet`の`Ipv4Packet`](https://docs.rs/pnet_packet/latest/pnet_packet/ipv4/struct.Ipv4Packet.html) | 名詞 | 通信 |
 | `datagram` | 送達確認と順序保証を持たない単位で送受信する通信データを表す型に使用する。 | [`quinn_proto`の`Datagram`](https://docs.rs/quinn-proto/latest/quinn_proto/struct.Datagram.html) | 名詞 | 通信 |
@@ -466,7 +466,7 @@ impl UserRepo for InMemoryUserRepo {
 | `watcher` | 既存の資源や状態の変化を監視し、変化を通知する型に使用する。監視する対象又は監視方式を実装の名前に含める。関連: `listener`も参照。 | [`notify`の`Watcher`](https://docs.rs/notify/latest/notify/trait.Watcher.html)、[`notify`の`PollWatcher`](https://docs.rs/notify/latest/notify/poll/struct.PollWatcher.html) | 名詞 | 通信 |
 | `socket` | OSが提供する通信端点をそのまま扱う型に使用する。 | [`UdpSocket`](https://doc.rust-lang.org/std/net/struct.UdpSocket.html) | 名詞 | 通信 |
 | `connection` | 確立済みの通信路を表す型に使用する。接続先又は方式を実装の名前に含める。 | [`quinn`の`Connection`](https://docs.rs/quinn/latest/quinn/struct.Connection.html)、[`s2n_quic`の`Connection`](https://docs.rs/s2n-quic/latest/s2n_quic/connection/struct.Connection.html) | 名詞 | 通信 |
-| `stream` | 連続して流れるバイト列又は値を、順に読み書きする型に使用する。境界が定められた単位を扱う場合は `frame`、`packet` を使う。関連: `sink`も参照。 | [`TcpStream`](https://doc.rust-lang.org/std/net/struct.TcpStream.html)、[`futures`の`Stream`](https://docs.rs/futures/latest/futures/stream/trait.Stream.html) | 名詞 | 通信 |
+| `stream` | 連続して流れるバイト列又は値を、順に読み書きする型に使用する。境界が定められた単位を扱う場合は`frame`、`packet`を使う。関連: `sink`も参照。 | [`TcpStream`](https://doc.rust-lang.org/std/net/struct.TcpStream.html)、[`futures`の`Stream`](https://docs.rs/futures/latest/futures/stream/trait.Stream.html) | 名詞 | 通信 |
 | `sink` | 連続して流れる値を順に受け取り、送り先へ渡す型に使用する。送り先を名前に含める。関連: `stream`も参照。 | [`futures`の`Sink`](https://docs.rs/futures/latest/futures/sink/trait.Sink.html) | 名詞 | 通信 |
 | `request` | 外部へ送る要求を表す型に使用する。対象の操作を名前に含める。関連: `response`も参照。 | [`actix_web`の`HttpRequest`](https://docs.rs/actix-web/latest/actix_web/struct.HttpRequest.html) | 名詞 | 通信 |
 | `response` | 要求に対する応答を表す型に使用する。対象の操作を名前に含める。関連: `request`も参照。 | [`actix_web`の`HttpResponse`](https://docs.rs/actix-web/latest/actix_web/struct.HttpResponse.html) | 名詞 | 通信 |
@@ -478,8 +478,8 @@ impl UserRepo for InMemoryUserRepo {
 | `tokenizer` | 自然言語や検索対象の文字列を、単語、サブワード、検索語などの処理単位へ分割する型に使用する。 | [`tokenizers`の`Tokenizer`](https://docs.rs/tokenizers/latest/tokenizers/tokenizer/struct.Tokenizer.html) | 名詞 | 解析 |
 | `lexer` | プログラム言語や独自言語の入力文字列を、識別子、数値、キーワード、記号などの種類付きトークンへ変換する型に使用する。 | [`logos`の`Lexer`](https://docs.rs/logos/latest/logos/struct.Lexer.html) | 名詞 | 解析 |
 | `reader` | ファイル、ストリーム、デバイス、メモリなどの入力元からデータを読み取る型に使用する。読み取り位置、部分読み取り、終端、入力バッファーの管理を主な責務とする。CSVなどの形式では、読み取りと併せてレコードへの解析も担う。関連: `writer`、`parser`も参照。 | [`BufReader`](https://doc.rust-lang.org/std/io/struct.BufReader.html)、[`polars_io`の`CsvReader`](https://docs.rs/polars-io/latest/polars_io/csv/read/struct.CsvReader.html) | 名詞 | 入出力 |
-| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファー、`flush` の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
-| `parser` | 文字列、バイト列、トークン列を、定義された文法や形式に従った構文構造へ変換する型に使用する。区切り、階層、順序、構文上の妥当性の判断を主な責務とする。 CSVなどの形式をバイト列から段階的に解析するAPIでは、`Decoder`という名前も使われる。 | [`clap`の`Parser`](https://docs.rs/clap/latest/clap/trait.Parser.html)、[`pulldown_cmark`の`Parser`](https://docs.rs/pulldown-cmark/latest/pulldown_cmark/struct.Parser.html)、[`arrow_csv`の`Decoder::decode`](https://docs.rs/arrow-csv/latest/arrow_csv/reader/struct.Decoder.html#method.decode) | 名詞 | 解析 |
+| `writer` | データをファイル、ストリーム、デバイス、メモリなどの出力先へ書き込む型に使用する。部分書き込み、出力バッファー、`flush`の管理を主な責務とする。関連: `reader`も参照。 | [`BufWriter`](https://doc.rust-lang.org/std/io/struct.BufWriter.html)、[`parquet`の`SerializedFileWriter`](https://docs.rs/parquet/latest/parquet/file/writer/struct.SerializedFileWriter.html) | 名詞 | 入出力 |
+| `parser` | 文字列、バイト列、トークン列を、定義された文法や形式に従った構文構造へ変換する型に使用する。区切り、階層、順序、構文上の妥当性の判断を主な責務とする。CSVなどの形式をバイト列から段階的に解析するAPIでは、`Decoder`という名前も使われる。 | [`clap`の`Parser`](https://docs.rs/clap/latest/clap/trait.Parser.html)、[`pulldown_cmark`の`Parser`](https://docs.rs/pulldown-cmark/latest/pulldown_cmark/struct.Parser.html)、[`arrow_csv`の`Decoder::decode`](https://docs.rs/arrow-csv/latest/arrow_csv/reader/struct.Decoder.html#method.decode) | 名詞 | 解析 |
 | `encoder` | 値やPacketを、保存、転送、通信などに使用する符号化表現へ変換する型に使用する。通信ではPacketからFrameを構築する処理や、Frameを送信可能なバイト列へ変換してヘッダー、長さ、区切り、検査値などを付加する処理に使用する。関連: `decoder`、`codec`も参照。 | [`image`の`PngEncoder`](https://docs.rs/image/latest/image/codecs/png/struct.PngEncoder.html) | 名詞 | 変換 |
 | `decoder` | 符号化された表現を、元の表現又は後続処理が利用できる表現へ戻す型に使用する。通信では受信したバイト列からFrameを復元する処理や、Frameの内容を解釈してPacketを生成する処理に使用する。関連: `encoder`、`codec`も参照。 | [`image`の`JpegDecoder`](https://docs.rs/image/latest/image/codecs/jpeg/struct.JpegDecoder.html) | 名詞 | 変換 |
 | `codec` | 同じ形式の符号化と復号を一つの型にまとめる場合に使用する。対象の形式を名前に含める。関連: `encoder`、`decoder`も参照。 | [`tokio_util`の`LinesCodec`](https://docs.rs/tokio-util/latest/tokio_util/codec/struct.LinesCodec.html) | 名詞 | 変換 |
@@ -487,7 +487,7 @@ impl UserRepo for InMemoryUserRepo {
 | `deserializer` | 保存又は転送された表現から、プログラム内で使用する構造化された値や型付きオブジェクトを生成する型に使用する。関連: `serializer`も参照。 | [`serde`の`Deserializer`](https://docs.rs/serde/latest/serde/trait.Deserializer.html) | 名詞 | 変換 |
 | `record` | CSVの1行、ログの1件、固定長データの1件など、複数のフィールドから構成される一つの論理単位を表す型に使用する。保持する内容を区別する必要がある場合は、その内容を名前へ含める。 | [`log`の`Record`](https://docs.rs/log/latest/log/struct.Record.html) | 名詞 | データ |
 | `snapshot` | ある時点の状態を写した読み取り専用の値を表す型に使用する。写した後は、元の状態の変化に影響されない。 | [`rocksdb`の`Snapshot`](https://docs.rs/rocksdb/latest/rocksdb/type.Snapshot.html) | 名詞 | データ |
-| `id` | 識別子を表す型の名前は `id` で終える。識別する対象を名前に含め、生の文字列や整数のまま扱わない。 | [`quinn`の`ConnectionId`](https://docs.rs/quinn-proto/latest/quinn_proto/struct.ConnectionId.html) | 名詞 | データ |
+| `id` | 識別子を表す型の名前は`id`で終える。識別する対象を名前に含め、生の文字列や整数のまま扱わない。 | [`quinn`の`ConnectionId`](https://docs.rs/quinn-proto/latest/quinn_proto/struct.ConnectionId.html) | 名詞 | データ |
 | `event` | すでに起きた出来事を表す型に使用する。名前は過去形にする。 | [`winit`の`Event`](https://docs.rs/winit/latest/winit/event/enum.Event.html) | 名詞 | データ |
 | `config` | 動作を決める設定値と、使用する実装の指定をまとめる型に使用する。適用範囲が異なる設定は範囲ごとに型を分け、その範囲を名前に含める。 | [`config`の`Config`](https://docs.rs/config/latest/config/struct.Config.html)、[`aws_config`の`SdkConfig`](https://github.com/awslabs/aws-sdk-rust/blob/3e53e326e97f4272ec282ce460aaee77a26f7e30/sdk/aws-types/src/sdk_config.rs#L110)、[`git2`の`Config`](https://docs.rs/git2/latest/git2/struct.Config.html) | 名詞 | データ |
 | `formatter` | 値を人が読むための文字列表現へ整形する型に使用する。 | [`fmt::Formatter`](https://doc.rust-lang.org/std/fmt/struct.Formatter.html) | 名詞 | 変換 |
@@ -522,7 +522,7 @@ impl UserRepo for InMemoryUserRepo {
 | `new` | 型を生成する標準的なコンストラクターに使用する。 | [`String::new`](https://doc.rust-lang.org/std/string/struct.String.html#method.new) | 形容詞 | 生成 |
 | `options` | 生成や実行時に指定する任意設定をまとめる型に使用する。既定値を持ち、必要な項目だけを変更できる構造にする。 | [`OpenOptions`](https://doc.rust-lang.org/std/fs/struct.OpenOptions.html)、[`rocksdb`の`Options`](https://docs.rs/rocksdb/latest/rocksdb/struct.Options.html) | 名詞 | 生成 |
 | `builder` | 値を段階的に組み立てて生成する型に使用する。組み立てる対象を名前に含める。 | [`thread::Builder`](https://doc.rust-lang.org/std/thread/struct.Builder.html)、[`rayon`の`ThreadPoolBuilder`](https://docs.rs/rayon/latest/rayon/struct.ThreadPoolBuilder.html)、[`reqwest`の`ClientBuilder`](https://docs.rs/reqwest/latest/reqwest/struct.ClientBuilder.html) | 名詞 | 生成 |
-| `default` | デフォルト値によって型を生成するコンストラクターに使用する。`new` と両方を提供する場合は、同じ結果になるようにする。 | [`Default::default`](https://doc.rust-lang.org/std/default/trait.Default.html#tymethod.default) | 形容詞 | 生成 |
+| `default` | デフォルト値によって型を生成するコンストラクターに使用する。`new`と両方を提供する場合は、同じ結果になるようにする。 | [`Default::default`](https://doc.rust-lang.org/std/default/trait.Default.html#tymethod.default) | 形容詞 | 生成 |
 | `with` + 設定名 | 追加の初期設定を指定する副コンストラクターに使用する。 | [`Vec::with_capacity`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.with_capacity) | 前置詞 | 生成 |
 | `from` | 既存データの意味や形式を示しながら、ある型や表現を別の型や表現へ変換する場合に使用する。フィールド間の対応付けを含め、変換専用の型を作らず、変換元又は変換先の型へ言語標準の変換機構又はコンストラクターとして実装する。関連: `try_from`も参照。 | [`From`](https://doc.rust-lang.org/std/convert/trait.From.html)、[`String::from_utf8`](https://doc.rust-lang.org/std/string/struct.String.html#method.from_utf8) | 前置詞 | 変換 |
 | `try_from` | 失敗しうる変換に使用する。変換できない入力を戻り値で表し、成功を前提とする`from`と区別する。関連: `from`も参照。 | [`TryFrom`](https://doc.rust-lang.org/std/convert/trait.TryFrom.html) | 前置詞 | 変換 |
@@ -537,7 +537,7 @@ impl UserRepo for InMemoryUserRepo {
 | `checked` + 演算名 | 演算結果が表現できる範囲を超える場合に、失敗を戻り値として返す処理に使用する。 | [`u32::checked_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.checked_add) | 動詞句 | 制御 |
 | `saturating` + 演算名 | 演算結果が表現できる範囲を超える場合に、上限又は下限で止めた値を返す処理に使用する。 | [`u32::saturating_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.saturating_add) | 動詞句 | 制御 |
 | `wrapping` + 演算名 | 演算結果が表現できる範囲を超える場合に、あふれた分を切り捨てた値を返す処理に使用する。 | [`u32::wrapping_add`](https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_add) | 動詞句 | 制御 |
-| `spawn` | 独立して実行されるスレッド、タスク、プロセスなどを開始する処理に使用する。開始した処理を監視又は終了待機する必要がある場合は、`handle` を返す。 | [`thread::spawn`](https://doc.rust-lang.org/std/thread/fn.spawn.html) | 動詞 | 制御 |
+| `spawn` | 独立して実行されるスレッド、タスク、プロセスなどを開始する処理に使用する。開始した処理を監視又は終了待機する必要がある場合は、`handle`を返す。 | [`thread::spawn`](https://doc.rust-lang.org/std/thread/fn.spawn.html) | 動詞 | 制御 |
 | `take` | 保持している値を取り出し、元の場所を空の状態又は既定値へ置き換える処理に使用する。 | [`mem::take`](https://doc.rust-lang.org/std/mem/fn.take.html) | 動詞 | 制御 |
 | `replace` | 保持している値を新しい値へ置き換え、以前の値を返す処理に使用する。 | [`mem::replace`](https://doc.rust-lang.org/std/mem/fn.replace.html) | 動詞 | 制御 |
 | `push` | 単一要素を末尾に追加する処理に使用する。 | [`push(item)`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.push) | 動詞 | 集合 |
@@ -552,7 +552,7 @@ impl UserRepo for InMemoryUserRepo {
 | `drain` | 指定範囲又は全要素を集合から一括して取り出す処理に使用する。 | [`drain(range)`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain) | 動詞 | 集合 |
 | `clear` | 全要素を削除して空にする処理に使用する。 | [`clear()`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.clear) | 動詞 | 集合 |
 | `extend` | イテレーターや別の集合から複数の要素を追加する処理に使用する。 | [`extend(items)`](https://doc.rust-lang.org/std/iter/trait.Extend.html#tymethod.extend) | 動詞 | 集合 |
-| `iter` | コレクションの反復子を返す処理に使用する。可変参照を返す場合は `iter_mut`、所有権を渡す場合は `into_iter` を使う。 | [`slice::iter`](https://doc.rust-lang.org/std/primitive.slice.html#method.iter)、[`iter_mut`](https://doc.rust-lang.org/std/primitive.slice.html#method.iter_mut) | 動詞 | 集合 |
+| `iter` | コレクションの反復子を返す処理に使用する。可変参照を返す場合は`iter_mut`、所有権を渡す場合は`into_iter`を使う。 | [`slice::iter`](https://doc.rust-lang.org/std/primitive.slice.html#method.iter)、[`iter_mut`](https://doc.rust-lang.org/std/primitive.slice.html#method.iter_mut) | 動詞 | 集合 |
 | `len` | 要素数を返す処理に使用する。 | [`len()`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.len) | 名詞 | 集合 |
 | `is_empty` | 集合が空かどうかを判定する処理に使用する。 | [`is_empty()`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.is_empty) | 動詞句 | 集合 |
 | `contains` | 指定した要素又はキーを含むか判定する処理に使用する。 | [`contains(item)`](https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.contains) | 動詞 | 集合 |
@@ -689,12 +689,12 @@ impl UserRepo for InMemoryUserRepo {
 
 - コメントは最小限にする。コードを読めば分かることではなく、そう書いた理由を書く
 - コメントアウトしたコードは残さない。復元はバージョン管理の履歴に任せる
-- 暫定的な固定値には `TODO:` を付け、その値の意味と、変更が必要になる理由を書く
+- 暫定的な固定値には`TODO:`を付け、その値の意味と、変更が必要になる理由を書く
 - コメントは英語で書き、語彙は平易なものにとどめる
 
 ### 11.2 コメントでコードを区切らない
 
-装飾的なコメントブロック（`# ===== Title =====` など）でコードのセクションを区切らない。
+装飾的なコメントブロック（`# ===== Title =====`など）でコードのセクションを区切らない。
 
 処理のまとまりに見出しコメントが必要だと判断した場合は、コメントを書かず、そのまとまりを適切な名前の関数やクラスへ抽出する。
 
