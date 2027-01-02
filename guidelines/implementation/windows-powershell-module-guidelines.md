@@ -67,7 +67,7 @@ Set-PSResourceRepository -Name PSGallery -Trusted
 
 ### 2.4 開発ツール
 
-ModuleBuilder、PSScriptAnalyzer、Pesterは開発時とCIで使用するモジュールとし、`required-modules.psd1`へ必要なバージョンと取得先を記載する。
+ModuleBuilder、PSScriptAnalyzer、Pester、Microsoft.PowerShell.PlatyPS（複数の言語でヘルプを提供する場合）は開発時とCIで使用するモジュールとし、`required-modules.psd1`へ必要なバージョンと取得先を記載する。
 
 ```powershell
 @{
@@ -82,6 +82,11 @@ ModuleBuilder、PSScriptAnalyzer、Pesterは開発時とCIで使用するモジ�
     }
 
     Pester = @{
+        version = '<version>'
+        repository = 'PSGallery'
+    }
+
+    'Microsoft.PowerShell.PlatyPS' = @{
         version = '<version>'
         repository = 'PSGallery'
     }
@@ -152,7 +157,7 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 | --- | --- |
 | `.gitattributes` | ソースファイルの改行コードをLFへ統一し、DLLをバイナリとして扱うGit属性。 |
 | `.gitignore` | `output/`、`artifacts/`、`bin/`、`obj/`などの生成物をGitの管理対象から除外する。 |
-| `required-modules.psd1` | ModuleBuilder、PSScriptAnalyzer、Pesterのバージョンと取得先。 |
+| `required-modules.psd1` | ModuleBuilder、PSScriptAnalyzer、Pester、Microsoft.PowerShell.PlatyPSのバージョンと取得先。 |
 | `PSScriptFormatterSettings.psd1` | `Invoke-Formatter`の設定。 |
 | `PSScriptAnalyzerSettings.psd1` | `Invoke-ScriptAnalyzer`の設定。 |
 | `global.json` | C#プロジェクトをビルドする.NET SDKのバージョン。C#プロジェクトを使用する場合だけ配置する。 |
@@ -168,6 +173,7 @@ C#アセンブリの名前にはモジュール名と責務を含め、他のモ
 | パス | 用途 |
 | --- | --- |
 | `output/<ModuleName>/` | `.psm1`、`.psd1`などの配布用成果物。モジュールの実行に必要なファイルのみを配置する。 |
+| `output/<ModuleName>/<カルチャー名>/<ModuleName>-help.xml` | 複数の言語でヘルプを提供する場合に、Markdownのヘルプから生成する、言語ごとのXMLのヘルプファイル。 |
 | `output/<ModuleName>/lib/` | モジュールとともに配布するDLLと、その実行時依存ファイル。 |
 | `artifacts/bin/<ProjectName>/<TargetFramework>/` | C#プロジェクトのビルド成果物。配布用DLLのコピー元とテスト専用DLLの読み込み元として使用し、ディレクトリ自体は配布しない。 |
 
@@ -1186,48 +1192,50 @@ Get-ChildItem -Path $Path | Out-Null
 
 ## 17 ヘルプ
 
-公開関数にはコメントベースのヘルプを記述する。
+### 17.1 共通の規則
+
+公開関数のヘルプは、`Get-Help`で表示できるようにする。
+
+ヘルプを一つの言語だけで提供する場合は、コメントベースのヘルプで記述する（[17.2](#172-一つの言語で提供する場合)参照）。複数の言語で提供する場合は、PlatyPSのMarkdownで記述する（[17.3](#173-複数の言語で提供する場合)参照）。複数の言語でヘルプを提供するには、XMLのヘルプファイルが必要である。
 
 コピーして実行するコード例には、プロンプト文字列を含めない。
 
 Markdownでは、実行するコードと実行結果を別々のコードブロックに記載する。
 
-ヘルプは、[表31](#table-31)による。
+ヘルプは、[表31](#table-31)による。コメントベースのヘルプではキーワード（例：`.SYNOPSIS`）で、Markdownのヘルプでは見出し（例：`## SYNOPSIS`）で、各セクションを記述する。
 
 <a id="table-31"></a>表31−ヘルプ
 
 | セクション | 規則 |
 | --- | --- |
-| `.SYNOPSIS` | 必須。コマンドの目的を記述する。 |
-| `.DESCRIPTION` | 必須。動作、重要な条件、状態変更などを記述する。 |
-| `.PARAMETER` | すべての公開パラメーターについて、その意味を記述する。 |
-| `.EXAMPLE` | 一つ以上記述する。 |
-| `.INPUTS` | パイプライン入力がある場合に、受け取る型を記述する。 |
-| `.OUTPUTS` | 出力がある場合に、出力する型を記述する。 |
+| `SYNOPSIS` | 必須。コマンドの目的を記述する。 |
+| `DESCRIPTION` | 必須。動作、重要な条件、状態変更などを記述する。 |
+| `PARAMETER` | 全ての公開パラメーターについて、その意味を記述する。 |
+| `EXAMPLE` | 一つ以上記述する。各例には、コードを一つだけ含め、その後に説明を記述する。Markdownのヘルプでは、コードをコードブロックに記載する。 |
+| `INPUTS` | パイプライン入力がある場合に、受け取る型を記述する。 |
+| `OUTPUTS` | 出力がある場合に、出力する型を記述する。 |
 
-```powershell
-<#
-.SYNOPSIS
-Gets monitor information.
+### 17.2 一つの言語で提供する場合
 
-.DESCRIPTION
-Gets monitor information for the specified monitor name.
+公開関数には、コメントベースのヘルプを記述する。
 
-.PARAMETER Name
-Specifies the monitor name.
+### 17.3 複数の言語で提供する場合
 
-.EXAMPLE
-Get-MyModuleMonitor -Name 'DISPLAY1'
+公開関数のヘルプは、PlatyPSのMarkdownで記述し、ビルドでXMLのヘルプファイルに変換して配布する。コメントベースのヘルプはXMLのヘルプファイルより優先されるため、公開関数には、コメントベースのヘルプを記述しない。一つの言語で提供していたヘルプを複数の言語にする場合は、コメントベースのヘルプを削除し、Markdownに移す。
 
-Gets information for DISPLAY1.
+英語のヘルプは必須とする。ほかの言語のヘルプは、言語ごとにファイルを追加する。
 
-.INPUTS
-System.String
+Markdownのヘルプは、`docs/reference/commands/`に1コマンド1ファイルで配置する。英語のファイル名は`<CommandName>.md`とし、ほかの言語のファイル名は`<CommandName>.<言語コード>.md`（例：`<CommandName>.ja.md`）とする。言語コードは、カルチャー名の言語の部分（例：`ja-JP`の`ja`）とする。同じ言語の複数のカルチャーでヘルプを提供する場合は、言語コードの代わりにカルチャー名を使う（例：`<CommandName>.pt-BR.md`）。ファイルの先頭のメタデータの`Locale`には、そのファイルのカルチャー名（例：`en-US`、`ja-JP`）を記載する。
 
-.OUTPUTS
-MyModule.Monitor
-#>
-```
+構文とパラメーターの属性は、ビルドしたモジュールから生成し、手で編集しない。公開関数を追加した場合は、`New-MarkdownCommandHelp`で英語のファイルを作成する。ほかの言語のファイルは、英語のファイルを複製し、`Locale`と説明の文章を書き換えて作成する。公開関数のパラメーターを追加、変更又は削除した場合は、全ての言語のファイルを`Update-MarkdownCommandHelp`で更新する。`Update-MarkdownCommandHelp`は、記述した説明を残して、構文とパラメーターを更新する。
+
+言語ごとに異なるのは、説明の文章及び例の見出しだけとする。例のコード、入力と出力の型及び関連リンクは、全ての言語で一致させる。
+
+ビルドでは、言語ごとに`Import-MarkdownCommandHelp`でMarkdownを読み込み、`Export-MamlCommandHelp`で`output/<ModuleName>/<カルチャー名>/<ModuleName>-help.xml`を生成する。`Get-Help`は、モジュールディレクトリの言語別のサブディレクトリからヘルプファイルを探すため、利用者のUIカルチャーに応じた言語のヘルプを表示する。
+
+Microsoft.PowerShell.PlatyPS 1.0.4の`Export-MamlCommandHelp`は、コードブロックを含む例の全体を、XMLのヘルプファイルの例の説明（`maml:introduction`）に書き出す。`Get-Help`は、例のコードを`dev:code`から、コードの後の説明を`dev:remarks`から表示し、一つの例に一つのコードだけを持つ。そのため、XMLのヘルプファイルを生成した後、各例のコードブロックの内容を`dev:code`に、その後の説明を`dev:remarks`に移す。
+
+また、`Export-MamlCommandHelp`は、`HelpUri`が空の場合も、URIのない“Online Version”の関連リンクを書き出す。このリンクは、XMLのヘルプファイルから削除する。
 
 ## 18 自動フォーマット
 
@@ -1363,7 +1371,7 @@ tidyは、[表34](#table-34)による。
 | 項目 | 検証 |
 | --- | --- |
 | マニフェスト | ビルド済みの`output/<ModuleName>/<ModuleName>.psd1`に対して`Test-ModuleManifest`を実行し、成功することを確認する。 |
-| Help | すべての公開関数に必要なHelpが存在する。 |
+| Help | 全ての公開関数について、提供する全ての言語で、必要なHelpが`Get-Help`で表示される。例のコードが`Get-Help`の例のコードとして表示される。複数の言語でヘルプを提供する場合は、URIのない“Online Version”の関連リンクがなく、Markdownのヘルプの構文とパラメーターが、ビルドしたモジュールと一致する。 |
 
 C#アセンブリを配布するモジュールのtidyは、[表35](#table-35)による。
 
@@ -1511,7 +1519,12 @@ Publish-PSResource -Path './output/<ModuleName>' -ApiKey $apiKey -Repository PSG
 | 16章<br>17章 | [PowerShell ドキュメントのスタイル ガイド - PowerShell \| Microsoft Learn](https://learn.microsoft.com/ja-jp/powershell/scripting/community/contributing/powershell-style-guide?view=powershell-7.6) | PowerShellドキュメントに載せるコード例の書き方を定める。 |
 | 16章 | [about_Splatting - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-5.1) | ハッシュテーブルでパラメーターをまとめて渡す方法を示す。 |
 | 16章 | [about_Comparison_Operators - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-5.1) | 比較演算子の動作を示す。 |
-| 17章 | [about_Comment_Based_Help - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help?view=powershell-5.1) | コメントベースのヘルプの書き方を定義する。 |
+| 17章 | [about_Comment_Based_Help - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help?view=powershell-5.1) | コメントベースのヘルプの書き方、複数の言語でヘルプを提供するにはXMLのヘルプファイルが必要であること、及びモジュールの関数のXMLのヘルプファイルの名前と探索場所を示す。 |
+| 17章 | [Writing Help for PowerShell Modules - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/developer/help/writing-help-for-windows-powershell-modules?view=powershell-7.6) | `Get-Help`がモジュールディレクトリの言語別のサブディレクトリからヘルプを探し、利用者の言語で表示することを示す。 |
+| 2章<br>17章 | [PlatyPS overview - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/utility-modules/platyps/overview?view=ps-modules) | Markdownでヘルプを記述してXMLのヘルプファイルに変換する手順を示す。 |
+| 17章 | [Microsoft.PowerShell.PlatyPS Module - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.platyps/?view=ps-modules) | `New-MarkdownCommandHelp`、`Update-MarkdownCommandHelp`、`Import-MarkdownCommandHelp`、`Export-MamlCommandHelp`などのコマンドを示す。 |
+| 17章 | [Export-MamlCommandHelp doesn't handle fenced code blocks in examples · Issue #799 · PowerShell/platyPS](https://github.com/PowerShell/platyPS/issues/799) | `Export-MamlCommandHelp`が例の全体を`introduction`に書き出すこと、及び`Get-Help`の例が一つのコードしか持てないことを示す。 |
+| 17章 | [Export-MamlCommandHelp omits the related link to the online content · Issue #788 · PowerShell/platyPS](https://github.com/PowerShell/platyPS/issues/788) | `HelpUri`が空の場合は、オンライン版の関連リンクを追加しないことを示す。 |
 | 18章 | [Invoke-Formatter (PSScriptAnalyzer) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-formatter?view=ps-modules) | 設定に従ってコードを整形するコマンドの使用方法を示す。 |
 | 19章 | [Parser Class (System.Management.Automation.Language) \| Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.language.parser?view=powershellsdk-7.4.0) | PowerShellコードの構文を解析する方法を示す。 |
 | 20章 | [Invoke-ScriptAnalyzer (PSScriptAnalyzer) - PowerShell \| Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-scriptanalyzer?view=ps-modules) | 静的解析を実行するコマンドの使い方を示す。 |
