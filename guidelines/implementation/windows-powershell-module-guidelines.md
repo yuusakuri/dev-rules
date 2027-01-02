@@ -56,7 +56,11 @@
 Windows PowerShell 5.1へ`Microsoft.PowerShell.PSResourceGet`を導入し、開発ツールと配布モジュールを管理する。
 
 ```powershell
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+$protocol = [Net.ServicePointManager]::SecurityProtocol
+if ([int]$protocol -ne 0) {
+    $oldProtocols = [Net.SecurityProtocolType]'Ssl3, Tls, Tls11'
+    [Net.ServicePointManager]::SecurityProtocol = ($protocol -band -bnot $oldProtocols) -bor [Net.SecurityProtocolType]::Tls12
+}
 
 Install-PackageProvider -Name NuGet -Scope CurrentUser -Force
 Install-Module -Name PowerShellGet -Scope CurrentUser -Repository PSGallery -Force -AllowClobber
@@ -1099,10 +1103,14 @@ foreach ($path in $paths) {
 }
 ```
 
-恒久設定を変更できない場合は、現在のPowerShellプロセスでTLS 1.2を一時的に有効にする。
+恒久設定を変更できない場合は、現在のPowerShellプロセスでSSL 3.0、TLS 1.0及びTLS 1.1を無効にし、TLS 1.2を有効にする。値が`0`（`SystemDefault`）の場合は、OSが版を選択するため変更しない。
 
 ```powershell
-[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
+$protocol = [Net.ServicePointManager]::SecurityProtocol
+if ([int]$protocol -ne 0) {
+    $oldProtocols = [Net.SecurityProtocolType]'Ssl3, Tls, Tls11'
+    [Net.ServicePointManager]::SecurityProtocol = ($protocol -band -bnot $oldProtocols) -bor [Net.SecurityProtocolType]::Tls12
+}
 ```
 
 ## 16 コードスタイル

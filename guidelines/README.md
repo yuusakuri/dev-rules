@@ -7,8 +7,9 @@
 | 区分 | 文書 | 概要 | 先に読む文書 |
 | --- | --- | --- | --- |
 | ソフトウェア設計 | [ソフトウェア設計ガイドライン](software/software-design-guidelines.md) | ソフトウェア開発の設計ガイドライン。 | なし |
-| ソフトウェア設計 | [アプリケーション設計ガイドライン](software/application-design-guidelines.md) | アプリケーション設計のガイドライン。 | ソフトウェア設計ガイドライン |
+| ソフトウェア設計 | [アプリケーション設計ガイドライン](software/application-design-guidelines.md) | アプリケーション設計のガイドライン。 | ソフトウェア設計ガイドライン<br>セキュリティガイドライン |
 | ソフトウェア設計 | [テストガイドライン](software/testing-guidelines.md) | テストの設計方法及びテストを実行する頻度を定めるガイドライン。 | ソフトウェア設計ガイドライン |
+| ソフトウェア設計 | [セキュリティガイドライン](software/security-guidelines.md) | 認証、機密情報の扱い、並びに暗号方式の選定及び移行の期限を定めるガイドライン。 | なし |
 | 開発 | [リポジトリガイドライン](development/repository-guidelines.md) | リポジトリの構成を定めるガイドライン。 | なし |
 | 開発 | [Git規則](development/git-guidelines.md) | Gitを使った開発フローの規則。 | 技術文書作成ガイドライン |
 | 開発 | [バージョニング規則](development/versioning-guidelines.md) | バージョン番号の決め方と、リリースの記録方法の規則。 | なし |
