@@ -30,6 +30,7 @@ class Replacement:
     file: str
     old: str
     new: str
+    count: int = 1
 
 
 @dataclass(frozen=True)
@@ -71,7 +72,12 @@ def parse_skill(table: dict[str, Any]) -> VendoredSkill:
     table = dict(table)
     try:
         replacements = [
-            Replacement(file=item["file"], old=item["from"], new=item["to"])
+            Replacement(
+                file=item["file"],
+                old=item["from"],
+                new=item["to"],
+                count=item.get("count", 1),
+            )
             for item in table.pop("replacements", [])
         ]
         skill = VendoredSkill(**table, replacements=replacements)
@@ -85,6 +91,9 @@ def parse_skill(table: dict[str, Any]) -> VendoredSkill:
         raise CatalogError(f"{skill.name}: license_files must not be empty")
     if skill.replacements and not skill.changes:
         raise CatalogError(f"{skill.name}: describe the replacements in changes")
+    for edit in skill.replacements:
+        if type(edit.count) is not int or edit.count < 1:
+            raise CatalogError(f"{skill.name}: count must be a positive integer")
     for path in [
         skill.path,
         *skill.license_files,
@@ -134,16 +143,16 @@ def fetch(skill: VendoredSkill, checkout: Path) -> None:
 
 
 def apply_replacement(skill: VendoredSkill, target: Path, edit: Replacement) -> None:
-    """Apply one text edit, which must match exactly once."""
+    """Apply one text edit, which must match the expected number of times."""
     file = target / edit.file
     if not file.is_file():
         raise CatalogError(f"{skill.name}: file to edit is missing: {edit.file}")
     content = file.read_bytes().decode("utf-8")
     count = content.count(edit.old) if edit.old else 0
-    if count != 1:
+    if count != edit.count:
         raise CatalogError(
-            f"{skill.name}: text to replace must appear once in {edit.file}, "
-            f"found {count}: {edit.old.strip()[:80]!r}"
+            f"{skill.name}: text to replace must appear {edit.count} time(s) "
+            f"in {edit.file}, found {count}: {edit.old.strip()[:80]!r}"
         )
     file.write_bytes(content.replace(edit.old, edit.new).encode("utf-8"))
 
