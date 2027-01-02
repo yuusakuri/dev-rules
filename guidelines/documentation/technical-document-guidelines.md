@@ -276,6 +276,8 @@ g) 読者の利益又は不利益に関わる文書では、読者が進める�
 
 - 全角文字と半角文字の間に、スペースがない。<!-- EV-009 -->
 
+- 段落の先頭に、字下げのスペースがない。<!-- EV-010 -->
+
 - 仕様書及び設計書で、コンポーネント名が英語で統一され、機能及び責務の概要が日本語で記載されている。
 
 - 表、箇条書き又は列挙による比較では、観点、説明の粒度、用語及び文の形式がそろい、本文の比較項目とも対応している。
@@ -486,6 +488,10 @@ grep -nE 'な[いくけ]|せず|ず[、に]|ません|禁止' <文書のファ�
 - “1 はじめに”のように、番号と題名とを区切るスペース
 
 - “例 URL”のように、項目名と内容とを区切るスペース
+
+#### 4.2.7 段落の字下げ
+
+段落の先頭は、字下げしない。段落の区切りは、段落と段落との間を空けて示す。<!-- EV-010 -->
 
 ### 4.3 用語
 
@@ -1269,4 +1275,5 @@ c) 当該技術文書で用語を定義し、かつ、別の文書の定義も�
 | EV-007 | [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | replace them with more generic, positive descriptions／a crucial/pivotal/vital/significant/key role/moment |
 | EV-008 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 ウ（イ） | 必要のない言葉は削り、すっきりとした表現にする。 |
 | EV-009 | [JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/pdf/jtf_style_guide.pdf) 2.3.1.1 全角文字と半角文字の間 | 原則として、全角文字と半角文字の間にスペースを入れません。 |
+| EV-010 | [公用文作成の考え方（建議）](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf) 解説 Ⅰ－６ ア | ウェブサイトを含む解説・広報等では、１字下げの代わりに、段落間を広く空けたり行間に余裕を持たせたりするなど、読み取りやすくするために別の工夫を行うことができる。 |
 -->
