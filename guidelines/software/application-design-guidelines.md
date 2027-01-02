@@ -4,11 +4,11 @@
 
 ### 1.1 目的
 
-本書は、アプリケーションの保守性、性能及びセキュリティの向上を目的とする。
+本書は、アプリケーションの保守性及び性能の向上を目的とする。
 
 ### 1.2 範囲
 
-本書は、アプリケーションの設計について規定する。本書は、[ソフトウェア設計ガイドライン](software-design-guidelines.md)を前提とする。
+本書は、アプリケーションの設計について規定する。本書は、[ソフトウェア設計ガイドライン](software-design-guidelines.md)及び[セキュリティガイドライン](security-guidelines.md)を前提とする。
 
 ## 2 フォルダー構成
 
@@ -58,33 +58,13 @@ Featureの名前には、`user`のように業務上の対象だけを表す語�
 
 読み取りと書き込みで必要なデータ構造、性能、処理量、整合性が異なる場合は、CQRSを採用する。書き込み側は業務上の制約と整合性を扱い、読み取り側は呼び出し元が必要とする形式と応答性能を扱うことで、それぞれを独立して最適化できる。
 
-## 4 セキュリティ
-
-### 4.1 準拠する文書
-
-セキュリティの設計は、次の三つの文書に従う。
-
-準拠する文書は、[表3](#table-3)による。
-
-<a id="table-3"></a>表3−準拠する文書
-
-| 対象 | 準拠する文書 | 決めること |
-| --- | --- | --- |
-| セキュリティ要求 | [OWASP Application Security Verification Standard (ASVS)](https://owasp.org/www-project-application-security-verification-standard/) | アプリケーションのセキュリティ要求を示す。 |
-| 認証要件 | [SP 800-63-4, Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final) | 認証の保証レベルを示す。 |
-| 実装方法 | [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) | 認証情報を検証し、利用者を確定する方法を示す。 |
-
-### 4.2 機密情報
-
-APIキー、アクセストークン、パスワード、秘密鍵、接続文字列をソースコードへ記述しない。実行環境の環境変数又は機密情報管理サービスから取得し、`.env`をバージョン管理の対象外にする。機密情報は、ログへ出力されない型又は仕組みで保護する。
-
-## 5 CLI
+## 4 CLI
 
 Shellスクリプト以外のCLIに適用する。
 
-CLIは、[表4](#table-4)による。
+CLIは、[表3](#table-3)による。
 
-<a id="table-4"></a>表4−CLI
+<a id="table-3"></a>表3−CLI
 
 | 対象 | 規定 | 例 |
 | --- | --- | --- |
@@ -108,9 +88,3 @@ CLIは、[表4](#table-4)による。
 | 2章 | [NumberFormat \| Android Developers](https://developer.android.com/reference/android/icu/text/NumberFormat) | ロケールによって表記が変わる値を、書式処理として分けて扱う方法を示す。 |
 | 2章 | [Flutterの`TextField`](https://github.com/flutter/flutter/blob/540a2711c83a08d5c40443058448782e4dfe34aa/packages/flutter/lib/src/material/text_field.dart#L1253)、[compass_appの`ErrorIndicator`](https://github.com/flutter/samples/blob/463e365e4842f252ffab9c6198594a504d69469f/compass_app/app/lib/ui/core/ui/error_indicator.dart#L10-L18) | 共有UI部品が表示する文言の受け取り方を示す。 |
 | 3章 | [CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) | 3章とを分離する設計パターンを示す。 |
-| 4章 | [OWASP Application Security Verification Standard (ASVS)](https://owasp.org/www-project-application-security-verification-standard/) | アプリケーションのセキュリティ要求を示す。 |
-| 4章 | [SP 800-63-4, Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final) | 認証の保証レベルを示す。 |
-| 4章 | [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) | 外部入力の検証方法を示す。 |
-| 4章 | [Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | 4章を安全に扱う方法を示す。 |
-| 4章 | [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) | 認証情報を検証し、利用者を確定する方法を示す。 |
-| 4章 | [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | 操作ごとに権限を判定する方法を示す。 |
