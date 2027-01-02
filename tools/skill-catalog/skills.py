@@ -43,6 +43,7 @@ class VendoredSkill:
     license: str
     license_files: list[str]
     changes: str = ""
+    exclude: list[str] = field(default_factory=list)
     replacements: list[Replacement] = field(default_factory=list)
 
 
@@ -83,11 +84,12 @@ def parse_skill(table: dict[str, Any]) -> VendoredSkill:
         raise CatalogError(f"{skill.name}: revision must be a full commit SHA")
     if not skill.license_files:
         raise CatalogError(f"{skill.name}: license_files must not be empty")
-    if skill.replacements and not skill.changes:
-        raise CatalogError(f"{skill.name}: describe the replacements in changes")
+    if (skill.replacements or skill.exclude) and not skill.changes:
+        raise CatalogError(f"{skill.name}: describe the edits in changes")
     for path in [
         skill.path,
         *skill.license_files,
+        *skill.exclude,
         *(replacement.file for replacement in skill.replacements),
     ]:
         check_relative(path)
@@ -133,6 +135,18 @@ def fetch(skill: VendoredSkill, checkout: Path) -> None:
     )
 
 
+def remove_excluded(skill: VendoredSkill, target: Path) -> None:
+    """Remove the paths that the project does not use."""
+    for name in skill.exclude:
+        path = target / name
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.is_file():
+            path.unlink()
+        else:
+            raise CatalogError(f"{skill.name}: path to exclude is missing: {name}")
+
+
 def apply_replacement(skill: VendoredSkill, target: Path, edit: Replacement) -> None:
     """Apply one text edit, which must match exactly once."""
     file = target / edit.file
@@ -154,6 +168,8 @@ def copy_licenses(skill: VendoredSkill, checkout: Path, target: Path) -> list[st
     for license_file in skill.license_files:
         path = PurePosixPath(license_file)
         if path.is_relative_to(skill.path):
+            if not (target / path.relative_to(skill.path)).is_file():
+                raise CatalogError(f"{skill.name}: license file is excluded: {path}")
             copied.append(str(path.relative_to(skill.path)))
             continue
         if (target / path.name).exists():
@@ -189,6 +205,7 @@ def build(skill: VendoredSkill, checkout: Path, target: Path) -> None:
         if path.is_symlink():
             raise CatalogError(f"{skill.name}: symbolic link in the source: {path}")
     shutil.copytree(checkout / skill.path, target)
+    remove_excluded(skill, target)
     licenses = copy_licenses(skill, checkout, target)
     for replacement in skill.replacements:
         apply_replacement(skill, target, replacement)

@@ -66,6 +66,7 @@ class SkillCatalogTests(unittest.TestCase):
         old: str = "Drop this.\\n",
         changes: str = "removed a line.",
         path: str = "skills/demo",
+        exclude: str = "",
     ) -> None:
         """Write the manifest of the project."""
         (self.project / ".agents" / "skills.toml").write_text(
@@ -80,6 +81,7 @@ path = "{path}"
 license = "MIT"
 license_files = ["LICENSE"]
 changes = "{changes}"
+exclude = [{exclude}]
 
 [[vendored.replacements]]
 file = "SKILL.md"
@@ -136,6 +138,30 @@ to = ""
         self.assertTrue((self.skill / "new.md").exists())
         self.assertTrue((self.skill.parent / "own" / "SKILL.md").exists())
 
+    def test_update_leaves_out_excluded_paths(self) -> None:
+        """Excluded files and directories are not copied."""
+        (self.source_skill / "scripts").mkdir()
+        (self.source_skill / "scripts" / "a.py").write_text("", encoding="utf-8")
+        revision = self.commit()
+        self.write_manifest(revision, exclude='"scripts", "run.sh"')
+        self.update()
+        self.assertFalse((self.skill / "scripts").exists())
+        self.assertFalse((self.skill / "run.sh").exists())
+        self.assertTrue((self.skill / "SKILL.md").exists())
+        self.assertEqual(self.invoke("check").returncode, 0)
+
+    def test_rejects_an_invalid_exclusion(self) -> None:
+        """An exclusion must name a path that the skill can lose."""
+        revision = git("rev-parse", "HEAD", cwd=self.source)
+        for exclude, message in (
+            ("missing.md", "path to exclude is missing: missing.md"),
+            ("../own", "path must stay inside its directory"),
+            ("LICENSE", "path to exclude is missing: LICENSE"),
+        ):
+            with self.subTest(exclude):
+                self.write_manifest(revision, exclude=f'"{exclude}"')
+                self.assert_fails("update", message)
+
     def test_check_detects_changes_in_the_copy(self) -> None:
         """An edited, added, or removed file and a lost mode are detected."""
 
@@ -177,7 +203,7 @@ to = ""
         self.write_manifest(revision, path="../demo")
         self.assert_fails("update", "path must stay inside its directory")
         self.write_manifest(revision, changes="")
-        self.assert_fails("update", "describe the replacements in changes")
+        self.assert_fails("update", "describe the edits in changes")
         self.write_manifest(revision, old="this.")
         self.assert_fails("update", "found 2")
 
