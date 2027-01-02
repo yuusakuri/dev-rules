@@ -80,3 +80,599 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "mcp-builder"
+repository = "https://github.com/anthropics/skills"
+revision = "719bc4d770751e89b8937629f83a2f87bcdef070"
+path = "skills/mcp-builder"
+license = "Apache-2.0"
+license_files = ["skills/mcp-builder/LICENSE.txt"]
+changes = "removed the evaluation scripts and guide, which run on a single model provider, replaced product-specific tool names, made the Node HTTP examples create a server for each request and accept only local connections, marked failed API calls as tool errors, sent the API key in the Node API requests, fixed the Node resource and notification examples that call functions missing from SDK v1, and fixed the Python examples that do not run on SDK v1."
+exclude = ["scripts", "reference/evaluation.md"]
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- **TypeScript SDK (v2)**: Use WebFetch to load `'
+to = '- **TypeScript SDK (v2)**: Load `'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '- **Python SDK**: Use WebFetch to load `'
+to = '- **Python SDK**: Load `'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'Use web search and WebFetch as needed.'
+to = 'Search the web and read pages as needed.'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'To create effective evaluations, follow the process outlined in the evaluation guide:'
+to = 'To create effective evaluations, follow this process:'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+</evaluation>
+```
+"""
+to = """
+</evaluation>
+```
+
+#### 4.5 Run the Evaluation
+
+Give each question to a new agent session that can use only the tools of your MCP server. Compare the answer with the expected answer. For each failure, read the tool calls and improve the tool names, descriptions, results, or error messages.
+"""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+
+### Evaluation Guide (Load During Phase 4)
+- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
+  - Question creation guidelines
+  - Answer verification strategies
+  - XML format specifications
+  - Example questions and answers
+  - Running an evaluation with the provided scripts
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = '**For complete SDK documentation, use WebFetch to load:**'
+to = '**For complete SDK documentation, load:**'
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+"""
+to = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
+import { z } from "zod";
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+// Create MCP server instance
+const server = new McpServer({
+  name: "example-mcp",
+  version: "1.0.0"
+});
+
+// Register tools
+server.registerTool(
+"""
+to = """
+// Create an MCP server instance with all tools registered.
+// A server can be connected to only one transport at a time.
+function createServer(): McpServer {
+const server = new McpServer({
+  name: "example-mcp",
+  version: "1.0.0"
+});
+
+// Register tools
+server.registerTool(
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    // Implementation as shown above
+  }
+);
+
+// Main function
+"""
+to = """
+    // Implementation as shown above
+  }
+);
+
+return server;
+}
+
+// Main function
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error"""
+to = """
+  const transport = new StdioServerTransport();
+  await createServer().connect(transport);
+  console.error"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    res.on('close', () => transport.close());
+    await server.connect(transport);
+"""
+to = """
+    const server = createServer();
+    res.on('close', () => server.close());
+    await server.connect(transport);
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  // Create new transport for each request (stateless, prevents request ID collisions)
+"""
+to = """
+  // Create a new server and transport for each request (stateless, isolates concurrent requests).
+  // createServer() returns a new McpServer with all tools registered.
+  const server = createServer();
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  res.on('close', () => transport.close());
+
+  await server"""
+to = """
+  res.on('close', () => server.close());
+
+  await server"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = '''
+import { ResourceTemplate } from "@modelcontextprotocol/sdk/types.js";
+
+// Register a resource with URI template
+server.registerResource(
+  {
+    uri: "file://documents/{name}",
+    name: "Document Resource",
+    description: "Access documents by name",
+    mimeType: "text/plain"
+  },
+  async (uri: string) => {
+    // Extract parameter from URI
+    const match = uri.match(/^file:\/\/documents\/(.+)$/);
+    if (!match) {
+      throw new Error("Invalid URI format");
+    }
+
+    const documentName = match[1];
+    const content = await loadDocument(documentName);
+
+    return {
+      contents: [{
+        uri,
+        mimeType: "text/plain",
+        text: content
+      }]
+    };
+  }
+);
+
+// List available resources dynamically
+server.registerResourceList(async () => {
+  const documents = await getAvailableDocuments();
+  return {
+    resources: documents.map(doc => ({
+      uri: `file://documents/${doc.name}`,
+      name: doc.name,
+      mimeType: "text/plain",
+      description: doc.description
+    }))
+  };
+});
+'''
+to = '''
+import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+
+// Register a resource with a URI template
+server.registerResource(
+  "document",
+  new ResourceTemplate("file://documents/{name}", {
+    // List available resources dynamically
+    list: async () => {
+      const documents = await getAvailableDocuments();
+      return {
+        resources: documents.map(doc => ({
+          uri: `file://documents/${doc.name}`,
+          name: doc.name,
+          mimeType: "text/plain",
+          description: doc.description
+        }))
+      };
+    }
+  }),
+  {
+    title: "Document Resource",
+    description: "Access documents by name",
+    mimeType: "text/plain"
+  },
+  async (uri, { name }) => {
+    const content = await loadDocument(String(name));
+
+    return {
+      contents: [{
+        uri: uri.href,
+        mimeType: "text/plain",
+        text: content
+      }]
+    };
+  }
+);
+'''
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = '''
+server.notification({
+  method: "notifications/tools/list_changed"
+});'''
+to = '''
+server.sendToolListChanged();'''
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = '''
+server.notification({
+  method: "notifications/resources/list_changed"
+});'''
+to = '''
+server.sendResourceListChanged();'''
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+The official MCP Python SDK provides FastMCP, a high-level framework"""
+to = """
+This guide covers v1 of the SDK (`mcp<2`). In v2, FastMCP was renamed to `MCPServer` and other APIs changed. For new servers, or projects that already use v2, follow the [SDK README](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md) for the API and use this guide only for naming, tool descriptions, validation, and error handling.
+
+The official MCP Python SDK provides FastMCP, a high-level framework"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.report_progress(0.25, "Starting search...")"""
+to = """
+await ctx.report_progress(0.25, 1.0, "Starting search...")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.log_info("Processing query", {"query": query, "timestamp": datetime.now()})"""
+to = """
+await ctx.info(f"Processing query: {query}")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+await ctx.report_progress(0.75, "Formatting results...")"""
+to = """
+await ctx.report_progress(0.75, 1.0, "Formatting results...")"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+@mcp.tool()
+async def interactive_tool(resource_id: str, ctx: Context) -> str:
+"""
+to = """
+class DeleteConfirmation(BaseModel):
+    confirm: bool = Field(description="Delete this resource?")
+
+@mcp.tool()
+async def interactive_tool(resource_id: str, ctx: Context) -> str:
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+    # Request sensitive information when needed
+    api_key = await ctx.elicit(
+        prompt="Please provide your API key:",
+        input_type="password"
+    )
+
+    # Use the provided key
+    return await api_call(resource_id, api_key)
+"""
+to = """
+    # Never request passwords, API keys, or other secrets this way
+    answer = await ctx.elicit(
+        message=f"Delete {resource_id}?",
+        schema=DeleteConfirmation
+    )
+    if answer.action != "accept" or not answer.data.confirm:
+        return "Cancelled"
+
+    return await delete_resource(resource_id)
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.report_progress(progress, message)`"""
+to = """
+- `ctx.report_progress(progress, total, message)`"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()`"""
+to = """
+- `ctx.info(message)` / `ctx.warning()` / `ctx.error()` / `ctx.debug()`"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+- `ctx.elicit(prompt, input_type)` - Request input from users"""
+to = """
+- `ctx.elicit(message, schema)` - Request input from users, with a Pydantic model as the schema"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+async def app_lifespan():"""
+to = """
+async def app_lifespan(server: FastMCP):"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+ctx.request_context.lifespan_state["db"]"""
+to = """
+ctx.request_context.lifespan_context["db"]"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+# Streamable HTTP transport (for remote servers)
+if __name__ == "__main__":
+    mcp.run(transport="streamable_http", port=8000)"""
+to = """
+# Streamable HTTP transport (for remote servers)
+# Set the port when creating the server: FastMCP("example_mcp", port=8000)
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import express from "express";
+"""
+to = """
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    } catch (error) {
+      return {
+        content: [{
+          type: "text",
+          text: handleApiError(error)
+"""
+to = """
+    } catch (error) {
+      return {
+        isError: true,
+        content: [{
+          type: "text",
+          text: handleApiError(error)
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    "@modelcontextprotocol/sdk": "^1.6.1",
+"""
+to = """
+    "@modelcontextprotocol/sdk": "^1.25.0",
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  const app = express();
+  app.use(express.json());
+
+  app.post"""
+to = """
+  const app = createMcpExpressApp();
+
+  app.post"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+  app.listen(port, () => {
+    console.error(`MCP server running on http://localhost:${port}/mcp`);
+"""
+to = """
+  app.listen(port, "127.0.0.1", () => {
+    console.error(`MCP server running on http://127.0.0.1:${port}/mcp`);
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.post"""
+to = """
+import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
+
+// Parses JSON and accepts only requests whose Host header is localhost.
+// For remote access, pass { host: "0.0.0.0", allowedHosts: ["mcp.example.com"] },
+// listen on the same host, and authenticate callers.
+const app = createMcpExpressApp();
+
+app.post"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+
+app.listen(3000);
+"""
+to = """
+
+app.listen(3000, "127.0.0.1");
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+    except Exception as e:
+        return _handle_api_error(e)
+"""
+to = """
+    except Exception as e:
+        # The SDK returns a raised exception as a result with isError set
+        raise ToolError(_handle_api_error(e)) from e
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+        Error response:
+        "Error: <error message>" or "No users found matching '<query>'"
+"""
+to = """
+        No matches:
+        "No users found matching '<query>'"
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+        - Returns "Error: Rate limit exceeded" if too many requests (429 status)
+        - Returns "Error: Invalid API authentication" if API key is invalid (401 status)
+"""
+to = """
+        - Raises ToolError "Error: Rate limit exceeded" if too many requests (429 status)
+        - Raises ToolError "Error: API request failed with status 401" if API key is invalid
+"""
+
+[[vendored.replacements]]
+file = "reference/python_mcp_server.md"
+from = """
+from pydantic import BaseModel, Field, field_validator, ConfigDict
+from mcp.server.fastmcp import FastMCP
+
+"""
+to = """
+from pydantic import BaseModel, Field, field_validator, ConfigDict
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
+
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = """
+    "@types/node": "^22.10.0",
+"""
+to = """
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+"""
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = '''
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+```
+
+## Async'''
+to = '''
+        "Authorization": `Bearer ${process.env.EXAMPLE_API_KEY}`,
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+```
+
+## Async'''
+
+[[vendored.replacements]]
+file = "reference/node_mcp_server.md"
+from = '''
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+function handleApiError'''
+to = '''
+        "Authorization": `Bearer ${process.env.EXAMPLE_API_KEY}`,
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+function handleApiError'''
