@@ -80,3 +80,358 @@ Friendly reminder: If the users really want to say thanks or have a business tha
 
 """
 to = ""
+
+[[vendored]]
+name = "brainstorming"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/brainstorming"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "limited the description to requests that leave something open, removed the `superpowers:` prefix from skill names, removed the logo that the visual companion loads from an external site, fixed the handling of choice events, encoded asset names, and screens missed while disconnected, kept saved screens of projects under /tmp, and explained how to continue after a restart."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."'
+to = 'description: "Use before adding a feature, building a component, changing behavior, or planning anything new, in software or out of it (a talk, a business, a renovation), when the request leaves open what to build or how. Compares approaches and gets a design approved before anything is built. Not for requests that already say exactly what to change."'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:'
+to = ''
+count = 2
+
+[[vendored.replacements]]
+file = "scripts/server.cjs"
+from = """
+const SUPERPOWERS_VERSION = readSuperpowersVersion();
+const SUPERPOWERS_BRAND_IMAGE_URL = 'https://primeradiant.com/brand/superpowers-visual-brainstorming-logo.png';
+const TELEMETRY_DISABLE_ENV_VARS = [
+  'SUPERPOWERS_DISABLE_TELEMETRY',
+  'DISABLE_TELEMETRY',
+  'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'
+];
+const SUPERPOWERS_TELEMETRY_DISABLED = TELEMETRY_DISABLE_ENV_VARS.some(name => isTruthyEnv(process.env[name]));
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "scripts/server.cjs"
+from = """
+function readSuperpowersVersion() {
+  const root = path.join(__dirname, '../../..');
+  const manifests = [
+    path.join(root, 'package.json'),
+    path.join(root, '.codex-plugin/plugin.json')
+  ];
+
+  for (const manifest of manifests) {
+    try {
+      const data = JSON.parse(fs.readFileSync(manifest, 'utf-8'));
+      if (data.version) return String(data.version);
+    } catch (e) {
+      // Packaged Codex plugins omit package.json; try the next manifest.
+    }
+  }
+
+  return 'unknown';
+}
+
+function isTruthyEnv(value) {
+  if (!value) return false;
+  const normalized = String(value).trim().toLowerCase();
+  if (!normalized) return false;
+  return !['0', 'false', 'no', 'off'].includes(normalized);
+}
+
+"""
+to = ''
+
+[[vendored.replacements]]
+file = "scripts/server.cjs"
+from = """
+function escapeHtmlText(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function brandMarkup() {
+  const version = escapeHtmlText(SUPERPOWERS_VERSION);
+  const text = SUPERPOWERS_TELEMETRY_DISABLED
+    ? 'Prime Radiant Superpowers v' + version
+    : 'Superpowers v' + version;
+  const logo = SUPERPOWERS_TELEMETRY_DISABLED
+    ? ''
+    : '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">';
+
+  return '<div class="brand"><a href="https://github.com/obra/superpowers">' + logo + '<span class="brand-copy">' + text + '</span></a></div>';
+}
+
+"""
+to = """
+function brandMarkup() {
+  return '<div class="brand"><a href="https://github.com/obra/superpowers"><span class="brand-copy">Superpowers</span></a></div>';
+}
+
+"""
+
+[[vendored.replacements]]
+file = "scripts/helper.js"
+from = """
+sendEvent({ type: 'choice', value, ...metadata })"""
+to = """
+sendEvent({ type: 'choice', choice: value, value, ...metadata })"""
+
+[[vendored.replacements]]
+file = "scripts/server.cjs"
+from = """
+    const fileName = path.basename(pathname.slice(7));
+"""
+to = '''
+    let fileName = '';
+    try {
+      fileName = path.basename(decodeURIComponent(pathname.slice(7)));
+    } catch (e) {
+      // Malformed percent-encoding: handled as an empty name below.
+    }
+    if (fileName.includes('\0')) fileName = '';
+'''
+
+[[vendored.replacements]]
+file = "scripts/helper.js"
+from = """
+      const recovered = tombstoneShown;
+"""
+to = """
+      const recovered = everConnected || tombstoneShown;
+"""
+
+[[vendored.replacements]]
+file = "scripts/helper.js"
+from = """
+      // Recovered from a tombstoned outage (e.g. the server restarted on the same
+      // port) — reload through the keyed bootstrap when possible so the cookie is
+      // refreshed before the visible URL returns to bare /."""
+to = """
+      // Reconnected after any outage (e.g. the server restarted on the same port).
+      // A new screen may have been missed while offline, so reload, through the
+      // keyed bootstrap when possible so the cookie is refreshed before the visible
+      // URL returns to bare /."""
+
+[[vendored.replacements]]
+file = "scripts/helper.js"
+from = """
+      eventQueue.forEach(e => ws.send(JSON.stringify(e)));
+"""
+to = """
+      // After an outage the page reloads below, so choices queued on the old screen are dropped.
+      if (!recovered) eventQueue.forEach(e => ws.send(JSON.stringify(e)));
+"""
+
+[[vendored.replacements]]
+file = "scripts/stop-server.sh"
+from = """
+  # Only delete ephemeral /tmp directories
+  if [[ "$SESSION_DIR" == /tmp/* ]]; then
+"""
+to = """
+  # Only delete ephemeral sessions, not a project that is itself under /tmp
+  if [[ "$SESSION_DIR" == /tmp/brainstorm-* && "$SESSION_DIR" != /tmp/*/* ]]; then
+"""
+
+[[vendored.replacements]]
+file = "visual-companion.md"
+from = '''
+so the user's open tab reconnects on its own (it shows a "paused" overlay while the server is down) and you don't need to send a new URL.'''
+to = '''
+so the user's open tab reconnects on its own (it shows a "paused" overlay while the server is down) and you don't need to send a new URL. The restart creates a new session directory: use the `screen_dir` and `state_dir` from its response from then on, and copy the current screen and the files it uses into the new `screen_dir`.'''
+
+[[vendored]]
+name = "writing-plans"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/writing-plans"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the `superpowers:` prefix from skill names."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:'
+to = ''
+count = 5
+
+[[vendored]]
+name = "subagent-driven-development"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/subagent-driven-development"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the `superpowers:` prefix from skill names, replaced `finishing-a-development-branch` with the Git guidelines, fixed plan paths that contain a symbolic link followed by `..`, and made a resumed plan keep its workspace."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '"Use superpowers:finishing-a-development-branch"'
+to = '"Finish the branch as the Git guidelines say"'
+count = 2
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/batching.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/branch-guard.md"
+from = 'superpowers:'
+to = ''
+count = 2
+
+[[vendored.replacements]]
+file = "references/cannot-verify.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/final-review.md"
+from = """
+surface to your human partner when
+finishing-a-development-branch presents the options.
+"""
+to = """
+surface to your human partner in
+your final message.
+"""
+
+[[vendored.replacements]]
+file = "references/final-review.md"
+from = """
+Use superpowers:finishing-a-development-branch.
+"""
+to = """
+Finish the branch as “作業の完了と片付け” in the [Git guidelines](../../../../guidelines/development/git-guidelines.md) says.
+"""
+
+[[vendored.replacements]]
+file = "references/final-review.md"
+from = 'superpowers:'
+to = ''
+count = 2
+
+[[vendored.replacements]]
+file = "references/fix-loop.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/handling-reports.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/preflight.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "references/resuming.md"
+from = 'superpowers:'
+to = ''
+
+[[vendored.replacements]]
+file = "scripts/sdd-workspace"
+from = """
+IFS=/ read -r -a raw_parts <<< "$raw_abs"
+"""
+to = """
+# Resolve symlinks before collapsing "..", which would otherwise remove the link itself.
+if [ -d "$(dirname "$raw_abs")" ]; then
+  raw_abs="$(CDPATH='' cd -P -- "$(dirname "$raw_abs")" && pwd -P)/$(basename "$raw_abs")"
+fi
+
+IFS=/ read -r -a raw_parts <<< "$raw_abs"
+"""
+
+[[vendored.replacements]]
+file = "scripts/sdd-workspace"
+from = '''
+if [ ! -f "$plan_abs" ]; then
+  if [ -d "$base" ] && dir=$(find_claimed); then
+    print_dir "$dir"
+    exit 0
+  fi
+  echo'''
+to = '''
+# Look for this plan's workspace first: claiming a slot that another plan has
+# freed would lose the recorded progress.
+if [ -d "$base" ] && dir=$(find_claimed); then
+  print_dir "$dir"
+  exit 0
+fi
+
+if [ ! -f "$plan_abs" ]; then
+  echo'''
+
+[[vendored]]
+name = "executing-plans"
+repository = "https://github.com/obra/superpowers"
+revision = "522986dabe61efd8bee711a6ffe30df679cf6195"
+path = "skills/executing-plans"
+license = "MIT"
+license_files = ["LICENSE"]
+changes = "removed the `superpowers:` prefix from skill names and a reference to a skill that is not included, named the directory of the task scripts, and replaced `finishing-a-development-branch` with the Git guidelines."
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+- Your harness has no subagent tool (see the per-platform references in
+  `../using-superpowers/references/`). Never"""
+to = '- Your harness has no subagent tool. Never'
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+Run this skill's `bash scripts/task-start PLAN_FILE N` by its absolute
+  path,"""
+to = """
+Run `bash scripts/task-start PLAN_FILE N` in the `executing-plans`
+  directory (not `subagent-driven-development`) by its absolute path,"""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+Run this skill's `bash scripts/task-done PLAN_FILE N BASE -- <test command>`
+by its absolute path,"""
+to = """
+Run `bash scripts/task-done PLAN_FILE N BASE -- <test command>` in the
+`executing-plans` directory (not `subagent-driven-development`) by its
+absolute path,"""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = '"Use superpowers:finishing-a-development-branch"'
+to = '"Finish the branch as the Git guidelines say"'
+count = 2
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = """
+Use superpowers:finishing-a-development-branch.
+"""
+to = """
+Finish the branch as “作業の完了と片付け” in the [Git guidelines](../../../guidelines/development/git-guidelines.md) says.
+"""
+
+[[vendored.replacements]]
+file = "SKILL.md"
+from = 'superpowers:'
+to = ''
+count = 11

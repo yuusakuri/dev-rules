@@ -66,6 +66,7 @@ class SkillCatalogTests(unittest.TestCase):
         old: str = "Drop this.\\n",
         changes: str = "removed a line.",
         path: str = "skills/demo",
+        count: str = "1",
     ) -> None:
         """Write the manifest of the project."""
         (self.project / ".agents" / "skills.toml").write_text(
@@ -85,6 +86,7 @@ changes = "{changes}"
 file = "SKILL.md"
 from = "{old}"
 to = ""
+count = {count}
 """,
             encoding="utf-8",
         )
@@ -166,8 +168,20 @@ to = ""
             "---\nname: demo\n---\nRewritten.\n", encoding="utf-8"
         )
         self.write_manifest(self.commit())
-        self.assert_fails("update", "must appear once in SKILL.md, found 0")
+        self.assert_fails("update", "must appear 1 time(s) in SKILL.md, found 0")
         self.assertEqual((self.skill / "SKILL.md").read_bytes(), before)
+
+    def test_update_replaces_the_expected_number_of_matches(self) -> None:
+        """A repeated text is replaced only when its count is as expected."""
+        revision = git("rev-parse", "HEAD", cwd=self.source)
+        self.write_manifest(revision, old=" this.", count="2")
+        self.update()
+        text = (self.skill / "SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(text.endswith("Keep\nDrop\n"), text)
+        self.write_manifest(revision, old=" this.", count="3")
+        self.assert_fails("update", "must appear 3 time(s) in SKILL.md, found 2")
+        self.write_manifest(revision, old=" this.", count="0")
+        self.assert_fails("update", "count must be a positive integer")
 
     def test_rejects_an_invalid_manifest(self) -> None:
         """Values that make the copy ambiguous or unsafe are rejected."""
