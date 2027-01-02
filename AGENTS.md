@@ -30,6 +30,12 @@
 - 作りたい物の目的や要件が決まっておらず、質問に答えながら整理する場合は、[`interview-me`](.agents/skills/interview-me/SKILL.md)を読み、その手順に従う。
 - 考えや計画の曖昧な点を、質問に答えながら詰める場合は、[`grilling`](.agents/skills/grilling/SKILL.md)を読み、その手順に従う。
 - 公開Webページを通常の方法で取得できない場合や、JavaScriptで表示される情報が必要な場合は、[`scrapling-official`](.agents/skills/scrapling-official/SKILL.md)を読み、その手順に従う。
+- 機能の追加又は動作の変更で、保存方法、データの形式、画面、対象の範囲などの仕様が決まっていない場合は、実装を始める前に、[`brainstorming`](.agents/skills/brainstorming/SKILL.md)を読み、その手順に従う。
+- 承認された設計又は仕様を、複数の作業に分けて実装する場合は、コードを変更する前に、[`writing-plans`](.agents/skills/writing-plans/SKILL.md)を読み、その手順に従う。
+- 実装計画の作業ごとに、サブエージェントに実装とレビューを担当させる場合は、[`subagent-driven-development`](.agents/skills/subagent-driven-development/SKILL.md)を読み、その手順に従う。
+- サブエージェントを使わずに実装計画を実行する場合は、[`executing-plans`](.agents/skills/executing-plans/SKILL.md)を読み、その手順に従う。
+
+スキルの手順がガイドラインと異なる場合は、ガイドラインを優先する。
 
 ## 作業完了前
 
