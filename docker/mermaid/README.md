@@ -1,6 +1,6 @@
 # dev-rules-tools-mermaid
 
-Mermaidの図をSVGまたはPNGに変換するDockerイメージです。Markdown内のMermaidコードブロックも変換できます。
+Mermaidの図をSVG又はPNGに変換するDockerイメージです。Markdown内のMermaidコードブロックも変換できます。
 
 ## インストール
 
